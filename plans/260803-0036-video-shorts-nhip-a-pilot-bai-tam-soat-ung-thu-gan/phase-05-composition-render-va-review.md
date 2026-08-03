@@ -46,8 +46,10 @@ Renderer **chỉ** biết `script.json` và `timing.json`. Không import gì t�
 ### Phụ đề
 
 - Một câu = một khối phụ đề, hiện trong đúng `[startMs, endMs]` của câu.
-- Có `words[]` nên làm được highlight từng từ chạy theo giọng (kiểu karaoke) —
-  cách này giữ chân tốt hơn hẳn phụ đề tĩnh trên feed dọc.
+- **Highlight từng từ kiểu karaoke chỉ làm khi `words[]` có mặt.** edge-tts không
+  cấp mốc cấp từ (đo ngày 2026-08-03), nên nhịp A là phụ đề tĩnh theo câu; nhịp B
+  lấy mốc từ whisper rồi bật highlight. Viết `Subtitles.tsx` sao cho **tự xuống cấp
+  êm**: có `words[]` thì karaoke, không có thì hiện cả câu. Không rẽ nhánh ở nơi khác.
 - Băng phụ đề đặt `y 1150–1400`, tối đa 2 dòng. Câu dài hơn 2 dòng → quay lại phase 2
   tách câu, **không** thu nhỏ chữ.
 - Nền chữ: khối mờ nhẹ để đọc được trên mọi hình phía sau.
@@ -102,7 +104,8 @@ Nếu bài test này trượt, nhịp B sẽ phải viết lại renderer — **
 - [ ] `npm run render:all` sinh 3 MP4 1080×1920, h264, không lỗi
 - [ ] Mỗi clip 27–32 giây; thời lượng khớp `timing.json`, không hard-code
 - [ ] Phụ đề khớp giọng trong ±120ms, tối đa 2 dòng, nằm trong `y 1150–1400`
-- [ ] Highlight từ chạy đúng theo giọng
+- [ ] Phụ đề tĩnh theo câu chạy đúng khi `words[]` vắng mặt (đường đi của nhịp A)
+- [ ] Cắm thử `words[]` giả vào một câu → highlight bật lên, không cần sửa code khác
 - [ ] **Bài test co giãn 1.35× đạt** — số frame và phụ đề đều theo đúng tỉ lệ
 - [ ] `grep -r "audio/" video/src/` không ra kết quả
 - [ ] Mở `video/out/index.html` phát được cả 3 clip

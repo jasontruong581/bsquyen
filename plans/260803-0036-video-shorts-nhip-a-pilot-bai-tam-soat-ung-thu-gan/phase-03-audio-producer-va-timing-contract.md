@@ -33,12 +33,31 @@ và "cái gì vẽ hình". Làm sai ở đây thì nhịp B phải viết lại 
 
 ### Vì sao edge-tts
 
-Nó xuất **word boundary** kèm audio (`--write-subtitles`), nên nhịp A có timing
-cấp từ mà chưa cần whisper. Miễn phí, không API key. Python 3.12 đã có sẵn trên máy.
+Miễn phí, không API key, giọng `vi-VN-HoaiMyNeural` đọc dấu tiếng Việt đúng.
+Python 3.12 đã có sẵn trên máy.
 
 Đánh đổi đã biết: edge-tts gọi endpoint không công khai của Microsoft, có thể hỏng
 bất kỳ lúc nào. Chấp nhận được vì đây là **giọng vứt đi** — hỏng thì đẩy sớm nhịp B,
 không mất gì đã xây.
+
+### Đã đo thực tế ngày 2026-08-03 (edge-tts 7.2.8)
+
+Ba điều xác lập bằng thực nghiệm, không phải giả định:
+
+1. **Chỉ có `SentenceBoundary`, KHÔNG có `WordBoundary`.** Đúng với cả tiếng Việt
+   lẫn tiếng Anh. Bản kế hoạch ban đầu giả định sai điều này.
+   → Mốc cấp câu vẫn đủ cho toàn bộ kiến trúc: shot neo theo câu, phụ đề một câu
+   một khối. Chỉ mất hiệu ứng highlight từng từ. **`timing.json.sentences[].words`
+   trở thành trường TUỲ CHỌN** — nhịp A bỏ trống, nhịp B điền từ whisper.
+2. **Tốc độ đọc: 3.33 token/giây** ở `rate=+0%` (94 token → 28.26 giây). Ngân sách
+   75–95 token của phase 2 khớp với số đo này.
+3. **Phải dùng Python API, không dùng CLI.** CLI 7.2.8 không có tuỳ chọn độ mịn
+   phụ đề. Dùng `edge_tts.Communicate(...).stream()` và bắt trực tiếp sự kiện
+   `SentenceBoundary` (`offset`/`duration` tính bằng đơn vị 100 nano-giây,
+   chia 10.000 ra mili-giây).
+
+Gotcha Windows: console mặc định cp1252, in tiếng Việt là vỡ ngay. Script Python
+phải đặt `PYTHONIOENCODING=utf-8` hoặc tự cấu hình lại stdout.
 
 ### Giao diện producer
 
@@ -54,22 +73,21 @@ video/audio/
 `produce.mjs` chọn producer theo `script.voice.provider`. Thêm nhịp B = thêm một
 file trong `producers/` + một nhánh switch. Không đụng gì khác.
 
-### Ghép word boundary về câu
+### Ghép mốc về câu
 
-edge-tts trả mốc theo **từ**, script tổ chức theo **câu**. Cần map lại:
+Nhịp A dễ hơn dự kiến: edge-tts trả `SentenceBoundary` kèm nguyên văn câu, mà
+script cũng tổ chức theo câu — nên chỉ cần khớp tuần tự theo thứ tự và **đối chiếu
+text để chắc chắn không lệch**. Số `SentenceBoundary` phải đúng bằng số phần tử
+`sentences[]`; lệch thì báo lỗi to và dừng, đừng đoán.
 
-1. Nối `sentences[].text` thành một chuỗi, nhớ khoảng offset ký tự của từng câu.
-2. Đi tuần tự danh sách word boundary, khớp greedy vào chuỗi đó theo thứ tự
-   (chuẩn hoá: bỏ dấu câu, so sánh không phân biệt hoa thường).
-3. `sentence.startMs` = mốc bắt đầu của từ đầu tiên thuộc câu;
-   `sentence.endMs` = mốc kết thúc của từ cuối cùng.
+Cạm bẫy: edge-tts tự tách câu theo dấu chấm của nó. Câu trong script có dấu chấm
+giữa chừng (viết tắt, số thập phân) sẽ bị tách thành hai `SentenceBoundary` và làm
+lệch toàn bộ. Validator của phase 2 chưa bắt cái này — nếu gặp, thêm ràng buộc
+"mỗi `sentences[].text` chỉ chứa đúng một dấu kết câu ở cuối".
 
-Khớp greedy theo thứ tự là đủ vì **văn bản đầu vào và văn bản TTS là một** — đây
-không phải bài toán nhận dạng. Nếu số từ lệch, báo lỗi to và dừng; đừng đoán.
-
-Nhịp B dùng đúng thuật toán map này, chỉ khác nguồn word boundary (whisper thay vì
-edge-tts). Vì vậy **tách hàm map ra file riêng dùng chung**, đừng nhét vào
-`edge-tts.mjs`.
+Nhịp B nhận mốc cấp **từ** từ whisper nên phải gộp ngược về câu. Vì vậy vẫn
+**tách hàm gộp ra file riêng** (`word-to-sentence.mjs`) dù nhịp A chưa dùng tới —
+đây là chỗ nhịp B cắm vào, và viết sẵn giao diện rẻ hơn refactor sau.
 
 ### Chèn khoảng lặng
 
@@ -89,13 +107,14 @@ rõ trong `timing-schema.mjs` để nhịp B xử lý nhất quán.
 
 ## Implementation Steps
 
-1. `pip install edge-tts`, thử tay một câu tiếng Việt với `vi-VN-HoaiMyNeural`,
-   nghe thử để xác nhận chất giọng và dấu đọc đúng.
+1. ~~`pip install edge-tts`~~ — đã cài (7.2.8) và nghe thử ở phase 2. Bỏ qua.
 2. Viết `timing-schema.mjs` (validate + type doc) **trước** producer — hợp đồng đi trước.
-3. Viết `word-to-sentence.mjs` với thuật toán khớp greedy ở trên. Đây là chỗ dễ sai
-   nhất trong phase; viết test nhỏ bằng dữ liệu giả trước khi cắm edge-tts vào.
-4. Viết `producers/edge-tts.mjs`: gọi CLI edge-tts với `--write-media` và
-   `--write-subtitles`, parse output, gọi hàm map.
+   Nhớ đánh dấu `words[]` là tuỳ chọn.
+3. Viết `word-to-sentence.mjs` — nhịp A chưa gọi tới, nhưng định nghĩa sẵn giao diện
+   để nhịp B cắm vào. Kèm test nhỏ bằng dữ liệu giả.
+4. Viết `producers/edge-tts.mjs`. Chạy edge-tts qua **Python API** (`Communicate.stream()`),
+   không qua CLI — CLI không cho mốc đủ mịn. Cách nối Node ↔ Python: một script Python
+   nhỏ in JSON ra stdout, Node đọc lại. Đặt `PYTHONIOENCODING=utf-8` khi spawn.
 5. Viết `produce.mjs` dispatch theo `voice.provider`.
 6. Chạy cho cả 3 clip, kiểm tra `durationMs` rơi vào 27–32 giây. Lệch nhiều thì
    chỉnh `rate` trong `script.json`, **không** chỉnh bằng cách cắt chữ tuỳ tiện —
@@ -105,7 +124,8 @@ rõ trong `timing-schema.mjs` để nhịp B xử lý nhất quán.
 
 - [ ] `npm run audio -- tam-soat-ung-thu-gan-01` sinh đủ `voice.mp3` + `timing.json`
 - [ ] `timing.json` qua validate; mọi câu trong script đều có `startMs`/`endMs`
-- [ ] `words[]` có mốc cho từng từ, thứ tự tăng dần, không chồng lấn
+- [ ] Số `SentenceBoundary` khớp đúng số câu; text từng câu đối chiếu trùng
+- [ ] `words[]` bỏ trống ở nhịp A (edge-tts không cấp mốc từ) — schema chấp nhận thiếu
 - [ ] Cả 3 clip có `durationMs` trong khoảng 27000–32000
 - [ ] Nghe `voice.mp3`: đọc đúng dấu tiếng Việt, không nuốt từ
 - [ ] Số từ lệch giữa script và TTS → chương trình **báo lỗi và dừng**, không đoán bừa

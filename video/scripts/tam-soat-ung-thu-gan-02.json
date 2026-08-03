@@ -1,0 +1,80 @@
+{
+  "id": "tam-soat-ung-thu-gan-02",
+  "source": "kien-thuc/tam-soat-ung-thu-gan.md",
+  "archetype": "do-so-hon-ban-nghi",
+  "title": "Siêu âm gan có đau không?",
+  "voice": {
+    "provider": "edge-tts",
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+0%"
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "role": "hook",
+      "text": "Nhiều người ngại đi siêu âm gan vì sợ đau."
+    },
+    {
+      "id": "s2",
+      "role": "body",
+      "text": "Thực ra siêu âm bụng không đau, và không cần gây mê."
+    },
+    {
+      "id": "s3",
+      "role": "body",
+      "text": "Bác sĩ áp đầu dò lên vùng bụng trên, thường chỉ mất mười tới mười lăm phút."
+    },
+    {
+      "id": "s4",
+      "role": "body",
+      "text": "Bạn chỉ cần nhịn ăn vài giờ trước đó."
+    },
+    {
+      "id": "s5",
+      "role": "body",
+      "text": "Nỗi ngại lớn nhất thường là suy nghĩ: đang khỏe, đi khám chi cho lo thêm."
+    },
+    {
+      "id": "s6",
+      "role": "body",
+      "text": "Nhưng theo dõi định kỳ chính là để bạn không phải lo vu vơ."
+    },
+    {
+      "id": "s7",
+      "role": "cta",
+      "text": "Cần tư vấn thêm, bạn nhắn tin cho bác sĩ nhé."
+    }
+  ],
+  "shots": [
+    {
+      "from": "s1",
+      "to": "s2",
+      "component": "HookTitle",
+      "props": { "dong1": "Siêu âm gan", "dong2": "có đau không?", "dong3": "" }
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "component": "GanSieuAm",
+      "props": { "nhan": "10–15 phút · không gây mê" }
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "component": "TheDonY",
+      "props": { "icon": "chuan-bi", "chinh": "Nhịn ăn vài giờ", "phu": "để hình ảnh rõ hơn" }
+    },
+    {
+      "from": "s5",
+      "to": "s6",
+      "component": "TheDonY",
+      "props": { "icon": "tran-an", "chinh": "“Đang khỏe, đi khám chi cho lo”", "phu": "Theo dõi định kỳ là để không phải lo" }
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "component": "Outro",
+      "props": {}
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Kich ban 3 clip"
-status: pending
+status: in-progress
 priority: P1
 effort: "4h"
 dependencies: [1]
@@ -37,15 +37,19 @@ Trường và ý nghĩa — chốt ở đây, phase 3 và 5 đọc theo:
 | `archetype` | enum | xem bảng archetype dưới |
 | `title` | string | tên nội bộ, không hiện trên video |
 | `voice` | object | `{ provider, name, rate }` — phase 3 dùng |
-| `sentences[]` | array | `{ id, text }`. **Một câu = một đơn vị phụ đề = một mốc neo** |
+| `sentences[]` | array | `{ id, role, text }`. **Một câu = một đơn vị phụ đề = một mốc neo** |
 | `shots[]` | array | `{ from, to, component, props }`, `from`/`to` là `sentences[].id` |
+
+`role` nhận `hook` \| `body` \| `canh-bao-nguoc` \| `cta`. Trường này không chỉ để
+chú thích — nó biến hai ràng buộc YMYL thành thứ kiểm được bằng máy.
 
 Ràng buộc bất biến, validator phải bắt:
 
 - `sentences[].id` duy nhất, dạng `s1, s2, …`, liên tục.
 - `shots` phủ **hết** các câu, không chồng lấn, không hở.
 - Tổng số từ trong `sentences[].text` nằm trong 75–95.
-- Câu cuối cùng phải là CTA (mời hỏi/khám), không phải câu khẳng định kết quả.
+- Câu cuối cùng phải có `role: "cta"`, không phải câu khẳng định kết quả.
+- Clip `archetype: "dau-hieu"` phải có ít nhất một câu `role: "canh-bao-nguoc"`.
 
 Viết validator thành `video/scripts/validate.mjs` chạy độc lập bằng Node thuần —
 không phụ thuộc Remotion, để chạy được trước khi cài xong mọi thứ.
@@ -70,7 +74,7 @@ Bài này có chất liệu cho đúng 3 (không phải 5):
 |---|---|---|---|
 | 01 | `ai-can-tam-soat` | Ung thư gan khác các ung thư khác: nhóm nguy cơ rất rõ — viêm gan B/C, xơ gan. Nhịp 6 tháng. Chưa từng xét nghiệm viêm gan thì đó là bước đầu tiên | mục "Ai nên tầm soát và bao lâu một lần?" |
 | 02 | `do-so-hon-ban-nghi` | Siêu âm gan: không đau, không gây mê, 10–15 phút, nhịn ăn vài giờ. Nỗi ngại thật là tâm lý "đang khỏe đi khám chi cho lo" | mục "Siêu âm bụng — phương pháp chủ lực" |
-| 03 | `dau-hieu` | 5 dấu hiệu không đợi lịch tầm soát + **cảnh báo ngược bắt buộc** | mục "Dấu hiệu cần đi khám ngay" |
+| 03 | `dau-hieu` | 4 dấu hiệu không đợi lịch tầm soát + **cảnh báo ngược bắt buộc** | mục "Dấu hiệu cần đi khám ngay" |
 
 Clip 03 là clip rủi ro nhất về YMYL: liệt kê triệu chứng dễ gây hoang mang. Câu cảnh
 báo ngược phải nằm **trong clip**, chiếm ít nhất 1 câu, không được đẩy xuống caption.
@@ -100,14 +104,37 @@ báo ngược phải nằm **trong clip**, chiếm ít nhất 1 câu, không đ�
 
 ## Success Criteria
 
-- [ ] `node video/scripts/validate.mjs` báo hợp lệ cho cả 3 file
-- [ ] Mỗi clip 75–95 từ
-- [ ] Mỗi câu khẳng định y khoa đối chiếu được với một đoạn trong bài gốc
-- [ ] Clip 03 có câu cảnh báo ngược nằm trong `sentences[]`
-- [ ] Cả 3 clip kết bằng CTA mời hỏi/khám, không hứa kết quả
-- [ ] Không testimonial, không giá, không liều thuốc, không so sánh hạ thấp
-- [ ] Danh sách component trong `shots[]` đã cố định — phase 4 không phải đoán
+- [x] `node video/scripts/validate.mjs` báo hợp lệ cho cả 3 file
+- [x] Mỗi clip 75–95 từ
+- [x] Mỗi câu khẳng định y khoa đối chiếu được với một đoạn trong bài gốc
+- [x] Clip 03 có câu cảnh báo ngược nằm trong `sentences[]`
+- [x] Cả 3 clip kết bằng CTA mời hỏi/khám, không hứa kết quả
+- [x] Không testimonial, không giá, không liều thuốc, không so sánh hạ thấp
+- [x] Danh sách component trong `shots[]` đã cố định — phase 4 không phải đoán
 - [ ] Bản nháp chữ đã gửi bác sĩ; **có phản hồi duyệt trước khi sang phase 4**
+      ← bản nháp đã soạn xong (`kich-ban-gui-bac-si.md`), **chưa gửi, chưa có phản hồi**
+
+## Kết quả thực tế (2026-08-03)
+
+| Clip | Archetype | Token | Ước thời lượng |
+|---|---|---|---|
+| 01 | `ai-can-tam-soat` | 93 | ~27.9s |
+| 02 | `do-so-hon-ban-nghi` | 89 | ~26.7s |
+| 03 | `dau-hieu` | 94 | ~28.2s |
+
+**7 component cho phase 4:** `HookTitle`, `NhomNguyCo`, `GanSieuAm`, `TheDonY`,
+`DanhSachDauHieu`, `CanhBaoNguoc`, `Outro`. Đã gộp ba thẻ "icon + chữ ngắn" thành
+một `TheDonY` nhận prop `icon` thay vì dựng ba component gần giống nhau.
+
+Ngân sách 75–95 token được **đo lại bằng thực nghiệm** chứ không giữ theo ước lượng
+ban đầu: `vi-VN-HoaiMyNeural` ở `+0%` đọc 3.33 token/giây (94 token → 28.26 giây).
+Con số trong plan trùng khớp, không phải sửa.
+
+Validator đã được kiểm ngược bằng 4 vi phạm cố ý (bỏ câu cảnh báo ngược, câu cuối
+không phải CTA, shot bỏ sót câu, vượt ngân sách) — bắt được cả 4.
+
+Clip 03 lược một dấu hiệu của bài gốc ("sờ thấy khối vùng bụng trên bên phải") vì
+ngân sách 30 giây. Đã nêu rõ trong bản gửi bác sĩ để bác sĩ quyết có đổi không.
 
 ## Risk Assessment
 

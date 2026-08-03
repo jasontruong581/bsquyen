@@ -1,0 +1,95 @@
+{
+  "id": "tam-soat-ung-thu-gan-03",
+  "source": "kien-thuc/tam-soat-ung-thu-gan.md",
+  "archetype": "dau-hieu",
+  "title": "Dấu hiệu không nên đợi tới lịch tầm soát",
+  "voice": {
+    "provider": "edge-tts",
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+0%"
+  },
+  "sentences": [
+    {
+      "id": "s1",
+      "role": "hook",
+      "text": "Có những dấu hiệu không nên đợi tới lịch tầm soát."
+    },
+    {
+      "id": "s2",
+      "role": "body",
+      "text": "Đau hoặc tức vùng hạ sườn phải kéo dài."
+    },
+    {
+      "id": "s3",
+      "role": "body",
+      "text": "Vàng da, vàng mắt, nước tiểu sậm màu."
+    },
+    {
+      "id": "s4",
+      "role": "body",
+      "text": "Bụng to lên nhanh, phù hai chân."
+    },
+    {
+      "id": "s5",
+      "role": "body",
+      "text": "Sụt cân không rõ nguyên nhân, chán ăn, mệt mỏi."
+    },
+    {
+      "id": "s6",
+      "role": "canh-bao-nguoc",
+      "text": "Những dấu hiệu này không đồng nghĩa với ung thư."
+    },
+    {
+      "id": "s7",
+      "role": "canh-bao-nguoc",
+      "text": "Sỏi mật, viêm gan cấp, gan nhiễm mỡ cũng gây biểu hiện tương tự."
+    },
+    {
+      "id": "s8",
+      "role": "canh-bao-nguoc",
+      "text": "Nhưng vẫn cần bác sĩ thăm khám để tìm đúng nguyên nhân."
+    },
+    {
+      "id": "s9",
+      "role": "cta",
+      "text": "Nếu bạn đang có dấu hiệu nào, nhắn tin cho bác sĩ nhé."
+    }
+  ],
+  "shots": [
+    {
+      "from": "s1",
+      "to": "s1",
+      "component": "HookTitle",
+      "props": { "dong1": "Dấu hiệu", "dong2": "không nên đợi", "dong3": "tới lịch tầm soát" }
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "component": "DanhSachDauHieu",
+      "props": {
+        "muc": [
+          "Đau, tức hạ sườn phải kéo dài",
+          "Vàng da, vàng mắt, tiểu sậm",
+          "Bụng to nhanh, phù hai chân",
+          "Sụt cân, chán ăn, mệt mỏi"
+        ]
+      }
+    },
+    {
+      "from": "s6",
+      "to": "s8",
+      "component": "CanhBaoNguoc",
+      "props": {
+        "chinh": "Không đồng nghĩa với ung thư",
+        "phu": "Sỏi mật, viêm gan cấp, gan nhiễm mỡ cũng gây biểu hiện tương tự",
+        "ket": "Nhưng vẫn nên đi khám để tìm đúng nguyên nhân"
+      }
+    },
+    {
+      "from": "s9",
+      "to": "s9",
+      "component": "Outro",
+      "props": {}
+    }
+  ]
+}

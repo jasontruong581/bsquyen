@@ -59,7 +59,7 @@ Bối cảnh và các lựa chọn đã loại (Veo/AI video, repo riêng, tự 
 | # | Phase | Status |
 |---|-------|--------|
 | 1 | [Phase 1: Scaffold video workspace](./phase-01-scaffold-video-workspace.md) | Completed |
-| 2 | [Phase 2: Kich ban 3 clip](./phase-02-kich-ban-3-clip.md) | Pending |
+| 2 | [Phase 2: Kich ban 3 clip](./phase-02-kich-ban-3-clip.md) | In progress — chờ bác sĩ duyệt chữ |
 | 3 | [Phase 3: Audio producer va timing contract](./phase-03-audio-producer-va-timing-contract.md) | Pending |
 | 4 | [Phase 4: Bo hinh giai phau 9x16](./phase-04-bo-hinh-giai-phau-9x16.md) | Pending |
 | 5 | [Phase 5: Composition render va review](./phase-05-composition-render-va-review.md) | Pending |
@@ -103,12 +103,17 @@ Nằm trong `public/` vì `<Audio>` của Remotion nạp file qua `staticFile()`
   "durationMs": 29400,
   "sentences": [
     { "id": "s1", "startMs": 0, "endMs": 3180,
+      // TUỲ CHỌN: nhịp A bỏ trống, nhịp B điền từ whisper
       "words": [ { "text": "Không", "startMs": 0, "endMs": 290 } ] }
   ]
 }
 ```
 
 Renderer chỉ đọc hai file này. Nó **không biết** audio đến từ đâu.
+
+`words[]` tuỳ chọn vì edge-tts chỉ phát `SentenceBoundary`, không phát
+`WordBoundary` (đo ngày 2026-08-03, đúng với cả tiếng Việt lẫn tiếng Anh). Phụ đề
+tự xuống cấp: có `words[]` thì highlight từng từ, không có thì hiện cả câu.
 
 ## Ràng buộc kỹ thuật
 
