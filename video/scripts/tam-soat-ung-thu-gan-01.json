@@ -56,7 +56,13 @@
       "from": "s3",
       "to": "s3",
       "component": "NhomNguyCo",
-      "props": { "nhom": ["Viêm gan B mạn", "Viêm gan C mạn", "Xơ gan"] }
+      "props": {
+        "nhom": [
+          { "text": "Viêm gan B mạn", "icon": "virus" },
+          { "text": "Viêm gan C mạn", "icon": "virus" },
+          { "text": "Xơ gan", "icon": "gan" }
+        ]
+      }
     },
     {
       "from": "s4",

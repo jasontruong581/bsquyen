@@ -61,7 +61,7 @@ Bối cảnh và các lựa chọn đã loại (Veo/AI video, repo riêng, tự 
 | 1 | [Phase 1: Scaffold video workspace](./phase-01-scaffold-video-workspace.md) | Completed |
 | 2 | [Phase 2: Kich ban 3 clip](./phase-02-kich-ban-3-clip.md) | In progress — chờ bác sĩ duyệt chữ |
 | 3 | [Phase 3: Audio producer va timing contract](./phase-03-audio-producer-va-timing-contract.md) | Pending |
-| 4 | [Phase 4: Bo hinh giai phau 9x16](./phase-04-bo-hinh-giai-phau-9x16.md) | Pending |
+| 4 | [Phase 4: Bo hinh giai phau 9x16](./phase-04-bo-hinh-giai-phau-9x16.md) | Completed |
 | 5 | [Phase 5: Composition render va review](./phase-05-composition-render-va-review.md) | Pending |
 
 Phụ thuộc: 1 → 2 → 3, 2 → 4, (3 + 4) → 5.
@@ -78,9 +78,10 @@ Hai file này là xương sống của cả nhịp A và nhịp B. Mọi phase �
   "source": "kien-thuc/tam-soat-ung-thu-gan.md",
   "archetype": "ai-can-tam-soat",
   "title": "Ai cần tầm soát ung thư gan?",
-  "voice": { "provider": "edge-tts", "name": "vi-VN-HoaiMyNeural", "rate": "-5%" },
+  "voice": { "provider": "edge-tts", "name": "vi-VN-HoaiMyNeural", "rate": "+0%" },
   "sentences": [
-    { "id": "s1", "text": "Không phải ai cũng cần tầm soát ung thư gan." }
+    // role: hook | body | canh-bao-nguoc | cta — hai ràng buộc YMYL kiểm bằng máy
+    { "id": "s1", "role": "hook", "text": "Không phải ai cũng cần tầm soát ung thư gan." }
   ],
   "shots": [
     { "from": "s1", "to": "s2", "component": "HookTitle", "props": {} }
@@ -120,14 +121,16 @@ tự xuống cấp: có `words[]` thì highlight từng từ, không có thì hi
 - **Khung hình** 1080×1920, 30fps.
 - **Vùng an toàn**: UI của TikTok/Reels che mép phải (x > 930) và đáy (y > 1560).
   Mọi chữ và hình nằm trong `x 80–930`, `y 220–1500`. Băng phụ đề đặt `y 1150–1400`.
-- **Ngân sách lời**: tiếng Việt đọc nhịp trấn an ≈ 4.5 âm tiết/giây. 30 giây trừ
-  2 giây outro → **75–95 từ/clip**. Vượt là phải cắt chữ, không phải tăng tốc đọc.
+- **Ngân sách lời**: **75–95 token/clip**. Đo thực tế 2026-08-03 với
+  `vi-VN-HoaiMyNeural` ở `+0%`: **3.33 token/giây** (94 token → 28.26 giây). Con số
+  ước lượng ban đầu (4.5 âm tiết/giây) sai, nhưng khoảng 75–95 thì trùng khớp.
+  Vượt ngân sách là phải cắt chữ, không phải tăng tốc đọc.
 - **Font**: Be Vietnam Pro, chép từ `.claude/skills/bai-kien-thuc/fonts/` (OFL).
 - **Palette**: dùng nguyên bảng màu trong
   `.claude/skills/bai-kien-thuc/references/minh-hoa.md`, không thêm màu mới.
-- **Giấy phép Remotion**: miễn phí cho cá nhân và công ty ≤3 nhân sự. Phòng khám
-  của bác sĩ nằm trong diện này — nhưng đây là ràng buộc pháp lý thật, cần xác nhận
-  trước khi cài, không phải sau.
+- **Giấy phép Remotion**: miễn phí cho cá nhân và tổ chức ≤3 nhân sự; từ 4 người
+  phải mua Company License. Đã xác nhận điều khoản ngày 2026-08-03 tại
+  <https://www.remotion.pro/license>. Kiểm lại nếu quy mô phòng khám thay đổi.
 
 ## Ràng buộc YMYL (không thương lượng)
 

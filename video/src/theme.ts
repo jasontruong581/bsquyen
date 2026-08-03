@@ -25,6 +25,21 @@ export const SUBTITLE_BAND = {
   bottom: 1400,
 } as const;
 
+// Vùng shot được phép vẽ. Tách rời khỏi băng phụ đề vì phụ đề LUÔN hiện
+// (người xem trên feed thường tắt tiếng), nên shot không được lấn xuống đó.
+//
+// Kéo theo một ràng buộc nội dung: shot KHÔNG lặp lại nguyên văn câu đang đọc
+// dưới dạng chữ lớn — phụ đề đã làm việc đó. Chữ trong shot phải là bản rút gọn.
+export const SHOT_ZONE = {
+  left: SAFE.left,
+  right: SAFE.right,
+  top: SAFE.top,
+  bottom: 1100,
+} as const;
+
+export const SHOT_ZONE_WIDTH = SHOT_ZONE.right - SHOT_ZONE.left;
+export const SHOT_ZONE_HEIGHT = SHOT_ZONE.bottom - SHOT_ZONE.top;
+
 export const COLORS = {
   bg: "#fff9f4",
   decorWarm: "#fdeee2",

@@ -1,7 +1,7 @@
 ---
 phase: 4
 title: "Bo hinh giai phau 9x16"
-status: pending
+status: completed
 priority: P1
 effort: "6h"
 dependencies: [2]
@@ -100,14 +100,47 @@ phải trang trí.
 
 ## Success Criteria
 
-- [ ] Mọi `shots[].component` trong 3 kịch bản đều có component tồn tại; không có
+- [x] Mọi `shots[].component` trong 3 kịch bản đều có component tồn tại; không có
       component thừa nào được dựng
-- [ ] Render PNG từng shot, mắt thường đọc được ở kích thước điện thoại
-- [ ] Không màu nào ngoài palette của `minh-hoa.md`
-- [ ] Mọi shot có giải phẫu hiện nhãn "Ảnh minh họa"
-- [ ] Bật `SafeArea`: không chữ/hình nào ra ngoài `x 80–930 / y 220–1500`
-- [ ] Chữ chính ≥ 44px
-- [ ] `CanhBaoNguoc` khác biệt rõ về thị giác so với `DanhSachDauHieu`
+- [x] Render PNG từng shot, mắt thường đọc được ở kích thước điện thoại
+- [x] Không màu nào ngoài palette của `minh-hoa.md`
+- [x] Mọi shot có giải phẫu hiện nhãn "Ảnh minh họa"
+- [x] Bật `SafeArea`: không chữ/hình nào ra ngoài `x 80–930 / y 220–1500`
+- [x] Chữ chính ≥ 44px
+- [x] `CanhBaoNguoc` khác biệt rõ về thị giác so với `DanhSachDauHieu`
+
+## Kết quả thực tế (2026-08-03)
+
+Bảy component xong, typecheck sạch, mỗi cái có composition `Shot-<Tên>` riêng để
+render still. Đã soi mắt thường cả bảy.
+
+**Ba quyết định đổi so với bản thiết kế, cả ba do render ra mới thấy:**
+
+1. **`DanhSachDauHieu` bỏ cơ chế hiện dần.** Bản đầu hiện từng mục theo câu đang đọc.
+   Render ra thì hai giây đầu khung gần như trống — mà hai giây đầu là toàn bộ thời
+   gian giữ được người đang lướt feed. Giờ hiện đủ bốn mục ngay, mục đang đọc đậm lên,
+   các mục khác mờ 58%. Đổi lại mắt chạy trước giọng một chút; đánh đổi này đáng.
+2. **Icon "Xơ gan" phải vẽ lại vì đọc ra BÁNH MÌ.** Ba vệt xơ hóa dọc trên khối cam
+   trông y như vết rạch vỏ bánh. Bản mới bỏ vệt dọc, thêm khe liên thùy và nốt xơ.
+   Nói thật: giờ nó **trung tính** chứ chưa rõ ràng là lá gan — chữ "Xơ gan" đang gánh
+   phần nghĩa. Cần bác sĩ xác nhận, bác sĩ nhìn là biết ngay.
+3. **Thêm nhãn "Ảnh minh họa" cho `NhomNguyCo`.** Icon ở đây là pictogram chứ không
+   phải hình giải phẫu, nên có thể tranh luận là không cần — nhưng với nội dung y tế
+   thì dán nhãn rẻ hơn tranh luận.
+
+**Cách tái dùng SVG hiện có:** `GanSieuAm` chép **nguyên path** gan, khe liên thùy,
+túi mật, tổn thương, chùm sóng và đầu dò từ `assets/kien-thuc/tam-soat-ung-thu-gan-1.svg`,
+giữ nguyên hệ toạ độ gốc và chỉ crop lại bằng `viewBox="185 85 405 345"`. Nhờ vậy hình
+trong video và hình trong bài là **cùng một hình**, không phải hai bản gần giống. Huy
+hiệu dấu tích bị crop ra ngoài — cố ý, nó làm rối khung dọc.
+
+**Đã thêm ngoài dự kiến:** `SHOT_ZONE` (220–1100) tách khỏi băng phụ đề (1150–1400).
+Kéo theo một ràng buộc nội dung đáng ghi: shot **không** được lặp nguyên văn câu đang
+đọc dưới dạng chữ lớn, vì phụ đề đã làm việc đó — nên `HookTitle` nhận bản rút gọn
+(`dong1`/`dong2`/`dong3`) chứ không nhận nguyên câu hook.
+
+**Bẫy đã sập một lần:** gọi `useHienDan` trong `.map()` — vi phạm rules of hooks.
+Đã tách component con `The` / `Dong`. Nếu thêm shot dạng danh sách, làm theo mẫu đó.
 
 ## Risk Assessment
 
