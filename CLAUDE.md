@@ -18,6 +18,9 @@ Domain đã chốt: **bsquyen.com** (chưa mua — khi trỏ xong, chạy checkl
 - `kien-thuc/chu-de.njk` + `_data/chuDe.js` — sinh 6 trang lọc `/kien-thuc/chu-de/<slug>/` từ bộ tag cố định
 - `sitemap.njk` — sitemap tự sinh khi build (bài mới tự vào, kèm lastmod); trang lọc chủ đề chưa đưa vào (còn mỏng)
 - `bsquyen/` — ảnh chân dung bác sĩ
+- `video/` — workspace dựng video short từ bài Kiến thức (Remotion). **npm package
+  riêng**, cài và chạy bên trong `video/`; không nối vào root để Vercel khỏi kéo
+  Chromium mỗi lần deploy. Xem `video/README.md`. MP4/audio không commit.
 
 ## Quy trình bài viết Kiến thức (QUAN TRỌNG)
 

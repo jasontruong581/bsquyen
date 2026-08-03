@@ -3,3 +3,9 @@ Thumbs.db
 *.log
 node_modules/
 _site/
+
+# Video short: chỉ commit nguồn tái tạo được (kịch bản JSON, SVG, code).
+# MP4 và audio ~3-5MB/clip, ~300MB/năm — render lại được nên không giữ trong git.
+video/out/
+video/public/audio/
+video/voice/raw/

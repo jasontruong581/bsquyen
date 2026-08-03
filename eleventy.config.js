@@ -23,6 +23,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.ignores.add("CLAUDE.md");
   // Skill Claude Code: chứa .md có frontmatter mẫu, không phải nội dung site
   eleventyConfig.ignores.add(".claude/**");
+  // Workspace dựng video short — npm package riêng, không thuộc website
+  eleventyConfig.ignores.add("video/**");
 
   // Bài viết Kiến thức: mọi file markdown trong kien-thuc/, mới nhất trước
   eleventyConfig.addCollection("baiviet", (api) =>

@@ -1,0 +1,22 @@
+{
+  "name": "bsquyen-video",
+  "version": "1.0.0",
+  "description": "Sinh video short dọc từ bài Kiến thức — workspace tách rời khỏi build website",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "studio": "remotion studio",
+    "smoke": "remotion render SmokeTest out/smoke.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/fonts": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
