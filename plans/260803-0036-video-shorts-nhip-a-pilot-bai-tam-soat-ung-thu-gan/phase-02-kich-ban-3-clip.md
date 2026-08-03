@@ -1,7 +1,7 @@
 ---
 phase: 2
 title: "Kich ban 3 clip"
-status: in-progress
+status: completed
 priority: P1
 effort: "4h"
 dependencies: [1]
@@ -111,8 +111,8 @@ báo ngược phải nằm **trong clip**, chiếm ít nhất 1 câu, không đ�
 - [x] Cả 3 clip kết bằng CTA mời hỏi/khám, không hứa kết quả
 - [x] Không testimonial, không giá, không liều thuốc, không so sánh hạ thấp
 - [x] Danh sách component trong `shots[]` đã cố định — phase 4 không phải đoán
-- [ ] Bản nháp chữ đã gửi bác sĩ; **có phản hồi duyệt trước khi sang phase 4**
-      ← bản nháp đã soạn xong (`kich-ban-gui-bac-si.md`), **chưa gửi, chưa có phản hồi**
+- [x] Bản nháp chữ đã gửi bác sĩ; **có phản hồi duyệt trước khi sang phase 4**
+      ← bác sĩ duyệt ngày 2026-08-03, không yêu cầu sửa
 
 ## Kết quả thực tế (2026-08-03)
 

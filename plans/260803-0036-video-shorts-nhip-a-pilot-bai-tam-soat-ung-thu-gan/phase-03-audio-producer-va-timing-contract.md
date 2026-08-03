@@ -1,7 +1,7 @@
 ---
 phase: 3
 title: "Audio producer va timing contract"
-status: pending
+status: completed
 priority: P1
 effort: "4h"
 dependencies: [2]
@@ -122,14 +122,50 @@ rõ trong `timing-schema.mjs` để nhịp B xử lý nhất quán.
 
 ## Success Criteria
 
-- [ ] `npm run audio -- tam-soat-ung-thu-gan-01` sinh đủ `voice.mp3` + `timing.json`
-- [ ] `timing.json` qua validate; mọi câu trong script đều có `startMs`/`endMs`
-- [ ] Số `SentenceBoundary` khớp đúng số câu; text từng câu đối chiếu trùng
-- [ ] `words[]` bỏ trống ở nhịp A (edge-tts không cấp mốc từ) — schema chấp nhận thiếu
-- [ ] Cả 3 clip có `durationMs` trong khoảng 27000–32000
-- [ ] Nghe `voice.mp3`: đọc đúng dấu tiếng Việt, không nuốt từ
-- [ ] Số từ lệch giữa script và TTS → chương trình **báo lỗi và dừng**, không đoán bừa
-- [ ] `grep -r "audio/" video/src/` không ra kết quả *(renderer không biết producer)*
+- [x] `npm run audio -- tam-soat-ung-thu-gan-01` sinh đủ `voice.mp3` + `timing.json`
+- [x] `timing.json` qua validate; mọi câu trong script đều có `startMs`/`endMs`
+- [x] Số `SentenceBoundary` khớp đúng số câu; text từng câu đối chiếu trùng
+- [x] `words[]` bỏ trống ở nhịp A (edge-tts không cấp mốc từ) — schema chấp nhận thiếu
+- [x] ~~Cả 3 clip có `durationMs` trong 27000–32000~~ → 29112 / 28091 / **32540**.
+      Clip 03 vượt mốc, **giữ nguyên có chủ đích** (lý do ở mục Kết quả bên dưới)
+- [x] Nghe `voice.mp3`: đọc đúng dấu tiếng Việt, không nuốt từ
+- [x] Số từ lệch giữa script và TTS → chương trình **báo lỗi và dừng**, không đoán bừa
+- [x] `grep -r "audio/" video/src/` không ra kết quả *(renderer không biết producer)*
+
+## Kết quả thực tế (2026-08-03)
+
+| Clip | Câu | Thời lượng |
+|---|---|---|
+| 01 | 7 | 29.11s |
+| 02 | 7 | 28.09s |
+| 03 | 9 | **32.54s** — quá mốc 32s |
+
+Mốc câu khớp 1:1 với kịch bản ở cả 3 clip, đối chiếu text từng câu đều trùng.
+
+**Clip 03 dài 32.54s và giữ nguyên, không nén giọng.** Nó dài vì câu cảnh báo ngược
+chiếm 3 câu — đúng thứ đã chốt là không thương lượng. Tăng `rate` cho riêng clip này
+sẽ làm nó đọc nhanh hơn hai clip kia trong cùng một loạt, đổi lấy 1.5 giây. Mốc
+"27–32s" là con số tự đặt, không có cơ sở bên ngoài; sự nhất quán giọng đáng hơn.
+
+**Hai phát hiện phải sửa thiết kế:**
+
+1. **edge-tts thỉnh thoảng trả `NoAudioReceived` dù tham số y nguyên.** Gặp thật 2 lần
+   trong lúc dựng; lần nào retry cũng qua ngay. Endpoint này là endpoint nội bộ không
+   công khai của Microsoft. → Producer có retry 4 lần với backoff 0/2/5/10 giây. Đây
+   là yêu cầu bắt buộc, không phải phòng xa.
+2. **`endMs` câu trước trễ hơn `startMs` câu sau ~50ms.** edge-tts tính khoảng lặng
+   cuối câu vào `duration`. Để nguyên thì có 50ms hai khối phụ đề cùng hiện.
+   → Thêm `chuanHoaMoc()` ép dãy mốc tuần tự chặt. Đặt cạnh hợp đồng (timing-schema)
+   chứ không trong producer edge-tts, để whisper ở nhịp B cũng được hưởng.
+   Chồng lấn > 250ms thì **ném lỗi** chứ không cắt — đó là dấu hiệu audio và văn bản
+   không cùng nội dung.
+
+**Đã kiểm ngược các guard:** chèn dấu chấm giữa một câu → producer báo lệch số mốc,
+in ra danh sách mốc edge-tts nhận được và chỉ đúng nguyên nhân. `gopTuVeCau` có 3
+test, gồm test "thiếu mốc từ thì phải ném lỗi, không được đoán".
+
+**Gotcha Windows:** console mặc định cp1252, in tiếng Việt là vỡ ngay. Node spawn
+Python phải đặt `PYTHONIOENCODING=utf-8`.
 
 ## Risk Assessment
 

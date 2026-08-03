@@ -9,3 +9,6 @@ _site/
 video/out/
 video/public/audio/
 video/voice/raw/
+
+# Font nhúng data URI, tự sinh từ public/fonts/ — chạy lại: cd video && npm run fonts
+video/src/fonts-inline.ts

@@ -1,36 +1,20 @@
-// Nạp Be Vietnam Pro từ file trong public/fonts/.
+// Nạp Be Vietnam Pro. Font nhúng thẳng vào bundle dạng data URI.
 //
-// Dùng file local thay vì @remotion/google-fonts vì repo đã có sẵn bộ TTF này
-// (dùng chung với script sinh ảnh OG của bài viết), và render offline được.
+// KHÔNG dùng staticFile + loadFont + delayRender như tài liệu Remotion gợi ý.
+// Cách đó chạy được với ảnh still nhưng chết ở frame ngẫu nhiên khi render clip dài:
+// "delayRender was called but not cleared after 28000ms". Lý do đầy đủ ghi trong
+// tao-font-inline.mjs — đọc đó trước khi định "đơn giản hoá" lại chỗ này.
 //
-// delayRender/continueRender là bắt buộc: không chặn thì Remotion render các
-// frame đầu bằng font dự phòng, chữ tiếng Việt sẽ nhảy font ở đầu clip.
-import { loadFont } from "@remotion/fonts";
-import { continueRender, delayRender, staticFile } from "remotion";
+// Không cần delayRender vì không có gì bất đồng bộ: data URI có sẵn trong cùng
+// bundle, `font-display: block` bảo trình duyệt chờ font thật chứ không vẽ tạm bằng
+// font dự phòng. Frame 0 của mỗi clip đã được kiểm bằng mắt để chắc điều này.
+import { FONT_CSS } from "./fonts-inline";
 
-const FAMILY = "Be Vietnam Pro";
+const ID = "be-vietnam-pro-inline";
 
-const WEIGHTS = [
-  { weight: "400", file: "BeVietnamPro-Regular.ttf" },
-  { weight: "500", file: "BeVietnamPro-Medium.ttf" },
-  { weight: "700", file: "BeVietnamPro-Bold.ttf" },
-  { weight: "800", file: "BeVietnamPro-ExtraBold.ttf" },
-];
-
-const handle = delayRender("Đang nạp font Be Vietnam Pro");
-
-Promise.all(
-  WEIGHTS.map(({ weight, file }) =>
-    loadFont({
-      family: FAMILY,
-      url: staticFile(`fonts/${file}`),
-      weight,
-    })
-  )
-)
-  .then(() => continueRender(handle))
-  .catch((err) => {
-    // Fail loud: chữ ra ô vuông tofu mà render vẫn "thành công" là lỗi tệ nhất
-    // vì nó lọt qua mọi bước kiểm tra tự động.
-    throw new Error(`Không nạp được font ${FAMILY}: ${err.message}`);
-  });
+if (typeof document !== "undefined" && !document.getElementById(ID)) {
+  const style = document.createElement("style");
+  style.id = ID;
+  style.textContent = FONT_CSS;
+  document.head.appendChild(style);
+}

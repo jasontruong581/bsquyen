@@ -20,9 +20,14 @@ export const SAFE = {
 } as const;
 
 // Băng phụ đề — nằm trong vùng an toàn, đủ thấp để không đè hình minh họa.
+//
+// Cao 330px để chứa được 3 dòng ở cỡ 52px. Bản đầu đặt 250px kèm luật "tối đa 2
+// dòng", nhưng câu dài nhất của kịch bản đã được bác sĩ duyệt ra đúng 3 dòng — nới
+// băng rẻ hơn nhiều so với tách lại câu y khoa đã duyệt. Vẫn nằm trong vùng an toàn
+// (đáy 1450 < 1500) và không lấn vùng shot (đỉnh 1120 > 1100).
 export const SUBTITLE_BAND = {
-  top: 1150,
-  bottom: 1400,
+  top: 1120,
+  bottom: 1450,
 } as const;
 
 // Vùng shot được phép vẽ. Tách rời khỏi băng phụ đề vì phụ đề LUÔN hiện

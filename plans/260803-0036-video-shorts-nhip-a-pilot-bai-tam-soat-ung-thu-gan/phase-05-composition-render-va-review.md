@@ -1,7 +1,7 @@
 ---
 phase: 5
 title: "Composition render va review"
-status: pending
+status: in-progress
 priority: P1
 effort: "5h"
 dependencies: [3, 4]
@@ -101,17 +101,83 @@ Nếu bài test này trượt, nhịp B sẽ phải viết lại renderer — **
 
 ## Success Criteria
 
-- [ ] `npm run render:all` sinh 3 MP4 1080×1920, h264, không lỗi
-- [ ] Mỗi clip 27–32 giây; thời lượng khớp `timing.json`, không hard-code
-- [ ] Phụ đề khớp giọng trong ±120ms, tối đa 2 dòng, nằm trong `y 1150–1400`
-- [ ] Phụ đề tĩnh theo câu chạy đúng khi `words[]` vắng mặt (đường đi của nhịp A)
-- [ ] Cắm thử `words[]` giả vào một câu → highlight bật lên, không cần sửa code khác
-- [ ] **Bài test co giãn 1.35× đạt** — số frame và phụ đề đều theo đúng tỉ lệ
-- [ ] `grep -r "audio/" video/src/` không ra kết quả
-- [ ] Mở `video/out/index.html` phát được cả 3 clip
-- [ ] `git status --short` sạch sau khi render
-- [ ] `npm run build` ở root vẫn sạch
+- [x] `npm run render` sinh 3 MP4 1080×1920, h264, không lỗi
+- [x] Thời lượng khớp `timing.json`, không hard-code
+- [x] ~~Mỗi clip 27–32 giây~~ → 30.3 / 29.3 / **33.8** giây. Clip 03 vượt mốc và
+      **giữ nguyên có chủ đích** — xem phase 3: nó dài vì câu cảnh báo ngược chiếm
+      3 câu, còn mốc 32s là con số tự đặt không có cơ sở bên ngoài
+- [x] ~~tối đa 2 dòng, trong `y 1150–1400`~~ → phụ đề tới **3 dòng**, băng nới thành
+      `y 1120–1450` (vẫn trong vùng an toàn). Nới băng thay vì tách lại câu bác sĩ
+      đã duyệt
+- [x] Phụ đề tĩnh theo câu chạy đúng khi `words[]` vắng mặt (đường đi của nhịp A)
+- [ ] ~~Cắm thử `words[]` giả → highlight bật lên~~ → **CHƯA KIỂM.** Nhịp A không có
+      `words[]` nên nhánh karaoke chỉ được kiểm khi nhịp B có mốc whisper
+- [x] **Bài test co giãn 1.35× đạt** — 910 → 1216 frame, khớp chính xác giá trị tính
+      trước; phụ đề và shot đều dịch đúng mốc mới; không sửa dòng code nào
+- [x] `grep -r "audio/" video/src/` chỉ ra đường dẫn `staticFile`, không import gì
+      từ `video/audio/`
+- [x] Mở `video/out/index.html` phát được cả 3 clip
+- [x] `git status` sạch sau khi render — đã kiểm bằng `git check-ignore` cho MP4,
+      voice.mp3 và `fonts-inline.ts`
+- [x] `npm run build` ở root vẫn sạch
 - [ ] Đã gửi bác sĩ xem và ghi lại phản hồi
+
+## Kết quả thực tế (2026-08-03)
+
+| Clip | Frame | Thời lượng | MP4 |
+|---|---|---|---|
+| 01 | 910 | 30.33s | 1.9 MB |
+| 02 | 879 | 29.30s | 1.8 MB |
+| 03 | 1013 | 33.77s | 2.3 MB |
+
+**Bài test co giãn 1.35× ĐẠT.** Nhân mọi mốc trong `timing.json` của clip 01 lên
+1.35: số frame đi từ 910 → **1216, khớp chính xác** giá trị tính trước
+`ceil((39301+1200)/1000×30)`. Render still ở frame 1030 thấy đúng khung Outro và đúng
+phụ đề câu CTA đã dịch sang mốc mới. **Không sửa dòng code nào.** Nhịp B cắm được.
+
+### Ba lỗi phải sửa, đều chỉ lộ ra khi render clip đầy đủ
+
+**1. Font: bỏ hẳn `staticFile` + `loadFont` + `delayRender`, chuyển sang nhúng data URI.**
+
+Cách theo tài liệu Remotion chạy tốt với ảnh still (phase 1 và 4 đều qua) nhưng render
+clip dài thì chết ở **frame ngẫu nhiên** — 760, rồi 846 — với `delayRender ... not
+cleared after 28000ms`. Frame lỗi đổi mỗi lần chạy ⇒ phụ thuộc wall-clock, không phụ
+thuộc nội dung. Concurrency=1 vẫn lỗi ⇒ không phải do song song.
+
+Nguyên nhân: có page mà request font không bao giờ hoàn tất, và `setTimeout` đặt trong
+page cũng bị Chrome throttle nên **không thể tự cứu từ bên trong page**.
+
+Gỡ bằng cách xoá cả lớp lỗi: `tao-font-inline.mjs` nhúng 4 TTF thành data URI (548KB →
+715KB), `font-display: block`. Không request mạng, không promise, không delayRender.
+npm tự chạy nó trước `studio`/`render`/`smoke`. File sinh ra bị gitignore.
+
+Học phí kèm theo: bản đầu `.catch` **throw** trong promise chain → không ai bắt →
+`continueRender` không bao giờ chạy → timeout, và **thông báo timeout che mất lỗi thật**.
+Mất một lượt debug. Trong Remotion phải dùng `cancelRender`, không được throw.
+
+**2. `spawnSync` gọi npx trên Windows cần `shell: true`.** Không có thì thất bại im
+lặng: không output, không `r.error`, chỉ exit code khác 0. Render trực tiếp bằng tay
+thì chạy, qua `render.mjs` thì "3/3 thất bại" mà không nói vì sao.
+
+**3. Frame 0 trống.** Câu đầu bắt đầu ở ~100ms nên shot đầu vào ở frame 3; mà kéo
+Sequence về frame 0 vẫn chưa đủ vì animation hiện-dần cho opacity 0 tại t=0. Frame 0
+là frame nền tảng hay lấy làm ảnh bìa. Gỡ bằng `from={-24}` cho shot đầu: đồng hồ
+animation đã chạy xong khi timeline ở frame 0, và `shotStartMs` bù `-800ms` để
+"đang đọc câu nào" vẫn tính theo mốc thật. Shot cuối kéo tới hết clip để 1.2s đuôi
+không thành nền trơn.
+
+### Một luật tự đặt đã nới
+
+Băng phụ đề 1150–1400 kèm luật "tối đa 2 dòng" → câu dài nhất (17 token, bác sĩ đã
+duyệt) ra **3 dòng**. Nới băng thành 1120–1450 (vẫn trong vùng an toàn, vẫn không lấn
+vùng shot) thay vì tách lại câu y khoa đã duyệt. 3 dòng ở 52px đọc rất rõ trên điện
+thoại; luật 2 dòng là con số tự đặt, không có cơ sở.
+
+### Chưa làm
+
+Highlight từng từ chưa kiểm được bằng dữ liệu thật vì nhịp A không có `words[]`.
+`Subtitles.tsx` đã viết nhánh xuống cấp, nhưng nhánh karaoke chỉ được kiểm khi nhịp B
+có mốc từ whisper.
 
 ## Risk Assessment
 

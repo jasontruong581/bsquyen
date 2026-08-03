@@ -16,12 +16,43 @@ cd video
 npm install
 ```
 
+Cần thêm **Python 3** và `pip install edge-tts` để sinh giọng nháp.
+
 ## Lệnh
+
+Chạy tuần tự: `npm run all` (validate → audio → render → review).
 
 | Lệnh | Việc |
 |---|---|
-| `npm run studio` | Mở Remotion Studio để xem trước, sửa nhanh hơn render |
+| `npm run validate` | Kiểm 3 kịch bản trong `scripts/` theo `scripts/schema.md` |
+| `npm run audio` | Sinh giọng + `timing.json` vào `public/audio/<clip-id>/` |
+| `npm run render` | Render MP4 vào `out/` |
+| `npm run review` | Sinh `out/index.html` để xem các clip cạnh nhau |
+| `npm run studio` | Remotion Studio — xem trước nhanh hơn render |
+| `npm run fonts` | Sinh lại `src/fonts-inline.ts` (tự chạy trước studio/render/smoke) |
 | `npm run smoke` | Render `out/smoke.mp4` — kiểm font tiếng Việt và vùng an toàn |
+
+Thêm tên clip để làm riêng một clip: `npm run audio -- tam-soat-ung-thu-gan-01`.
+
+## Quy trình từ bài viết ra video
+
+1. Viết kịch bản `scripts/<slug>-NN.json` — hợp đồng ở `scripts/schema.md`.
+   Ngân sách **75–95 token/clip** (giọng đọc 3.33 token/giây).
+2. `npm run validate` — kiểm cả ràng buộc YMYL kiểm được bằng máy.
+3. **Gửi kịch bản dạng chữ cho bác sĩ duyệt trước.** Sửa chữ rẻ, render lại thì không.
+4. `npm run audio` → `npm run render` → `npm run review`.
+5. Mở `out/index.html`, xem lại, rồi gửi bác sĩ.
+
+Thêm clip mới thì phải thêm một dòng import trong `src/lib/kichBan.ts`.
+
+## Hai file là xương sống
+
+`scripts/<clip-id>.json` (commit) và `public/audio/<clip-id>/timing.json` (sinh ra).
+Renderer chỉ đọc hai file này và **không biết audio đến từ đâu** — nhờ vậy đổi giọng
+máy sang giọng thật của bác sĩ chỉ cần thêm một producer trong `audio/producers/`,
+không sửa renderer.
+
+Shot neo theo **id câu**, không theo frame. Đừng điền frame vào `shots[]`.
 
 ## Không commit thứ render ra
 
@@ -31,17 +62,20 @@ Git chỉ giữ thứ tái tạo được: kịch bản JSON, SVG, code. Một c
 
 Cần gửi video cho bác sĩ duyệt thì render rồi gửi file, đừng đẩy lên git.
 
-## Font
+## Font — đọc trước khi định sửa
 
 Be Vietnam Pro nằm ở `public/fonts/`, chép từ
 `.claude/skills/bai-kien-thuc/fonts/` để video và ảnh minh họa trong bài viết dùng
 cùng một font. Giữ nguyên `OFL.txt` — giấy phép font yêu cầu vậy.
 
-Nạp qua `src/fonts.ts` bằng `@remotion/fonts` + `delayRender`. Không dùng
-`@remotion/google-fonts`: file đã có sẵn trong repo và cách này render offline được.
+Font được **nhúng thẳng vào bundle dạng data URI**, không nạp qua `staticFile()`.
+`tao-font-inline.mjs` sinh `src/fonts-inline.ts` (gitignore, npm tự chạy trước
+studio/render/smoke).
 
-Nếu chữ ra ô vuông (tofu) thì font chưa nạp xong trước khi render — kiểm
-`delayRender` trong `src/fonts.ts` trước khi nghi ngờ chỗ khác.
+**Đừng đổi về `staticFile` + `loadFont` + `delayRender`** — đó là cách tài liệu
+Remotion gợi ý và nó chạy được với ảnh still, nhưng render clip dài thì chết ở frame
+ngẫu nhiên với `delayRender ... not cleared after 28000ms`. Lý do đầy đủ ghi trong
+`tao-font-inline.mjs`.
 
 ## Vùng an toàn
 

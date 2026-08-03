@@ -5,8 +5,17 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "fonts": "node tao-font-inline.mjs",
+    "prestudio": "npm run fonts",
     "studio": "remotion studio",
-    "smoke": "remotion render SmokeTest out/smoke.mp4"
+    "presmoke": "npm run fonts",
+    "smoke": "remotion render SmokeTest out/smoke.mp4",
+    "prerender": "npm run fonts",
+    "validate": "node scripts/validate.mjs",
+    "audio": "node audio/produce.mjs",
+    "render": "node render.mjs",
+    "review": "node make-review-page.mjs",
+    "all": "npm run validate && npm run audio && npm run render && npm run review"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",

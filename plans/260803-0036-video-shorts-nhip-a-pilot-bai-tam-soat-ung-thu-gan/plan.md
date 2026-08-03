@@ -1,7 +1,7 @@
 ---
 title: "Video shorts nhip A - pilot bai tam soat ung thu gan"
 description: "Dựng video/ trong repo bsquyen: Remotion sinh 3 short 30s dọc từ bài tam-soat-ung-thu-gan, phụ đề tiếng Việt burn-in, giọng TTS nháp, kiến trúc để giọng thật cắm vào sau."
-status: pending
+status: in-progress
 priority: P1
 effort: "2-3d"
 tags: [video, remotion, marketing]
@@ -59,10 +59,10 @@ Bối cảnh và các lựa chọn đã loại (Veo/AI video, repo riêng, tự 
 | # | Phase | Status |
 |---|-------|--------|
 | 1 | [Phase 1: Scaffold video workspace](./phase-01-scaffold-video-workspace.md) | Completed |
-| 2 | [Phase 2: Kich ban 3 clip](./phase-02-kich-ban-3-clip.md) | In progress — chờ bác sĩ duyệt chữ |
-| 3 | [Phase 3: Audio producer va timing contract](./phase-03-audio-producer-va-timing-contract.md) | Pending |
+| 2 | [Phase 2: Kich ban 3 clip](./phase-02-kich-ban-3-clip.md) | Completed |
+| 3 | [Phase 3: Audio producer va timing contract](./phase-03-audio-producer-va-timing-contract.md) | Completed |
 | 4 | [Phase 4: Bo hinh giai phau 9x16](./phase-04-bo-hinh-giai-phau-9x16.md) | Completed |
-| 5 | [Phase 5: Composition render va review](./phase-05-composition-render-va-review.md) | Pending |
+| 5 | [Phase 5: Composition render va review](./phase-05-composition-render-va-review.md) | In progress |
 
 Phụ thuộc: 1 → 2 → 3, 2 → 4, (3 + 4) → 5.
 
