@@ -18,7 +18,7 @@ const ARCHETYPES = [
   "ban-lam-duoc-gi",
 ];
 const ROLES = ["hook", "body", "canh-bao-nguoc", "cta"];
-const PROVIDERS = ["zalo", "edge-tts", "bac-si"];
+const PROVIDERS = ["fpt", "zalo", "edge-tts", "bac-si"];
 
 /** Nghỉ dài hơn mức này là dấu hiệu gõ sai đơn vị (giây thay vì mili-giây). */
 const NGHI_TOI_DA_MS = 1500;

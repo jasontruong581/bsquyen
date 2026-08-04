@@ -13,9 +13,26 @@ hãy chạy nó.
 | `source` | string | đường dẫn bài gốc, để truy vết khi bài được cập nhật |
 | `archetype` | enum | xem bảng dưới |
 | `title` | string | tên nội bộ, không hiện trên video |
-| `voice.provider` | enum | `edge-tts` (nhịp A) hoặc `bac-si` (nhịp B) |
-| `voice.name` | string | `vi-VN-HoaiMyNeural` khi provider là `edge-tts` |
-| `voice.rate` | string | `+0%` mặc định |
+| `voice.provider` | enum | `fpt` (đang dùng) · `zalo` · `edge-tts` · `bac-si` |
+| `voice.name` | string | `fpt`: tên giọng, vd `linhsan` · `edge-tts`: `vi-VN-HoaiMyNeural` |
+| `voice.speed` | number | `fpt`: −3…+3 (0 = mặc định) · `zalo`: 0.8…1.2 |
+| `voice.speakerId` | number | chỉ `zalo` — `1` = South women 1 |
+| `sentences[].pauseAfterMs` | number | **chỉ có tác dụng với producer sinh từng câu** (`zalo`). Với `fpt` thì khoảng lặng do TTS quyết, trường này bị bỏ qua |
+
+### Hai cách lấy mốc câu
+
+| Provider | Cách | Số request/clip |
+|---|---|---|
+| `fpt` | Một request cả clip, dò khoảng lặng bằng `tach-cau.mjs` | **1** |
+| `zalo` | Một request mỗi câu, đo từng file bằng `ffprobe` | 7–9 |
+| `edge-tts` | Một request cả clip, đọc sự kiện `SentenceBoundary` | 1 |
+
+Cách của `fpt` là cách nên dùng: ít quota nhất, và **dùng lại được cho giọng thật của
+bác sĩ** khi bác sĩ đọc liền một take. Đo trên dữ liệu có mốc thật đã biết: lệch lớn
+nhất 208ms, phần lớn 59–130ms — đủ chính xác cho phụ đề.
+
+Cách của `zalo` cho mốc chính xác tuyệt đối và điều khiển được nhịp nghỉ, nhưng free
+tier không chịu được 7–9 request mỗi clip.
 | `sentences[]` | array | `{ id, role, text }` |
 | `shots[]` | array | `{ from, to, component, props }` |
 

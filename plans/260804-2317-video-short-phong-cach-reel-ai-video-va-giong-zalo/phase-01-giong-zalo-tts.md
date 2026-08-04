@@ -144,7 +144,42 @@ sinh lại, nếu không phụ đề sẽ lệch giọng âm thầm.
 
 Còn **1 câu (s7)** chưa sinh được. Chạy lại khi quota reset là xong, cache lo phần còn lại.
 
-### Việc cần sửa: dùng ít quota hơn 7 lần
+### Đã đổi sang FPT.AI (quyết định của user, 2026-08-04)
+
+Free tier FPT là **100.000 ký tự/tháng**; một clip 383–426 ký tự → ~240 clip/tháng.
+So với Zalo cạn sau ~20 request thì chênh lệch quá lớn để bỏ qua.
+
+Đã viết `producers/fpt.mjs` theo hướng **một request cho cả clip**. Còn chờ khoá API
+(`FPT_TTS_KEY`) để đo tốc độ đọc và chốt `speed` — thang FPT là −3…+3, chưa đo thì
+chưa chốt được, giống như đã làm với edge-tts và Zalo.
+
+`voice.name` tạm để `linhsan`; danh sách giọng của FPT không có trong doc tra được từ
+web, phải xác nhận trong console. Đổi giọng là sửa một chữ trong `script.json`.
+
+### Đã hiện thực: `tach-cau.mjs` — mốc câu từ khoảng lặng
+
+Giải pháp cho vấn đề quota, và **kiểm chứng được mà không cần API nào**.
+
+Cách kiểm: nối 6 câu Zalo đã sinh thành một file (biết mốc thật chính xác vì đo từng
+file), rồi chạy `tachCau()` trên file nối và so từng mốc.
+
+| | Lệch lớn nhất | Ghi chú |
+|---|---|---|
+| Dùng **mép** khoảng lặng | 224ms | Lệch **hệ thống**: mọi mốc đầu trễ ~210ms, mọi mốc cuối sớm ~210ms |
+| Dùng **điểm giữa** khoảng lặng | **208ms** | Phần lớn còn 59–130ms, và hướng lệch đảo thành *sớm hơn* |
+
+Lệch hệ thống là vì `silencedetect` đánh dấu vùng dưới ngưỡng, còn ranh giới thật nằm
+bên trong vùng đó (đuôi tiếng tắt dần dưới −35dB). Điểm giữa bù được, **và** bỏ được
+khoảng chết giữa hai câu nên phụ đề hiện liên tục.
+
+Module này **độc lập nhà cung cấp** — dùng cho FPT, cho Zalo, và cho **giọng thật của
+bác sĩ** khi bác sĩ đọc liền một take. Nó thay luôn phần lớn công việc của whisper.
+
+Có hai chốt an toàn: không tìm đủ N−1 chỗ ngắt thì **ném lỗi**, và độ dài từng câu phải
+tỉ lệ thô với số ký tự (lệch quá 0.45×–2.2× thì ném lỗi) — chặn trường hợp chọn sai
+chỗ ngắt mà vẫn ra kết quả trông có vẻ hợp lý.
+
+### Ghi chú cũ: dùng ít quota hơn 7 lần
 
 Sinh **từng câu** ngốn 7–9 request/clip. Free tier không chịu nổi nhịp đó khi làm nhiều clip.
 

@@ -4,10 +4,9 @@
   "archetype": "do-so-hon-ban-nghi",
   "title": "Siêu âm gan có đau không?",
   "voice": {
-    "provider": "zalo",
-    "speakerId": 1,
-    "name": "South women 1",
-    "speed": 1
+    "provider": "fpt",
+    "name": "linhsan",
+    "speed": 0
   },
   "sentences": [
     {

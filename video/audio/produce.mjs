@@ -11,6 +11,7 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { sinhAudio as edgeTts } from "./producers/edge-tts.mjs";
+import { sinhAudio as fpt } from "./producers/fpt.mjs";
 import { sinhAudio as zalo } from "./producers/zalo.mjs";
 import { chuanHoaMoc, kiemTiming } from "./timing-schema.mjs";
 
@@ -21,9 +22,10 @@ const AUDIO_OUT = join(VIDEO_DIR, "public", "audio");
 // Thêm nguồn giọng = thêm một dòng ở đây. Renderer không đổi dòng nào.
 // Đã chứng minh: thêm "zalo" (2026-08-04) không cần sửa gì trong video/src/.
 const PRODUCERS = {
-  zalo: zalo, // đang dùng — giọng miền Nam, xem producers/zalo.mjs
+  fpt: fpt, // đang dùng — 1 request/clip, free tier 100k ký tự/tháng
+  zalo: zalo, // giọng tốt nhưng free tier cạn sau ~20 request
   "edge-tts": edgeTts, // giữ lại để đối chiếu
-  // "bac-si": giongBacSi,   ← khi thu giọng thật của bác sĩ
+  // "bac-si": giongBacSi,   ← khi thu giọng thật của bác sĩ, dùng lại tach-cau.mjs
 };
 
 async function motClip(clipId) {

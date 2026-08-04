@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 
 const VIDEO_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-function chay(lenh, args) {
+function chay(lenh, args, layStderr = false) {
   // shell: true bắt buộc trên Windows — npx là file .cmd, CreateProcess không chạy
   // trực tiếp được và sẽ thất bại IM LẶNG (không output, không error, chỉ exit != 0).
   const r = spawnSync("npx", ["remotion", lenh, ...args], {
@@ -25,10 +25,13 @@ function chay(lenh, args) {
   if (r.status !== 0) {
     throw new Error(`remotion ${lenh} thoát mã ${r.status}\n${(r.stderr || "").slice(-1500)}`);
   }
-  return r.stdout;
+  return layStderr ? r.stderr || "" : r.stdout;
 }
 
 export const ffmpeg = (args) => chay("ffmpeg", args);
+
+/** ffmpeg in log phân tích (silencedetect, loudnorm…) ra STDERR, không phải stdout. */
+export const ffmpegLog = (args) => chay("ffmpeg", args, true);
 
 /**
  * Thời lượng file audio, tính bằng mili-giây.
