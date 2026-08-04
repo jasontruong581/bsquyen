@@ -11,16 +11,19 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { sinhAudio as edgeTts } from "./producers/edge-tts.mjs";
+import { sinhAudio as zalo } from "./producers/zalo.mjs";
 import { chuanHoaMoc, kiemTiming } from "./timing-schema.mjs";
 
 const VIDEO_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SCRIPTS = join(VIDEO_DIR, "scripts");
 const AUDIO_OUT = join(VIDEO_DIR, "public", "audio");
 
-// Thêm nhịp B = thêm một dòng ở đây. Renderer không đổi.
+// Thêm nguồn giọng = thêm một dòng ở đây. Renderer không đổi dòng nào.
+// Đã chứng minh: thêm "zalo" (2026-08-04) không cần sửa gì trong video/src/.
 const PRODUCERS = {
-  "edge-tts": edgeTts,
-  // "bac-si": giongBacSi,   ← nhịp B
+  zalo: zalo, // đang dùng — giọng miền Nam, xem producers/zalo.mjs
+  "edge-tts": edgeTts, // giữ lại để đối chiếu
+  // "bac-si": giongBacSi,   ← khi thu giọng thật của bác sĩ
 };
 
 async function motClip(clipId) {

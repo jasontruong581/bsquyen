@@ -4,40 +4,47 @@
   "archetype": "ai-can-tam-soat",
   "title": "Ai cần tầm soát ung thư gan?",
   "voice": {
-    "provider": "edge-tts",
-    "name": "vi-VN-HoaiMyNeural",
-    "rate": "+0%"
+    "provider": "zalo",
+    "speakerId": 1,
+    "name": "South women 1",
+    "speed": 1
   },
   "sentences": [
     {
       "id": "s1",
       "role": "hook",
-      "text": "Không phải ai cũng cần tầm soát ung thư gan."
+      "text": "Không phải ai cũng cần tầm soát ung thư gan.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s2",
       "role": "body",
-      "text": "Bệnh này có nhóm nguy cơ rất rõ ràng."
+      "text": "Bệnh này có nhóm nguy cơ rất rõ ràng.",
+      "pauseAfterMs": 120
     },
     {
       "id": "s3",
       "role": "body",
-      "text": "Đó là người viêm gan B, viêm gan C mạn tính, hoặc đã bị xơ gan."
+      "text": "Đó là người viêm gan B, viêm gan C mạn tính, hoặc đã bị xơ gan.",
+      "pauseAfterMs": 200
     },
     {
       "id": "s4",
       "role": "body",
-      "text": "Nếu bạn thuộc nhóm này, bác sĩ thường theo dõi bằng siêu âm bụng mỗi sáu tháng."
+      "text": "Nếu bạn thuộc nhóm này, bác sĩ thường theo dõi bằng siêu âm bụng mỗi sáu tháng.",
+      "pauseAfterMs": 120
     },
     {
       "id": "s5",
       "role": "body",
-      "text": "Đều đặn năm này qua năm khác, không phải một lần rồi thôi."
+      "text": "Đều đặn năm này qua năm khác, không phải một lần rồi thôi.",
+      "pauseAfterMs": 250
     },
     {
       "id": "s6",
       "role": "body",
-      "text": "Còn nếu bạn chưa từng xét nghiệm viêm gan, đó mới là bước đầu tiên."
+      "text": "Còn nếu bạn chưa từng xét nghiệm viêm gan, đó mới là bước đầu tiên.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s7",
@@ -50,7 +57,11 @@
       "from": "s1",
       "to": "s2",
       "component": "HookTitle",
-      "props": { "dong1": "Không phải ai", "dong2": "cũng cần tầm soát", "dong3": "ung thư gan" }
+      "props": {
+        "dong1": "Không phải ai",
+        "dong2": "cũng cần tầm soát",
+        "dong3": "ung thư gan"
+      }
     },
     {
       "from": "s3",
@@ -58,9 +69,18 @@
       "component": "NhomNguyCo",
       "props": {
         "nhom": [
-          { "text": "Viêm gan B mạn", "icon": "virus" },
-          { "text": "Viêm gan C mạn", "icon": "virus" },
-          { "text": "Xơ gan", "icon": "gan" }
+          {
+            "text": "Viêm gan B mạn",
+            "icon": "virus"
+          },
+          {
+            "text": "Viêm gan C mạn",
+            "icon": "virus"
+          },
+          {
+            "text": "Xơ gan",
+            "icon": "gan"
+          }
         ]
       }
     },
@@ -68,13 +88,19 @@
       "from": "s4",
       "to": "s5",
       "component": "GanSieuAm",
-      "props": { "nhan": "Siêu âm bụng mỗi 6 tháng" }
+      "props": {
+        "nhan": "Siêu âm bụng mỗi 6 tháng"
+      }
     },
     {
       "from": "s6",
       "to": "s6",
       "component": "TheDonY",
-      "props": { "icon": "xet-nghiem", "chinh": "Chưa từng xét nghiệm viêm gan?", "phu": "Đó là bước đầu tiên" }
+      "props": {
+        "icon": "xet-nghiem",
+        "chinh": "Chưa từng xét nghiệm viêm gan?",
+        "phu": "Đó là bước đầu tiên"
+      }
     },
     {
       "from": "s7",

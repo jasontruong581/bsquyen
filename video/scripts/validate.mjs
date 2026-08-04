@@ -18,7 +18,10 @@ const ARCHETYPES = [
   "ban-lam-duoc-gi",
 ];
 const ROLES = ["hook", "body", "canh-bao-nguoc", "cta"];
-const PROVIDERS = ["edge-tts", "bac-si"];
+const PROVIDERS = ["zalo", "edge-tts", "bac-si"];
+
+/** Nghỉ dài hơn mức này là dấu hiệu gõ sai đơn vị (giây thay vì mili-giây). */
+const NGHI_TOI_DA_MS = 1500;
 
 const WORD_MIN = 75;
 const WORD_MAX = 95;
@@ -66,6 +69,17 @@ function kiem(path) {
     if (s.id !== mong) loi.push(`sentences[${i}].id là "${s.id}", phải là "${mong}" (liên tục từ s1)`);
     if (!ROLES.includes(s.role)) loi.push(`${s.id}: role "${s.role}" không nằm trong ${ROLES.join(", ")}`);
     if (!String(s.text ?? "").trim()) loi.push(`${s.id}: text rỗng`);
+
+    if (s.pauseAfterMs !== undefined) {
+      if (typeof s.pauseAfterMs !== "number" || s.pauseAfterMs < 0) {
+        loi.push(`${s.id}: pauseAfterMs phải là số không âm, đang là ${s.pauseAfterMs}`);
+      } else if (s.pauseAfterMs > NGHI_TOI_DA_MS) {
+        loi.push(
+          `${s.id}: pauseAfterMs = ${s.pauseAfterMs}ms, quá ${NGHI_TOI_DA_MS}ms — ` +
+            `có phải bạn gõ giây thay vì mili-giây?`
+        );
+      }
+    }
   });
 
   // --- ngân sách lời ---

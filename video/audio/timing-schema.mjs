@@ -22,7 +22,7 @@
 // phát WordBoundary (đúng với cả tiếng Việt lẫn tiếng Anh). Nhịp B lấy mốc từ whisper
 // nên sẽ có `words`. Phụ đề phải tự xuống cấp, không được đòi `words`.
 
-export const PRODUCERS = ["edge-tts", "whisper"];
+export const PRODUCERS = ["zalo", "edge-tts", "whisper"];
 
 /** Ngưỡng chồng lấn coi là "quirk của nhà cung cấp" chứ không phải dữ liệu sai. */
 const CHONG_LAN_CHO_PHEP_MS = 250;

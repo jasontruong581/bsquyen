@@ -4,50 +4,59 @@
   "archetype": "dau-hieu",
   "title": "Dấu hiệu không nên đợi tới lịch tầm soát",
   "voice": {
-    "provider": "edge-tts",
-    "name": "vi-VN-HoaiMyNeural",
-    "rate": "+0%"
+    "provider": "zalo",
+    "speakerId": 1,
+    "name": "South women 1",
+    "speed": 1
   },
   "sentences": [
     {
       "id": "s1",
       "role": "hook",
-      "text": "Có những dấu hiệu không nên đợi tới lịch tầm soát."
+      "text": "Có những dấu hiệu không nên đợi tới lịch tầm soát.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s2",
       "role": "body",
-      "text": "Đau hoặc tức vùng hạ sườn phải kéo dài."
+      "text": "Đau hoặc tức vùng hạ sườn phải kéo dài.",
+      "pauseAfterMs": 120
     },
     {
       "id": "s3",
       "role": "body",
-      "text": "Vàng da, vàng mắt, nước tiểu sậm màu."
+      "text": "Vàng da, vàng mắt, nước tiểu sậm màu.",
+      "pauseAfterMs": 120
     },
     {
       "id": "s4",
       "role": "body",
-      "text": "Bụng to lên nhanh, phù hai chân."
+      "text": "Bụng to lên nhanh, phù hai chân.",
+      "pauseAfterMs": 120
     },
     {
       "id": "s5",
       "role": "body",
-      "text": "Sụt cân không rõ nguyên nhân, chán ăn, mệt mỏi."
+      "text": "Sụt cân không rõ nguyên nhân, chán ăn, mệt mỏi.",
+      "pauseAfterMs": 400
     },
     {
       "id": "s6",
       "role": "canh-bao-nguoc",
-      "text": "Những dấu hiệu này không đồng nghĩa với ung thư."
+      "text": "Những dấu hiệu này không đồng nghĩa với ung thư.",
+      "pauseAfterMs": 150
     },
     {
       "id": "s7",
       "role": "canh-bao-nguoc",
-      "text": "Sỏi mật, viêm gan cấp, gan nhiễm mỡ cũng gây biểu hiện tương tự."
+      "text": "Sỏi mật, viêm gan cấp, gan nhiễm mỡ cũng gây biểu hiện tương tự.",
+      "pauseAfterMs": 150
     },
     {
       "id": "s8",
       "role": "canh-bao-nguoc",
-      "text": "Nhưng vẫn cần bác sĩ thăm khám để tìm đúng nguyên nhân."
+      "text": "Nhưng vẫn cần bác sĩ thăm khám để tìm đúng nguyên nhân.",
+      "pauseAfterMs": 300
     },
     {
       "id": "s9",
@@ -60,7 +69,11 @@
       "from": "s1",
       "to": "s1",
       "component": "HookTitle",
-      "props": { "dong1": "Dấu hiệu", "dong2": "không nên đợi", "dong3": "tới lịch tầm soát" }
+      "props": {
+        "dong1": "Dấu hiệu",
+        "dong2": "không nên đợi",
+        "dong3": "tới lịch tầm soát"
+      }
     },
     {
       "from": "s2",

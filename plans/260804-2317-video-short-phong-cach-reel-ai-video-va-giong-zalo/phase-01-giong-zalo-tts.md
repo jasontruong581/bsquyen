@@ -111,12 +111,58 @@ Dùng để tạo nhịp — dừng sau câu hook, dừng trước câu chốt.
 - [ ] `git status` không có key, không có `.env`
 - [ ] Nghe lại: giọng miền Nam, đọc đúng dấu, không nuốt từ
 
+## Kết quả thực tế (2026-08-04) — CHƯA XONG, chặn bởi quota
+
+### Đã xác minh
+
+**Ranh giới kiến trúc đúng.** Thêm producer Zalo **không sửa dòng nào trong `video/src/`**.
+Đây là điều plan trước đặt ra để chứng minh và nó đã chứng minh được.
+
+**`concat` + `apad` + toán timing chính xác tuyệt đối.** Đo bằng 6 câu đã sinh:
+
+| Câu | Đọc | Nghỉ sau |
+|---|---|---|
+| s1 | 2.60s | 400ms |
+| s2 | 2.26s | 120ms |
+| s3 | 4.15s | 200ms |
+| s4 | 4.63s | 120ms |
+| s5 | 3.38s | 250ms |
+| s6 | 3.78s | — |
+
+Tổng đọc 20.81s + nghỉ 1.09s = **21.90s, đúng bằng thời lượng file nối**. Ước clip đủ
+7 câu ≈ **24.8s** — trùng khoảng mục tiêu và trùng nhịp reel tham chiếu (24.4s).
+
+**Cache theo văn bản hoạt động.** Chạy lại sau khi bị chặn giữa chừng thì 6 câu dùng lại,
+không gọi API lần nào. Khoá cache là *văn bản* chứ không phải id câu — sửa chữ thì buộc
+sinh lại, nếu không phụ đề sẽ lệch giọng âm thầm.
+
+### Chặn: quota Zalo cạn
+
+`error_code=429 API rate limit exceeded`. Không phải rate limit cửa sổ ngắn — chờ
+15/30/60 giây vẫn bị. Đã tiêu khoảng 20 request khi thử nghiệm (mỗi lần thử standalone
+đọc cả đoạn 93 token), nên hết hạn mức trong ngày.
+
+Còn **1 câu (s7)** chưa sinh được. Chạy lại khi quota reset là xong, cache lo phần còn lại.
+
+### Việc cần sửa: dùng ít quota hơn 7 lần
+
+Sinh **từng câu** ngốn 7–9 request/clip. Free tier không chịu nổi nhịp đó khi làm nhiều clip.
+
+Cách tốt hơn, dùng đúng công cụ đã có sẵn: **một request cho cả clip**, rồi tìm mốc câu
+bằng filter `silencedetect` của ffmpeg bundled (đã xác nhận có trong danh sách enabled).
+Zalo tự chèn khoảng lặng ở cuối câu, và ta **biết trước số câu** — nên chỉ cần lấy N−1
+khoảng lặng dài nhất là ra mốc.
+
+Đổi lại: mất khả năng điều khiển `pauseAfterMs` (khoảng lặng do TTS quyết). Nếu vẫn muốn
+nhịp riêng thì cắt file theo mốc rồi nối lại với `apad` — vẫn chỉ 1 request.
+
+Chưa hiện thực vì không còn quota để kiểm. Ghi lại ở đây để làm tiếp.
+
 ## Risk Assessment
 
-- **Free tier giới hạn request/ngày.** Mỗi clip ~9 request, 3 clip = 27. Thử nghiệm
-  đã chạy 3 request không vướng. Nếu bị chặn: gộp cả clip thành 1 request rồi dùng
-  whisper căn mốc — nhưng whisper là việc của nhịp giọng-bác-sĩ, đừng kéo vào đây.
-- **Nối audio bằng bundled ffmpeg chưa thử.** Filter `concat`, `apad`, `adelay` đều
-  có trong danh sách enabled, nhưng phải chạy thật mới chắc. Nếu hỏng, phương án lùi
-  là để mỗi câu một `<Audio>` riêng trong Remotion — không cần nối file.
+- ~~**Free tier giới hạn request/ngày.**~~ → **ĐÃ XẢY RA.** Nặng hơn dự tính: hết quota
+  sau ~20 request. Cách sửa đã ghi ở mục Kết quả — 1 request/clip + `silencedetect`.
+  Ước lượng "3 request không vướng" trong bản kế hoạch đầu là quá lạc quan.
+- ~~**Nối audio bằng bundled ffmpeg chưa thử.**~~ → đã thử, chạy đúng, timing khớp
+  chính xác tới mili-giây.
 - **Key lộ trong transcript.** Thu hồi sau khi thử xong. Ghi rõ trong `README.md`.
