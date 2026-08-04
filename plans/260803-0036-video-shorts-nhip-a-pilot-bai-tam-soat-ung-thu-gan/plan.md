@@ -172,6 +172,15 @@ tự xuống cấp: có `words[]` thì highlight từng từ, không có thì hi
 2. **Có hiện mặt/tên bác sĩ trong clip không?** Ảnh hưởng tới thiết kế outro. Đề xuất
    nhịp A dùng outro chỉ có tên + chuyên khoa, chưa dùng ảnh chân dung.
 
+## Kế tiếp bởi plan khác
+
+User xem 3 clip ngày 2026-08-04 và **bác bỏ về mặt hình ảnh**: hình sơ sài, giọng đều,
+muốn theo phong cách một reel Facebook cụ thể (AI sinh video 3D).
+
+Plan kế tiếp: `plans/260804-2317-video-short-phong-cach-reel-ai-video-va-giong-zalo/`.
+Nó **giữ nguyên** hợp đồng dữ liệu, ràng buộc YMYL và các bẫy kỹ thuật đã ghi ở đây —
+chỉ đổi nguyên liệu hình và nguồn giọng. Đọc plan này trước khi sửa `video/`.
+
 ## Handoff
 
 Sau khi plan được duyệt: `/ak:cook` từng phase theo thứ tự. Phase 1 là cổng chặn —

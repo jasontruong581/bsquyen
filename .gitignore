@@ -12,3 +12,8 @@ video/voice/raw/
 
 # Font nhúng data URI, tự sinh từ public/fonts/ — chạy lại: cd video && npm run fonts
 video/src/fonts-inline.ts
+
+# Khoa API va bien moi truong - KHONG BAO GIO commit
+.env
+.env.*
+!.env.example
