@@ -5,13 +5,22 @@
 //   - speaker_id 1 ở speed 1.0 đọc 3.84 token/giây → clip ra 24.2s, nhanh hơn edge-tts
 //     1.20× mà không cần ép speed. Trùng nhịp reel tham chiếu (24.4s).
 //
-// Khác edge-tts ở một điểm quyết định kiến trúc: Zalo KHÔNG trả mốc thời gian. Nên ta
-// sinh từng câu một rồi tự đo bằng ffprobe. Đổi lại được hai thứ: mốc chính xác tuyệt
-// đối, và điều khiển được khoảng lặng từng câu (xem noi-audio.mjs).
+// Khác edge-tts ở một điểm quyết định kiến trúc: Zalo KHÔNG trả mốc thời gian.
+// Có hai cách lấy mốc, và mặc định là cách thứ nhất:
+//
+// 1. CẢ CLIP MỘT REQUEST (mặc định) — đọc liền mạch rồi dò khoảng lặng bằng
+//    `tach-cau.mjs`. Một request/clip nên không chạm hạn mức, và ngữ điệu tự nhiên hơn
+//    vì máy đọc liền chứ không đọc từng câu rời. Với đúng vấn đề "giọng đều" thì đây là
+//    điểm cộng. Mốc lệch 59–208ms — đủ chính xác cho phụ đề.
+//
+// 2. TỪNG CÂU MỘT REQUEST (`voice.moiCauRieng: true`) — mốc chính xác tuyệt đối và điều
+//    khiển được `pauseAfterMs`, nhưng ngốn 7–9 request. Free tier cạn sau ~20 request
+//    (đo thực tế 2026-08-04) nên chỉ dùng khi thật cần nhịp riêng.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { NGHI_MAC_DINH_MS, noiAudio } from "../noi-audio.mjs";
+import { tachCau } from "../tach-cau.mjs";
 
 const URL_API = "https://api.zalo.ai/v1/tts/synthesize";
 
@@ -96,11 +105,63 @@ function daCo(fileWav, fileText, text) {
   }
 }
 
+/** Cách mặc định: một request cho cả clip, mốc câu dò từ khoảng lặng. */
+async function caClip({ key, script, thuMuc, tenFileAudio, speed }) {
+  // Nối bằng khoảng trắng. Mỗi câu đã kết thúc bằng dấu chấm nên TTS tự nghỉ ở đó —
+  // đúng những khoảng lặng mà tachCau() sẽ dò.
+  const text = script.sentences.map((s) => s.text).join(" ");
+
+  const fileWav = join(thuMuc, "goc.wav");
+  const fileText = join(thuMuc, "goc.txt");
+  let soLanThu = 1;
+
+  if (daCo(fileWav, fileText, text)) {
+    process.stdout.write("  dùng lại audio đã sinh\n");
+  } else {
+    let loiCuoi = null;
+    let xong = false;
+    for (let lan = 0; lan < SO_LAN_THU && !xong; lan++) {
+      const la429 = String(loiCuoi?.message ?? "").includes("error_code=429");
+      const cho = la429 ? CHO_KHI_429_MS[lan] : CHO_MS[lan];
+      if (cho) await nghi(cho);
+      try {
+        await motCau({ key, text, voice: script.voice, speed, fileRa: fileWav });
+        writeFileSync(fileText, text, "utf8");
+        xong = true;
+        soLanThu = lan + 1;
+      } catch (err) {
+        loiCuoi = err;
+        if (String(err.message).includes("error_code=401")) throw err;
+        if (String(err.message).includes("error_code=429")) {
+          process.stdout.write("  bị rate limit, chờ rồi thử lại\n");
+        }
+      }
+    }
+    if (!xong) throw new Error(`Zalo thất bại sau ${SO_LAN_THU} lần: ${loiCuoi?.message}`);
+  }
+
+  // Ném lỗi nếu không dò đủ chỗ ngắt — đừng đoán, phụ đề lệch âm thầm là lỗi tệ nhất.
+  const { durationMs, sentences } = tachCau(
+    script.sentences.map((s) => ({ id: s.id, text: s.text })),
+    fileWav
+  );
+
+  const { copyFileSync } = await import("node:fs");
+  copyFileSync(fileWav, join(thuMuc, tenFileAudio));
+
+  return { producer: "zalo", audioFile: tenFileAudio, durationMs, soLanThu, sentences };
+}
+
 export async function sinhAudio({ script, thuMuc, tenFileAudio }) {
   const key = layKey();
   const speed = script.voice.speed ?? 1.0;
-  let soLanThu = 1;
 
+  if (script.voice.moiCauRieng !== true) {
+    return caClip({ key, script, thuMuc, tenFileAudio, speed });
+  }
+
+  // --- Đường từng-câu-một-request: tốn 7-9 request, chỉ dùng khi cần nhịp riêng ---
+  let soLanThu = 1;
   const cau = [];
   let daGoiApi = false;
 

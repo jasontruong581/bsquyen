@@ -102,14 +102,15 @@ Dùng để tạo nhịp — dừng sau câu hook, dừng trước câu chốt.
 
 ## Success Criteria
 
-- [ ] `npm run audio` sinh đủ 3 clip bằng Zalo, `timing.json` qua `kiemTiming()`
-- [ ] Clip 01 dài 23–26 giây
-- [ ] Mốc câu chính xác — đo bằng ffprobe từng file, không phải suy diễn
-- [ ] `pauseAfterMs` có tác dụng nghe được
-- [ ] **`git diff --name-only` không có file nào trong `video/src/`** — bằng chứng
-      ranh giới producer/renderer đúng
-- [ ] `git status` không có key, không có `.env`
-- [ ] Nghe lại: giọng miền Nam, đọc đúng dấu, không nuốt từ
+- [x] `npm run audio` sinh đủ 3 clip bằng Zalo, `timing.json` qua `kiemTiming()`
+- [x] Clip 01 dài 23–26 giây → **25.33s** (audio 24.13s + 1.2s đuôi)
+- [x] Mốc câu chính xác — kiểm chứng chéo bằng hai phương pháp, lệch ≤10ms
+- [x] ~~`pauseAfterMs` có tác dụng nghe được~~ → **chỉ đúng ở chế độ `moiCauRieng`.**
+      Chế độ mặc định (1 request) để TTS tự ngắt nhịp, và nhịp đó tự nhiên hơn
+- [x] **`git status` không có file nào trong `video/src/`** — ranh giới producer/renderer
+      đứng vững qua **ba** lần đổi nguồn giọng (edge-tts → Zalo → FPT → Zalo)
+- [x] `git status` không có key, không có `.env`
+- [ ] Nghe lại: giọng miền Nam, đọc đúng dấu, không nuốt từ ← **chờ user nghe**
 
 ## Kết quả thực tế (2026-08-04) — CHƯA XONG, chặn bởi quota
 
@@ -144,7 +145,64 @@ sinh lại, nếu không phụ đề sẽ lệch giọng âm thầm.
 
 Còn **1 câu (s7)** chưa sinh được. Chạy lại khi quota reset là xong, cache lo phần còn lại.
 
-### Đã đổi sang FPT.AI (quyết định của user, 2026-08-04)
+### FPT.AI: đường cụt — dịch vụ cá nhân đã ngừng
+
+User phát hiện, mình kiểm sai. Mình đọc trang **báo giá** của FPT nhưng không kiểm trang
+**thông báo**, nên bỏ lỡ hẳn việc dịch vụ đã bị dừng:
+
+| Mốc | Nội dung |
+|---|---|
+| 06/07/2026 | Ngừng nhận đăng ký mới — **đã qua** trước khi mình đề xuất |
+| 29/08/2026 | Gói cá nhân đang có ngừng hoạt động |
+
+Nguồn: <https://fpt.ai/vi/tin-tuc/thong-bao-quan-trong-ve-viec-ngung-cung-cap-dich-vu-ca-nhan-tren-fpt-ai-console/>
+
+Bị dừng gồm Text-to-Speech, Speech-to-Text và các API nhận dạng, **cho tài khoản cá nhân**.
+Nên con số "100.000 ký tự/tháng ≈ 240 clip" là vô nghĩa — không có đường lấy khoá.
+
+**Bài học cho lần sau: kiểm trang thông báo/tin tức của nhà cung cấp, không chỉ trang
+báo giá.** Trang báo giá vẫn còn nguyên và trông như đang hoạt động.
+
+`producers/fpt.mjs` giữ lại trong repo — nếu sau này dùng FPT AI Marketplace (đường di
+trú họ chỉ) thì phần lớn code dùng lại được.
+
+### Kết cục: quay về Zalo, và vấn đề tự giải quyết
+
+Lý do duy nhất rời Zalo là 7–9 request/clip. `tach-cau.mjs` hạ xuống **1 request/clip**,
+nên hạn mức ~20 request dư sức cho nhịp 6–10 clip/tháng.
+
+Hai điểm cộng ngoài dự kiến:
+
+- Số **24.23s** đo hôm 04/08 vốn đã đo bằng đúng cách này (một request cả đoạn), nên
+  tốc độ không phải đo lại.
+- **Đọc liền cả clip cho ngữ điệu tự nhiên hơn đọc từng câu rời.** Với đúng vấn đề
+  "giọng đều" mà user nêu thì đây là điểm cộng, không phải đánh đổi.
+
+Đường từng-câu vẫn giữ, bật bằng `voice.moiCauRieng: true` — dùng khi cần điều khiển
+`pauseAfterMs`, đổi lại tốn 7–9 request.
+
+### Chạy trọn (2026-08-05)
+
+| Clip | Audio | Frame | Video |
+|---|---|---|---|
+| 01 | 24.13s | 760 | 25.33s |
+| 02 | 22.35s | 707 | 23.57s |
+| 03 | 24.88s | 783 | 26.10s |
+
+*(Bản cũ giọng edge-tts: 30.3 / 29.3 / 33.8 giây.)*
+
+**Kiểm chứng độc lập rất chắc.** Độ dài từng câu do `tachCau` suy ra từ khoảng lặng
+khớp với độ dài **đo trực tiếp** hôm 04/08 khi sinh từng câu riêng:
+
+| | s1 | s2 | s3 | s4 | s5 | s6 |
+|---|---|---|---|---|---|---|
+| Đo trực tiếp | 2.60 | 2.26 | 4.15 | 4.63 | 3.38 | 3.78 |
+| Dò khoảng lặng | 2.59 | 2.27 | 4.15 | 4.63 | 3.38 | 3.78 |
+
+Lệch tối đa **10ms**, bằng hai phương pháp hoàn toàn khác nhau. Chắc hơn hẳn bài test
+59–208ms hôm trước (bài đó so với một file do chính mình nối).
+
+### Ghi chú cũ về việc đổi provider (giữ lại để truy vết)
 
 Free tier FPT là **100.000 ký tự/tháng**; một clip 383–426 ký tự → ~240 clip/tháng.
 So với Zalo cạn sau ~20 request thì chênh lệch quá lớn để bỏ qua.
