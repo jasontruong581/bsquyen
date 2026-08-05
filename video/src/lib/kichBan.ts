@@ -12,6 +12,8 @@ export type KichBan = {
   source: string;
   archetype: string;
   title: string;
+  /** Thẻ tiêu đề burn-in ở đầu clip. Không có thì clip mở bằng shot đầu tiên. */
+  hookCard?: { text: string; nhan?: string[] };
   voice: { provider: string; name: string; rate: string };
   sentences: { id: string; role: string; text: string }[];
   shots: { from: string; to: string; component: string; props: Record<string, unknown> }[];

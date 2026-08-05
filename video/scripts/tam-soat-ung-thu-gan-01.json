@@ -3,6 +3,12 @@
   "source": "kien-thuc/tam-soat-ung-thu-gan.md",
   "archetype": "ai-can-tam-soat",
   "title": "Ai cần tầm soát ung thư gan?",
+  "hookCard": {
+    "text": "Không phải ai cũng cần tầm soát ung thư gan!",
+    "nhan": [
+      "không phải ai"
+    ]
+  },
   "voice": {
     "provider": "zalo",
     "speakerId": 1,
@@ -55,16 +61,6 @@
   "shots": [
     {
       "from": "s1",
-      "to": "s2",
-      "component": "HookTitle",
-      "props": {
-        "dong1": "Không phải ai",
-        "dong2": "cũng cần tầm soát",
-        "dong3": "ung thư gan"
-      }
-    },
-    {
-      "from": "s3",
       "to": "s3",
       "component": "NhomNguyCo",
       "props": {

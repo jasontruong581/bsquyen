@@ -3,6 +3,12 @@
   "source": "kien-thuc/tam-soat-ung-thu-gan.md",
   "archetype": "dau-hieu",
   "title": "Dấu hiệu không nên đợi tới lịch tầm soát",
+  "hookCard": {
+    "text": "4 dấu hiệu không nên đợi tới lịch tầm soát",
+    "nhan": [
+      "4 dấu hiệu"
+    ]
+  },
   "voice": {
     "provider": "zalo",
     "speakerId": 1,
@@ -67,16 +73,6 @@
   "shots": [
     {
       "from": "s1",
-      "to": "s1",
-      "component": "HookTitle",
-      "props": {
-        "dong1": "Dấu hiệu",
-        "dong2": "không nên đợi",
-        "dong3": "tới lịch tầm soát"
-      }
-    },
-    {
-      "from": "s2",
       "to": "s5",
       "component": "DanhSachDauHieu",
       "props": {

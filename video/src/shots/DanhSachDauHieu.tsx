@@ -74,6 +74,14 @@ export const DanhSachDauHieu: ShotComponent<Data> = ({ data, ctx }) => {
   const tong = data.muc.length * CAO + (data.muc.length - 1) * KHE;
   const dau = SHOT_ZONE.bottom - tong - 20;
 
+  // Shot có thể phủ NHIỀU câu hơn số mục — ví dụ khi nó bị kéo lùi để phủ luôn câu hook
+  // (lúc hookCard đè lên). Khi đó câu đầu của shot không ứng với mục nào, và nếu so
+  // thẳng activeIndex với chỉ số mục thì mục cuối không bao giờ được đánh dấu.
+  //
+  // Suy độ lệch từ dữ liệu thay vì truyền tay: mục cuối luôn ứng với câu cuối của shot.
+  const lech = Math.max(0, ctx.sentences.length - data.muc.length);
+  const mucDangDoc = ctx.activeIndex - lech;
+
   return (
     <>
       <div
@@ -95,7 +103,7 @@ export const DanhSachDauHieu: ShotComponent<Data> = ({ data, ctx }) => {
           key={m}
           text={m}
           top={dau + i * (CAO + KHE)}
-          dangDoc={ctx.activeIndex === i}
+          dangDoc={mucDangDoc === i}
           delay={i * 4}
         />
       ))}

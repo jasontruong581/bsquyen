@@ -57,6 +57,27 @@ function kiem(path) {
     loi.push(`voice.provider "${script.voice?.provider}" không nằm trong ${PROVIDERS.join(", ")}`);
   }
 
+  // --- hookCard (tuỳ chọn) ---
+  if (script.hookCard !== undefined) {
+    const hc = script.hookCard;
+    if (!hc || typeof hc.text !== "string" || !hc.text.trim()) {
+      loi.push("hookCard.text rỗng hoặc không phải chuỗi");
+    } else {
+      if (hc.text.length > 60) {
+        loi.push(`hookCard.text dài ${hc.text.length} ký tự, quá 60 — thẻ sẽ tràn khung`);
+      }
+      // Cụm nhấn được khớp bằng chuỗi. Khớp sai thì thẻ vẫn hiện nhưng KHÔNG tô màu,
+      // và không ai phát hiện — nên bắt ở đây.
+      for (const cum of hc.nhan ?? []) {
+        const t = hc.text.toUpperCase();
+        const c = String(cum).toUpperCase();
+        const dem = t.split(c).length - 1;
+        if (dem === 0) loi.push(`hookCard.nhan "${cum}" không có trong text`);
+        else if (dem > 1) loi.push(`hookCard.nhan "${cum}" xuất hiện ${dem} lần — phải đúng 1 lần`);
+      }
+    }
+  }
+
   // --- sentences ---
   const ss = script.sentences;
   if (!Array.isArray(ss) || ss.length === 0) {

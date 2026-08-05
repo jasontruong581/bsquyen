@@ -3,6 +3,12 @@
   "source": "kien-thuc/tam-soat-ung-thu-gan.md",
   "archetype": "do-so-hon-ban-nghi",
   "title": "Siêu âm gan có đau không?",
+  "hookCard": {
+    "text": "Siêu âm gan có đau không?",
+    "nhan": [
+      "có đau không"
+    ]
+  },
   "voice": {
     "provider": "zalo",
     "speakerId": 1,
@@ -55,16 +61,6 @@
   "shots": [
     {
       "from": "s1",
-      "to": "s2",
-      "component": "HookTitle",
-      "props": {
-        "dong1": "Siêu âm gan",
-        "dong2": "có đau không?",
-        "dong3": ""
-      }
-    },
-    {
-      "from": "s3",
       "to": "s3",
       "component": "GanSieuAm",
       "props": {

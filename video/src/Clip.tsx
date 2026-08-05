@@ -3,11 +3,14 @@
 // Chỉ đọc HAI file: script.json (kịch bản) và timing.json (mốc thời gian).
 // Nó KHÔNG BIẾT audio đến từ edge-tts hay từ giọng bác sĩ — đó là cả điểm của
 // kiến trúc này. Đổi giọng = sinh lại timing.json, renderer không sửa dòng nào.
-import { Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import type { CalculateMetadataFunction } from "remotion";
 
+import { HookCard, type HookCardData } from "./components/HookCard";
 import { Nen } from "./components/Nen";
 import { Subtitles } from "./Subtitles";
+import { useVaoRa } from "./lib/animate";
+import { useKenBurns } from "./lib/kenburns";
 import { layKichBan } from "./lib/kichBan";
 import { cauDangDoc, mocShot, msSangFrame, soFrameCuaClip, type Timing } from "./lib/timing";
 import { layShot } from "./shots";
@@ -47,10 +50,25 @@ const ShotHost: React.FC<{
   data: Record<string, unknown>;
   shotStartMs: number;
   sentences: Timing["sentences"];
-}> = ({ component, data, shotStartMs, sentences }) => {
+  soFrame: number;
+  chiSo: number;
+  boQuaMoVao: boolean;
+}> = ({ component, data, shotStartMs, sentences, soFrame, chiSo, boQuaMoVao }) => {
   const Shot = layShot(component);
   const ms = shotStartMs + (useCurrentFrame() / VIDEO.fps) * 1000;
-  return <Shot data={data} ctx={{ sentences, activeIndex: cauDangDoc(sentences, ms) }} />;
+
+  // Ken Burns + bao hình mờ-vào/mờ-ra áp ở ĐÂY, một chỗ, cho mọi shot.
+  //
+  // Đặt tại đây chứ không trong từng shot component vì hai lý do: không phải sửa 7 file,
+  // và shot component không cần biết nó là shot thứ mấy hay dài bao nhiêu frame.
+  const kb = useKenBurns(soFrame, chiSo);
+  const opacity = useVaoRa(soFrame, boQuaMoVao);
+
+  return (
+    <AbsoluteFill style={{ opacity, ...kb }}>
+      <Shot data={data} ctx={{ sentences, activeIndex: cauDangDoc(sentences, ms) }} />
+    </AbsoluteFill>
+  );
 };
 
 export const Clip: React.FC<ClipProps> = ({ clipId, timing }) => {
@@ -70,6 +88,14 @@ export const Clip: React.FC<ClipProps> = ({ clipId, timing }) => {
   // đầu hiện đủ ngay từ frame 0, và cũng đúng nhịp cho một câu hook.
   const PRE_ROLL = 24;
   const PRE_ROLL_MS = (PRE_ROLL / VIDEO.fps) * 1000;
+
+  // Hook card sống đúng bằng câu đầu, nhưng chặn trần 3.6 giây: câu hook dài hơn thế
+  // thì để thẻ nằm mãi sẽ che hình quá lâu.
+  const hookCard = script.hookCard as HookCardData | undefined;
+  const frameHookCard = Math.min(
+    msSangFrame(timing.sentences[0]?.endMs ?? 2600),
+    Math.round(3.6 * VIDEO.fps)
+  );
 
   return (
     <Nen>
@@ -96,10 +122,22 @@ export const Clip: React.FC<ClipProps> = ({ clipId, timing }) => {
               // Bù lại PRE_ROLL để "đang đọc câu nào" vẫn tính theo mốc thật của audio
               shotStartMs={dauTien ? -PRE_ROLL_MS : moc.startMs}
               sentences={moc.sentences}
+              soFrame={denFrame - tuFrame}
+              chiSo={i}
+              // Shot đầu không mờ vào: frame 0 phải hiện đủ để dùng làm ảnh bìa.
+              boQuaMoVao={dauTien}
             />
           </Sequence>
         );
       })}
+
+      {/* Hook card đè lên shot đầu, hiện đúng bằng thời lượng câu hook rồi mờ đi.
+          Mốc lấy từ timing.json — khi giọng nói xong câu mở là thẻ hết việc. */}
+      {hookCard ? (
+        <Sequence from={0} durationInFrames={frameHookCard} name="HookCard">
+          <HookCard data={hookCard} soFrame={frameHookCard} />
+        </Sequence>
+      ) : null}
 
       <Subtitles timing={timing} />
       <Audio src={staticFile(`audio/${clipId}/${timing.audioFile}`)} />

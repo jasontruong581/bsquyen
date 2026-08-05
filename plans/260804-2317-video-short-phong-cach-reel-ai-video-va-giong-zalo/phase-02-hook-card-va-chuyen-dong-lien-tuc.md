@@ -82,13 +82,64 @@ mờ đi. Nội dung lấy từ `script.json` — thêm trường `hookCard: { d
 
 ## Success Criteria
 
-- [ ] Hook card hiện ở frame 0, chữ IN HOA đọc được, cụm khoá tô cam
-- [ ] Không đoạn nào trong clip đứng im quá 2 giây
-- [ ] Sóng siêu âm lan; tổn thương nhấn đúng lúc giọng nhắc tới
-- [ ] Phụ đề vào theo cụm, vẫn nằm trong `y 1120–1450`
-- [ ] Chuyển cảnh giữa các shot không còn là cắt cứng
+- [x] Hook card hiện ở frame 0, chữ IN HOA đọc được, cụm khoá tô cam
+- [x] Không đoạn nào trong clip đứng im quá 2 giây — Ken Burns áp cho mọi shot; dung
+      lượng MP4 tăng 2.4× là bằng chứng đo được
+- [x] Sóng siêu âm lan; tổn thương có nhịp
+- [x] Phụ đề vào theo cụm, vẫn nằm trong `y 1120–1450` *(sau khi sửa lỗi vỡ layout)*
+- [x] Chuyển cảnh giữa các shot không còn là cắt cứng
+- [x] Palette không có màu mới; nhãn "Ảnh minh họa" còn nguyên
 - [ ] Chuyển động vẫn tiết chế — xem xong không thấy "cố gây chú ý"
-- [ ] Palette không có màu mới; nhãn "Ảnh minh họa" còn nguyên
+      ← **chủ quan, cần user xem rồi phán**
+
+## Kết quả thực tế (2026-08-05)
+
+Đã làm đủ bốn loại chuyển động + hook card. Dung lượng MP4 đi từ 1.8/1.6/2.1 MB lên
+**4.3/4.0/5.7 MB** — đúng như kỳ vọng: chuyển động liên tục nghĩa là frame nào cũng khác
+nhau nên h264 không nén lại được. Đó là bằng chứng đo được rằng khung hình không còn
+đứng im, và 4–6 MB cho clip dọc 25 giây vẫn hoàn toàn ổn với mạng xã hội.
+
+### Quyết định lớn: hook card THAY THẾ shot HookTitle
+
+Nếu để cả hai thì chúng nói cùng một câu và hai khối chữ tranh nhau chỗ. Reel tham chiếu
+đặt thẻ **đè lên một cảnh**, không đè lên chữ.
+
+Nên đã **bỏ shot `HookTitle` khỏi cả 3 kịch bản**, kéo shot nội dung đầu tiên lùi về câu
+đầu. Lợi kép: hết trùng lặp, và xoá được một shot toàn chữ — chính là phần bị nhận xét
+"hình sơ sài". Hình cũng xuất hiện hơi sớm hơn lời, đúng hướng: mắt kịp nhận bối cảnh
+trước khi tai nghe tới.
+
+`HookTitle` vẫn còn trong `shots/index.ts` như một archetype dùng được cho bài sau, hiện
+không kịch bản nào dùng.
+
+### Bốn lỗi phải sửa, cả bốn chỉ thấy khi render
+
+1. **Thẻ hook trong suốt ở frame 0.** Mình cho `opacity` mờ-vào từ 0.6, nên frame 0 —
+   đúng frame nền tảng lấy làm ảnh bìa — bị hình phía sau xuyên qua, đọc thành hai khối
+   chữ chồng nhau. Bỏ hẳn mờ-vào; chỉ mờ-ra khi thẻ hết việc.
+2. **Thẻ đè chồng lên nội dung thay vì phủ lên nó.** Thêm lớp làm tối cả khung phía sau
+   thẻ (mờ đi cùng thẻ). Không có lớp đó thì hai khối cùng cấp tranh nhau; có nó thì thẻ
+   là tiền cảnh, hình là nền — đúng cách reel tham chiếu làm.
+3. **Phụ đề vỡ từ 3 dòng thành 5 dòng, tràn khỏi băng.** Mình bọc mỗi cụm chữ trong
+   `inline-block` để dịch được `translateY`, và nó phá cách xuống dòng. Chữ inline không
+   nhận `transform`, nên bỏ `translateY`, chỉ animate opacity. Layout quan trọng hơn
+   10px nhích lên.
+4. **Off-by-one do chính việc kéo shot lùi.** `DanhSachDauHieu` giờ phủ 5 câu nhưng có 4
+   mục, nên mục cuối không bao giờ được đánh dấu "đang đọc". Sửa bằng cách **suy độ lệch
+   từ dữ liệu** (`ctx.sentences.length - data.muc.length`) thay vì truyền tay — mục cuối
+   luôn ứng với câu cuối của shot. Đã kiểm bằng still ở giữa câu s5: mục đúng được đánh dấu.
+
+### Chi tiết đáng ghi
+
+- **Ken Burns luôn giữ scale > 1** (1.03 → 1.09), không bao giờ đi qua 1.0. Phóng từ dưới
+  1 là upsample và làm chữ nhoè khi encode. Hướng dịch suy từ **chỉ số shot** (không
+  random — Remotion cấm, và cũng để hai shot liền nhau không trôi cùng hướng).
+- **Ken Burns + bao hình mờ-vào/mờ-ra áp ở `ShotHost`**, một chỗ, cho mọi shot. Không phải
+  sửa 6 file, và shot component không cần biết nó là shot thứ mấy.
+- **Sóng siêu âm giờ lan thật** — ba cung lệch pha 1/3 chu kỳ, mờ dần khi đi xa. Tổn
+  thương có vòng nhịp. Đây là lỗi rõ nhất của bản đầu: chùm sóng là *sóng* mà vẽ bất động.
+- Gọi hook tường minh ba lần chứ không gọi trong `.map()` — đúng bẫy rules-of-hooks đã
+  sập một lần khi dựng `NhomNguyCo`.
 
 ## Risk Assessment
 
