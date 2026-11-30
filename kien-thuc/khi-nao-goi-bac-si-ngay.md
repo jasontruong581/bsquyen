@@ -8,8 +8,8 @@ cta: tai-nha
 image: /assets/kien-thuc/khi-nao-goi-bac-si-ngay-og.png
 thumb: /assets/kien-thuc/khi-nao-goi-bac-si-ngay-thumb.svg
 facebook: |
-  "Hai giờ sáng ba lên cơn sốt, cả nhà không biết nên chờ tới sáng hay chở
-  đi viện ngay" — người chăm sóc người bệnh ung thư rất hay rơi vào cảnh này.
+  "Hai giờ sáng ba lên cơn sốt — chờ tới sáng hay chở đi viện ngay?"
+  Người chăm sóc người bệnh ung thư tại nhà rất hay rơi vào cảnh này.
 
   Bài viết chia các tình huống thành ba mức: việc gì theo dõi tại nhà được,
   lúc nào nên gọi bác sĩ điều trị, và dấu hiệu nào cần đi cấp cứu ngay — như
@@ -25,9 +25,9 @@ sources:
   - title: "Cancer Research UK — Spinal cord compression"
     url: "https://www.cancerresearchuk.org/about-cancer/coping/physically/spinal-cord-compression"
   - title: "MD Anderson Cancer Center — When problems can't wait: the emergency room and cancer"
-    url: "https://www.mdanderson.org/publications/cancerwise/-emergency-room-and-cancer.h00-158514834.html"
+    url: "https://www.mdanderson.org/cancerwise/-emergency-room-and-cancer.h00-158514834.html"
   - title: "American Cancer Society — What to Expect When Someone Is Near Death"
-    url: "https://www.cancer.org/cancer/end-of-life-care/caregiving-at-end-of-life/what-to-expect-when-someone-is-near-death.html"
+    url: "https://www.cancer.org/cancer/end-of-life-care/what-to-expect-when-someone-is-near-death.html"
 ---
 
 "Hai giờ sáng ba lên cơn sốt, cả nhà ngồi nhìn nhau — chờ tới sáng hay chở
