@@ -1,0 +1,26 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {"Follow": "phô lô", "REM": "rem", "CDC": "xi đi xi", "glymphatic": "glim phát tích"},
+  "scenes": [
+    {"id": "s1", "text": "Khi bạn ngủ, bộ não có tắt đi không? Hôm nay ta lắp một bộ não, rồi xem nó làm gì ban đêm!", "labels": []},
+    {"id": "s2", "text": "Bắt đầu bằng hộp sọ, lớp xương che chở. Nhưng hộp rỗng thì chưa nghĩ được gì.", "labels": []},
+    {"id": "s3", "text": "Ta đặt vào đại não, gồm hai bán cầu, lo suy nghĩ, trí nhớ và lời nói.", "labels": []},
+    {"id": "s4", "text": "Mỗi bên có bốn thùy. Thùy trán lo suy nghĩ và cử động. Thùy đỉnh hiểu tín hiệu từ cơ thể.", "labels": []},
+    {"id": "s5", "text": "Thùy thái dương lo trí nhớ, ngôn ngữ. Thùy chẩm xử lý hình ảnh.", "labels": []},
+    {"id": "s6", "text": "Phía sau là tiểu não, giữ thăng bằng.", "labels": []},
+    {"id": "s7", "text": "Thân não nối xuống tủy sống, lo những việc tự động, như thở và nhịp thức ngủ.", "labels": []},
+    {"id": "s8", "text": "Sâu trong thùy thái dương có hồi hải mã, lo học tập và trí nhớ. Cả bộ não có khoảng tám mươi sáu tỷ tế bào thần kinh.", "labels": []},
+    {"id": "s9", "text": "Não rất mềm, nên được bọc ba lớp màng và nổi trong dịch não tủy.", "labels": []},
+    {"id": "s10", "text": "Não chiếm khoảng hai phần trăm cân nặng, nhưng dùng khoảng hai mươi đến hai mươi lăm phần trăm năng lượng, nên cần nhiều mạch máu.", "labels": []},
+    {"id": "s11", "text": "Lắp xong rồi! Giờ trời tối, đến lúc ngủ. Nhưng não không tắt đâu, nó chuyển sang chế độ làm việc khác.", "labels": []},
+    {"id": "s12", "text": "Một đêm ngủ có nhiều chu kỳ, mỗi chu kỳ khoảng tám mươi đến một trăm phút. Giai đoạn ngủ sâu thường nhiều hơn vào đầu đêm.", "labels": []},
+    {"id": "s13", "text": "Còn giai đoạn REM thì mắt chuyển động, não hoạt động mạnh, gần giống lúc thức. Giấc mơ thường xuất hiện ở đây.", "labels": []},
+    {"id": "s14", "text": "Giấc ngủ còn liên quan đến việc ghi nhớ. Nghiên cứu cho thấy khi ngủ, não kích hoạt lại những gì ta vừa trải qua, góp phần tạo trí nhớ lâu dài.", "labels": []},
+    {"id": "s15", "text": "Các nhà khoa học cũng đang nghiên cứu hệ glymphatic, đường dẫn dịch có thể giúp dọn chất thải khỏi não khi ngủ sâu. Hướng này còn mới, nên chưa kết luận chắc.", "labels": []},
+    {"id": "s16", "text": "Theo CDC, người từ mười tám đến sáu mươi tuổi cần ít nhất bảy giờ mỗi đêm, trẻ từ sáu đến mười hai tuổi cần chín đến mười hai giờ.", "labels": []},
+    {"id": "s17", "text": "Vài thói quen giúp ngủ dễ hơn: đi ngủ và thức dậy cùng giờ, phòng yên tĩnh, tối và mát, tắt thiết bị điện tử trước khi ngủ ít nhất ba mươi phút.", "labels": []},
+    {"id": "s18", "text": "Nếu thường xuyên khó ngủ, hãy trao đổi với bác sĩ. Ngủ không phải là lãng phí, mà là lúc bộ não làm việc theo cách khác.", "labels": []},
+    {"id": "s19", "text": "CHÚC MỪNG! Bạn vừa lắp xong bộ não! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
