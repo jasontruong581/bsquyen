@@ -1,0 +1,102 @@
+# Video Reels minh hoạ cho bài Kiến thức
+
+Trạng thái: đang làm.
+
+## Tiến độ (cập nhật lúc 12:40 ngày 27/11/2026)
+
+Chủ kênh đã merge #73 đến #82. Job đăng đã chạy thành công cả 9 lần: V002 đến V010 đều đã được hẹn giờ trên page.
+
+- **V011 (lắp gan, 3D):** chủ kênh duyệt đăng bản hiện tại. mp4 đã lên Release `video-lap-gan`, mở **PR #83**, hẹn đăng 26/12. Bản gan chi tiết hơn để làm sau (backlog).
+- **Quyết định mới về độ dài:** dòng video dài không cần gò 75–88 giây; nói đủ ý, khoảng 90–130 giây cũng được. Vì API Reels chỉ nhận tối đa 90 giây, đang sửa job (nhánh `feat/reel-video-dai`, worktree `bsquyen-wt-video`): video dài hơn 90 giây đăng qua `/{page-id}/videos`, và `article` trong `post.json` thành tuỳ chọn.
+- **Job đăng video dài:** PR **#84** (nhánh `feat/reel-video-dai`). Đường `/videos` chưa chạy thật, nên lần đầu dùng phải kiểm tra trên Business Suite.
+- **V012 (Tiêu hoá, 3D, 29/12):** chủ kênh đã duyệt ("tốt hơn V011"). 108,9 giây, nhánh `feat/video-v012`. mp4 đã lên Release `video-lap-tieu-hoa`, mở **PR #85**. Phải merge sau #83 và #84.
+- **V013 (Tử cung và buồng trứng, 3D, 01/01/2027):** đã dựng, 91,8 giây, commit `a1b7a70` trên nhánh `feat/video-v013` (tách từ v012), gắn bài `tam-soat-ung-thu-co-tu-cung`. Đã đưa lên trang duyệt, chờ chủ kênh duyệt; chưa tải Release, chưa mở PR. Chỉ dùng hình sơ đồ trung tính, không có hình thân người, vì đề tài sức khoẻ sinh sản dễ bị bộ lọc nội dung của Meta hạn chế. Video không có chữ "ung thư".
+- **V014 (Chiếc răng, 3D, 04/01/2027):** đã dựng, 109,3 giây, commit `5f14648` trên nhánh `feat/video-v014` (tách từ v013), không gắn bài viết (`post.json` không có `article`, cần #84 đã merge). Đã đưa lên trang duyệt cùng V013, chưa tải Release, chưa mở PR. Chủ kênh cho dựng tiếp trong lúc V013 chờ duyệt. Sau V014 là V015 Não (07/01/2027).
+- **V013 và V014 đã duyệt (27/11, tối):** mp4 đã lên Release `video-lap-tu-cung` và `video-lap-chiec-rang`; mở **PR #86** (V013) và **PR #87** (V014). Thứ tự merge: #83 → #84 → #85 → #86 → #87. Mốc merge sớm nhất theo giới hạn 28 ngày: V013 từ sáng 04/12, V014 từ sáng 07/12.
+- **Lưu ý kỹ thuật:** `tai-video-len-release.mjs` trên main hiện vẫn đòi `article` trong `post.json`; lỗi này chỉ hết sau khi #84 merge. Với V014 mình lấy tạm `reel-logic.mjs` từ nhánh #84 để tải lên, không commit.
+- **V015 (Bộ não, 3D, 07/01/2027):** đã dựng, 116,7 giây, commit `f449aa9` trên nhánh `feat/video-v015` (tách từ v014), không gắn bài viết. Đã đưa lên trang duyệt, chờ chủ kênh duyệt; chưa tải Release, chưa mở PR. Đây là video cuối trong danh sách chủ kênh chọn (Gan, Tiêu hoá, Tử cung, Răng, Não). Sau khi duyệt: tải Release (cần lấy tạm `reel-logic.mjs` từ nhánh #84 nếu #84 chưa merge), push, mở PR sau #87, merge từ sáng 10/12.
+- **Việc tiếp theo đề xuất:** chờ biểu đồ giữ chân người xem của V001 và 1–2 video 3D đầu tiên đăng lên (V011 ngày 26/12) rồi mới quyết có làm thêm video 3D (Tim, Cột sống, Mắt, Da, Thận trong `brief-3d-dai.md`) hay bản gan chi tiết hơn.
+- **Giới hạn hẹn giờ 28 ngày:** job dừng nếu ngày đăng cách lúc merge quá 28 ngày. Mốc merge sớm nhất: V011 (26/12) từ sáng 28/11; V012 (29/12) từ sáng 01/12; V013 (01/01) từ sáng 04/12. Hai video Răng và Não nối tiếp theo cùng quy tắc.
+- **Thứ tự merge còn lại:** #83 → #84 → #85 → PR V013.
+- **Lưu ý lịch:** các ngày 29/11, 05/12 và 11/12 có cả Reel lẫn bài ảnh cùng hẹn lúc 19:30.
+
+## Tiến độ (cập nhật lúc 01:15 ngày 27/11/2026)
+
+V001 đã đăng ngày 26/11. Job bình luận link bài đã chạy thật thành công, nghĩa là token có quyền `pages_manage_engagement`.
+
+Các video dưới đây đều đã có mp4 trên Release và có PR. Thứ tự merge: #73 (`ngay_dang`), rồi #74 đến #82 theo đúng thứ tự trong bảng. Các nhánh video xếp chồng nhau, theo thứ tự v002 → v003 → v004 → v006 → v007 → v008 → v009 → v005-2d → v010.
+
+| Video | Ngày đăng | PR | Trạng thái |
+|---|---|---|---|
+| V002 | 29/11 | #74 | Đã duyệt |
+| V003 | 02/12 | #75 | Đã duyệt |
+| V004 | 05/12 | #76 | Đã duyệt |
+| V005 | 08/12 | #81 | Đã duyệt bản 2D |
+| V006 | 11/12 | #77 | Đã duyệt |
+| V007 | 14/12 | #78 | Đã duyệt bản sửa (bản sửa nằm ở #80) |
+| V008 | 17/12 | #79 | Đã duyệt bản sửa (bản sửa nằm ở #80) |
+| V009 | 20/12 | #80 | Đã duyệt bản sửa |
+| V010 | 23/12 | #82 | Chờ duyệt |
+
+**V011 (video 3D, lắp gan, đăng 26/12)** đang chờ chủ kênh chọn hướng làm 3D. Code nằm ở nhánh `feat/video-v011`, tách từ v005-2d nên sẽ xung đột `Root.tsx` với v010. Khi chốt bản, rebase lên nhánh v010 rồi mới tải lên Release và mở PR.
+
+**Dòng 3D dài:** chủ kênh chọn thứ tự Gan → Tiêu hoá → Tử cung → Răng → Não (brief ở `brief-3d-dai.md`). Hai chủ đề Răng và Não không có bài viết để gắn, nên phải sửa job đăng Reels cho chạy được khi `post.json` không có `article`.
+
+Bên dưới là ghi chú tiến độ cũ.
+
+Tạm dừng lúc 15:45 ngày 26/11/2026, theo yêu cầu chủ kênh; làm tiếp khoảng 18:00.
+
+## Tiến độ (cập nhật lúc 15:45 ngày 26/11/2026)
+
+Trang duyệt: https://claude.ai/artifact/VZtU3ZaMkMWm4eim2FsBzS. Lịch đăng 3 ngày một video, lúc 19:30.
+
+| Video | Ngày đăng | Trạng thái |
+|---|---|---|
+| V001 HP và dạ dày | 26/11 | Đã hẹn đăng (Reel 1905167700653055). Job bình luận link chạy lúc 20:20, cần kiểm tra lại sau 20:20. |
+| V002 Nuốt nghẹn | 29/11 | Đã duyệt. mp4 đã lên Release `video-nuot-nghen`. **PR #74 chờ merge, phải merge sau #73.** |
+| V003 Thuốc lá | 02/12 | Đã duyệt. mp4 đã lên Release `video-thuoc-la`. **PR #75 chờ merge, phải merge sau #74.** |
+| V004 Gan | 05/12 | Đã dựng và commit `4869baf` trên nhánh `feat/video-v004` (worktree `D:\Project\bsquyen-wt-video`). Agent bị dừng giữa chừng lúc đang sửa một lỗi nhỏ (có `\n` lọt vào mảng khoá). **Việc tiếp:** kiểm `git status`, chạy lại `npm run render -- V004`, soát khung hình, đưa lên trang duyệt. |
+| V005 Phổi 3D + 2D | 08/12 | Đang dựng dở trong worktree `D:\Project\bsquyen-wt-v005`, nhánh `feat/video-v005`, **chưa commit**. Đã thêm thư viện 3D vào `video/package.json`, đã có thư mục V005. Agent dừng ở bước sửa `render.mjs` để render được từng bản (`--ban 3d`/`--ban 2d`). Có file nháp `video/scripts/_snap.mjs`, nhớ xoá trước khi commit. **Việc tiếp:** giao lại agent, đọc brief cùng mục "Phong cách 3D" trong `nang-chat-2d.md`, làm tiếp từ hiện trạng. |
+| V006–V010 | 11/12–23/12 | Brief đã duyệt (`brief-v004-v010.md`). V008 dùng ẩn dụ "vặn nhỏ âm lượng"; V010 giữ chủ đề chăm sóc giảm nhẹ với tông nghiêm, ấm. Chưa dựng. |
+
+Các PR đang mở: **#73** (trường `ngay_dang`), **#74** (V002), **#75** (V003). Thứ tự merge: #73, rồi #74, rồi #75. Các nhánh video xếp chồng theo thứ tự v002 → v003 → v004; nhánh v005 tách từ v003, nên khi gộp sẽ phải xử lý xung đột ở `Root.tsx`.
+
+**Đang chờ chủ kênh:**
+- Merge các PR theo đúng thứ tự trên.
+- Gửi số liệu V001 (biểu đồ giữ chân người xem) sau 2–3 ngày.
+
+## Mục tiêu
+
+Dựng video dọc 45–90 giây từ bài Kiến thức, theo phong cách "hành trình bên trong cơ thể", rồi tự đăng thành Reels lên page "Hiểu Đúng Y Khoa". Bài đăng ảnh tĩnh trước đây gần như không có view, nên chuyển sang Reels.
+
+## Quyết định đã chốt (chủ dự án, 25/11/2026)
+
+- Pipeline nằm trong repo này, thư mục `video/`, không tách repo, để dùng chung job đăng Facebook.
+- Giọng đọc VieNeu (`scripts/vieneu_tts.py` lấy từ repo videobds; chạy bằng `VIENEU_PYTHON`, là Python 3.13). Không dùng Edge TTS.
+- Nội dung khoảng 80% giải trí và 20% thông tin. Chủ kênh tự duyệt video. Vẫn giữ các ranh giới tối thiểu: không hứa hẹn kết quả điều trị, không bịa số liệu, không nêu tên bác sĩ.
+- Duyệt video, hình và giọng qua artifact "Bàn duyệt video" (db `reviews`, `project/status`, `log`; video tải lên asset của artifact).
+- Phiên opus lên plan và duyệt; agent sonnet thực thi.
+
+## Giai đoạn
+
+| # | Việc | Nhánh | Phụ thuộc |
+|---|------|-------|-----------|
+| 1 | Chuyển bản nháp `D:\Project\bsquyen-video` vào `video/`, đổi giọng sang VieNeu, tách phần dùng chung, render lại, kèm mẫu 3 giọng | `feat/video-pipeline` | — |
+| 2 | Job đăng Reels: tải mp4 từ GitHub Release, đăng Reel hẹn 19:30, bình luận link bài | `feat/dang-reels` | hợp đồng `post.json` bên dưới |
+| 3 | Artifact Bàn duyệt video, đưa video HP lên duyệt | (artifact) | 1 |
+| 4 | Agent đóng vai người xem mục tiêu đánh giá video, kết quả ghi vào artifact | — | 1, 3 |
+
+## Hợp đồng chung giữa giai đoạn 1 và 2
+
+- Mỗi video có thư mục `video/<slug>/`, chứa `script.json` (lời đọc, nhãn) và `post.json`:
+  `{"slug": "hp-va-da-day", "article": "vi-khuan-hp-va-ung-thu-da-day", "caption": "…"}`.
+  Caption chỉ có phần chữ, không nêu tên bác sĩ.
+- File mp4 không đưa vào git. Tải lên GitHub Release có tag `video-<slug>`, tên file đính kèm `<slug>.mp4`.
+- Đăng bài: khi `video/<slug>/post.json` được **thêm mới** vào `main` (tức merge PR video), job đăng Reel. Giống luồng bài viết, nghĩa là mỗi video là một PR và merge là xuất bản.
+
+## Tiêu chí xong
+
+- `npm run build` ở gốc repo không xuất gì từ `video/`. `npm test` vẫn xanh.
+- Trong `video/`, chạy `npm run voice -- hp-va-da-day` rồi `npm run render -- hp-va-da-day` ra mp4 có giọng VieNeu và phụ đề khớp lời.
+- Job đăng Reels có dry-run chạy được, có test cho phần thuần logic, có tài liệu setup.
+- Chủ kênh duyệt video HP trên artifact.
