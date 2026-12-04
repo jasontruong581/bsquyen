@@ -4,13 +4,13 @@ Trạng thái: đang làm.
 
 ## Tiến độ và backlog (cập nhật lúc 15:15 ngày 04/12/2026)
 
-Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiêu hoá, V013 Tử cung, V014 Răng, V015 Não) và thêm V016 Tim. Các PR video #83 đến #87 và #90 đã merge (cùng #91, thư mục plans); PR #92 (V016) đang mở.
+Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiêu hoá, V013 Tử cung, V014 Răng, V015 Não) và thêm V016 Tim. Các PR video #83 đến #87 và #90 đã merge (cùng #91, thư mục plans); PR #92 (V016) và #93 (plan) đã merge ngày 04/12.
 
 **Đã hẹn lịch trên page:** V011 (19:30 ngày 26/12, Reel 1800702921219613) và V012 (19:30 ngày 29/12, video 1282449091388002), chạy tay workflow `dang-reel.yml` ngày 03/12 vì lúc merge ngày 27/11 job từ chối do ngày đăng xa quá 28 ngày.
 
 **Quy tắc mốc hẹn giờ (sửa lại các ghi chú cũ ghi "từ sáng"):** job chỉ hẹn được khi 19:30 ngày `ngay_dang` cách lúc chạy tối đa 28 ngày. Mốc sớm nhất là 19:30 của ngày `ngay_dang` trừ 28 ngày, nên chỉ chạy hoặc merge sau giờ đó.
 
-**Quy trình hẹn video từ 04/12/2026 (chủ kênh quyết định):** sau mỗi lần chủ kênh duyệt, Claude tự đặt `ngay_dang` theo quy tắc cách video trước 3 ngày lúc 19:30 (video kế tiếp: 13/01/2027), tải mp4 lên Release, rồi hẹn lịch bằng chạy tay workflow `dang-reel.yml` (dry-run trước). Video không cần merge PR; PR chỉ lưu mã nguồn và **không được merge sau khi đã hẹn**, vì job push chạy khi `post.json` mới vào `main` và script không chặn đăng trùng. Ngày đăng xa hơn 28 ngày thì hẹn khi đến mốc. Bài viết Kiến thức vẫn merge để chủ kênh kiểm tra. Đăng thêm lên YouTube tính sau.
+**Quy trình hẹn video từ 04/12/2026 (chủ kênh quyết định):** sau mỗi lần chủ kênh duyệt, Claude tự đặt `ngay_dang` theo quy tắc cách video trước 3 ngày lúc 19:30 (video kế tiếp: 13/01/2027), tải mp4 lên Release, rồi hẹn lịch bằng chạy tay workflow `dang-reel.yml` (dry-run trước). Video không cần merge PR; PR chỉ lưu mã nguồn và **không được merge sau khi đã hẹn** (nếu ngày đăng đã vào cửa sổ 28 ngày), vì job push chạy khi `post.json` mới vào `main` và script không chặn đăng trùng. Merge khi ngày đăng còn xa hơn 28 ngày thì job push bị từ chối và không hẹn gì (đã xảy ra với V011 đến V014 và V016), nên an toàn. Ngày đăng xa hơn 28 ngày thì hẹn khi đến mốc. Bài viết Kiến thức vẫn merge để chủ kênh kiểm tra. Đăng thêm lên YouTube tính sau.
 
 ### Backlog (việc còn treo)
 
@@ -19,7 +19,7 @@ Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiê
 | 1 | ~~Hẹn lịch V013 (lắp tử cung, `ngay_dang` 01/01/2027)~~ | xong 20:00 ngày 04/12 | Facebook đã nhận lịch (video 2358588504953082, đăng 19:30 ngày 01/01/2027). |
 | 2 | Hẹn lịch V014 (lắp chiếc răng, 04/01/2027) | sau 19:30 ngày 07/12 | Như trên (nhắc 20:00). |
 | 3 | Hẹn lịch V015 (lắp bộ não, 07/01/2027) | sau 19:30 ngày 10/12 | Như trên (nhắc 20:00). mp4 đã có trên Release `video-lap-bo-nao`. |
-| 4 | Hẹn lịch V016 (lắp trái tim, `ngay_dang` 10/01/2027) bằng chạy tay workflow từ nhánh `feat/video-v016` | sau 19:30 ngày 13/12 | Đã đặt nhắc 20:00. **Không merge PR #92**: merge sau khi hẹn sẽ đăng trùng. Lần đầu chạy từ nhánh PR, nên dry-run trước. mp4 đã có trên Release `video-lap-trai-tim`. |
+| 4 | Hẹn lịch V016 (lắp trái tim, `ngay_dang` 10/01/2027) bằng chạy tay workflow từ `main` | sau 19:30 ngày 13/12 | Đã đặt nhắc 20:00. PR #92 đã merge ngày 04/12 và job push bị từ chối do quá 28 ngày nên chưa có bài nào được hẹn. Dry-run trước. mp4 đã có trên Release `video-lap-trai-tim`. |
 | 5 | Chủ đề 3D còn lại: Cột sống, Mắt, Tai trong, Da, Thận, Bàn chân (xem `brief-3d-dai.md`) | sau 26/12 | Quyết định có làm thêm hay không sau khi có biểu đồ giữ chân người xem của V001 và V011 (đăng 26/12). |
 | 6 | Bản gan chi tiết hơn (thay thế hoặc bổ sung V011) | sau 26/12 | V011 hiện là bản đơn giản đã được duyệt. |
 
