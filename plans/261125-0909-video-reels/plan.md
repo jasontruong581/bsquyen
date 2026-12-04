@@ -2,6 +2,32 @@
 
 Trạng thái: đang làm.
 
+## Tiến độ và backlog (cập nhật lúc 15:15 ngày 04/12/2026)
+
+Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiêu hoá, V013 Tử cung, V014 Răng, V015 Não) và thêm V016 Tim. Các PR video #83 đến #87 và #90 đã merge (cùng #91, thư mục plans); PR #92 (V016) đang mở.
+
+**Đã hẹn lịch trên page:** V011 (19:30 ngày 26/12, Reel 1800702921219613) và V012 (19:30 ngày 29/12, video 1282449091388002), chạy tay workflow `dang-reel.yml` ngày 03/12 vì lúc merge ngày 27/11 job từ chối do ngày đăng xa quá 28 ngày.
+
+**Quy tắc mốc hẹn giờ (sửa lại các ghi chú cũ ghi "từ sáng"):** job chỉ hẹn được khi 19:30 ngày `ngay_dang` cách lúc chạy tối đa 28 ngày. Mốc sớm nhất là 19:30 của ngày `ngay_dang` trừ 28 ngày, nên chỉ chạy hoặc merge sau giờ đó.
+
+### Backlog (việc còn treo)
+
+| # | Việc | Khi nào | Ghi chú |
+|---|------|---------|---------|
+| 1 | Hẹn lịch V013 (lắp tử cung, `ngay_dang` 01/01/2027) | sau 19:30 ngày 04/12 | Đã đặt nhắc 20:00; chạy `dang-reel.yml` với `slug=V013`, dry-run trước. Nhắc chỉ chạy khi phiên Claude Code còn mở; nếu không, chạy tay. |
+| 2 | Hẹn lịch V014 (lắp chiếc răng, 04/01/2027) | sau 19:30 ngày 07/12 | Như trên (nhắc 20:00). |
+| 3 | Hẹn lịch V015 (lắp bộ não, 07/01/2027) | sau 19:30 ngày 10/12 | Như trên (nhắc 20:00). mp4 đã có trên Release `video-lap-bo-nao`. |
+| 4 | Merge PR #92 (V016 lắp trái tim, `ngay_dang` 10/01/2027) | sau 19:30 ngày 13/12 | Merge là job đăng chạy. Merge sớm hơn sẽ bị từ chối quá 28 ngày, khi đó chạy tay lại. mp4 đã có trên Release `video-lap-trai-tim`. |
+| 5 | Chủ đề 3D còn lại: Cột sống, Mắt, Tai trong, Da, Thận, Bàn chân (xem `brief-3d-dai.md`) | sau 26/12 | Quyết định có làm thêm hay không sau khi có biểu đồ giữ chân người xem của V001 và V011 (đăng 26/12). |
+| 6 | Bản gan chi tiết hơn (thay thế hoặc bổ sung V011) | sau 26/12 | V011 hiện là bản đơn giản đã được duyệt. |
+
+### Việc nhỏ của V016 còn mở
+
+- Trên hình ghi "≈ 7.571 LÍT" còn lời đọc nói "khoảng bảy nghìn lít"; chủ kênh chưa chọn đổi sang "≈ 7.500 LÍT". Đổi thì phải render lại và tải lại Release.
+- Chưa ai nghe lại phát âm "oxy" (đọc "ô xi"), "nút xoang" và câu kết sau khi tạo giọng.
+- Ý "thành thất trái dày hơn hẳn thất phải" chỉ dựa vào tài liệu của Đại học Minnesota (ghi trong `NGUON.md`); nên bổ sung một nguồn y khoa chính thống nếu có dịp.
+- Vài khung zoom gần (khoảng giây 36 đến 40) tim bị cắt mép, và một số mép lát cắt hơi răng cưa.
+
 ## Tiến độ (cập nhật lúc 12:40 ngày 27/11/2026)
 
 Chủ kênh đã merge #73 đến #82. Job đăng đã chạy thành công cả 9 lần: V002 đến V010 đều đã được hẹn giờ trên page.
