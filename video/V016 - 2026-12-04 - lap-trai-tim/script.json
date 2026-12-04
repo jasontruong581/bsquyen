@@ -1,0 +1,24 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {"Follow": "phô lô", "oxy": "ô xi", "gram": "gam"},
+  "scenes": [
+    {"id": "s1", "text": "Tim bạn đập khoảng một trăm nghìn lần mỗi ngày. Hôm nay ta lắp nó từ đầu!", "labels": []},
+    {"id": "s2", "text": "Bắt đầu bằng một khối cơ rỗng, to cỡ nắm tay. Nhưng nếu chỉ có một khoang, máu giàu oxy và máu nghèo oxy sẽ trộn lẫn vào nhau.", "labels": []},
+    {"id": "s3", "text": "Nên ta dựng một bức vách cơ ở giữa. Bên phải nhận máu từ cơ thể và đẩy lên phổi. Bên trái nhận máu từ phổi và đưa đi khắp cơ thể.", "labels": []},
+    {"id": "s4", "text": "Nhưng máu cần chỗ chờ. Nên mỗi bên có một khoang nhỏ ở trên, gọi là tâm nhĩ.", "labels": []},
+    {"id": "s5", "text": "Dưới mỗi tâm nhĩ là một khoang cơ khỏe hơn, gọi là tâm thất, chuyên việc đẩy máu đi. Vậy là bốn ngăn!", "labels": []},
+    {"id": "s6", "text": "Nhưng bên trái phải đẩy máu đi khắp cơ thể, nên thành cơ ở tâm thất trái dày hơn hẳn bên phải.", "labels": []},
+    {"id": "s7", "text": "Có vấn đề rồi: máu dễ chảy ngược. Nên mỗi cửa cần một van. Đầu tiên là van ba lá, bên phải.", "labels": []},
+    {"id": "s8", "text": "Bên trái là van hai lá. Van chỉ mở một chiều, đóng lại là máu không quay đầu.", "labels": []},
+    {"id": "s9", "text": "Hai van nữa canh cửa ra: van động mạch phổi và van động mạch chủ. Đủ bốn van!", "labels": []},
+    {"id": "s10", "text": "Nhưng máu phải đi đâu đó. Nên ta nối các ống lớn: động mạch phổi đưa máu lên phổi, động mạch chủ đưa máu đi khắp cơ thể, còn tĩnh mạch chủ đưa máu từ cơ thể trở về.", "labels": []},
+    {"id": "s11", "text": "Cơ tim làm việc không nghỉ, nên cũng cần được nuôi. Các mạch vành ôm quanh tim, đưa máu đến chính cơ tim.", "labels": []},
+    {"id": "s12", "text": "Cuối cùng, nút xoang ở tâm nhĩ phải phát ra tín hiệu điện, ra lệnh co bóp đều đặn. Và tim bắt đầu đập!", "labels": []},
+    {"id": "s13", "text": "Nhìn dòng máu nhé: màu xanh là máu nghèo oxy, từ cơ thể về tâm nhĩ phải, qua van ba lá xuống tâm thất phải, rồi qua van động mạch phổi lên phổi.", "labels": []},
+    {"id": "s14", "text": "Ở phổi, máu lấy oxy nên đỏ lên, về tâm nhĩ trái, qua van hai lá xuống tâm thất trái, rồi qua van động mạch chủ đi khắp cơ thể.", "labels": []},
+    {"id": "s15", "text": "Bạn có biết? Mỗi ngày tim đẩy khoảng bảy nghìn lít máu, mà nó chỉ nặng chừng vài trăm gam.", "labels": []},
+    {"id": "s16", "text": "Tim làm việc suốt đời, nên rất đáng được quan tâm. Vận động đều đặn, ăn uống cân bằng và ngủ đủ giấc đều là thói quen tốt. Có băn khoăn về sức khỏe thì hãy trao đổi với bác sĩ.", "labels": []},
+    {"id": "s17", "text": "CHÚC MỪNG! Bạn vừa lắp xong một trái tim! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
