@@ -2,11 +2,13 @@
 
 Trạng thái: đang làm.
 
-## Tiến độ và backlog (cập nhật lúc 15:15 ngày 04/12/2026)
+## Tiến độ và backlog (cập nhật lúc 23:45 ngày 05/12/2026)
 
 Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiêu hoá, V013 Tử cung, V014 Răng, V015 Não) và thêm V016 Tim. Các PR video #83 đến #87 và #90 đã merge (cùng #91, thư mục plans); PR #92 (V016) và #93 (plan) đã merge ngày 04/12.
 
 **Đã hẹn lịch trên page:** V011 (19:30 ngày 26/12, Reel 1800702921219613) và V012 (19:30 ngày 29/12, video 1282449091388002), chạy tay workflow `dang-reel.yml` ngày 03/12 vì lúc merge ngày 27/11 job từ chối do ngày đăng xa quá 28 ngày.
+
+**V017 (video thời sự, 2D, 72,1 giây, "Nghi rò gas thì làm gì, sơ cứu bỏng, hít khói"):** làm ngày 05/12/2026 sau vụ nghi nổ khí gas ở TP.HCM sáng hôm đó. Video không nêu địa chỉ, nạn nhân hay nguyên nhân (chưa kết luận). Chủ kênh yêu cầu "làm và ship liền", nên hẹn bằng ô `gio_hen` lúc 12:00 ngày 05/12 (Reel 2362186181233391), chạy workflow từ nhánh `feat/video-v017` (commit `12c0659`), mp4 ở Release `video-no-gas-so-cuu`. Không mở PR vì merge sau khi hẹn sẽ hẹn trùng. Nguồn và các chỗ suy ra nằm trong `NGUON.md`. Đây là ngoại lệ của quy tắc 3 ngày.
 
 **Quy tắc mốc hẹn giờ (sửa lại các ghi chú cũ ghi "từ sáng"):** job chỉ hẹn được khi 19:30 ngày `ngay_dang` cách lúc chạy tối đa 28 ngày. Mốc sớm nhất là 19:30 của ngày `ngay_dang` trừ 28 ngày, nên chỉ chạy hoặc merge sau giờ đó.
 
@@ -22,6 +24,9 @@ Dòng 3D dài đã xong năm chủ đề chủ kênh chọn (V011 Gan, V012 Tiê
 | 4 | Hẹn lịch V016 (lắp trái tim, `ngay_dang` 10/01/2027) bằng chạy tay workflow từ `main` | sau 19:30 ngày 13/12 | Đã đặt nhắc 20:00. PR #92 đã merge ngày 04/12 và job push bị từ chối do quá 28 ngày nên chưa có bài nào được hẹn. Dry-run trước. mp4 đã có trên Release `video-lap-trai-tim`. |
 | 5 | Chủ đề 3D còn lại: Cột sống, Mắt, Tai trong, Da, Thận, Bàn chân (xem `brief-3d-dai.md`) | sau 26/12 | Quyết định có làm thêm hay không sau khi có biểu đồ giữ chân người xem của V001 và V011 (đăng 26/12). |
 | 6 | Bản gan chi tiết hơn (thay thế hoặc bổ sung V011) | sau 26/12 | V011 hiện là bản đơn giản đã được duyệt. |
+| 7 | Link bình luận đầu tiên của V017 chưa được đăng | cần quyết định | Job `binh-luan-reel` ghép Reel với `post.json` trên `main` (quét lúc 08:20, 20:20, 22:20 giờ VN) và đã bỏ qua V017 vì `post.json` chỉ có ở nhánh `feat/video-v017`. Hệ quả chung của quy trình không merge: Reel hẹn từ nhánh sẽ không có bình luận link. Merge nhánh để có bình luận thì job push hẹn trùng Reel (19:30 gần nhất đã qua nên dời sang ngày sau). Hướng sửa đề xuất: thêm cờ `da_hen` vào `post.json` để job push bỏ qua, rồi merge được an toàn; cần sửa `scripts/dang-reel.mjs` kèm test. |
+| 8 | Xem số liệu V017 (tiếp cận, giữ chân) sau vài ngày | từ 08/12 | Quyết định có làm video tiếp nối (ví dụ sơ cứu bỏng chi tiết hơn) và có tiếp tục làm video thời sự không. |
+| 9 | Chưa nghe lại giọng đọc V017 ("ga", "một một bốn", "một một năm", "hai mươi", "phô lô") | sớm | Video đã lên lịch; sửa hoặc huỷ trong Meta Business Suite nếu phát hiện lỗi. Lưu ý thêm: câu "khoá van bình gas trước rồi mới tắt bếp" lấy từ hướng dẫn của Cục Cảnh sát PCCC và CNCH nhưng có thể ngược thói quen người xem. |
 
 ### Việc nhỏ của V016 còn mở
 
