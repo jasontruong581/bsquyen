@@ -1,300 +1,399 @@
-/* Lớp phủ 2D của V018: nhãn có đường chỉ tới đúng bộ phận, chữ lớn cam viền trắng, các bảng ở nửa dưới khung lúc cột sống nằm chéo ở phần trên
-   (số liệu, thói quen, khi nào đi khám), nền trời, phụ đề, watermark, màn kết. Nhãn nằm trong vùng an toàn Reels (y 235-1090, lề 24px), trên phụ đề;
-   nhãn bám theo mốc lời đọc (moc.ts). Số trên nhãn và bảng luôn khớp với số trong lời đọc. */
+/* Lớp phủ 2D của V018 (kể theo "Bản 1 đến Bản 7"): tiêu đề "Bản N" + tên bản, hộp tick các yêu cầu đã đạt dần, thẻ số liệu có dòng nguồn, nhãn có đường chỉ tới bộ phận,
+   dòng "hình minh hoạ", phụ đề, watermark, màn kết. Mọi chữ nhãn ≥ 38px trên khung 1080; phụ đề ở y 1150 (trên vùng nút Reels, theo common/layout.ts).
+   Số trên thẻ khớp với số trong lời đọc và có nguồn ở NGUON.md. Nô-nô chỉ là biểu tượng nhỏ ở góc. */
 import * as THREE from 'three';
 import {AbsoluteFill, spring} from 'remotion';
 import {FPS} from '../../src/timeline';
-import {Captions, Outro, Watermark, FONT, layoutLabel} from '../../src/common/overlays';
+import {Captions, Outro, Watermark, FONT} from '../../src/common/overlays';
+import {SAFE} from '../../src/common/layout';
 import {Mix, type Sfx} from '../../src/common/mix';
-import * as G from './cot-song';
-import {MAG_POS} from './dung-canh';
-import {kappaAt, mascAt, sigmaAt, STACK0} from './hanh-trinh';
 import {project} from './may-quay';
-import {T, E, S, clamp01, sm, timeline, win} from './moc';
+import {T, S, E, clamp01, sm, win, timeline} from './moc';
+import {ELEM_BY_KEY, poseAll} from './tu-the';
+import {bendAt, closeAt, kappaAt, twistAt} from './trang-thai';
+import {VERT} from './du-lieu';
 
-const NAVY = '#123b63';
+const NAVY = '#0b2b57';
+const WHITE = '#FFFFFF';
 const ORANGE = '#FF8A1F';
-const BLUE = '#2F6FD0';
-const SKY = '#4F8FD8';
-const DEEP = '#1F4FA8';
-const GREEN = '#2E9D4C';
-const AMBER = '#B88A00';
-const PINK = '#D8567F';
-const PURPLE = '#7B52C8';
-const RED = '#D9323F';
+const GREEN = '#2FC46B';
+const RED = '#FF5A4D';
+const BLUE = '#2F8FE8';
+const AMBER = '#FFC83D';
+const PURPLE = '#9B7BEA';
+const TEAL = '#2BC1B0';
+const PANEL = 'rgba(6,26,61,0.72)';
 
-const {V} = G;
-/** Điểm trên cột sống ở độ cao y (toạ độ cột sống), lệch ngang x và lệch ra trước zOff; theo đường cong hiện tại */
-const sp = (y: number, zOff = 0, x = 0) => (t: number) => G.toWorld(y, x, 0, zOff, kappaAt(t), sigmaAt(t));
-const fixed = (x: number, y: number, z: number) => {
-  const v = V(x, y, z);
-  return () => v;
+const ease = (f: number) => 1 - Math.pow(1 - clamp01(f), 3);
+const springIn = (frame: number, t0: number) => spring({frame: frame - Math.round(t0 * FPS), fps: FPS, config: {damping: 13, stiffness: 170}});
+
+/** Điểm 3D trên mảnh `key` theo tư thế lúc t (cộng lệch x, y, z trong hệ mô hình) */
+const pt = (key: string, dx = 0, dy = 0, dz = 0) => (t: number) => {
+  const i = [...ELEM_BY_KEY.keys()].indexOf(key);
+  const p = poseAll({kappa: kappaAt(t), close: closeAt(t), bend: bendAt(t), twist: twistAt(t)})[i].pos;
+  return new THREE.Vector3(p.x + dx, p.y + dy, p.z + dz);
+};
+const fixed = (x: number, y: number, z: number) => () => new THREE.Vector3(x, y, z);
+
+/* ---------- tiêu đề "Bản N" ---------- */
+type Head = {from: number; to: number; tag: string; title: string; color: string};
+const HEADS: Head[] = [
+  {from: T.b1 - 0.1, to: T.b2 - 0.1, tag: 'BẢN 1', title: 'Một thanh xương dài', color: ORANGE},
+  {from: T.b2 - 0.1, to: T.b3 - 0.1, tag: 'BẢN 2', title: 'Cắt thành 24 khúc', color: ORANGE},
+  {from: T.b3 - 0.1, to: T.b4 - 0.1, tag: 'BẢN 3', title: 'Thêm đĩa đệm', color: ORANGE},
+  {from: T.b4 - 0.1, to: T.b5 - 0.1, tag: 'BẢN 4', title: 'Thêm nền đỡ', color: ORANGE},
+  {from: T.b5 - 0.1, to: T.b6 - 0.1, tag: 'BẢN 5', title: 'Uốn thành chữ S', color: ORANGE},
+  {from: T.b6 - 0.1, to: T.b7 - 0.1, tag: 'BẢN 6', title: 'Dây chằng và cơ', color: ORANGE},
+  {from: T.b7 - 0.1, to: S(13) - 0.1, tag: 'BẢN 7', title: 'Ống sống và thần kinh', color: ORANGE},
+  {from: S(13) - 0.1, to: S(14) - 0.1, tag: 'XONG', title: 'Đủ cả 7 bản', color: GREEN},
+  {from: S(14) - 0.1, to: S(15) - 0.1, tag: 'BẠN CÓ BIẾT?', title: '', color: AMBER},
+  {from: S(15) - 0.1, to: S(16) - 0.1, tag: 'NGỒI LÂU', title: 'Việc nhỏ cho lưng', color: PURPLE},
+  {from: S(16) - 0.1, to: S(17) - 0.1, tag: 'LƯU Ý', title: 'Khi nào đi khám', color: RED},
+];
+const Header = ({t, frame}: {t: number; frame: number}) => {
+  const h = HEADS.find((x) => t >= x.from && t < x.to);
+  if (!h) return null;
+  const s = Math.min(1.06, springIn(frame, h.from));
+  const out = clamp01((t - (h.to - 0.2)) / 0.2);
+  return (
+    <div style={{position: 'absolute', left: 26, top: 208, display: 'flex', alignItems: 'center', gap: 16, transform: `scale(${s})`, transformOrigin: 'left center', opacity: 1 - out}}>
+      <div style={{background: h.color, color: h.color === AMBER ? NAVY : WHITE, fontFamily: FONT, fontWeight: 900, fontSize: 56, padding: '2px 26px', borderRadius: 18, boxShadow: '0 6px 0 rgba(0,0,0,0.28)', letterSpacing: 1, whiteSpace: 'nowrap'}}>{h.tag}</div>
+      {h.title && <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 46, color: WHITE, textShadow: '0 3px 10px rgba(0,0,0,0.55)', whiteSpace: 'nowrap'}}>{h.title}</div>}
+    </div>
+  );
 };
 
-type Pill = {text: string; from: number; to: number; at: (t: number) => THREE.Vector3; side: 1 | -1; dy?: number; dx?: number; bg: string};
-export const PILLS: Pill[] = [
-  // s2
-  {text: '1 ĐỐT SỐNG', from: T.vertebra - 0.1, to: T.cannot - 0.1, at: (t) => mascAt(t).p, side: 1, dy: -330, bg: BLUE},
-  {text: 'KHÔNG CÚI, KHÔNG XOAY ĐƯỢC', from: T.cannot - 0.1, to: S(3) - 0.15, at: (t) => mascAt(t).p, side: 1, dy: -330, bg: PURPLE},
-  // s3
-  {text: '24 ĐỐT SỐNG DI ĐỘNG', from: T.n24 + 0.3, to: T.n7 - 0.1, at: sp(-13.4, 0.6), side: 1, dy: -120, bg: ORANGE},
-  {text: '7 ĐỐT SỐNG CỔ', from: T.n7 - 0.1, to: T.n12 - 0.2, at: sp(-2.4, 0.6), side: 1, dy: 40, bg: SKY},
-  {text: '12 ĐỐT SỐNG NGỰC', from: T.n12 - 0.1, to: T.n5 - 0.3, at: sp(-10.0, 0.6), side: 1, dy: 0, bg: BLUE},
-  {text: '5 ĐỐT SỐNG THẮT LƯNG', from: T.n5 - 0.1, to: S(4) - 0.15, at: sp(-19.0, 0.6), side: -1, dy: 0, bg: DEEP},
-  // s4
-  {text: 'XƯƠNG CỌ VÀO XƯƠNG', from: T.rub + 0.1, to: S(4) + 2.55, at: sp(-18.6, 0.8), side: 1, dy: -260, bg: PURPLE},
-  {text: 'ĐĨA ĐỆM', from: T.disc - 0.2, to: T.outer - 0.1, at: () => MAG_POS, side: -1, dy: -260, bg: GREEN},
-  {text: 'VỎ DAI CHẮC', from: T.outer - 0.1, to: T.core - 0.15, at: () => MAG_POS.clone().add(V(2.6, 0.5, 1.4)), side: 1, dy: -230, bg: GREEN},
-  {text: 'LÕI MỀM', from: T.core - 0.15, to: S(5) - 0.3, at: () => MAG_POS.clone().add(V(0, 0.5, 0.6)), side: -1, dy: -260, bg: '#3FA566'},
-  // s5
-  {text: 'ĐĨA THẮT LƯNG: DÀY NHẤT', from: T.lumbarDisc - 0.2, to: T.neckDisc - 0.15, at: sp(G.discY(21), 1.3), side: 1, dy: -180, bg: ORANGE},
-  {text: 'Ở CỔ: MỎNG', from: T.neckDisc - 0.1, to: S(6) - 0.2, at: sp(G.discY(3), 0.9), side: 1, dy: -150, bg: ORANGE},
-  // s6
-  {text: 'XƯƠNG CÙNG: 5 ĐỐT DÍNH LIỀN', from: T.sacrum - 0.1, to: T.coccyx - 0.15, at: sp(G.SAC_Y, 0.2, 1.4), side: 1, dy: -250, bg: DEEP},
-  {text: 'XƯƠNG CỤT: 4 ĐỐT', from: T.coccyx - 0.1, to: T.base - 0.15, at: sp(G.COC_Y, 0.2, 0.4), side: 1, dy: -210, bg: DEEP},
-  {text: 'NỀN VỮNG', from: T.base - 0.1, to: S(7) - 0.2, at: sp(G.SAC_Y + 0.4, 0.2, 1.4), side: 1, dy: -250, bg: GREEN},
-  // s7
-  {text: 'THẲNG ĐUỘT → CỨNG', from: T.straight - 0.2, to: T.curve - 0.1, at: sp(-13.4, 0.6), side: 1, dy: -380, bg: PURPLE},
-  {text: 'CONG CỔ', from: T.curve + 1.35, to: S(8) - 0.15, at: sp(-2.5, 1.4), side: 1, dy: 20, bg: SKY},
-  {text: 'CONG NGỰC', from: T.curve + 1.45, to: S(8) - 0.15, at: sp(-10.5, -1.4), side: -1, dy: 0, bg: BLUE},
-  {text: 'CONG THẮT LƯNG', from: T.curve + 1.55, to: S(8) - 0.15, at: sp(-19.8, 3.0), side: 1, dy: 0, bg: DEEP},
-  // s8
-  {text: 'DÂY CHẰNG', from: T.lig - 0.1, to: T.front - 0.3, at: sp(-6.0, 0.9), side: 1, dy: -200, bg: ORANGE},
-  {text: 'DÂY CHẰNG TRƯỚC', from: T.front - 0.3, to: T.back - 0.15, at: sp(-9.0, 0.9), side: 1, dy: -210, bg: ORANGE},
-  {text: 'DÂY CHẰNG SAU', from: T.back - 0.15, to: S(9) - 0.1, at: sp(-12.0, -0.9), side: -1, dy: -220, bg: AMBER},
-  // s9
-  {text: 'CƠ LƯNG', from: T.muscles - 0.1, to: T.abs - 0.25, at: sp(-15.0, -3.0, 1.2), side: -1, dy: -140, bg: PINK},
-  {text: 'CƠ BỤNG', from: T.abs - 0.25, to: T.hug - 0.2, at: fixed(0.92, -15.2, G.ABS_Z + 0.5), side: 1, dy: -160, bg: PINK},
-  {text: 'ÔM QUANH CỘT SỐNG', from: T.hug - 0.2, to: S(9) + 4.9, at: sp(-17.0, 0.9), side: 1, dy: -260, bg: PINK},
-  {text: 'GIỮ ĐƯỜNG CONG TỰ NHIÊN', from: S(9) + 5.0, to: S(10) - 0.3, at: sp(-19.8, 3.1), side: 1, dy: -260, bg: GREEN},
-  // s10
-  {text: 'ỐNG SỐNG RỖNG', from: T.canal - 0.1, to: T.cord - 0.2, at: sp(-5.0, -0.6), side: 1, dy: -200, bg: BLUE},
-  {text: 'TỦY SỐNG', from: T.cord - 0.1, to: T.main - 0.1, at: sp(-7.0, -0.9), side: 1, dy: -190, bg: AMBER},
-  {text: 'NỐI NÃO VỚI CƠ THỂ', from: T.main - 0.1, to: T.endL1 - 0.2, at: sp(-3.0, -0.9), side: 1, dy: -190, bg: AMBER},
-  {text: 'ĐẾN KHOẢNG ĐỐT THẮT LƯNG 1', from: T.endL1 - 0.1, to: S(11) - 0.1, at: sp(G.SPECS[19].y - 0.1, -0.9), side: 1, dy: -230, bg: ORANGE},
-  // s11
-  {text: '31 CẶP DÂY THẦN KINH', from: T.n31 - 0.2, to: T.gap - 0.15, at: sp(-5.5, -0.5, 1.4), side: 1, dy: -230, bg: AMBER},
-  {text: 'RA QUA KHE GIỮA CÁC ĐỐT', from: T.gap - 0.1, to: T.gap + 1.5, at: sp(-14.0, -0.3, 1.6), side: 1, dy: -230, bg: AMBER},
-  {text: 'ĐI KHẮP CƠ THỂ', from: T.gap + 1.6, to: S(12) - 0.1, at: sp(-16.5, 0.2, 3.0), side: 1, dy: -230, bg: AMBER},
-  // s13
-  {text: 'NGỒI SAI TƯ THẾ', from: T.badPosture - 0.2, to: T.standUp - 0.25, at: sp(-10.0, -2.0), side: -1, dy: -260, bg: PURPLE},
+/* ---------- hộp tick ---------- */
+type Mark = 'none' | 'fail' | 'ok';
+const ITEMS: {text: string; marks: [number, Mark][]}[] = [
+  {text: 'Đứng vững', marks: [[T.stand + 0.65, 'ok']]},
+  {text: 'Cúi, xoay được', marks: [[T.bendWord, 'fail'], [T.flex + 0.5, 'ok']]},
+  {text: 'Êm, không cọ', marks: [[T.rubBone + 0.2, 'fail'], [T.disc + 0.5, 'ok']]},
+  {text: 'Có nền đỡ', marks: [[T.onBase + 0.5, 'ok']]},
+  {text: 'Không cứng đơ', marks: [[T.stiff + 0.3, 'fail'], [T.letterS, 'ok']]},
+  {text: 'Giữ vững', marks: [[T.keepCurve - 0.6, 'ok']]},
+  {text: 'Bảo vệ thần kinh', marks: [[T.gap + 1.2, 'ok']]},
 ];
+const markAt = (marks: [number, Mark][], t: number): {m: Mark; since: number} => {
+  let r: {m: Mark; since: number} = {m: 'none', since: 0};
+  for (const [at, m] of marks) if (t >= at) r = {m, since: at};
+  return r;
+};
+const Checklist = ({t, frame}: {t: number; frame: number}) => {
+  const k = win(t, T.b1 - 0.4, E(13) + 0.6, 0.45);
+  if (k < 0.01) return null;
+  const done = ITEMS.filter((it) => markAt(it.marks, t).m === 'ok').length;
+  return (
+    <div style={{position: 'absolute', left: 24, top: 575, width: 452, padding: '14px 18px 12px', borderRadius: 26, background: PANEL, border: '3px solid rgba(255,255,255,0.28)', opacity: k, transform: `translateX(${(1 - k) * -40}px)`, fontFamily: FONT, color: WHITE}}>
+      <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontWeight: 800, fontSize: 36, color: '#BFE0FF', marginBottom: 6, whiteSpace: 'nowrap'}}>
+        <span>CỘT SỐNG CẦN</span>
+        <span style={{color: done === 7 ? GREEN : AMBER}}>{done}/7</span>
+      </div>
+      {ITEMS.map((it, i) => {
+        const {m, since} = markAt(it.marks, t);
+        const pop = m === 'none' ? 0 : Math.min(1.15, springIn(frame, since));
+        return (
+          <div key={i} style={{display: 'flex', alignItems: 'center', gap: 14, height: 54, fontWeight: 700, fontSize: 40, whiteSpace: 'nowrap', color: m === 'ok' ? WHITE : m === 'fail' ? '#FFB3AB' : '#9DB6D6'}}>
+            <div style={{width: 40, height: 40, borderRadius: 12, flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', background: m === 'ok' ? GREEN : m === 'fail' ? RED : 'rgba(255,255,255,0.14)', border: m === 'none' ? '3px dashed rgba(255,255,255,0.45)' : 'none', transform: `scale(${m === 'none' ? 1 : pop})`}}>
+              {m === 'ok' && (
+                <svg width={28} height={28} viewBox="0 0 28 28">
+                  <path d="M4 15 L11 22 L24 6" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={40} strokeDashoffset={40 * (1 - ease((t - since) / 0.3))} />
+                </svg>
+              )}
+              {m === 'fail' && (
+                <svg width={26} height={26} viewBox="0 0 26 26">
+                  <path d="M5 5 L21 21 M21 5 L5 21" stroke="#fff" strokeWidth={5} strokeLinecap="round" />
+                </svg>
+              )}
+            </div>
+            {it.text}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
-const PILL_H = 74;
+/* ---------- nhãn có đường chỉ ---------- */
+type Pill = {lines: string[]; from: number; to: number; at: (t: number) => THREE.Vector3; bg: string; y?: number};
+const PILLS: Pill[] = [
+  // Bản 1
+  {lines: ['THANH XƯƠNG DÀI'], from: T.rod + 0.1, to: T.stand - 0.1, at: fixed(0.06, 12, 0.4), bg: BLUE},
+  {lines: ['ĐỨNG VỮNG'], from: T.stand - 0.1, to: T.cannot - 0.1, at: fixed(0.06, -6, 0.4), bg: GREEN},
+  {lines: ['KHÔNG CÚI,', 'KHÔNG XOAY'], from: T.cannot, to: E(2) + 0.3, at: fixed(0.06, 10, 0.4), bg: RED},
+  // Bản 2
+  {lines: ['24 ĐỐT SỐNG'], from: T.vertWord - 0.2, to: T.n7 - 0.2, at: pt('T6', 3, 0, 0), bg: ORANGE},
+  {lines: ['7 ĐỐT CỔ'], from: T.n7 - 0.1, to: T.n12 - 0.2, at: pt('C4', 3, 0, 0), bg: BLUE},
+  {lines: ['12 ĐỐT NGỰC'], from: T.n12 - 0.1, to: T.n5 - 0.2, at: pt('T6', 3, 0, 0), bg: '#D6A400'},
+  {lines: ['5 ĐỐT', 'THẮT LƯNG'], from: T.n5 - 0.1, to: E(3) + 0.1, at: pt('L3', 3, 0, 0), bg: '#E8702A'},
+  // s4
+  {lines: ['XƯƠNG CỌ', 'VÀO XƯƠNG'], from: T.rubBone - 0.3, to: E(4) + 0.1, at: pt('L3', 2.5, -1.7, 1), bg: RED},
+  // Bản 3
+  {lines: ['ĐĨA ĐỆM'], from: T.disc - 0.1, to: T.outer - 0.3, at: pt('L3L4', 2.4, 0, 0), bg: TEAL},
+  {lines: ['VỎ NGOÀI:', 'DAI, NHIỀU LỚP'], from: T.outer - 0.1, to: T.core - 0.3, at: pt('L3L4', -5.2, 0.5, 4.2), bg: TEAL},
+  {lines: ['LÕI: MỀM', 'NHƯ GEL'], from: T.core - 0.2, to: S(6) - 0.3, at: pt('L3L4', 0, 4.5, 0), bg: '#D6A400'},
+  {lines: ['THẮT LƯNG:', 'DÀY NHẤT'], from: T.lumbarThick - 0.2, to: T.neckThin - 0.25, at: pt('L4L5', 2.4, 0, 0), bg: ORANGE},
+  {lines: ['CỔ: MỎNG NHẤT'], from: T.neckThin - 0.2, to: E(6) + 0.1, at: pt('C4C5', 2.4, 0, 0), bg: BLUE},
+  // Bản 4
+  {lines: ['XƯƠNG CÙNG:', '5 ĐỐT DÍNH LIỀN'], from: T.sacrum - 0.1, to: T.coccyx - 0.1, at: pt('S', 0, 3, 2), bg: PURPLE},
+  {lines: ['XƯƠNG CỤT:', '4 ĐỐT NHỎ'], from: T.coccyx - 0.1, to: T.onBase - 0.3, at: pt('S', 0, -6.5, 0), bg: PURPLE},
+  {lines: ['NỀN ĐỠ'], from: T.onBase - 0.1, to: T.b5 - 0.2, at: fixed(6, -39, 0.4), bg: GREEN},
+  // Bản 5
+  {lines: ['THẲNG ĐUỘT:', 'CỨNG'], from: T.stiff - 0.1, to: T.curve - 0.1, at: pt('T6', 3, 0, 0), bg: RED},
+  // Bản 6
+  {lines: ['DÂY CHẰNG', 'DỌC TRƯỚC'], from: T.front - 0.4, to: T.back - 0.25, at: pt('L2', 0, 0, 5), bg: ORANGE},
+  {lines: ['DÂY CHẰNG', 'DỌC SAU'], from: T.back - 0.25, to: S(10) + 0.2, at: pt('L2', 0, 0, 1.3), bg: '#E8702A'},
+  {lines: ['CƠ LƯNG'], from: T.muscles - 0.1, to: T.abs - 0.2, at: fixed(-5.5, 6, -6.5), bg: '#D8566A'},
+  {lines: ['CƠ BỤNG', '(hình vẽ minh hoạ)'], from: T.abs - 0.2, to: T.keepCurve - 0.2, at: fixed(2.3, -12, 11.9), bg: '#D8566A'},
+  {lines: ['GIỮ ĐƯỜNG CONG', 'TỰ NHIÊN'], from: T.keepCurve - 0.2, to: S(11) + 0.2, at: pt('L3', 3, 0, 0), bg: GREEN},
+  // Bản 7
+  {lines: ['ỐNG SỐNG RỖNG'], from: T.canal - 0.1, to: T.cord - 0.25, at: pt('T6', 0.06, 0, -3.8), bg: BLUE},
+  {lines: ['TỦY SỐNG'], from: T.cord - 0.25, to: T.mainLine - 0.1, at: pt('T6', 0.06, 0, -3.8), bg: '#D6A400'},
+  {lines: ['ĐƯỜNG DÂY', 'NỐI NÃO - CƠ THỂ'], from: T.mainLine - 0.1, to: T.endL1 - 0.2, at: pt('T3', 0.06, 0, -2.5), bg: '#D6A400'},
+  {lines: ['TỚI KHOẢNG', 'ĐỐT L1'], from: T.endL1 - 0.1, to: E(11) + 0.3, at: pt('L1', 0.06, -1.4, -0.4), bg: ORANGE},
+  {lines: ['RA QUA KHE', 'GIỮA CÁC ĐỐT'], from: T.gap - 0.1, to: T.body - 0.1, at: pt('T6', 6, 0, -2.3), bg: '#D6A400'},
+  {lines: ['ĐI KHẮP CƠ THỂ'], from: T.body - 0.1, to: E(12) + 0.3, at: pt('T9', 9, -2.5, -2), bg: '#D6A400'},
+  // sau
+  {lines: ['THẮT LƯNG'], from: T.n619 - 0.3, to: E(14) + 0.1, at: pt('L3', 0, 0, 4), bg: RED},
+  {lines: ['NGỒI SAI', 'TƯ THẾ'], from: T.badPosture - 0.4, to: T.standUp - 0.4, at: pt('T9', 3, 0, 0), bg: PURPLE},
+];
 const FS = 40;
+const LH = 46;
 const PillLabel = ({p, t, frame}: {p: Pill; t: number; frame: number}) => {
   if (t < p.from - 0.05 || t > p.to + 0.3) return null;
-  const s = spring({frame: frame - Math.round(p.from * FPS), fps: FPS, config: {damping: 12, stiffness: 170}});
+  const s = Math.min(1.08, springIn(frame, p.from));
   const out = clamp01((t - p.to) / 0.25);
   const a = project(t, p.at(t));
-  const w = p.text.length * FS * 0.66 + 64;
-  const m = 24 + w * 0.05;
-  const cx = Math.max(w / 2 + m, Math.min(1056 - w / 2 - w * 0.05, a.x + p.side * (170 + w / 2) + (p.dx ?? 0)));
-  const cy = Math.max(235, Math.min(1090, a.y + (p.dy ?? 0)));
-  const ex = a.x < cx - w / 2 ? cx - w / 2 : a.x > cx + w / 2 ? cx + w / 2 : a.x;
-  const ey = ex === cx - w / 2 || ex === cx + w / 2 ? cy : a.y < cy ? cy - PILL_H / 2 : cy + PILL_H / 2;
-  const sc = Math.min(1.08, s) * (1 - out);
+  const w = Math.max(...p.lines.map((l) => l.length)) * FS * 0.62 + 56;
+  const h = p.lines.length * LH + 26;
+  const left = Math.max(24, Math.min(1056 - w, 1056 - w - 0));
+  const cx = left + w / 2;
+  const cy = Math.max(620, Math.min(1090 - h / 2, p.y ?? a.y));
+  const ex = a.x < left ? left : a.x > left + w ? left + w : a.x;
+  const ey = a.x < left || a.x > left + w ? cy : a.y < cy ? cy - h / 2 : cy + h / 2;
+  const sc = s * (1 - out);
   return (
     <>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 1 - out}}>
         <g opacity={Math.min(1, s)}>
-          <line x1={a.x} y1={a.y} x2={ex} y2={ey} stroke="#fff" strokeWidth={9} strokeLinecap="round" />
-          <line x1={a.x} y1={a.y} x2={ex} y2={ey} stroke={NAVY} strokeWidth={4.5} strokeLinecap="round" />
-          <circle cx={a.x} cy={a.y} r={14} fill="#fff" stroke={NAVY} strokeWidth={4.5} />
+          <line x1={a.x} y1={a.y} x2={ex} y2={ey} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+          <line x1={a.x} y1={a.y} x2={ex} y2={ey} stroke={NAVY} strokeWidth={3.5} strokeLinecap="round" />
+          <circle cx={a.x} cy={a.y} r={12} fill="#fff" stroke={NAVY} strokeWidth={4} />
         </g>
       </svg>
-      <div style={{position: 'absolute', left: cx - w / 2, top: cy - PILL_H / 2, width: w, height: PILL_H, transform: `scale(${sc})`, display: 'flex', alignItems: 'center', justifyContent: 'center', background: p.bg, border: '5px solid #fff', borderRadius: 38, boxShadow: '0 6px 0 rgba(18,59,99,0.35)', fontFamily: FONT, fontWeight: 900, fontSize: FS, color: '#fff', whiteSpace: 'nowrap', letterSpacing: 1, textShadow: '0 2px 0 rgba(0,0,0,0.28)'}}>
-        {p.text}
+      <div style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2, width: w, height: h, transform: `scale(${sc})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: p.bg, border: '4px solid #fff', borderRadius: 26, boxShadow: '0 6px 0 rgba(0,0,0,0.3)', fontFamily: FONT, fontWeight: 900, fontSize: FS, lineHeight: `${LH}px`, color: '#fff', whiteSpace: 'nowrap', letterSpacing: 0.5, textShadow: '0 2px 0 rgba(0,0,0,0.3)'}}>
+        {p.lines.map((l, i) => (
+          <div key={i}>{l}</div>
+        ))}
       </div>
     </>
   );
 };
 
-/* ---------- chữ lớn cam viền trắng ---------- */
-type Big = {text: string; from: number; to: number; size?: number; y?: number};
-export const BIGS: Big[] = [
-  {text: 'NGỒI CẢ NGÀY LÀ LƯNG KÊU?', from: 0.15, to: S(2) - 0.2, y: 270},
-  {text: 'CHÚC MỪNG!', from: T.party + 0.1, to: E(15) + 0.9, y: 245},
-  {text: 'BẠN VỪA LẮP XONG CỘT SỐNG!', from: T.party + 0.9, to: E(15) + 0.9, size: 44, y: 365},
-];
-const BigText = ({b, t, frame}: {b: Big; t: number; frame: number}) => {
-  if (t < b.from - 0.05 || t > b.to + 0.3) return null;
-  const s = spring({frame: frame - Math.round(b.from * FPS), fps: FPS, config: {damping: 10, stiffness: 150}});
-  const out = clamp01((t - b.to) / 0.3);
-  const {lines, size} = layoutLabel(b.text, b.size);
-  return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: b.y ?? 270, display: 'flex', justifyContent: 'center', transform: `scale(${Math.min(1.08, s) * (1 - out * 0.3)}) rotate(-3deg)`, opacity: 1 - out}}>
-      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.18, textAlign: 'center', whiteSpace: 'nowrap', color: ORANGE, WebkitTextStroke: '16px #fff', paintOrder: 'stroke fill', letterSpacing: 1, textShadow: '0 10px 0 rgba(18,59,99,0.3)'}}>
-        {lines.map((l, i) => (
-          <div key={i}>{l}</div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-/* ---------- nền: trời xanh nhạt có hạt tròn trôi, vòng sáng ở giữa ---------- */
-const BUBBLES = Array.from({length: 16}, (_, i) => ({x: (i * 173) % 1000, y: (i * 311) % 1920, r: 8 + ((i * 37) % 26), sp: 10 + ((i * 13) % 17), ph: i}));
-export const Sky = ({t}: {t: number}) => (
-  <>
-    <AbsoluteFill style={{background: 'linear-gradient(180deg, #e3f3ff 0%, #bfe0fb 55%, #98c7f3 100%)'}} />
-    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-      <circle cx={540} cy={680} r={400 + 20 * Math.sin(t * 0.8)} fill="rgba(255,255,255,0.24)" />
-      <circle cx={540} cy={680} r={540 + 30 * Math.sin(t * 0.8 + 1)} fill="none" stroke="rgba(255,255,255,0.38)" strokeWidth={6} />
-      {BUBBLES.map((b, i) => (
-        <circle key={i} cx={b.x + 28 * Math.sin(t * 0.5 + b.ph)} cy={(((b.y - t * b.sp) % 1920) + 1920) % 1920} r={b.r} fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.45)" strokeWidth={2} />
-      ))}
-    </svg>
-  </>
-);
-
-/* ---------- bảng ở nửa dưới khung (cột sống nằm chéo ở phần trên) ---------- */
-const PX = 70;
-const PY = 905;
-const PW = 850;
-const PH = 245;
-const Panel = ({t, a, b, children}: {t: number; a: number; b: number; children: React.ReactNode}) => {
-  const k = win(t, a, b, 0.45);
+/* ---------- thẻ thông tin: dòng nhỏ viết hoa, ý lớn, dòng nguồn ---------- */
+const CARD_TOP = 300;
+const Card = ({t, a, b, tag, children, src, color = RED}: {t: number; a: number; b: number; tag: string; children: React.ReactNode; src?: string; color?: string}) => {
+  const k = win(t, a, b, 0.4);
   if (k < 0.01) return null;
   return (
-    <div style={{position: 'absolute', left: PX, top: PY + (1 - k) * 40, width: PW, height: PH, opacity: k, borderRadius: 38, background: 'rgba(255,255,255,0.94)', border: '5px solid #fff', boxShadow: '0 10px 0 rgba(18,59,99,0.28)', fontFamily: FONT, color: NAVY, overflow: 'hidden'}}>
-      {children}
+    <div style={{position: 'absolute', left: 24, right: 24, top: CARD_TOP + (1 - k) * -30, opacity: k, borderRadius: 30, background: 'rgba(255,255,255,0.96)', border: '4px solid #fff', boxShadow: '0 10px 0 rgba(0,0,0,0.22)', fontFamily: FONT, color: NAVY, padding: '12px 26px 12px', overflow: 'hidden'}}>
+      <div style={{fontWeight: 800, fontSize: 32, letterSpacing: 1, color: '#58708E'}}>{tag}</div>
+      <div style={{fontWeight: 900, color}}>{children}</div>
+      {src && <div style={{fontWeight: 600, fontSize: 28, color: '#6C7F96', marginTop: 2}}>{src}</div>}
     </div>
   );
 };
-const Tiny = ({children, style}: {children: React.ReactNode; style?: React.CSSProperties}) => (
-  <div style={{position: 'absolute', fontFamily: FONT, fontWeight: 700, fontSize: 24, color: '#5b6b7b', ...style}}>{children}</div>
+
+const Tile = ({n, label, color, k}: {n: string; label: string; color: string; k: number}) => (
+  <div style={{flex: 1, textAlign: 'center', opacity: k, transform: `scale(${0.8 + 0.2 * k})`}}>
+    <div style={{fontSize: 92, lineHeight: 1, fontWeight: 900, color}}>{n}</div>
+    <div style={{fontSize: 36, fontWeight: 800, color: NAVY}}>{label}</div>
+  </div>
 );
 
-/* số liệu toàn cầu: 619 triệu người đau thắt lưng năm 2020 (GBD 2021, Lancet Rheumatology) */
-const Numbers = ({t}: {t: number}) => {
-  const k1 = sm(t, T.n619 - 0.5, 0.5);
-  const k2 = sm(t, T.common + 0.8, 0.5);
+const Cards = ({t}: {t: number}) => {
+  const k7 = sm(t, T.n7 - 0.1, 0.35);
+  const k12 = sm(t, T.n12 - 0.1, 0.35);
+  const k5 = sm(t, T.n5 - 0.1, 0.35);
+  const kN = clamp01((t - T.n31) / (T.gap + 1.2 - T.n31));
+  const n31 = Math.min(31, Math.round(31 * ease(kN)));
+  const n619 = Math.round(619 * ease((t - T.n619 + 0.4) / 0.8));
+  const heights = sm(t, T.lumbarThick - 0.1, 0.5);
   return (
-    <Panel t={t} a={T.know - 0.2} b={E(12) + 0.45}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 16, textAlign: 'center', fontWeight: 900, fontSize: 30, opacity: sm(t, T.know, 0.4)}}>ĐAU THẮT LƯNG TRÊN THẾ GIỚI, NĂM 2020</div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 58, textAlign: 'center', fontWeight: 900, fontSize: 82, lineHeight: 1.1, color: RED, whiteSpace: 'nowrap', opacity: k1, transform: `scale(${0.9 + 0.1 * k1})`}}>≈ 619 TRIỆU NGƯỜI</div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 156, textAlign: 'center', fontWeight: 800, fontSize: 31, color: '#4a6177', opacity: k2, transform: `translateY(${(1 - k2) * 20}px)`}}>NGUYÊN NHÂN HÀNG ĐẦU GÂY HẠN CHẾ SINH HOẠT</div>
-      <Tiny style={{left: 0, right: 0, top: 203, textAlign: 'center'}}>Nguồn: GBD 2021 (Lancet Rheumatology, 2023)</Tiny>
-    </Panel>
-  );
-};
-
-/* thói quen vận động (NHS) */
-const Icon = {
-  stand: (
-    <svg width={86} height={86} viewBox="-55 -55 110 110">
-      <circle r={44} fill="#fff" stroke={NAVY} strokeWidth={7} />
-      <path d="M 0 24 L 0 -22 M -16 -8 L 0 -24 L 16 -8" fill="none" stroke={GREEN} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  walk: (
-    <svg width={86} height={86} viewBox="-55 -55 110 110">
-      <circle r={44} fill="#fff" stroke={NAVY} strokeWidth={7} />
-      <circle cx={4} cy={-24} r={9} fill={ORANGE} />
-      <path d="M 4 -12 L -2 8 L 14 18 M -2 8 L -16 18 M 4 -12 L 20 -2 M 4 -12 L -12 -2" fill="none" stroke={NAVY} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  ),
-  move: (
-    <svg width={86} height={86} viewBox="-55 -55 110 110">
-      <circle r={44} fill="#fff" stroke={NAVY} strokeWidth={7} />
-      <path d="M -26 10 q 13 -34 26 0 t 26 0" fill="none" stroke={ORANGE} strokeWidth={9} strokeLinecap="round" />
-    </svg>
-  ),
-  doctor: (
-    <svg width={96} height={96} viewBox="-55 -55 110 110">
-      <circle r={44} fill="#fff" stroke={NAVY} strokeWidth={7} />
-      <rect x={-8} y={-26} width={16} height={52} rx={4} fill={RED} />
-      <rect x={-26} y={-8} width={52} height={16} rx={4} fill={RED} />
-    </svg>
-  ),
-};
-const Card = ({t, at, i, icon, lines}: {t: number; at: number; i: number; icon: React.ReactNode; lines: string[]}) => {
-  const k = sm(t, at, 0.5);
-  return (
-    <div style={{position: 'absolute', left: 24 + i * 270, top: 66, width: 252, height: 160, borderRadius: 26, background: '#f1f6fd', border: '4px solid #dbe7f6', opacity: k, transform: `translateY(${(1 - k) * 30}px)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4}}>
-      {icon}
-      {lines.map((l, j) => (
-        <div key={j} style={{fontWeight: 900, fontSize: 28, lineHeight: 1.1, textAlign: 'center', whiteSpace: 'nowrap'}}>
-          {l}
+    <>
+      <Card t={t} a={T.vertWord - 0.3} b={E(3) + 0.1} tag="TỔNG CỘNG: 24 ĐỐT SỐNG DI ĐỘNG" color={NAVY} src="Nguồn: OpenStax Anatomy & Physiology 2e; Mayfield Clinic">
+        <div style={{display: 'flex', gap: 10, paddingTop: 2}}>
+          <Tile n="7" label="CỔ" color={BLUE} k={k7} />
+          <Tile n="12" label="NGỰC" color="#D6A400" k={k12} />
+          <Tile n="5" label="THẮT LƯNG" color="#E8702A" k={k5} />
         </div>
-      ))}
-    </div>
+      </Card>
+      <Card t={t} a={T.lower - 0.1} b={E(6) + 0.1} tag="ĐĨA ĐỆM · THEO VÙNG" src="Nguồn: OpenStax Anatomy & Physiology 2e" color={NAVY}>
+        <div style={{display: 'flex', alignItems: 'flex-end', gap: 26, height: 118, paddingTop: 4}}>
+          <div style={{flex: 1, fontSize: 40, lineHeight: 1.15}}>
+            <span style={{color: ORANGE}}>Thắt lưng: dày nhất</span>
+            <br />
+            <span style={{color: BLUE}}>Cổ: mỏng nhất</span>
+          </div>
+          <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, paddingBottom: 6}}>
+            <div style={{width: 60, height: 22 * (0.4 + 0.6 * heights), borderRadius: 8, background: TEAL, opacity: sm(t, T.neckThin - 0.1, 0.4) + 0.3}} />
+            <div style={{width: 60, height: 90 * (0.2 + 0.8 * heights), borderRadius: 8, background: TEAL}} />
+          </div>
+        </div>
+      </Card>
+      <Card t={t} a={T.sacrum - 0.2} b={T.onBase - 0.2} tag="NỀN CỦA CỘT SỐNG" color={NAVY} src="Nguồn: OpenStax; Mayfield Clinic">
+        <div style={{display: 'flex', gap: 14, paddingTop: 2}}>
+          <Tile n="5" label="XƯƠNG CÙNG · DÍNH LIỀN" color={PURPLE} k={sm(t, T.five - 0.1, 0.35)} />
+          <Tile n="4" label="XƯƠNG CỤT · ĐỐT NHỎ" color={PURPLE} k={sm(t, T.four - 0.1, 0.35)} />
+        </div>
+      </Card>
+      <Card t={t} a={T.endL1 - 0.2} b={E(11) + 0.3} tag="TỦY SỐNG" color={NAVY} src="Nguồn: Mayfield Clinic, Anatomy of the Spine">
+        <div style={{fontSize: 48, lineHeight: 1.15, paddingTop: 2}}>
+          Chạy từ thân não tới <span style={{color: ORANGE}}>khoảng đốt L1</span>
+        </div>
+      </Card>
+      <Card t={t} a={T.n31 - 0.3} b={E(12) + 0.35} tag="DÂY THẦN KINH TỦY" color={AMBER} src="Nguồn: Mayfield Clinic, Anatomy of the Spine">
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 16}}>
+          <span style={{fontSize: 112, lineHeight: 1.05, color: '#D6A400', minWidth: 150, textAlign: 'right'}}>{n31}</span>
+          <span style={{fontSize: 52, color: NAVY}}>/ 31 cặp</span>
+        </div>
+      </Card>
+      <Card t={t} a={T.know - 0.2} b={E(14) + 0.35} tag="ĐAU THẮT LƯNG TRÊN THẾ GIỚI · NĂM 2020" src="Nguồn: GBD 2021, Lancet Rheumatology, 2023">
+        <div style={{fontSize: 96, lineHeight: 1.08, whiteSpace: 'nowrap', opacity: sm(t, T.n619 - 0.3, 0.4)}}>≈ {n619} triệu người</div>
+        <div style={{fontSize: 38, fontWeight: 800, color: NAVY, opacity: sm(t, T.leading, 0.5)}}>Nguyên nhân hàng đầu gây hạn chế sinh hoạt</div>
+      </Card>
+    </>
   );
 };
-const Habits = ({t}: {t: number}) => (
-  <Panel t={t} a={T.standUp - 0.3} b={E(13) + 0.3}>
-    <div style={{position: 'absolute', left: 30, top: 12, fontWeight: 900, fontSize: 32}}>TỐT CHO LƯNG</div>
-    <Card t={t} at={T.standUp - 0.1} i={0} icon={Icon.stand} lines={['ĐỨNG DẬY']} />
-    <Card t={t} at={W13('đi')} i={1} icon={Icon.walk} lines={['ĐI LẠI']} />
-    <Card t={t} at={W13('vận')} i={2} icon={Icon.move} lines={['VẬN ĐỘNG', 'NHẸ']} />
-    <Tiny style={{right: 24, top: 18}}>Nguồn: NHS, NIAMS</Tiny>
-  </Panel>
+
+/* ---------- thói quen (s15) và khi nào đi khám (s16) ---------- */
+const Row = ({icon, text, k}: {icon: React.ReactNode; text: string; k: number}) => (
+  <div style={{display: 'flex', alignItems: 'center', gap: 22, height: 74, opacity: k, transform: `translateX(${(1 - k) * 40}px)`}}>
+    {icon}
+    <div style={{fontWeight: 900, fontSize: 52, color: NAVY, whiteSpace: 'nowrap'}}>{text}</div>
+  </div>
 );
-const Closing = ({t}: {t: number}) => (
-  <Panel t={t} a={S(14) + 0.1} b={E(14) + 0.35}>
-    <div style={{position: 'absolute', left: 40, top: 52, display: 'flex', alignItems: 'center', gap: 26}}>
-      {Icon.doctor}
-      <div style={{fontWeight: 900, fontSize: 38, lineHeight: 1.25}}>
-        ĐAU KÉO DÀI, KÈM TÊ HOẶC YẾU CHÂN?
+const Dot = ({children, bg}: {children: React.ReactNode; bg: string}) => (
+  <div style={{width: 64, height: 64, borderRadius: 32, background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none'}}>{children}</div>
+);
+const Habits = ({t}: {t: number}) => (
+  <Card t={t} a={T.standUp - 0.3} b={E(15) + 0.4} tag="TỐT CHO LƯNG · NÊN LÀM" color={NAVY} src="Nguồn: NHS; NIAMS (NIH)">
+    <Row k={sm(t, T.standUp - 0.1, 0.35)} text="Đứng dậy" icon={<Dot bg={GREEN}><svg width={36} height={36} viewBox="0 0 36 36"><path d="M18 30 V8 M8 17 L18 7 L28 17" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /></svg></Dot>} />
+    <Row k={sm(t, T.walk - 0.1, 0.35)} text="Đi lại" icon={<Dot bg={BLUE}><svg width={36} height={36} viewBox="0 0 36 36"><circle cx={20} cy={7} r={4} fill="#fff" /><path d="M20 12 L16 24 L24 32 M16 24 L8 31 M20 12 L30 18 M20 12 L10 17" fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" /></svg></Dot>} />
+    <Row k={sm(t, T.moveLight - 0.1, 0.35)} text="Vận động nhẹ" icon={<Dot bg={ORANGE}><svg width={36} height={36} viewBox="0 0 36 36"><path d="M4 22 q7 -16 14 0 t14 0" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" /></svg></Dot>} />
+  </Card>
+);
+const Doctor = ({t}: {t: number}) => (
+  <Card t={t} a={S(16) + 0.1} b={E(16) + 0.4} tag="KHI NÀO NÊN ĐI KHÁM" color={NAVY} src="Nguồn: NIAMS (NIH); NHS">
+    <div style={{display: 'flex', alignItems: 'center', gap: 22, paddingTop: 4}}>
+      <Dot bg={RED}><svg width={40} height={40} viewBox="0 0 40 40"><rect x={16} y={6} width={8} height={28} rx={3} fill="#fff" /><rect x={6} y={16} width={28} height={8} rx={3} fill="#fff" /></svg></Dot>
+      <div style={{fontSize: 46, lineHeight: 1.2}}>
+        Đau kéo dài, hoặc kèm <span style={{color: RED}}>tê, yếu chân</span>
         <br />
-        <span style={{color: RED}}>NÊN ĐI KHÁM</span>
+        <span style={{color: RED}}>→ nên đi khám</span>
       </div>
     </div>
-    <Tiny style={{right: 24, top: 18}}>Nguồn: NIAMS, NHS</Tiny>
-  </Panel>
+  </Card>
 );
 
-function W13(prefix: string) {
-  const norm = (s: string) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
-  const sc = timeline.scenes[12];
-  const w = sc.words.filter((x) => x.t0 > T.standUp).find((x) => norm(x.text).startsWith(norm(prefix)));
-  return (w ? w.t0 : T.standUp) - 0.15;
-}
+/* ---------- đường chữ S vẽ theo đường tâm cột sống ---------- */
+const SPath = ({t}: {t: number}) => {
+  const a = T.curve + 1.7;
+  const b = T.letterS + 0.6;
+  const k = win(t, a, S(9) + 0.1, 0.35);
+  if (k < 0.01) return null;
+  const draw = ease((t - a) / (b - a));
+  const pts = VERT.map((v) => project(t, new THREE.Vector3(0.06, v.c[1], v.za + 1.4)));
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+  return (
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: k}}>
+      <path d={d} pathLength={1} fill="none" stroke="#fff" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1} strokeDashoffset={1 - draw} />
+      <path d={d} pathLength={1} fill="none" stroke={ORANGE} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={1} strokeDashoffset={1 - draw} />
+    </svg>
+  );
+};
+
+/* ---------- dòng cảnh báo hình minh hoạ ---------- */
+const Disclaimer = ({t}: {t: number}) => {
+  const items: [number, number, string][] = [
+    [T.rod, T.cut + 0.3, 'hình minh hoạ · thanh xương vẽ bằng đồ hoạ'],
+    [T.outer - 0.3, S(6) + 0.8, 'hình minh hoạ · đĩa đệm vẽ to hơn thật'],
+    [T.front - 0.5, S(11) - 0.1, 'hình minh hoạ · dây chằng, cơ bụng vẽ bằng đồ hoạ'],
+    [T.canal - 0.2, T.done - 0.2, 'hình minh hoạ · tủy sống, dây thần kinh vẽ bằng đồ hoạ'],
+  ];
+  const it = items.find(([a, b]) => t >= a && t < b);
+  if (!it) return null;
+  const k = win(t, it[0], it[1], 0.3);
+  return (
+    <div style={{position: 'absolute', left: 24, top: 1098, opacity: k * 0.95, background: 'rgba(0,0,0,0.38)', color: '#E6F1FF', borderRadius: 14, padding: '2px 16px', fontFamily: FONT, fontWeight: 600, fontSize: 28, whiteSpace: 'nowrap'}}>
+      {it[2]}
+    </div>
+  );
+};
+
+/* ---------- Nô-nô: biểu tượng nhỏ ở góc, chỉ là thương hiệu ---------- */
+const Nono = ({t}: {t: number}) => {
+  const bob = Math.sin(t * 2.6) * 3;
+  return (
+    <svg width={96} height={96} viewBox="-60 -60 120 120" style={{position: 'absolute', right: 30, top: 206 + bob, opacity: 0.95 * (1 - sm(t, E(17) - 0.1, 0.4))}}>
+      {[0.55, 1.05, 2.1, 2.6].map((a, i) => (
+        <ellipse key={i} cx={Math.cos(a) * 46} cy={-Math.sin(a) * 42} rx={11} ry={20} fill="#FFD23C" stroke="#B58A00" strokeWidth={4} transform={`rotate(${-(a * 57.3) + 90} ${Math.cos(a) * 46} ${-Math.sin(a) * 42})`} />
+      ))}
+      <ellipse cx={0} cy={0} rx={40} ry={37} fill="#FFD23C" stroke="#B58A00" strokeWidth={5} />
+      <ellipse cx={-14} cy={-6} rx={7} ry={9} fill="#fff" />
+      <ellipse cx={14} cy={-6} rx={7} ry={9} fill="#fff" />
+      <circle cx={-13} cy={-4} r={4} fill="#101820" />
+      <circle cx={15} cy={-4} r={4} fill="#101820" />
+      <path d="M -11 12 Q 0 22 11 12" fill="none" stroke="#2B0B0E" strokeWidth={4} strokeLinecap="round" />
+    </svg>
+  );
+};
 
 /* ---------- âm thanh: nhẹ, không âm báo ồn đè lên giọng ---------- */
-export const sfxList = (): Sfx[] => [
-  {t: 0.3, src: 'sfx/pop-03.wav', v: 0.3},
-  {t: 0.2, src: 'sfx/whoosh-02.wav', v: 0.2},
-  {t: T.vertebra - 0.1, src: 'sfx/pop-01.wav', v: 0.22},
-  {t: T.cannot, src: 'sfx/click-01.wav', v: 0.2},
-  {t: STACK0, src: 'sfx/whoosh-02.wav', v: 0.22},
-  {t: STACK0 + 0.6, src: 'sfx/pop-03.wav', v: 0.18},
-  {t: STACK0 + 1.3, src: 'sfx/pop-03.wav', v: 0.18},
-  {t: T.n7, src: 'sfx/ping-01.wav', v: 0.16},
-  {t: T.n12, src: 'sfx/ping-01.wav', v: 0.16},
-  {t: T.n5, src: 'sfx/ping-01.wav', v: 0.16},
-  {t: T.rub, src: 'sfx/click-01.wav', v: 0.2},
-  {t: T.disc - 2.3, src: 'sfx/whoosh-02.wav', v: 0.2},
-  {t: T.disc, src: 'sfx/pop-01.wav', v: 0.24},
-  {t: T.thick, src: 'sfx/pop-01.wav', v: 0.2},
-  {t: T.sacrum - 0.3, src: 'sfx/whoosh-02.wav', v: 0.22},
-  {t: T.coccyx - 0.3, src: 'sfx/pop-03.wav', v: 0.22},
-  {t: T.curve, src: 'sfx/riser-01.wav', v: 0.14},
-  {t: T.lig, src: 'sfx/whoosh-02.wav', v: 0.16},
-  {t: T.muscles, src: 'sfx/pop-03.wav', v: 0.24},
-  {t: T.hug, src: 'sfx/whoosh-02.wav', v: 0.18},
-  {t: T.cord, src: 'sfx/ping-01.wav', v: 0.2},
-  {t: T.n31, src: 'sfx/riser-01.wav', v: 0.14},
-  {t: T.standUp, src: 'sfx/pop-01.wav', v: 0.22},
-  {t: T.party, src: 'sfx/ding-01.wav', v: 0.35},
-  ...PILLS.map((p) => ({t: p.from, src: 'sfx/pop-01.wav', v: 0.14})),
-];
+export const sfxList = (): Sfx[] => {
+  const marks = ITEMS.flatMap((it) => it.marks.filter(([, m]) => m === 'ok').map(([at]) => at));
+  return [
+    {t: 0.3, src: 'sfx/whoosh-02.wav', v: 0.2},
+    {t: T.rod, src: 'sfx/pop-03.wav', v: 0.25},
+    {t: T.cannot + 0.4, src: 'sfx/click-01.wav', v: 0.2},
+    {t: T.cut + 0.2, src: 'sfx/whoosh-02.wav', v: 0.2},
+    {t: T.n7, src: 'sfx/ping-01.wav', v: 0.16},
+    {t: T.n12, src: 'sfx/ping-01.wav', v: 0.16},
+    {t: T.n5, src: 'sfx/ping-01.wav', v: 0.16},
+    {t: T.rubBone, src: 'sfx/click-01.wav', v: 0.2},
+    {t: T.addDisc, src: 'sfx/whoosh-02.wav', v: 0.2},
+    {t: T.disc, src: 'sfx/pop-01.wav', v: 0.24},
+    {t: T.sacrum - 0.4, src: 'sfx/whoosh-02.wav', v: 0.2},
+    {t: T.curve, src: 'sfx/riser-01.wav', v: 0.14},
+    {t: T.lig, src: 'sfx/whoosh-02.wav', v: 0.16},
+    {t: T.muscles, src: 'sfx/pop-03.wav', v: 0.22},
+    {t: T.cord, src: 'sfx/ping-01.wav', v: 0.2},
+    {t: T.n31, src: 'sfx/riser-01.wav', v: 0.14},
+    {t: T.done, src: 'sfx/ding-01.wav', v: 0.3},
+    {t: T.standUp, src: 'sfx/pop-01.wav', v: 0.2},
+    ...marks.map((at) => ({t: at, src: 'sfx/pop-01.wav', v: 0.16})),
+    ...PILLS.map((p) => ({t: p.from, src: 'sfx/pop-01.wav', v: 0.1})),
+  ];
+};
 
 export const LapCotSongOverlay = ({t, frame}: {t: number; frame: number}) => (
   <AbsoluteFill>
+    <SPath t={t} />
     {PILLS.map((p, i) => (
       <PillLabel key={i} p={p} t={t} frame={frame} />
     ))}
-    <Numbers t={t} />
+    <Header t={t} frame={frame} />
+    <Checklist t={t} frame={frame} />
+    <Cards t={t} />
     <Habits t={t} />
-    <Closing t={t} />
-    {BIGS.map((b, i) => (
-      <BigText key={i} b={b} t={t} frame={frame} />
-    ))}
+    <Doctor t={t} />
+    <Disclaimer t={t} />
+    <Nono t={t} />
     <Captions t={t} tl={timeline} />
     <Watermark t={t} tl={timeline} />
     <Outro t={t} tl={timeline} note="Cùng khám phá cơ thể qua từng video" />
     <Mix tl={timeline} sfx={sfxList()} />
   </AbsoluteFill>
 );
+
+export const _unused = SAFE;

@@ -1,4 +1,4 @@
-# Nguồn của V018 "Lắp cột sống: 24 khúc, đĩa đệm và đường cong chữ S"
+# Nguồn của V018 "Lắp cột sống" (kể theo Bản 1 đến Bản 7)
 
 Mở và đọc trực tiếp ngày 09/12/2026. Brief ghi ba nguồn "đã tìm qua search" (WHO về đau thắt lưng, NCBI NBK279468, Mayo Clinic); bản này thử mở lại cả ba (kèm vài trang WHO và Mayo khác) và đều bị chặn (403 hoặc trang kiểm tra reCAPTCHA), nên **không dùng ba nguồn đó làm nguồn cho ý nào, không đưa số nào của chúng lên hình**. Thay bằng các trang đã mở được: bài báo Global Burden of Disease 2021 về đau thắt lưng (Lancet Rheumatology, bản PMC), OpenStax Anatomy and Physiology 2e, Mayfield Clinic, NHS, NIAMS (NIH) và MedlinePlus. Chỉ ghi nguồn đã mở; ý nào chưa có câu nguyên văn nằm ở mục "suy ra từ nguồn".
 
@@ -24,7 +24,7 @@ Mở và đọc trực tiếp ngày 09/12/2026. Brief ghi ba nguồn "đã tìm 
 
 ## Số liệu trên hình
 
-- Chỉ có các số: "7 đốt cổ", "12 đốt ngực", "5 đốt thắt lưng", "24 khúc", "5 đốt dính liền" (xương cùng), "4 đốt" (xương cụt), "31 cặp dây thần kinh", "L1" (khoảng đốt thắt lưng 1) và một số liệu thống kê: "≈ 619 triệu người, năm 2020". Mọi số đều có trong bảng trên; số liệu thống kê ghi nguồn trên bảng (GBD 2021, Lancet Rheumatology, 2023).
+- Chỉ có các số: "Bản 1 đến Bản 7" (nhãn kể chuyện, không phải số liệu), "7 đốt cổ", "12 đốt ngực", "5 đốt thắt lưng", "24 khúc", "5 đốt dính liền" (xương cùng), "4 đốt" (xương cụt), "31 cặp dây thần kinh", "L1" (khoảng đốt thắt lưng 1) và một số liệu thống kê: "≈ 619 triệu người, năm 2020". Mọi số đều có trong bảng trên; số liệu thống kê ghi nguồn trên bảng (GBD 2021, Lancet Rheumatology, 2023).
 - Số đọc trong lời có đổi sang chữ qua khối `phat_am` (24, 7, 12, 5, 4, 31, 619, 2020) và khớp với số trên hình.
 - Chỉ dùng số toàn cầu. Không dùng số liệu Việt Nam, không nêu tỉ lệ ở từng nhóm tuổi, không nêu mức tăng 60,4% từ 1990 (có trong bài GBD nhưng không đưa lên hình để video không dồn số).
 - Không dùng "1 trong 13 người" của brief: bài GBD đã mở không có câu này, các nguồn trích câu đó (WHO, NCBI) không mở được.
@@ -47,6 +47,17 @@ Mở và đọc trực tiếp ngày 09/12/2026. Brief ghi ba nguồn "đã tìm 
 - Không dùng ý "đĩa thở lại": chưa có nguồn đã mở nên thay bằng "đứng dậy, đi lại, vận động là cách tốt cho lưng".
 - Không nêu tên bác sĩ, không quảng cáo.
 
-## Mô hình và hình khối
+## Mô hình 3D
 
-Toàn bộ hình 3D sinh bằng code (three.js), không dùng mô hình ngoài: thân đốt, gai và mỏm ngang dựng từ các khối elip và mặt tròn xoay, đĩa đệm từ mặt tròn xoay, đường cong chữ S là hàm cong đi qua các cực trị (cổ ưỡn, ngực gù, thắt lưng ưỡn). Số đốt, thứ tự vùng và độ dày đĩa theo bảng trên; hình dạng từng đốt, dây chằng, cơ và dây thần kinh là minh họa hoạt hình đơn giản hóa, không phải giải phẫu chính xác từng chi tiết (ví dụ chỉ vẽ dây chằng dọc trước và dọc sau, các nhóm cơ chỉ vẽ vài khối, rễ thần kinh vẽ gọn). Đốt-đốt (nhân vật có mặt) là một đốt sống thắt lưng được cách điệu.
+Hình xương trong video dùng mô hình giải phẫu thật **BodyParts3D**, © The Database Center for Life Science licensed under CC Attribution 4.0 International (CC BY 4.0).
+
+- Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- Trang chủ dữ liệu: https://lifesciencedb.jp/bp3d/
+- Giấy phép CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+- File dùng: `video/public/mo-hinh/cot-song-day-du.glb` (ghi công đặt cạnh file ở `GHI-CONG.txt`). Theo quyết định của chủ kênh, ghi công chỉ nằm ở file này và GHI-CONG.txt, không ghi trong video và không ghi trong caption.
+- Đã chỉnh sửa so với bản gốc (không phải bản chính thức của DBCLS, DBCLS không bảo trợ): chọn lọc bộ phận (cột sống, đĩa đệm, xương sườn, sụn sườn, xương ngực, cơ lưng, cơ hoành, vai, chậu, hàm dưới, da); giảm số mặt lưới; tách thành các nút riêng; đổi hệ trục và chuyển OBJ sang glb; tô màu lúc dựng; **xếp lại tư thế** từng đốt và đĩa để lắp từ thanh thẳng thành chữ S, nhân bản một đĩa để làm đĩa T12-L1 (bộ gốc thiếu đĩa này).
+- Màu theo vùng (cổ xanh, ngực vàng, thắt lưng cam, xương cùng và xương cụt tím) chỉ để dễ nhìn.
+
+### Phần vẽ bằng code (hình minh họa, không phải giải phẫu chính xác)
+
+Thanh xương dài ở Bản 1 và bệ đỡ; vỏ nhiều lớp sợi và nhân gel của đĩa đệm khi cắt ngang (vẽ to hơn thật); tủy sống (đoạn tới khoảng đốt L1 rồi các sợi đuôi ngựa); 31 cặp dây thần kinh tủy; dây chằng dọc trước và dọc sau; các khối cơ bụng; Nô-nô (biểu tượng nhỏ ở góc, chỉ là thương hiệu). Hình người trong suốt và dáng ngồi sai tư thế là minh họa tư thế, không chẩn đoán tình trạng nào. Số đốt, thứ tự vùng và độ dày đĩa theo bảng nguồn ở trên.
