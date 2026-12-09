@@ -1,0 +1,33 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "S": "ét",
+    "24": "hai mươi bốn",
+    "7": "bảy",
+    "12": "mười hai",
+    "5": "năm",
+    "4": "bốn",
+    "31": "ba mươi mốt",
+    "619": "sáu trăm mười chín",
+    "2020": "hai nghìn không trăm hai mươi"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Ngồi cả ngày là lưng kêu? Xem cột sống được lắp thế nào nhé!", "labels": []},
+    {"id": "s2", "text": "Bắt đầu bằng một khúc xương nhỏ, gọi là đốt sống. Nhưng chỉ một khúc thì không thể cúi, cũng không thể xoay.", "labels": []},
+    {"id": "s3", "text": "Nên ta chồng lên cho đủ 24 khúc di động: 7 khúc ở cổ, 12 khúc ở ngực, và 5 khúc ở thắt lưng.", "labels": []},
+    {"id": "s4", "text": "Nhưng xương cọ vào xương thì sẽ mòn. Nên giữa các khúc có một miếng đệm, gọi là đĩa đệm. Vỏ ngoài dai chắc, còn lõi bên trong thì mềm.", "labels": []},
+    {"id": "s5", "text": "Phần dưới phải chịu lực nhiều hơn, nên đĩa đệm ở thắt lưng dày nhất, còn ở cổ thì mỏng.", "labels": []},
+    {"id": "s6", "text": "Dưới cùng là xương cùng, gồm 5 đốt dính liền, và xương cụt, gồm 4 đốt nhỏ. Chúng làm nền vững cho cả chồng xương.", "labels": []},
+    {"id": "s7", "text": "Nhưng một cột thẳng đuột thì cứng. Nên khi nhìn nghiêng, cột sống uốn thành những đường cong nhẹ, tạo thành hình chữ S.", "labels": []},
+    {"id": "s8", "text": "Rồi đến dây chằng, những dải dai chạy dọc phía trước và phía sau, buộc các khúc xương lại với nhau.", "labels": []},
+    {"id": "s9", "text": "Nhưng chừng đó vẫn chưa đủ. Cơ lưng và cơ bụng ôm quanh, giúp cột sống đứng vững và giữ các đường cong tự nhiên.", "labels": []},
+    {"id": "s10", "text": "Xuyên giữa các khúc xương là một ống rỗng, và trong ống là tủy sống, đường dây chính nối não với cơ thể. Tủy sống chạy xuống tới khoảng đốt thắt lưng thứ nhất.", "labels": []},
+    {"id": "s11", "text": "Từ tủy sống, 31 cặp dây thần kinh thò ra qua khe giữa các khúc xương, để đi khắp cơ thể.", "labels": []},
+    {"id": "s12", "text": "Bạn có biết? Năm 2020, khoảng 619 triệu người trên thế giới bị đau thắt lưng. Đau lưng rất phổ biến, và là nguyên nhân hàng đầu khiến con người phải sống với hạn chế sinh hoạt.", "labels": []},
+    {"id": "s13", "text": "Ngồi cả ngày thì sao? Công việc bàn giấy có thể góp phần gây đau lưng, nhất là khi ngồi sai tư thế hoặc ngồi trên ghế không thoải mái. Nên thỉnh thoảng hãy đứng dậy, đi lại, vận động nhẹ. Đó là cách tốt cho lưng.", "labels": []},
+    {"id": "s14", "text": "Nếu lưng đau kéo dài, hoặc kèm tê, yếu chân, thì nên đi khám nhé.", "labels": []},
+    {"id": "s15", "text": "CHÚC MỪNG! Bạn vừa lắp xong cột sống! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
