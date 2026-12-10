@@ -1,8 +1,9 @@
 import {Easing, interpolate} from 'remotion';
 
 export type Word = {text: string; t0: number; t1: number};
-export type Scene = {id: string; start: number; dur: number; audio: string; words: Word[]; labels: {text: string; t: number}[]};
-export type Timeline = {total: number; scenes: Scene[]};
+/** `chuong` (tên chương, cảnh đầu chương) và `nghiSau` (giây nghỉ sau cảnh) chỉ có ở video dài, xem scripts/dung-timeline.mjs */
+export type Scene = {id: string; start: number; dur: number; audio: string; words: Word[]; labels: {text: string; t: number}[]; chuong?: string; nghiSau?: number};
+export type Timeline = {total: number; scenes: Scene[]; chuongs?: {ten: string; start: number}[]};
 export const FPS = 30;
 
 const norm = (s: string) => s.toLowerCase().normalize('NFC').replace(/[^\p{L}\p{N}]/gu, '');
