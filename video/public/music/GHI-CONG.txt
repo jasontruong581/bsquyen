@@ -1,0 +1,93 @@
+GHI CÔNG NHẠC NỀN VÀ HIỆU ỨNG ÂM THANH (video Reels "Hiểu Đúng Y Khoa")
+=====================================================================
+
+Nguồn sự thật: danh-muc-nhac.json (nhạc) và ../sfx/danh-muc-sfx.json (SFX). File này là bản đọc được cho người.
+Quy tắc dùng và cách thêm bài: docs/video-nhac-sfx.md. Đã chuẩn hoá mức âm lượng (ffmpeg) và cắt đầu/đuôi im lặng;
+không đổi giai điệu hay phối khí.
+
+
+A. NHẠC BẮT BUỘC GHI CÔNG (CC BY 4.0) — file có trong repo
+-----------------------------------------------------------
+Khi dùng bất kỳ bài nào dưới đây, dán đúng khối chữ của bài đó vào mô tả/caption nơi đăng video.
+Nguồn: Incompetech (https://incompetech.com). Giấy phép: https://creativecommons.org/licenses/by/4.0/
+
+"Clear Air" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1100626   File: clear-air.mp3
+
+"Reawakening" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1400017   File: reawakening.mp3
+
+"SCP-x6x (Hopes)" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN2000012   File: scp-x6x-hopes.mp3
+
+"Soaring" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1600040   File: soaring.mp3 (cắt 240 giây đầu)
+
+"Mystery Bazaar" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1700005   File: mystery-bazaar.mp3
+
+"Late Night Radio" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN2100003   File: late-night-radio.mp3 (cắt 240 giây đầu)
+
+"Sincerely" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1900016   File: sincerely.mp3 (cắt 240 giây đầu)
+
+Bằng chứng giấy phép: music-catalog.json của dự án videogeneralknowledge ghi license CC-BY-4.0 cho từng bài.
+Các bài này được chuẩn hoá âm lượng và cắt ngắn (có ghi ở trên), thuộc "chỉnh sửa" mà CC BY cho phép nếu có ghi công.
+
+
+B. NHẠC KHÔNG CẦN GHI CÔNG
+--------------------------
+B1. Có file trong repo
+  handel-la-paix.mp3 — Handel, "Music for the Royal Fireworks" HWV 351, III. La Paix, bản phối organ của Paul Ayres
+  (St Matthew Concert Choir). Giấy phép CC0 1.0 (phạm vi công cộng):
+  https://commons.wikimedia.org/wiki/File:Paul_Ayres_-_Handel%27s_Music_for_the_Royal_Fireworks,_HWV_351_-_III._La_Paix.ogg
+  Không bắt buộc ghi công; nếu muốn cảm ơn: "La Paix (Handel), organ: Paul Ayres, CC0".
+
+B2. Chỉ lưu cục bộ (video/public/audio-local/music/, bị gitignore, KHÔNG nằm trong repo)
+  Mixkit Stock Music Free License (https://mixkit.co/license/modal/musicFree): dùng được cho video YouTube/mạng xã hội,
+  không đòi ghi công, cấm đăng ký Content ID (nhận khiếu nại thì gửi team@mixkit.co). Giấy phép này không cho thấy rõ việc
+  đăng lại file gốc lên kho mã nguồn công khai, nên các file không đưa vào repo. Tạo lại: tải mp3 theo id Mixkit rồi chạy
+  lệnh ở mục "Tạo lại" trong docs/video-nhac-sfx.md.
+    Vastness (184) — Andrew Ev ............. https://assets.mixkit.co/music/184/184.mp3
+    Pop 06 (698) — Grigoriy Nuzhny ......... https://assets.mixkit.co/music/698/698.mp3
+    Hazy After Hours (132) — Alejandro Magaña  https://assets.mixkit.co/music/132/132.mp3
+    Digital Clouds (175) — Alejandro Magaña .. https://assets.mixkit.co/music/175/175.mp3
+    Down the River (111) — Alejandro Magaña .. https://assets.mixkit.co/music/111/111.mp3
+    Mountains (187) — Andrew Ev (từ giây 8) .. https://assets.mixkit.co/music/187/187.mp3
+    Just Keep Walking (963) — Michael Ramir C. (từ giây 2)  https://assets.mixkit.co/music/963/963.mp3
+    Sci-Fi Game (395) — Arulo .............. https://assets.mixkit.co/music/395/395.mp3
+  Bằng chứng: docs/music-credits.md của dự án videohealth (đã đọc toàn văn giấy phép Mixkit các ngày 26/11 đến 10/12/2026).
+
+B3. Bản có sẵn từ V001: hope-piano.mp3 — không có ghi chép nguồn trong repo. Chỉ để video cũ dựng lại giống hệt.
+
+
+C. HIỆU ỨNG ÂM THANH (SFX)
+--------------------------
+  - Tự tổng hợp bằng ffmpeg (video/scripts/tao-sfx-tong-hop.mjs): tick-soft-01, thump-soft-01, snap-fit-01, chime-soft-01,
+    riser-soft-01, heartbeat-soft-01. Không dùng mẫu âm của ai, không cần ghi công.
+  - ElevenLabs Sound Effects v3, do chủ kênh tạo ngày 20/11/2026 bằng gói trả phí (dự án videohealth, kèm prompt gốc trong
+    system-kit.json): tick-core-01, window-open-01, levelup-01, swoosh-core-01, stamp-impact-01. Không cần ghi công. Lưu ý:
+    videohealth ghi chưa xác nhận SFX v3 có thuộc diện "beta" của ElevenLabs hay không (điều khoản thương mại).
+  - Mixkit Sound Effects Free License (https://mixkit.co/license/modal/sfx), chỉ lưu cục bộ ở video/public/audio-local/sfx/
+    (cùng lý do như B2): chime-01, chime-02, sparkle-01, sparkle-02, glitter-02, harp-sweep-01, light-sweep-01,
+    swell-heaven-01, bell-low-01, drum-subtle-01, heartbeat-slow-01, charge-hum-01, power-up-01, hard-pop-01, glass-clink-01,
+    glass-metal-01, write-pencil-01. Số mục Mixkit từng file nằm trong danh-muc-sfx.json (urlNguon).
+  - 8 file có sẵn từ V001 (click-01, ding-01, ping-01, pop-01, pop-03, riser-01, splash-01, whoosh-02): nguồn chưa rõ.
+    ding-01, pop-01, pop-03, whoosh-02 trùng file của dự án videogeneralknowledge, mà README ở đó ghi nguồn từ bộ QUẠ BASIC
+    và Mister Horse Free SFX (điều khoản chưa đọc). Giữ nguyên để video đã dựng không đổi; không dùng cho video mới nếu
+    chủ kênh muốn chặt giấy phép.
