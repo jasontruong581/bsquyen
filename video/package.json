@@ -8,7 +8,7 @@
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/phat-am.test.mjs scripts/danh-muc-nhac.test.mjs"
+    "test": "node --import tsx --test \"scripts/*.test.mjs\" \"src/dai/*.test.ts\""
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.0",
