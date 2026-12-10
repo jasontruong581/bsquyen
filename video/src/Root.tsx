@@ -17,6 +17,7 @@ import * as lapTuCung from '../V013 - 2026-11-27 - lap-tu-cung/canh-3d';
 import * as lapChiecRang from '../V014 - 2026-11-27 - lap-chiec-rang/canh-3d';
 import * as lapBoNao from '../V015 - 2026-11-27 - lap-bo-nao/canh-3d';
 import * as lapTraiTim from '../V016 - 2026-12-04 - lap-trai-tim/canh-3d';
+import * as lapQuaThan from '../V021 - 2026-12-10 - lap-qua-than/canh-3d';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
    Thêm video mới: import phần canh/ của nó và thêm vào danh sách. */
@@ -45,6 +46,8 @@ const videos = [
   {id: lapBoNao.id, component: lapBoNao.LapBoNaoVideo, durationInFrames: lapBoNao.durationInFrames},
   // V016: video 3D dài "lắp ráp cơ thể" (trái tim, vì sao có 4 ngăn và 4 van), hồng cầu Hồng-hồng dẫn truyện
   {id: lapTraiTim.id, component: lapTraiTim.LapTraiTimVideo, durationInFrames: lapTraiTim.durationInFrames},
+  // V021: video 3D dài "lắp ráp cơ thể" (quả thận, lọc máu và vì sao nên kiểm tra thận), kể theo "Bản 1 đến Bản 7"
+  {id: lapQuaThan.id, component: lapQuaThan.LapQuaThanVideo, durationInFrames: lapQuaThan.durationInFrames},
 ];
 
 export const Root = () => (

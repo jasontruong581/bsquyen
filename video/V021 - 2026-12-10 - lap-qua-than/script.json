@@ -1,0 +1,34 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "2": "hai",
+    "7": "bảy",
+    "14": "mười bốn",
+    "87": "tám mươi bảy",
+    "140": "một trăm bốn mươi",
+    "nephron": "nê phrôn",
+    "creatinine": "cờ rê a ti nin",
+    "an-bu-min": "an bu min"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Bạn có hai quả thận, ngày đêm lặng lẽ làm việc. Hôm nay bạn làm kỹ sư: lắp một quả thận, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: thân thận. Thận hình hạt đậu, to cỡ một nắm tay, nằm dưới lồng ngực, mỗi bên cột sống một quả. Nhưng chưa có máu vào, thì chưa lọc được gì.", "labels": []},
+    {"id": "s3", "text": "Bản 2: động mạch thận. Máu chưa lọc chảy vào thận qua động mạch thận, rồi chia thành các mạch nhỏ dần.", "labels": []},
+    {"id": "s4", "text": "Bản 3: bên trong thận. Lớp ngoài là vỏ thận, phần trong là tủy thận. Ở giữa có bể thận hình phễu, gom nước tiểu rồi đưa xuống niệu quản.", "labels": []},
+    {"id": "s5", "text": "Bản 4: mỗi thận có khoảng một triệu đơn vị lọc gọi là nephron. Mỗi nephron có một bộ lọc nhỏ xíu là cầu thận. Máu chảy qua, nước và chất thải lọt sang ống thận.", "labels": []},
+    {"id": "s6", "text": "Rồi ống thận trả lại cho máu gần hết nước, cùng các khoáng chất và dưỡng chất cơ thể cần. Phần còn lại thành nước tiểu.", "labels": []},
+    {"id": "s7", "text": "Bản 5: tĩnh mạch thận. Máu đã lọc rời thận qua tĩnh mạch thận, quay lại dòng máu.", "labels": []},
+    {"id": "s8", "text": "Bản 6: niệu quản, hai ống nhỏ bằng cơ, đưa nước tiểu từ thận xuống bàng quang.", "labels": []},
+    {"id": "s9", "text": "Bản 7: bàng quang, nơi chứa nước tiểu.", "labels": []},
+    {"id": "s10", "text": "Xong rồi! Máu vào qua động mạch, được lọc ở các nephron, rồi ra qua tĩnh mạch. Nước tiểu theo niệu quản xuống bàng quang.", "labels": []},
+    {"id": "s11", "text": "Bạn có biết? Mỗi ngày, thận khỏe lọc khoảng 140 lít máu, nhưng chỉ khoảng 1 đến 2 lít trở thành nước tiểu.", "labels": []},
+    {"id": "s12", "text": "Thận còn giúp giữ cân bằng nước và muối khoáng trong máu, để dây thần kinh và cơ hoạt động bình thường.", "labels": []},
+    {"id": "s13", "text": "Ở Hoa Kỳ, ước tính khoảng 14 phần trăm người trưởng thành có bệnh thận mạn, và khoảng 87 phần trăm trong số đó không biết mình có bệnh.", "labels": []},
+    {"id": "s14", "text": "Bệnh thận ở giai đoạn sớm thường không có triệu chứng, nên chỉ xét nghiệm mới biết: xét nghiệm máu dùng creatinine để ước tính mức lọc, và xét nghiệm nước tiểu tìm an-bu-min.", "labels": []},
+    {"id": "s15", "text": "Nếu bạn bị đái tháo đường, tăng huyết áp, bệnh tim, hoặc người nhà từng suy thận, hãy hỏi bác sĩ về xét nghiệm kiểm tra thận. Người đái tháo đường nên kiểm tra mỗi năm.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một quả thận! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
