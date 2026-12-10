@@ -1,4 +1,4 @@
-/* Các đại lượng theo thời gian dùng chung cho cảnh 3D và lớp phủ 2D (hàm thuần của t, giây): bộ phận nào đã được lắp, sóng âm, tín hiệu đi dọc đường dẫn,
+﻿/* Các đại lượng theo thời gian dùng chung cho cảnh 3D và lớp phủ 2D (hàm thuần của t, giây): bộ phận nào đã được lắp, sóng âm, tín hiệu đi dọc đường dẫn,
    sóng trong ốc tai, mô hình phóng to tế bào lông, đầu xoay. Toạ độ cm theo hệ mô hình (xem hinh.ts); cả mô hình xoay quanh Z một góc PHI để đường dẫn chạy chéo xuống. */
 import * as THREE from 'three';
 import {S, E, T, kf, sm, win, clamp01} from './moc';
@@ -6,7 +6,7 @@ import {CANAL_PTS, COCH_C, DRUM_C, FOOT, INC_BODY, INC_TIP, MAL_HEAD, NERVE_PTS,
 
 export const PHI = (-58 * Math.PI) / 180;
 /** Vị trí của sân khấu phóng to (thế giới), xa mô hình chính */
-export const STAGE = new THREE.Vector3(0, -34, 0);
+export const STAGE = new THREE.Vector3(0, -16, 0);
 const rotZ = new THREE.Matrix4().makeRotationZ(PHI);
 /** Điểm trong hệ mô hình -> hệ thế giới */
 export const toWorld = (x: number, y: number, z = 0) => new THREE.Vector3(x, y, z).applyMatrix4(rotZ);
@@ -37,7 +37,7 @@ export const stage1 = (t: number) => win(t, T.hair - 0.9, E(6) + 0.5, 0.2);
 export const stage2 = (t: number) => win(t, S(10) - 0.2, S(11) - 0.15, 0.2);
 /** Khoảng thời gian máy quay đang ở sân khấu: [bắt đầu bay đến, bay về xong] */
 export const STAGE_WINDOWS: [number, number][] = [
-  [T.hair - 0.9, E(6) + 0.5],
+  [T.hair - 0.9, E(6) + 0.65],
   [S(10) - 0.15, S(11) - 0.1],
 ];
 export const onStage = (t: number) => STAGE_WINDOWS.some(([a, b]) => t >= a + 0.9 && t <= b - 0.9);
@@ -147,3 +147,5 @@ export const fluidDots = (t: number) => win(t, T.rotate - 0.1, T.balance + 1.0, 
 
 export const CAMERA_PIVOT = toWorld(VEST.x, VEST.y, VEST.z);
 export const _used = [DRUM_C, COCH_C, S, T];
+
+

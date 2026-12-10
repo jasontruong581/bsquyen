@@ -10,7 +10,7 @@ import {modelToWorld, project} from './may-quay';
 import {T, S, E, W, clamp01, sm, win, timeline} from './moc';
 import * as H from './hinh';
 import {STAGE, STAGE_WINDOWS, onStage} from './trang-thai';
-import {MUSIC, buildSfx} from '../sfx-map';
+import {MUSIC, MUSIC_END, MUSIC_END_AT, buildSfx} from '../sfx-map';
 
 const NAVY = '#0b2b57';
 const WHITE = '#FFFFFF';
@@ -140,7 +140,7 @@ const PILLS: Pill[] = [
   // Bản 5 (mô hình phóng to)
   {lines: ['TẾ BÀO LÔNG'], from: T.hair - 0.1, to: T.ride - 0.1, at: ST(0.5, 0.4, 0.3), bg: '#E0457F'},
   {lines: ['LƯỚT THEO', 'SÓNG'], from: T.ride - 0.1, to: T.convert - 0.1, at: ST(-0.7, 0.05, 0.5), bg: '#E0457F'},
-  {lines: ['THÀNH TÍN', 'HIỆU ĐIỆN'], from: T.convert - 0.1, to: E(6) + 0.45, at: ST(1.5, -0.38, 0), bg: GOLDBG},
+  {lines: ['THÀNH TÍN', 'HIỆU ĐIỆN'], from: T.convert - 0.1, to: E(6) + 0.1, at: ST(1.5, -0.38, 0), bg: GOLDBG},
   // Bản 6
   {lines: ['ỐNG BÁN', 'KHUYÊN'], from: T.loops - 0.1, to: T.rotate - 0.1, at: MV(H.scAt(1, 0.5)), bg: PURPLE},
   {lines: ['ĐẦU XOAY'], from: T.rotate - 0.1, to: T.tell - 0.1, at: MV(H.scAt(0, 0.5)), bg: PURPLE},
@@ -204,7 +204,7 @@ const Card = ({t, a, b, tag, children, src, color = RED}: {t: number; a: number;
     <div style={{position: 'absolute', left: 24, right: 24, top: CARD_TOP + (1 - k) * -30, opacity: k, borderRadius: 30, background: 'rgba(255,255,255,0.96)', border: '4px solid #fff', boxShadow: '0 10px 0 rgba(0,0,0,0.22)', fontFamily: FONT, color: NAVY, padding: '10px 26px 10px', overflow: 'hidden'}}>
       <div style={{fontWeight: 800, fontSize: 32, letterSpacing: 0.5, color: '#58708E', whiteSpace: 'nowrap'}}>{tag}</div>
       <div style={{fontWeight: 900, color}}>{children}</div>
-      {src && <div style={{fontWeight: 600, fontSize: 28, color: '#6C7F96', marginTop: 8, whiteSpace: 'nowrap'}}>{src}</div>}
+      {src && <div style={{fontWeight: 600, fontSize: 34, color: '#6C7F96', marginTop: 8, whiteSpace: 'nowrap'}}>{src}</div>}
     </div>
   );
 };
@@ -231,7 +231,7 @@ const Cards = ({t}: {t: number}) => {
         </div>
       </Card>
       {/* s12: hơn 1 tỷ người trẻ */}
-      <Card t={t} a={S(12) + 0.05} b={E(12) + 0.4} tag="MỘT NGHIÊN CỨU ƯỚC TÍNH" src="Nguồn: BMJ Global Health (2022), ước tính, không phải số đếm" color={PURPLE}>
+      <Card t={t} a={S(12) + 0.05} b={E(12) + 0.4} tag="MỘT NGHIÊN CỨU ƯỚC TÍNH" src="Nguồn: BMJ Global Health (2022), ước tính" color={PURPLE}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18, height: 128, whiteSpace: 'nowrap'}}>
           <span style={{fontSize: 118, lineHeight: 1.05, opacity: sm(t, T.n1 - 0.55, 0.3)}}>&gt; 1 tỷ</span>
           <span style={{fontSize: 46, color: NAVY, lineHeight: 1.15, opacity: sm(t, T.n1 - 0.45, 0.3)}}>người trẻ<br />12–34 tuổi</span>
@@ -308,9 +308,12 @@ export const LapTaiTrongOverlay = ({t, frame}: {t: number; frame: number}) => (
     <Captions t={t} tl={timeline} />
     <Watermark t={t} tl={timeline} />
     <Outro t={t} tl={timeline} note="Cùng khám phá cơ thể qua từng video" />
-    <Mix tl={timeline} music={MUSIC} sfx={buildSfx({ticks: TICK_TIMES, fails: FAIL_TIMES, pills: PILL_TIMES})} />
+    <Mix tl={timeline} music={MUSIC} musicEnd={MUSIC_END} musicEndAt={MUSIC_END_AT} sfx={buildSfx({ticks: TICK_TIMES, fails: FAIL_TIMES, pills: PILL_TIMES})} />
   </AbsoluteFill>
 );
+
+
+
 
 
 
