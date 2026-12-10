@@ -24,6 +24,10 @@ Hai vùng file: `public/music/` và `public/sfx/` được commit; `public/audio
   Facebook cho video đó. Không chọn làm bài mặc định.
 - `cu` (`hope-piano`): chỉ để video cũ; không dùng cho video mới.
 
+Quyết định của chủ kênh (10/12/2026): được dùng nhạc `can-ghi-cong`, nhưng chỉ ghi một dòng ngắn vào caption
+(ví dụ `Nhạc: "Soaring" - Kevin MacLeod (CC BY 4.0)`), không dán cả khối `attributionText`. Hiệu ứng ElevenLabs
+đã có đủ giấy phép thương mại theo gói Creator của chủ kênh, không cần kiểm thêm.
+
 ## Chọn nhạc theo chủ đề
 
 Mọi bài đã chuẩn hoá cùng mức (-16,2 LUFS, bằng `hope-piano`), nên `MUSIC_VOLUME` 0.08 giữ nguyên. Chọn theo `vaiTro` trong catalog:
