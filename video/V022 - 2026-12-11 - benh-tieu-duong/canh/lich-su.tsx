@@ -48,7 +48,7 @@ export const BaDangVaSo = ({t}: {t: number}) => {
   const the90 = CHU.the90;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 1080, opacity: ra}}>
-      <TheDang t={t} at={T.type1 - 0.25} x={110} top={top} text={CHU.type1} noiBat={0} mo={nb} />
+      <TheDang t={t} at={T.three + 0.15} x={110} top={top} text={CHU.type1} noiBat={0} mo={nb} />
       <TheDang t={t} at={T.type2 - 0.25} x={690} top={top} text={CHU.type2} noiBat={nb} mo={0} />
       <TheDang t={t} at={T.gest - 0.3} x={1270} top={top} text={CHU.thaiKy} noiBat={0} mo={nb} />
       <HangTheSoLieu t={t} at={T.more} den={T.end1 + 0.1} top={400} cacThe={[{nhan: the90.nhan, tienTo: the90.tienTo, giaTri: the90.giaTri, donVi: the90.donVi, nguon: the90.nguon, w: 800, mau: MAU.cam}]} />
