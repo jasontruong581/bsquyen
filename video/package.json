@@ -7,6 +7,9 @@
     "sample": "tsx scripts/mau-giong.ts",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
+    "sheet": "tsx scripts/contact-sheet.ts",
+    "check:video": "tsx scripts/check-video.ts",
+    "srt": "tsx scripts/xuat-srt.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test \"scripts/*.test.mjs\" \"src/dai/*.test.ts\""
   },
