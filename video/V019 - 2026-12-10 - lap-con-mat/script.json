@@ -22,7 +22,7 @@
     {"id": "s3", "text": "Bản 2: thêm giác mạc, một lớp trong suốt ở phía trước. Giờ ánh sáng đi vào được rồi.", "labels": []},
     {"id": "s4", "text": "Bản 3: thêm mống mắt, phần có màu của mắt, với một lỗ ở giữa gọi là đồng tử. Mống mắt chỉnh xem đồng tử cho vào bao nhiêu ánh sáng.", "labels": []},
     {"id": "s5", "text": "Nhưng ánh sáng cứ tỏa ra, chưa thành hình. Bản 4: thêm thủy tinh thể, một thấu kính trong suốt. Cùng với giác mạc, nó hội tụ ánh sáng lại.", "labels": []},
-    {"id": "s6", "text": "Thủy tinh thể còn đổi được độ dày: dày lên để nhìn gần, mỏng đi để nhìn xa.", "labels": []},
+    {"id": "s6", "text": "Thủy tinh thể vốn linh hoạt. Theo tuổi, nó cứng dần, và mắt khó hội tụ ánh sáng đúng hơn.", "labels": []},
     {"id": "s7", "text": "Bản 5: lấp phần giữa bằng dịch trong như gel. Nó giúp mắt giữ được hình cầu.", "labels": []},
     {"id": "s8", "text": "Bản 6: ở thành sau, thêm võng mạc, lớp nhạy sáng nơi hình ảnh hiện lên. Võng mạc biến ánh sáng thành tín hiệu điện.", "labels": []},
     {"id": "s9", "text": "Bản 7: một dây thần kinh thị giác, đưa tín hiệu từ võng mạc về não.", "labels": []},

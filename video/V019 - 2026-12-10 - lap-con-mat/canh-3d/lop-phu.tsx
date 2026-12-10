@@ -124,8 +124,8 @@ const PILLS: Pill[] = [
   // Bản 4
   {lines: ['THỦY TINH THỂ'], from: T.lens - 0.1, to: T.converge - 0.3, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
   {lines: ['HỘI TỤ', 'ÁNH SÁNG'], from: T.converge - 0.3, to: E(5) + 0.2, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
-  {lines: ['DÀY LÊN:', 'NHÌN GẦN'], from: T.thick - 0.3, to: T.thin - 0.3, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
-  {lines: ['MỎNG ĐI:', 'NHÌN XA'], from: T.thin - 0.3, to: E(6) + 0.1, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
+  {lines: ['LINH HOẠT'], from: T.thick - 0.3, to: T.thin - 0.3, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
+  {lines: ['CỨNG DẦN', 'THEO TUỔI'], from: T.thin - 0.3, to: E(6) + 0.1, at: fixed(X0 - 0.5, 0.68), bg: BLUE},
   // Bản 5
   {lines: ['DỊCH TRONG'], from: T.gel - 0.1, to: T.round - 0.2, at: fixed(X0 - 0.9, -0.3), bg: '#2FA56B'},
   {lines: ['GIỮ HÌNH CẦU'], from: T.round - 0.2, to: E(7) + 0.2, at: fixed(X0 - 0.95, -0.2), bg: GREEN},
@@ -134,7 +134,7 @@ const PILLS: Pill[] = [
   {lines: ['BIẾN ÁNH SÁNG', 'THÀNH TÍN HIỆU'], from: T.signal - 0.4, to: E(8) + 0.2, at: fixed(X0 - 0.95, -0.55), bg: '#D6A400'},
   // Bản 7
   {lines: ['DÂY THẦN KINH', 'THỊ GIÁC'], from: T.nerve - 0.1, to: T.brain - 0.6, at: fixed(0.62, -2.0, -0.45), bg: '#D6A400'},
-  {lines: ['VỀ NÃO'], from: T.brain - 0.6, to: E(9) + 0.3, at: fixed(1.82, -3.5, -1.26), bg: '#D6A400'},
+  {lines: ['VỀ NÃO'], from: T.brain - 0.6, to: E(9) + 0.3, at: fixed(0.75, -2.0, -0.5), bg: '#D6A400'},
   // mắt bình thường, mắt cận
   {lines: ['HỘI TỤ ĐÚNG', 'TRÊN VÕNG MẠC'], from: T.exact - 0.3, to: E(10) + 0.3, at: fixed(X0 - 0.05, Y_RETINA, 0), bg: GREEN},
   {lines: ['NHÃN CẦU', 'DÀI RA'], from: T.longer - 0.4, to: T.focusFront - 0.2, at: (t) => retinaBack(t, -0.8, -0.2), bg: PURPLE},
@@ -183,7 +183,7 @@ const OldBack = ({t}: {t: number}) => {
   return (
     <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: k}}>
       <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fff" strokeWidth={5} strokeDasharray="16 12" strokeLinecap="round" />
-      <text x={a.x + 6} y={a.y + 36} fontFamily={FONT} fontWeight={800} fontSize={30} fill="#fff" stroke={NAVY} strokeWidth={7} paintOrder="stroke">đáy mắt trước đó</text>
+      <text x={a.x + (b.x - a.x) * 0.6} y={a.y - 14} fontFamily={FONT} fontWeight={800} fontSize={38} fill="#fff" stroke={NAVY} strokeWidth={8} paintOrder="stroke">đáy mắt trước đó</text>
     </svg>
   );
 };
@@ -217,7 +217,7 @@ const Cards = ({t}: {t: number}) => {
   const k90 = t >= T.n90 - 0.05;
   return (
     <>
-      <Card t={t} a={S(12) + 0.1} b={E(12) + 0.35} tag="TRẺ HỌC ĐỦ 12 NĂM · ĐÔNG VÀ ĐÔNG NAM Á" src="Nguồn: NEI (NIH), các nước phát triển ở vùng này" color={RED}>
+      <Card t={t} a={T.n80 - 1.0} b={E(12) + 0.35} tag="TRẺ HỌC ĐỦ 12 NĂM · ĐÔNG VÀ ĐÔNG NAM Á" src="Nguồn: NEI (NIH), các nước phát triển ở vùng này" color={RED}>
         <div style={{display: 'flex', alignItems: 'baseline', gap: 18, whiteSpace: 'nowrap'}}>
           <span style={{fontSize: 118, lineHeight: 1.05, minWidth: 330, opacity: kNum}}>{n80}{k90 ? '–90' : ''}%</span>
           <span style={{fontSize: 52, color: NAVY, opacity: kNum}}>trẻ bị cận thị</span>
@@ -225,8 +225,8 @@ const Cards = ({t}: {t: number}) => {
       </Card>
       <Card t={t} a={S(13) + 0.1} b={E(13) + 0.35} tag="NGHIÊN CỨU CLEERE · HƠN 1.200 TRẺ 6–14 TUỔI" src="Nguồn: NEI (NIH). Chưa rõ vì sao ngoài trời có tác dụng" color={NAVY}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18, paddingTop: 2}}>
-          <Sun />
-          <div style={{fontSize: 46, lineHeight: 1.2, whiteSpace: 'nowrap', opacity: sm(t, T.outdoor - 0.3, 0.4)}}>
+          <div style={{opacity: sm(t, T.outdoor - 0.9, 0.4), display: 'flex'}}><Sun /></div>
+          <div style={{fontSize: 46, lineHeight: 1.2, whiteSpace: 'nowrap', opacity: sm(t, T.outdoor - 0.9, 0.4)}}>
             Chơi ngoài trời nhiều hơn
             <br />
             <span style={{color: GREEN}}>→ ít nguy cơ bị cận hơn</span>
@@ -274,7 +274,7 @@ const Disclaimer = ({t}: {t: number}) => {
   if (!it) return null;
   const k = win(t, it[0], it[1], 0.3);
   return (
-    <div style={{position: 'absolute', left: 24, top: 1098, opacity: k * 0.95, background: 'rgba(0,0,0,0.38)', color: '#E6F1FF', borderRadius: 14, padding: '2px 16px', fontFamily: FONT, fontWeight: 600, fontSize: 28, whiteSpace: 'nowrap'}}>
+    <div style={{position: 'absolute', left: 24, top: 1098, opacity: k * 0.95, background: 'rgba(0,0,0,0.38)', color: '#E6F1FF', borderRadius: 14, padding: '2px 16px', fontFamily: FONT, fontWeight: 600, fontSize: 38, whiteSpace: 'nowrap'}}>
       {it[2]}
     </div>
   );

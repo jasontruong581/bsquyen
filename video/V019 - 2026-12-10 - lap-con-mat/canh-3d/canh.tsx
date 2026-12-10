@@ -165,8 +165,10 @@ const SceneBody = ({t, parts, mats}: {t: number; parts: Part[]; mats: Mats}) => 
   plane.constant = cut;
   const nervePlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
   nervePlane.constant = -1.25 - e;
+  const nerveEnd = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), []);
+  nerveEnd.constant = 2.1 + e; // cắt ngắn đoạn dây hiển thị để không chạm mép khung
   (Object.keys(mats) as PartName[]).forEach((n) => {
-    mats[n].clippingPlanes = n === 'day-thi-giac' ? [plane, nervePlane] : [plane];
+    mats[n].clippingPlanes = n === 'day-thi-giac' ? [plane, nervePlane, nerveEnd] : [plane];
   });
 
   // giác mạc: trắng đặc (cầu kín) rồi trong suốt

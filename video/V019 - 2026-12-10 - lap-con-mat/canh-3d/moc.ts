@@ -48,9 +48,9 @@ export const T = {
   b4: W(5, 'Bản'),
   lens: W(5, 'thủy'),
   converge: W(5, 'hội'),
-  // s6: dày, mỏng
-  thick: W(6, 'dày'),
-  thin: W(6, 'mỏng'),
+  // s6: linh hoạt, cứng dần
+  thick: W(6, 'linh'),
+  thin: W(6, 'cứng'),
   // s7: Bản 5, dịch trong
   b5: W(7, 'Bản'),
   gel: W(7, 'gel'),
@@ -74,6 +74,7 @@ export const T = {
   myopia: W(11, 'cận'),
   // s12: số liệu Đông, Đông Nam Á
   know: W(12, 'biết?'),
+  region: W(12, 'nước'),
   n80: W(12, '80'),
   n90: W(12, '90'),
   // s13: ngoài trời, CLEERE

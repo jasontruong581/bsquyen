@@ -38,8 +38,8 @@ export const flash = (t: number, t0: number) => (t < t0 || t > t0 + 1.8 ? 0 : Ma
 
 /** Độ dài thêm của nhãn cầu */
 export const elongAt = (t: number) => E_MAX * kf([[T.longer - 0.4, 0], [T.longer + 2.4, 1], [S(16) - 0.3, 1], [S(16) + 0.3, 0]], t);
-/** Hệ số độ dày thủy tinh thể: dày lên (nhìn gần), mỏng đi (nhìn xa), rồi về bình thường */
-export const lensThickAt = (t: number) => kf([[T.thick - 0.3, 1], [T.thick + 0.5, 1.3], [T.thin - 0.2, 1.3], [T.thin + 0.5, 0.74], [E(6) + 0.1, 0.74], [E(6) + 0.8, 1]], t);
+/** Hệ số độ dày thủy tinh thể: phồng lên rồi dẹt lại một nhịp để minh hoạ "linh hoạt", rồi về bình thường */
+export const lensThickAt = (t: number) => kf([[T.thick - 0.3, 1], [T.thick + 0.4, 1.22], [T.thick + 1.1, 0.84], [T.thin - 0.3, 1], [E(6) + 0.1, 1]], t);
 /** Bán kính đồng tử (cm): mở to rồi thu nhỏ, rồi mở vừa */
 export const pupilAt = (t: number) => kf([[T.iris, 0.4], [T.adjust - 0.2, 0.4], [T.adjust + 0.7, 0.2], [T.adjust + 1.9, 0.4], [E(4) + 0.3, 0.4]], t);
 
