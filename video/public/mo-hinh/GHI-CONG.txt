@@ -1,0 +1,22 @@
+Mô hình giải phẫu 3D trong thư mục này (mat-day-du.glb)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: BodyParts3D, The Database Center for Life Science (DBCLS), Nhật Bản.
+  Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Mô tả bộ dữ liệu: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+  Trang chủ: https://lifesciencedb.jp/bp3d/
+  Dữ liệu gốc dùng: bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99" (bản gốc ở dbarchive.biosciencedbc.jp/data/bodyparts3d/)
+Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+mat-day-du.glb (V019 "Lắp con mắt"): các bộ phận của mắt phải (củng mạc, giác mạc, mống mắt, thủy tinh thể, thể thủy tinh/dịch kính, võng mạc, dây thần kinh thị giác).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc các bộ phận của mắt phải (mã gốc FJ1368, FJ1340, FJ1348, FJ1356, FJ1382, FJ1367, FJ1364, FJ1819);
+  - bỏ các mảnh rời rất nhỏ trong dữ liệu gốc;
+  - đơn giản hóa lưới (giảm số mặt tam giác) cho củng mạc và võng mạc;
+  - tách rời từng bộ phận thành các nút riêng;
+  - đổi hệ trục (đơn vị cm, gốc ở tâm nhãn cầu, hướng nhìn là +y) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu lúc dựng hình (file không mang màu); trong video còn cắt đôi quả mắt, giãn mống mắt và kéo dài phần sau nhãn cầu bằng mã lệnh (biến dạng minh họa).
+
+Các tia sáng, nguồn sáng và các dấu hiệu trên hình trong video do tác giả video vẽ bằng mã lệnh, không nằm trong file này; chỉ là hình minh họa.

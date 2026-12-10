@@ -1,0 +1,37 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "14": "mười bốn",
+    "12": "mười hai",
+    "80": "tám mươi",
+    "90": "chín mươi",
+    "1.200": "một nghìn hai trăm"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Vì sao con bạn bị cận thị? Hôm nay bạn làm kỹ sư: thiết kế một con mắt, thử qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: một quả cầu kín. Nhưng ánh sáng không lọt vào được, nên chẳng nhìn thấy gì.", "labels": []},
+    {"id": "s3", "text": "Bản 2: thêm giác mạc, một lớp trong suốt ở phía trước. Giờ ánh sáng đi vào được rồi.", "labels": []},
+    {"id": "s4", "text": "Bản 3: thêm mống mắt, phần có màu của mắt, với một lỗ ở giữa gọi là đồng tử. Mống mắt chỉnh xem đồng tử cho vào bao nhiêu ánh sáng.", "labels": []},
+    {"id": "s5", "text": "Nhưng ánh sáng cứ tỏa ra, chưa thành hình. Bản 4: thêm thủy tinh thể, một thấu kính trong suốt. Cùng với giác mạc, nó hội tụ ánh sáng lại.", "labels": []},
+    {"id": "s6", "text": "Thủy tinh thể vốn linh hoạt. Theo tuổi, nó cứng dần, và mắt khó hội tụ ánh sáng đúng hơn.", "labels": []},
+    {"id": "s7", "text": "Bản 5: lấp phần giữa bằng dịch trong như gel. Nó giúp mắt giữ được hình cầu.", "labels": []},
+    {"id": "s8", "text": "Bản 6: ở thành sau, thêm võng mạc, lớp nhạy sáng nơi hình ảnh hiện lên. Võng mạc biến ánh sáng thành tín hiệu điện.", "labels": []},
+    {"id": "s9", "text": "Bản 7: một dây thần kinh thị giác, đưa tín hiệu từ võng mạc về não.", "labels": []},
+    {"id": "s10", "text": "Xong rồi! Ở mắt bình thường, ánh sáng hội tụ đúng trên võng mạc, nên ảnh rõ nét.", "labels": []},
+    {"id": "s11", "text": "Nhưng nếu nhãn cầu dài ra theo chiều trước sau thì sao? Ánh sáng sẽ hội tụ ở trước võng mạc, nên nhìn xa bị mờ. Đó là cận thị.", "labels": []},
+    {"id": "s12", "text": "Bạn có biết? Ở các nước phát triển vùng Đông và Đông Nam Á, 80 đến 90 phần trăm trẻ học đủ 12 năm bị cận thị.", "labels": []},
+    {"id": "s13", "text": "Một nghiên cứu theo dõi hơn 1.200 trẻ từ 6 đến 14 tuổi thấy: trẻ chơi ngoài trời nhiều thì ít có nguy cơ bị cận hơn. Các nhà khoa học vẫn chưa rõ vì sao.", "labels": []},
+    {"id": "s14", "text": "Còn khi đã bị cận, ở ngoài trời dường như không làm cận chậm lại.", "labels": []},
+    {"id": "s15", "text": "Nếu thấy trẻ nheo mắt, ngồi sát tivi, hoặc than nhìn chữ ở xa không rõ, nên đưa trẻ đi khám mắt. Khám mắt định kỳ cũng rất quan trọng.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một con mắt! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
