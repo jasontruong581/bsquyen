@@ -1,0 +1,32 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "7": "bảy",
+    "12": "mười hai",
+    "34": "ba mươi bốn",
+    "70": "bảy mươi",
+    "85": "tám mươi lăm",
+    "đề-xi-ben": "đề xi ben"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Tai bạn biến sóng âm thành tiếng nói, tiếng nhạc bằng cách nào? Hôm nay bạn làm kỹ sư: lắp một chiếc tai, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: vành tai và ống tai hẹp. Sóng âm đi vào được, nhưng cuối ống chưa có gì nhận ra chúng.", "labels": []},
+    {"id": "s3", "text": "Bản 2: thêm màng nhĩ. Sóng âm tới, màng nhĩ rung theo.", "labels": []},
+    {"id": "s4", "text": "Bản 3: thêm ba xương nhỏ ở tai giữa: xương búa, xương đe, xương bàn đạp. Chúng chuyển rung động vào trong.", "labels": []},
+    {"id": "s5", "text": "Bản 4: thêm ốc tai ở tai trong, hình con ốc, chứa đầy dịch. Rung động làm dịch gợn thành sóng.", "labels": []},
+    {"id": "s6", "text": "Bản 5: các tế bào lông trong ốc tai lướt theo sóng, và biến rung động thành tín hiệu điện.", "labels": []},
+    {"id": "s7", "text": "Bản 6: ba ống bán khuyên, cũng ở tai trong. Khi đầu xoay, chúng báo cho não biết, giúp bạn giữ thăng bằng.", "labels": []},
+    {"id": "s8", "text": "Bản 7: dây thần kinh thính giác, mang tín hiệu điện về não.", "labels": []},
+    {"id": "s9", "text": "Xong rồi! Âm thanh đi qua ống tai, màng nhĩ, ba xương nhỏ, ốc tai, rồi về não. Và bạn nghe được.", "labels": []},
+    {"id": "s10", "text": "Bạn có biết? Âm thanh quá lớn có thể làm tế bào lông chết dần, và tế bào lông ở người không mọc lại.", "labels": []},
+    {"id": "s11", "text": "Từ 70 đề-xi-ben trở xuống, dù nghe lâu cũng ít khi gây mất thính lực. Còn nghe lâu hoặc lặp lại ở mức từ 85 trở lên thì có thể.", "labels": []},
+    {"id": "s12", "text": "Một nghiên cứu ước tính hơn 1 tỷ người trẻ, từ 12 đến 34 tuổi, có thể có nguy cơ mất thính lực vì nghe không an toàn.", "labels": []},
+    {"id": "s13", "text": "Quy tắc dễ nhớ: tránh âm thanh quá lớn, quá gần, hoặc kéo dài quá lâu. Ở nơi ồn, hãy đeo nút bịt tai hoặc tránh xa.", "labels": []},
+    {"id": "s14", "text": "Nếu bạn ù tai, nghe kém hoặc chóng mặt, nên đi khám tai mũi họng hoặc đo thính lực.", "labels": []},
+    {"id": "s15", "text": "Nếu nghe kém đột ngột, hãy đi khám ngay.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một chiếc tai! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
