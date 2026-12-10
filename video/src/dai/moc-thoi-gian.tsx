@@ -13,6 +13,8 @@ export type Moc = {
   nhan: string;
   /** đặt nhãn phía trên trục (true) hay dưới (false); bỏ trống thì xen kẽ */
   tren?: boolean;
+  /** chữ lớn thay cho cách ghi năm, vd "11/01/1922" khi trục đo bằng ngày thay vì năm */
+  nhanLon?: string;
 };
 
 export type MocThoiGianProps = {
@@ -28,11 +30,13 @@ export type MocThoiGianProps = {
   conTro?: {t: number; nam: number}[];
   /** tung độ đường trục (px), mặc định giữa vùng nội dung */
   y?: number;
+  /** chữ trên con trỏ theo giá trị trục; mặc định ghi năm. Trả về chuỗi rỗng thì con trỏ không có chữ */
+  dinhDangConTro?: (nam: number) => string;
 };
 
 const NHAN_W = 360;
 
-export const MocThoiGian = ({t, at, den, moc, doan, conTro, y = CONTENT.y + 330}: MocThoiGianProps) => {
+export const MocThoiGian = ({t, at, den, moc, doan, conTro, y = CONTENT.y + 330, dinhDangConTro = (n) => nhanNam(Math.round(n))}: MocThoiGianProps) => {
   const a = envelope(t, at, den ?? at + 1e6, 0.5, den === undefined ? 0 : 0.5);
   if (a <= 0) return null;
   const x0 = CONTENT.x + 40;
@@ -78,7 +82,7 @@ export const MocThoiGian = ({t, at, den, moc, doan, conTro, y = CONTENT.y + 330}
                 ...(tren ? {bottom: 1080 - (y - 100)} : {top: y + 100}),
               }}
             >
-              <div style={{fontWeight: 900, fontSize: 56, lineHeight: 1.1}}>{nhanNam(m.nam)}</div>
+              <div style={{fontWeight: 900, fontSize: 56, lineHeight: 1.1}}>{m.nhanLon ?? nhanNam(m.nam)}</div>
               <div style={{fontWeight: 700, fontSize: 34, lineHeight: 1.2, color: MAU.chuPhu, marginTop: 4}}>{m.nhan}</div>
             </div>
           </div>
@@ -86,7 +90,7 @@ export const MocThoiGian = ({t, at, den, moc, doan, conTro, y = CONTENT.y + 330}
       })}
       {conTro && (
         <div style={{position: 'absolute', left: xNay - 60, top: y - 108, width: 120, textAlign: 'center'}}>
-          <div style={{fontWeight: 900, fontSize: 40, color: MAU.cam, lineHeight: 1}}>{nhanNam(Math.round(namNay))}</div>
+          <div style={{fontWeight: 900, fontSize: 40, color: MAU.cam, lineHeight: 1, minHeight: 40}}>{dinhDangConTro(namNay)}</div>
           <svg width={36} height={26} style={{marginTop: 4}}>
             <path d="M0 0 H36 L18 26 Z" fill={MAU.cam} />
           </svg>
