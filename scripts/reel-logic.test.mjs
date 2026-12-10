@@ -220,6 +220,18 @@ test("chonDuongDang: > 90.0 giây đăng qua /videos, còn lại giữ API Reels
   assert.equal(chonDuongDang(thoiLuongMp4TuBuffer(mp4Gia(0, 1000, 90001))), "videos");
 });
 
+test("khung: tùy chọn; \"ngang\" luôn đăng qua /videos kể cả video ngắn, trường khác/bỏ trống giữ hành vi cũ", () => {
+  assert.deepEqual(kiemTraPostReel({ ...post1, khung: "ngang" }), []);
+  assert.deepEqual(kiemTraPostReel({ ...post1, khung: "doc" }), []);
+  assert.equal(kiemTraPostReel({ ...post1, khung: "vuong" }).length, 1);
+  assert.equal(chonDuongDang(30, "ngang"), "videos");
+  assert.equal(chonDuongDang(600, "ngang"), "videos");
+  for (const khung of [undefined, "doc"]) {
+    assert.equal(chonDuongDang(90, khung), "reel");
+    assert.equal(chonDuongDang(90.001, khung), "videos");
+  }
+});
+
 test("taoBinhLuan: link bài có UTM, không nêu tên bác sĩ", () => {
   const bl = taoBinhLuan("vi-khuan-hp", "https://bsquyen.vercel.app");
   assert.equal(bl, "Xem bài viết đầy đủ: https://bsquyen.vercel.app/kien-thuc/vi-khuan-hp/?utm_source=facebook&utm_medium=reel");

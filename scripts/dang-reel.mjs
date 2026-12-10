@@ -313,9 +313,9 @@ async function dangVideoDai(file, caption, gio) {
 }
 
 /** Mô tả đường đăng cho log: kèm thời lượng đã đo. */
-const moTaDuong = (giay) =>
-  chonDuongDang(giay) === "videos"
-    ? `> ${REEL_TOI_DA_GIAY} s → /videos (endpoint video của Page, chunked upload)`
+const moTaDuong = (giay, khung) =>
+  chonDuongDang(giay, khung) === "videos"
+    ? `${khung === "ngang" ? "khổ ngang" : `> ${REEL_TOI_DA_GIAY} s`} → /videos (endpoint video của Page, chunked upload)`
     : `≤ ${REEL_TOI_DA_GIAY} s → /video_reels (API Reels)`;
 
 async function main() {
@@ -371,7 +371,7 @@ async function main() {
       if (existsSync(local)) {
         try {
           const giay = thoiLuongMp4TuFile(local);
-          log(`Thời lượng ${giay.toFixed(1)} s (đo từ ${local}) → ${moTaDuong(giay)}`);
+          log(`Thời lượng ${giay.toFixed(1)} s (đo từ ${local}) → ${moTaDuong(giay, m.post.khung)}`);
         } catch (e) {
           console.warn(`⚠ Không đo được thời lượng ${local}: ${e.message}`);
         }
@@ -389,8 +389,8 @@ async function main() {
     } catch (e) {
       chet(`${slug}: không đo được thời lượng mp4 để chọn đường đăng: ${e.message}`);
     }
-    const duong = chonDuongDang(giay);
-    log(`Thời lượng ${giay.toFixed(1)} s → ${moTaDuong(giay)}`);
+    const duong = chonDuongDang(giay, m.post.khung);
+    log(`Thời lượng ${giay.toFixed(1)} s → ${moTaDuong(giay, m.post.khung)}`);
     const kq = duong === "videos" ? await dangVideoDai(file, video.caption, gio) : await dangReel(file, video.caption, gio);
     log(
       `✓ ${kq.xacNhan ? "Đã hẹn lịch" : "Đã gửi (chưa xác nhận lịch — kiểm tra Business Suite)"}: ${duong === "videos" ? "Video" : "Reel"} ${kq.id} — tự đăng lúc ${hienGioVN(gio)}.\n` +
