@@ -1,7 +1,7 @@
 import type {ComponentType} from 'react';
 import {Composition} from 'remotion';
 import {FPS} from './timeline';
-import {kichThuoc} from './khung-hinh.mjs';
+import {KHUNG, kichThuoc} from './khung-hinh.mjs';
 import * as hpVaDaDay from '../V001 - 2026-11-25 - hp-va-da-day/canh';
 import * as nuotNghen from '../V002 - 2026-11-26 - nuot-nghen/canh';
 import * as thuocLa from '../V003 - 2026-11-26 - thuoc-la/canh';
@@ -19,6 +19,7 @@ import * as lapTuCung from '../V013 - 2026-11-27 - lap-tu-cung/canh-3d';
 import * as lapChiecRang from '../V014 - 2026-11-27 - lap-chiec-rang/canh-3d';
 import * as lapBoNao from '../V015 - 2026-11-27 - lap-bo-nao/canh-3d';
 import * as lapTraiTim from '../V016 - 2026-12-04 - lap-trai-tim/canh-3d';
+import * as benhTieuDuong from '../V022 - 2026-12-11 - benh-tieu-duong/canh';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
    Thêm video mới: import phần canh/ của nó và thêm vào danh sách.
@@ -48,6 +49,8 @@ const videos: {id: string; component: ComponentType;durationInFrames: number; wi
   {id: lapBoNao.id, component: lapBoNao.LapBoNaoVideo, durationInFrames: lapBoNao.durationInFrames},
   // V016: video 3D dài "lắp ráp cơ thể" (trái tim, vì sao có 4 ngăn và 4 van), hồng cầu Hồng-hồng dẫn truyện
   {id: lapTraiTim.id, component: lapTraiTim.LapTraiTimVideo, durationInFrames: lapTraiTim.durationInFrames},
+  // V022: video dài khổ ngang 16:9 "Bệnh tiểu đường" (bản thử một chương), 2D, giọng Ngọc Linh, phụ đề đốt vào hình
+  {id: benhTieuDuong.id, component: benhTieuDuong.BenhTieuDuongVideo, durationInFrames: benhTieuDuong.durationInFrames, ...KHUNG.ngang},
 ];
 
 export const Root = () => (

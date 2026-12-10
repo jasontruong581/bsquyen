@@ -1,0 +1,41 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh", "pauses": "natural"},
+  "gap": 0.3,
+  "phat_am": {
+    "glucose": "glu cô",
+    "Glucose": "glu cô",
+    "insulin": "in su lin",
+    "hormone": "hoóc môn",
+    "type": "tai",
+    "1": "một",
+    "2": "hai",
+    "11": "mười một",
+    "14": "mười bốn",
+    "23": "hai mươi ba",
+    "90%": "chín mươi phần trăm",
+    "1921": "một nghìn chín trăm hai mươi mốt",
+    "1922": "một nghìn chín trăm hai mươi hai",
+    "John": "Giôn",
+    "Macleod": "Mác cờ lao",
+    "Toronto": "Tô ron tô",
+    "Frederick": "Phờ rê đê rích",
+    "Banting": "Ban ting",
+    "Charles": "Sạc lơ",
+    "Best": "Bét",
+    "James": "Giêm",
+    "Collip": "Cô líp",
+    "Leonard": "Lê ô nác",
+    "Thompson": "Tôm sơn",
+    "ceton": "xê tôn"
+  },
+  "scenes": [
+    {"id": "s1", "chuong": "Tiểu đường là gì", "text": "Trước hết, hãy nhìn cơ thể lúc ăn. Phần lớn thức ăn được phân giải thành đường, gọi là glucose, rồi đi vào máu.", "labels": []},
+    {"id": "s2", "text": "Glucose là nguồn năng lượng chính của cơ thể. Nhưng đường nằm trong máu thì chưa dùng được. Nó phải đi vào bên trong tế bào.", "labels": []},
+    {"id": "s3", "text": "Người giúp việc đó là insulin, một hormone do tuỵ tạo ra. Có thể hình dung insulin như một chiếc chìa khoá mở cửa tế bào cho đường đi vào.", "labels": []},
+    {"id": "s4", "text": "Khi cơ thể thiếu insulin, hoặc tế bào không còn đáp ứng tốt với insulin, đường ứ lại trong máu. Đó chính là tiểu đường: bệnh xảy ra khi đường huyết quá cao.", "labels": []},
+    {"id": "s5", "text": "Có ba dạng thường gặp: tiểu đường type 1, type 2, và tiểu đường thai kỳ. Hơn 90% người mắc là type 2.", "nghiSau": 2.4, "labels": []},
+    {"id": "s6", "chuong": "Lịch sử", "text": "Năm 1921, trong phòng thí nghiệm của giáo sư John Macleod ở Toronto, Frederick Banting và trợ lý nghiên cứu Charles Best thử nghiệm trên chó. Nhà hoá sinh James Collip tham gia tinh chế chiết xuất để đủ an toàn cho người.", "labels": []},
+    {"id": "s7", "text": "Ngày 11 tháng 1 năm 1922, cậu bé Leonard Thompson, 14 tuổi, nhận mũi insulin đầu tiên trên thế giới. Lần ấy hiệu quả rất ít, đường huyết chỉ hạ nhẹ.", "labels": []},
+    {"id": "s8", "text": "Ngày 23 tháng 1, với chiết xuất được Collip tinh chế tốt hơn, đường huyết của cậu về mức bình thường chỉ trong một ngày, và ceton biến mất.", "labels": []}
+  ]
+}
