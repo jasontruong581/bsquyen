@@ -1,0 +1,19 @@
+Mô hình giải phẫu 3D trong thư mục này (tai-day-du.glb)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: BodyParts3D, The Database Center for Life Science (DBCLS), Nhật Bản.
+  Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Mô tả bộ dữ liệu: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+  Trang chủ: https://lifesciencedb.jp/bp3d/
+  Dữ liệu gốc dùng: bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99" (bản gốc ở dbarchive.biosciencedbc.jp/data/bodyparts3d/)
+Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+tai-day-du.glb (V020 "Lắp tai trong"): chỉ có vành tai phải (mã gốc FJ2811).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn vành tai phải trong mã FJ2811 (dữ liệu gốc chứa cả hai bên), bỏ phần tai trái;
+  - đổi hệ trục (đơn vị cm, gốc ở giữa hố tai) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu lúc dựng hình (file không mang màu).
+
+Ống tai, màng nhĩ, ba xương nhỏ, ốc tai, ống bán khuyên, dây thần kinh, bộ não, các tế bào lông và các sóng âm trên hình trong video do tác giả video vẽ bằng mã lệnh, không nằm trong file này; chỉ là hình minh họa.
