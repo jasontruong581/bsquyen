@@ -43,6 +43,7 @@ Ghi chú cách viết:
 - Cách chia chương ("Chương 1", "Chương 2 Lịch sử") và các hình ẩn dụ (nhà là tế bào, hạt cam là glucose, chìa khoá xanh là insulin, mạch máu là ống) là của tác giả video, không phải số liệu y khoa. Hình chỉ minh hoạ đúng câu lời đọc.
 - Video không chẩn đoán, không hứa kết quả điều trị, không nêu thuốc hay thực phẩm chức năng. Số "hơn 90%" là số toàn cầu của IDF, không phải số Việt Nam.
 - Tên tiếng Việt của thuật ngữ (tuỵ, tế bào, đường huyết, ceton) là dịch thuật ngữ từ nguồn tiếng Anh.
+- Chủ kênh đã quyết (11/12/2026): ngưỡng chẩn đoán theo Hiệp hội Đái tháo đường Hoa Kỳ (ADA) và số liệu của IDF là nguồn quốc tế uy tín, dùng làm tham chiếu được; không bắt buộc đối chiếu hướng dẫn của Bộ Y tế Việt Nam.
 
 ## 3. Ảnh lịch sử
 

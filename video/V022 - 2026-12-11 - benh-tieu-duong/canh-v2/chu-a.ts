@@ -20,8 +20,8 @@ export const a_nam1922 = '1922';
 export const a_ngayNay = 'Ngày nay';
 export const a_hon4Tren10 = 'Hơn 4 trên 10';
 export const a_chuaBiet = 'chưa biết mình mắc';
-/** nguồn của con số "hơn 4 trên 10": đúng như lời đọc (không ghi năm vì số liệu năm nào do NGUON.md quyết) */
-export const a_nguonIdf = 'Theo Liên đoàn Đái tháo đường Quốc tế (IDF)';
+/** nguồn của con số "hơn 4 trên 10": cùng cách ghi năm với dòng nguồn ở Chương 1; số liệu năm 2024 theo NGUON.md */
+export const a_nguonIdf = 'Theo Liên đoàn Đái tháo đường Quốc tế (IDF), số liệu năm 2024';
 export const a_dauHoi = '?';
 export const a_ghiChu = {
   yeuTo: 'Yếu tố nguy cơ',
