@@ -1,4 +1,5 @@
 import type {Timeline, Word} from '../timeline';
+import {chiaCumTheoCum} from './the-gioi/phu-de-cum';
 
 const MAX_CHARS = 42;
 const MAX_SPAN = 4;
@@ -36,6 +37,21 @@ export const toSrt = (words: Word[], total: number): string => {
       const next = cues[i + 1];
       const end = Math.min(total, next ? Math.min(next.start, q.end + 0.4) : q.end + 0.4);
       return `${i + 1}\n${stamp(q.start)} --> ${stamp(Math.max(end, q.end))}\n${q.text}\n`;
+    })
+    .join('\n');
+};
+
+/**
+ * Phụ đề .srt chia theo CỤM TỪ (cùng thuật toán với phụ đề đốt cứng ở khung ngang): mỗi cue một dòng, tối đa `maxChars` ký tự (mặc định 42),
+ * ngắt ở dấu câu hoặc đầu mệnh đề, không để cue kết thúc bằng từ nối. Không chồng giờ, không vượt `total`.
+ */
+export const toSrtTheoCum = (words: Word[], total: number, maxChars = MAX_CHARS): string => {
+  const cum = chiaCumTheoCum(words, {maxChars, nghiTach: 0.45, truoc: 0.05, sau: 0.3});
+  return cum
+    .map((c, i) => {
+      const start = Math.max(0, c.from);
+      const end = Math.min(total, Math.max(c.to, start + 0.2));
+      return `${i + 1}\n${stamp(start)} --> ${stamp(end)}\n${c.words.map((w) => w.text).join(' ')}\n`;
     })
     .join('\n');
 };

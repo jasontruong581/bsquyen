@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {toSrt, wordsOf} from './srt';
+import {toSrt, toSrtTheoCum, wordsOf} from './srt';
 import type {Timeline} from '../timeline';
 
 const w = (text: string, t0: number, t1: number) => ({text, t0, t1});
@@ -45,4 +45,27 @@ test('wordsOf: gộp chữ mọi cảnh theo thứ tự', () => {
 
 test('toSrt: không có chữ thì rỗng', () => {
   assert.equal(toSrt([], 5), '');
+});
+
+test('toSrtTheoCum: một dòng ≤ 42 ký tự, không chồng giờ, không vượt tổng, không cue kết bằng từ nối', () => {
+  const chu = ['Người', 'bệnh', 'cần', 'theo', 'dõi', 'đường', 'huyết,', 'và', 'hỏi', 'bác', 'sĩ', 'về', 'mục', 'tiêu', 'riêng', 'của', 'mình', 'mỗi', 'lần', 'khám.'];
+  const words = chu.map((c, i) => w(c, i * 0.4, i * 0.4 + 0.35));
+  const total = 8.3;
+  const srt = toSrtTheoCum(words, total);
+  const cues = srt.trim().split('\n\n');
+  assert.ok(cues.length >= 2);
+  let prevEnd = -1;
+  for (const c of cues) {
+    const [, time, ...text] = c.split('\n');
+    assert.equal(text.length, 1, 'mỗi cue một dòng');
+    assert.ok(text[0].length <= 42, text[0]);
+    assert.ok(!/ (và|của|với|để|như)$/.test(text[0]), text[0]);
+    const [a, b] = time.split(' --> ').map((x) => {
+      const [h, m, rest] = x.split(':');
+      const [s, ms] = rest.split(',');
+      return +h * 3600 + +m * 60 + +s + +ms / 1000;
+    });
+    assert.ok(b > a && a >= prevEnd - 1e-9 && b <= total + 1e-9);
+    prevEnd = b;
+  }
 });
