@@ -287,7 +287,7 @@ const Nhan3 = ({t}: {t: number}) => {
   const home = banDo ? TAM_PHO : HOME;
   return (
     <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', left: 0, top: 0}}>
-      <NhanTheGioi t={t} cam={camP} home={HOME} mucTieu={guardWorld} lech={{x: 90, y: -170}} text={CHU_C.heMienDich} tu={T3.mienDich} den={T3.phaHuy + 0.1} />
+      <NhanTheGioi t={t} cam={camP} home={HOME} mucTieu={guardWorld} lech={{x: 70, y: 120}} text={CHU_C.heMienDich} tu={T3.mienDich} den={T3.phaHuy + 0.1} />
       <NhanTheGioi t={t} cam={camP} home={HOME} mucTieu={{x: KINH.x - 50, y: KINH.y - 10}} lech={{x: -20, y: -230}} text={CHU_C.teBaoBeta} tu={T3.beta - 0.1} den={T3.beta + 2.6} />
       <NhanTheGioi t={t} cam={camP} home={HOME} mucTieu={{x: DAY_NHA[1], y: 1374}} lech={{x: 60, y: -230}} text={CHU_C.khangInsulin} tu={T3.khang - 0.1} den={T3.c34 - 0.1} />
       {banDo && (
