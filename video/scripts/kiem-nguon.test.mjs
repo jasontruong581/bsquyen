@@ -75,6 +75,14 @@ for (const v of listVideos().filter(laVideoDai)) {
       const mod = await import(pathToFileURL(chuFile).href);
       for (const [ten, giaTri] of Object.entries(mod)) for (const chu of gomChuoi(giaTri)) vanBan.push({nguon: `canh/chu-tren-hinh.ts ${ten}`, chu});
     }
+    /* chữ trên hình của bản dựng v2: mỗi khe một tệp canh-v2/chu-*.ts (xuất chuỗi/số, lồng nhau cũng được) */
+    const v2Dir = path.join(v.dir, 'canh-v2');
+    if (fs.existsSync(v2Dir)) {
+      for (const ten of fs.readdirSync(v2Dir).filter((f) => /^chu-.+\.ts$/.test(f))) {
+        const mod = await import(pathToFileURL(path.join(v2Dir, ten)).href);
+        for (const [k, giaTri] of Object.entries(mod)) for (const chu of gomChuoi(giaTri)) vanBan.push({nguon: `canh-v2/${ten} ${k}`, chu});
+      }
+    }
     const thieu = soThieu(vanBan, bang);
     assert.deepEqual(thieu, [], `${v.id}: số chưa có trong bảng NGUON.md: ${thieu.map((x) => `${x.so} (${x.nguon})`).join(', ')}`);
   });
