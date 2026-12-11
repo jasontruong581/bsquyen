@@ -8,11 +8,12 @@ import {toSrt, wordsOf} from '../src/dai/srt';
 import type {Timeline} from '../src/timeline';
 
 const video = findVideo(process.argv[2]);
-const file = path.join(VIDEO_ROOT, 'public', video.slug, 'timeline.json');
+const slug = process.env.THU_MUC_RA || video.slug; // cùng biến với tao-giong.ts
+const file = path.join(VIDEO_ROOT, 'public', slug, 'timeline.json');
 if (!fs.existsSync(file)) throw new Error(`Chưa có ${file}: chạy "npm run voice -- ${video.slug}" trước.`);
 const tl = JSON.parse(fs.readFileSync(file, 'utf8')) as Timeline;
 const outDir = path.join(video.dir, 'out');
 fs.mkdirSync(outDir, {recursive: true});
-const out = path.join(outDir, `${video.slug}.srt`);
+const out = path.join(outDir, `${slug}.srt`);
 fs.writeFileSync(out, toSrt(wordsOf(tl), tl.total), 'utf8');
 console.log(`Đã ghi ${out}`);

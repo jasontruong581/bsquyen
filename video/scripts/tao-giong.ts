@@ -6,7 +6,8 @@
    Tùy chọn cho video dài (không khai thì y hệt Reels cũ):
    - tts.pauses: "natural" -> nghỉ giữa các câu theo dấu câu thay vì 0,30 s đều
    - scenes[].chuong: tên chương (cảnh đầu chương) -> timeline có thêm "chuongs"
-   - scenes[].nghiSau: giây nghỉ thêm sau cảnh (cuối chương) */
+   - scenes[].nghiSau: giây nghỉ thêm sau cảnh (cuối chương)
+   - biến môi trường THU_MUC_RA: tên thư mục con của public/ để ghi (mặc định là slug); kiem-giong.py và xuat-srt.ts đọc cùng biến */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -28,7 +29,8 @@ const video = findVideo(process.argv[2]);
 const specFile = path.join(video.dir, 'script.json');
 const spec: Spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
 const post = JSON.parse(fs.readFileSync(path.join(video.dir, 'post.json'), 'utf8'));
-const slug = video.slug;
+// THU_MUC_RA: ghi giọng + timeline vào public/<thư mục khác> (vd bản đầy đủ song song với bản thử), mặc định = slug
+const slug = process.env.THU_MUC_RA || video.slug;
 const pubDir = path.join(VIDEO_ROOT, 'public', slug);
 const audioDir = path.join(pubDir, 'audio');
 fs.mkdirSync(audioDir, {recursive: true});

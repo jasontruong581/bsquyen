@@ -35,6 +35,7 @@ def main():
     a = ap.parse_args()
 
     _, slug, _ = tim_video(a.video)
+    slug = os.environ.get('THU_MUC_RA') or slug  # cùng biến với tao-giong.ts
     canh = chon_canh(doc_canh(slug), a.canh)
     for s, wav, js in canh:
         if not os.path.isfile(wav) or not os.path.isfile(js):
