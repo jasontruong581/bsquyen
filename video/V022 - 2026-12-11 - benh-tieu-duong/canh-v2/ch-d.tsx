@@ -1,7 +1,13 @@
-/* KHE D của khung ghép toàn video V022: Chương 6 "Xử lý" (c6-1…c6-9) và Chương 7 "Hai tình huống cần biết" (c7-1…c7-9). Hiện là chỗ giữ.
-   Builder khe D GHI ĐÈ tệp này nhưng giữ nguyên tên `PhanD` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame`, trả null ngoài chương của mình.
-   Mỗi chương nên có ruy băng RuyBangChuong ở đầu chương. Chương 7 là đoạn nặng (hạ đường huyết, nhiễm toan ceton): mắt trung tính, không hình gợi giải phẫu, người bệnh không có mặt.
-   Phụ đề và dấu thương hiệu do day-du-tong.tsx vẽ (không vẽ trong khe). Quy ước: quy-uoc-builder-day-du.md. */
-import {KheGiuCho, type KheProps} from './day-du-chung';
+/* KHE D của khung ghép toàn video V022: Chương 6 "Xử lý" (c6-1…c6-9) và Chương 7 "Hai tình huống cần biết" (c7-1…c7-9).
+   Chương 6: "Một ngày trên con phố" (ch-d-chuong6.tsx). Chương 7: hai khung bố cục cấp cứu, máy quay gần như đứng (ch-d-chuong7.tsx).
+   Giữ tên `PhanD` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame`, trả null ngoài chương của mình. Phụ đề và dấu thương hiệu do day-du-tong.tsx vẽ. */
+import {chuongTaiKhung, type KheProps} from './day-du-chung';
+import {Chuong6} from './ch-d-chuong6';
+import {Chuong7} from './ch-d-chuong7';
 
-export const PhanD = ({frame}: KheProps) => <KheGiuCho frame={frame} chuong={[6, 7]} />;
+export const PhanD = ({frame}: KheProps) => {
+  const c = chuongTaiKhung(frame);
+  if (c === 6) return <Chuong6 frame={frame} />;
+  if (c === 7) return <Chuong7 frame={frame} />;
+  return null;
+};
