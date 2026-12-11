@@ -37,7 +37,7 @@ Chép từ `videogeneralknowledge` (chỉ mã, không nhạc, SFX, ảnh): chart
 - Giọng: `npm run voice -- V0NN`. Kiểm giọng bằng Whisper (so với câu đã phiên âm, ngưỡng 0,85):
   `& $env:VIENEU_PYTHON -I -X utf8 scripts\kiem-giong.py V0NN [--canh s1,s4]`; lệch mốc chữ: `scripts\voice_timing_check.py V0NN`.
 - Phụ đề YouTube: `npm run srt -- V0NN` (ra `out/<slug>.srt`). Tờ lưới: `npm run sheet -- <mp4> [--every 6]` (ra `sheets/`).
-- Kiểm video xuất: `npm run check:video -- <mp4> --wide [--seconds N] [--partial]` (H.264, 1920x1080, 30 fps, -14 LUFS ±1, đỉnh ≤ -1 dBTP, không khung đen cuối).
+- Kiểm video xuất: `npm run check:video -- <mp4> --wide [--seconds N] [--size=RỘNGxCAO] [--partial]` (H.264, 1920x1080 mặc định, 30 fps, -14 LUFS ±1, đỉnh ≤ -1 dBTP, không khung đen cuối). Bản YouTube 1440p: `--size=2560x1440` (khổ ngang tự tính là `--wide`).
 - Chụp khung thử một cảnh: `npx remotion still <entry> <id> <ra.png> --frame=N --gl=angle`. Một tiến trình Remotion mỗi lúc (GPU 6 GB, concurrency 1).
 
 ## Chưa có (làm khi cần)
