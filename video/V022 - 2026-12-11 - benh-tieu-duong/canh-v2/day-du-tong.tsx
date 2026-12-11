@@ -1,6 +1,7 @@
 /* V022 "Bệnh tiểu đường", BẢN ĐẦY ĐỦ (8:12, 14.774 khung, 1920x1080, 30 fps): khung ghép toàn video.
    Một lớp âm thanh chung (giọng theo timeline đầy đủ, nhạc theo chương, SFX theo bảng: nhac-sfx-day-du.tsx), dấu thương hiệu và phụ đề một dòng theo cụm vẽ ở đây (trên mọi khe),
    còn hình từng chương do BỐN KHE vẽ: PhanA (ch-a.tsx: Chương 0, 1, 8), PhanB (ch-b.tsx: Chương 2, 4), PhanC (ch-c.tsx: Chương 3, 5), PhanD (ch-d.tsx: Chương 6, 7).
+   Giữa các chương (trừ các ranh nối bằng vật) có lớp kem mờ vào/ra phủ lên cảnh, dưới phụ đề và dấu thương hiệu: chuyen-chuong.ts.
    Chỉ dựng đúng một khe mỗi khung (theo chương của khung); khe vẽ theo khung tuyệt đối. hienPhuDe: true = bản Facebook (phụ đề đốt), false = bản YouTube (dùng tệp .srt).
    Tệp của bộ khung: builder chỉ chạy qua entry-full.tsx, không sửa. Quy ước: plans/261211-0013-video-benh-tieu-duong/quy-uoc-builder-day-du.md. */
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
@@ -17,6 +18,7 @@ import {KHUNG_BAT_DAU_PHO} from './dong-bo-day-du';
 import {T_DONG_BANG, T_HET_PHO} from './may-quay';
 import {TONG_KHUNG, timelineDayDu} from './moc-day-du';
 import {AmThanhDayDu} from './nhac-sfx-day-du';
+import {kieuLopChuyen} from './chuyen-chuong';
 
 export const idFullFb = 'V022-full-fb';
 export const idFullYt = 'V022-full-yt';
@@ -64,6 +66,7 @@ export const BanDayDu = ({hienPhuDe = true}: {hienPhuDe?: boolean}) => {
   const Khe = KHE[KHE_CUA_CHUONG[chuongTaiKhung(frame)]];
   const phuDe = hienPhuDe ? heSoPhuDe(t) : 0;
   const coNoi = heSoNoi78(frame);
+  const lopChuyen = kieuLopChuyen(frame);
   return (
     <AbsoluteFill>
       {coNoi < 1 ? (
@@ -75,6 +78,8 @@ export const BanDayDu = ({hienPhuDe = true}: {hienPhuDe?: boolean}) => {
       ) : (
         <Khe frame={frame} hienPhuDe={hienPhuDe} />
       )}
+      {/* chuyển chương mượt: lớp kem phủ lên cảnh, DƯỚI dấu thương hiệu và phụ đề (chuyen-chuong.ts) */}
+      {lopChuyen && <AbsoluteFill style={lopChuyen} />}
       <div style={{opacity: heSoDauThuongHieu(t), filter: 'drop-shadow(0 0 5px rgba(251,241,225,0.95)) drop-shadow(0 0 2px rgba(251,241,225,0.9))'}}>
         <DauThuongHieu t={t} den={timelineDayDu.total - DUOI_KET} />
       </div>
