@@ -67,16 +67,11 @@ test('heSoRanh: vào tăng ngặt, ra giảm ngặt, ngoài cửa sổ bằng 0'
   }
 });
 
-test('kieuLopChuyen: null ngoài cửa sổ; ranh 4→5 (tạm) là gradient sáng lên từ giữa lúc vào, màu đặc lúc ra; ranh khác màu kem', {skip}, async () => {
+test('kieuLopChuyen: null ngoài cửa sổ; ranh 4→5 đã có cầu nối thật nên khung không vẽ lớp kem; ranh khác màu kem', {skip}, async () => {
   const {kieuLopChuyen, RANH_CHUYEN} = await import('./chuyen-chuong');
   const b = await batDau();
-  const r5 = RANH_CHUYEN.find((r) => r.chuong === 5)!;
-  assert.equal(kieuLopChuyen(b(5) - r5.vao - 1), null);
-  assert.equal(kieuLopChuyen(b(5) - r5.vao), null);
-  const vao = kieuLopChuyen(b(5) - 10)!;
-  assert.match(vao.background, /^radial-gradient/);
-  assert.ok(vao.opacity > 0 && vao.opacity < 1);
-  assert.equal(kieuLopChuyen(b(5))!.background, r5.mau);
-  assert.equal(kieuLopChuyen(b(5) + 4)!.background, r5.mau);
+  assert.equal(RANH_CHUYEN.find((r) => r.chuong === 5), undefined);
+  for (let f = b(5) - 30; f <= b(5) + 30; f++) assert.equal(kieuLopChuyen(f), null, `khung ${f} không được có lớp kem`);
   assert.equal(kieuLopChuyen(b(3) - 5)!.background, '#fbf1e1');
+  assert.equal(kieuLopChuyen(b(7) - 4)!.background, '#f1e2c8');
 });
