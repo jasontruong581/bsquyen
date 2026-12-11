@@ -9,8 +9,16 @@ import {tienMuot} from './ch-a-may-quay';
 
 /* ---------- ô cửa sổ của các ngôi nhà xa ---------- */
 type CuaSoXa = {id: string; x: number; y: number; w: number; h: number; /** giây bật đèn; 0 = sáng từ đầu */ bat: number};
-const cuaSoCuaNha = (ten: string, h: {x: number; y: number; k: number}, bat: (w: number) => number): CuaSoXa[] =>
-  [-25, 25].map((dx, w) => ({id: `${ten}-${w}`, x: h.x + dx * h.k, y: h.y - 45 * h.k, w: 22 * h.k, h: 26 * h.k, bat: bat(w)}));
+const cuaSoCuaNha = (ten: string, h: {x: number; y: number; k: number}, bat: (w: number) => number): CuaSoXa[] => {
+  const chinh = [-25, 25].map((dx, w) => ({id: `${ten}-${w}`, x: h.x + dx * h.k, y: h.y - 45 * h.k, w: 22 * h.k, h: 26 * h.k, bat: bat(w)}));
+  // thêm cửa sổ nhỏ sáng đèn: hàng dưới hai bên cửa chính và một ô tròn trên mái, để cả con phố thấy nhiều nhà có người (ý "không đơn độc")
+  const them = [
+    {dx: -42, dy: -18, s: 0.62},
+    {dx: 42, dy: -18, s: 0.62},
+    {dx: 0, dy: -104, s: 0.5},
+  ].map((o, w) => ({id: `${ten}-x${w}`, x: h.x + o.dx * h.k, y: h.y + o.dy * h.k, w: 22 * h.k * o.s, h: 26 * h.k * o.s, bat: 0}));
+  return [...chinh, ...them];
+};
 /** hai lớp nhà xa, đúng vị trí trong NenXa / NenGiua của the-gioi-pho.tsx */
 const NHA_XA = [300, 1000, 1850, 2650, 3350].map((x, i) => ({x, y: 730 + (i % 2) * 14, k: 1.5}));
 const NHA_GIUA = [{x: 2850, y: 780, k: 1.9}];
@@ -30,7 +38,7 @@ const OCua = ({c, t}: {c: CuaSoXa; t: number}) => {
   return (
     <g>
       {s > 0.02 && <circle cx={c.x} cy={c.y} r={c.w * 4.6} fill="url(#tg-warm)" opacity={s * 0.95} />}
-      <rect x={c.x - c.w * 0.62} y={c.y - c.h * 0.62} width={c.w * 1.24} height={c.h * 1.24} rx={6} fill={s > 0.5 ? '#ffe27a' : '#a89bbd'} stroke="#5b3d68" strokeWidth={3} strokeOpacity={0.7} />
+      <rect x={c.x - c.w * 0.62} y={c.y - c.h * 0.62} width={c.w * 1.24} height={c.h * 1.24} rx={6} fill={s > 0.5 ? '#ffe27a' : '#9aa3c0'} stroke="#5b3d68" strokeWidth={3} strokeOpacity={0.7} />
     </g>
   );
 };
@@ -59,9 +67,9 @@ export const PhoDem = ({t, cam, bat}: {t: number; cam: Cam; /** giây bật đè
       <TheGioiDefs />
       <defs>
         <linearGradient id="dem-troi" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4d3b74" />
-          <stop offset="0.5" stopColor="#9b5f86" />
-          <stop offset="1" stopColor="#f4b27c" />
+          <stop offset="0" stopColor="#3c4a7a" />
+          <stop offset="0.5" stopColor="#b0728a" />
+          <stop offset="1" stopColor="#f7c185" />
         </linearGradient>
       </defs>
       <Layer cam={cam} f={THI_SAI.troi} home={HOME}>
@@ -74,11 +82,11 @@ export const PhoDem = ({t, cam, bat}: {t: number; cam: Cam; /** giây bật đè
       <Layer cam={cam} f={THI_SAI.xa} home={HOME}>
         <NenXa />
       </Layer>
-      <rect width={1920} height={1080} fill="#5b3d68" opacity={0.3} />
+      <rect width={1920} height={1080} fill="#4a4a78" opacity={0.2} />
       <Layer cam={cam} f={THI_SAI.giua} home={HOME}>
         <NenGiua />
       </Layer>
-      <rect width={1920} height={1080} fill="#583a62" opacity={0.2} />
+      <rect width={1920} height={1080} fill="#464470" opacity={0.12} />
       <Layer cam={cam} f={THI_SAI.xa} home={HOME}>
         {xa.map((c) => (
           <OCua key={c.id} c={c} t={t} />
@@ -95,7 +103,7 @@ export const PhoDem = ({t, cam, bat}: {t: number; cam: Cam; /** giây bật đè
         {ok(800, 80, 1700, 480) && <XuongPho t={t} nhip={0.55} />}
         <MangTruot />
       </Layer>
-      <rect width={1920} height={1080} fill="#4a335a" opacity={0.13} />
+      <rect width={1920} height={1080} fill="#3e3a62" opacity={0.08} />
       <Layer cam={cam} f={THI_SAI.chinh} home={HOME}>
         {ok(1700, 300, 2000, 700) && <DenDuong x={1811} y={542} t={t} />}
         {ok(1950, 400, 2250, 760) && <DenDuong x={2090} y={680} t={t} />}
