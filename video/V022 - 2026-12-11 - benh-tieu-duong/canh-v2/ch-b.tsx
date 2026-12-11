@@ -1,10 +1,13 @@
 /* KHE B của khung ghép toàn video V022: Chương 2 "Lịch sử" (c2-1…c2-3 → bàn giấy s6-s8 có sẵn → c2-4…c2-6) và Chương 4 "Nguyên nhân" (c4-1…c4-5).
-   Builder khe B GHI ĐÈ tệp này nhưng giữ nguyên tên `PhanB` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame`, trả null ngoài chương của mình.
-   Đã xong: đoạn s6-s8 (DoanBanGiayS6S8, ch2-ban-giay.tsx). Giữ lại và đặt đúng chỗ; các cảnh c2-1…c2-3 và c2-4…c2-6 còn là chỗ giữ, builder dựng mới (nên dùng the-gioi-ban-giay.tsx).
-   Điểm nối vào s6: ở khung KHUNG_BAN_GIAY.tu màn hình phải đúng là khung đầu của PhanBanGiay (xem chú thích ch2-ban-giay.tsx).
-   Ruy băng Chương 2 kiểu 'giay' do tệp này vẽ (PhanBanGiay đã tắt ruy băng riêng). Phụ đề và dấu thương hiệu do day-du-tong.tsx vẽ. Quy ước: quy-uoc-builder-day-du.md. */
+   Ghi đè tệp này nhưng giữ nguyên tên `PhanB` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame`, trả null ngoài chương của mình.
+   - Chương 2: LichSuTruoc [KHUNG_CH2, KHUNG_S6) → DoanBanGiayS6S8 [KHUNG_S6, KHUNG_C24) → LichSuSau [KHUNG_C24, KHUNG_HET_CH2). Nối vào s6 ở khung KHUNG_S6: bàn trơn, tờ giấy con phố 1500x844 ở giữa, máy quay HOME.
+   - Chương 4: NguyenNhan, thế giới "phòng khám" (ch-b-phong-kham.tsx).
+   Ruy băng chương do tệp này vẽ (Chương 2 kiểu 'giay', Chương 4 kiểu 'pho'); phụ đề và dấu thương hiệu do day-du-tong.tsx vẽ. Quy ước: quy-uoc-builder-day-du.md. */
 import {DoanBanGiayS6S8, KHUNG_BAN_GIAY} from './ch2-ban-giay';
-import {KheGiuCho, RuyBangChuong, chuongTaiKhung, khungBatDauChuong, nhanChuong, type KheProps} from './day-du-chung';
+import {RuyBangChuong, chuongTaiKhung, khungBatDauChuong, nhanChuong, type KheProps} from './day-du-chung';
+import {LichSuSau, LichSuTruoc} from './ch-b-lich-su';
+import {NguyenNhan} from './ch-b-nguyen-nhan';
+import {KHUNG_C24, KHUNG_CH2, KHUNG_S6} from './ch-b-hang';
 
 export const PhanB = ({frame}: KheProps) => {
   const c = chuongTaiKhung(frame);
@@ -12,11 +15,20 @@ export const PhanB = ({frame}: KheProps) => {
     const trongBanGiay = frame >= KHUNG_BAN_GIAY.tu && frame < KHUNG_BAN_GIAY.den;
     return (
       <>
-        {trongBanGiay ? <DoanBanGiayS6S8 frame={frame} /> : <KheGiuCho frame={frame} chuong={2} ruyBang={false} />}
+        {frame >= KHUNG_CH2 && frame < KHUNG_S6 && <LichSuTruoc frame={frame} />}
+        {trongBanGiay && <DoanBanGiayS6S8 frame={frame} />}
+        {frame >= KHUNG_C24 && <LichSuSau frame={frame} />}
         <RuyBangChuong frame={frame} ten={nhanChuong(2)} batDau={khungBatDauChuong(2)} kieu="giay" />
       </>
     );
   }
-  if (c === 4) return <KheGiuCho frame={frame} chuong={4} />;
+  if (c === 4) {
+    return (
+      <>
+        <NguyenNhan frame={frame} />
+        <RuyBangChuong frame={frame} ten={nhanChuong(4)} batDau={khungBatDauChuong(4)} kieu="pho" />
+      </>
+    );
+  }
   return null;
 };
