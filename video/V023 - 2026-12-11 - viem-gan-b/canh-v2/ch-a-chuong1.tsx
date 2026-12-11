@@ -107,8 +107,11 @@ const BienTheGioi = ({t, z}: {t: number; z: number}) => {
   const dap = Math.min(1.06, popScale(t - P.s240));
   const nguon = tienMuot(t, P.nam2024 - 0.2, P.nam2024 + 0.6);
   const f = 30 / Math.max(0.9, z);
+  // máy quay đã xuống đường (c1-5): biển chỉ còn nửa dưới lấp ló mép trên khung, nên mờ đi lúc máy quay rời biển
+  const roi = 1 - tienMuot(t, P.tinTot + 0.1, P.tinTot + 1.0);
+  if (roi <= 0.01) return null;
   return (
-    <g>
+    <g opacity={roi}>
       <rect x={x - 410} y={y + h / 2 - 8} width={34} height={96} rx={6} fill="#c99a63" stroke={N} strokeWidth={5} />
       <rect x={x + 376} y={y + h / 2 - 8} width={34} height={96} rx={6} fill="#c99a63" stroke={N} strokeWidth={5} />
       <rect x={x - w / 2 + 10} y={y - h / 2 + 14} width={w} height={h} rx={22} fill={N} opacity={0.15} />
