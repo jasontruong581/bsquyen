@@ -1,5 +1,5 @@
 /* "Phố tế bào" (thế giới A của hướng hình v2): dòng sông mạch máu chạy ngang, xưởng tuỵ trên đồi bên trái, ngôi nhà tế bào ở cuối sông.
-   Toạ độ thế giới (px ở độ phóng 1): lòng mạch y 720-1040 (tâm 880), cửa nhà ở x = 2500, xưởng tuỵ tâm (1200, 300), ống dẫn chìa từ miệng xưởng (1560, 345) xuống thành mạch (1730, 712).
+   Toạ độ thế giới (px ở độ phóng 1): lòng mạch y 720-1040 (tâm 880), cửa nhà ở x = 2500, xưởng tuỵ tâm (1200, 300), máng trượt hở chìa từ hộc dưới bụng xưởng (1590, 418) xuống lỗ ở thành mạch (khoảng 1806, 700).
    Năm lớp thị sai: trời 0,15 · xa 0,4 · giữa 0,7 · chủ thể 1,0 · tiền cảnh lá 1,3. Mọi thứ tính từ giây t (không giữ trạng thái giữa các khung). */
 import {CHU} from '../canh/chu-tren-hinh';
 import {popScale} from '../../src/dai/flat-math';
@@ -33,12 +33,14 @@ import {HOME} from './may-quay';
 const DOOR_X = 2500;
 const LUMEN_Y = 880;
 const KEY_Y = 840; // làn của chìa, nằm trên hai làn glucose
+/** đường tâm của máng: sàn phẳng dưới hộc, dốc đứng ở giữa, cuối vẩy lên rồi mở ra lỗ ở thành mạch */
 const BEZ: Bez = [
-  {x: 1560, y: 345},
-  {x: 1690, y: 352},
-  {x: 1738, y: 520},
-  {x: 1730, y: 712},
+  {x: 1590, y: 418},
+  {x: 1685, y: 430},
+  {x: 1722, y: 675},
+  {x: 1792, y: 642},
 ];
+const LO_MACH = {x: 1806, y: 700}; // lỗ mở trên thành mạch, chìa rơi qua đây
 const XUONG = {x: 1200, y: 300};
 const OU = {x: 2433, y: KEY_Y}; // ổ khoá (tâm)
 const MUI_CHIA = 77; // tâm chìa → đầu răng
@@ -84,8 +86,10 @@ const chiaPose = (c: (typeof CHIA)[number], t: number): Pose | null => {
   const B = BEZ[3];
   const xv0 = B.x + 40;
   if (t < tf) {
+    // rời mép máng theo hướng vẩy, dựng đứng khi chui qua lỗ thành mạch, rồi nằm ngang trong lòng mạch
     const e = smooth((t - te) / MO.chamRoi);
-    return {x: B.x + 40 * e, y: B.y + (KEY_Y - B.y) * e, goc: 90 * (1 - e), s: 1, op: 1};
+    const g1 = bezierAngle(BEZ, 1);
+    return {x: B.x + 40 * e, y: B.y + (KEY_Y - B.y) * e, goc: g1 * (1 - e) + 90 * Math.sin(Math.PI * e), s: 1, op: 1};
   }
   const p = clamp01((t - tf) / MO.troiDai);
   const x = xv0 + (c.xCuoi - xv0) * (1 - Math.pow(1 - p, 1.7));
@@ -144,11 +148,21 @@ const Cay = ({x, y, k = 1, mau = '#bccf93'}: {x: number; y: number; k?: number; 
     <circle cx={-20} cy={-148} r={28} fill="#fff" opacity={0.16} />
   </g>
 );
+/** Bụi lá: các phiến lá nhọn xoè từ một gốc, dài ngắn và nghiêng khác nhau (không dùng cặp hai hình tròn) */
+const LA_BUI = [
+  {goc: -58, dai: 0.95, rong: 0.34, mau: '#a6c27f'},
+  {goc: -27, dai: 1.7, rong: 0.4, mau: '#b6cd8e'},
+  {goc: 4, dai: 2.3, rong: 0.44, mau: '#a6c27f'},
+  {goc: 31, dai: 1.35, rong: 0.38, mau: '#b6cd8e'},
+  {goc: 64, dai: 0.8, rong: 0.3, mau: '#a6c27f'},
+];
 const BUI_CAY = (x: number, y: number, r: number, key: string) => (
-  <g key={key}>
-    <circle cx={x} cy={y} r={r} fill="#b6cd8e" stroke={MAU_TG.navy} strokeWidth={4.5} />
-    <circle cx={x + r * 0.5} cy={y + r * 0.1} r={r * 0.72} fill="#a6c27f" stroke={MAU_TG.navy} strokeWidth={4.5} />
-    <circle cx={x - r * 0.35} cy={y - r * 0.35} r={r * 0.22} fill="#fff" opacity={0.3} />
+  <g key={key} transform={`translate(${x} ${y + r * 0.8})`}>
+    {LA_BUI.map((l, i) => {
+      const h = l.dai * r;
+      const w = l.rong * r;
+      return <path key={i} d={`M 0 0 C ${-w} ${-h * 0.3} ${-w * 0.5} ${-h * 0.8} 0 ${-h} C ${w * 0.5} ${-h * 0.8} ${w} ${-h * 0.3} 0 0 Z`} transform={`rotate(${l.goc})`} fill={l.mau} stroke={MAU_TG.navy} strokeWidth={4.5} strokeLinejoin="round" />;
+    })}
   </g>
 );
 
@@ -241,21 +255,73 @@ const BoDoi = () => (
     ))}
     <rect x={2120} y={634} width={352} height={12} rx={4} fill="#fdf0d4" stroke={MAU_TG.navy} strokeWidth={4} />
     {/* bệ xưởng */}
-    <rect x={840} y={424} width={730} height={34} rx={10} fill="#d9b27a" stroke={MAU_TG.navy} strokeWidth={4.5} />
+    <rect x={840} y={424} width={580} height={34} rx={10} fill="#d9b27a" stroke={MAU_TG.navy} strokeWidth={4.5} />
   </g>
 );
 
-const OngDan = () => {
-  const d = `M ${BEZ[0].x} ${BEZ[0].y} C ${BEZ[1].x} ${BEZ[1].y} ${BEZ[2].x} ${BEZ[2].y} ${BEZ[3].x} ${BEZ[3].y}`;
-  return (
-    <g>
-      <path d={d} fill="none" stroke={MAU_TG.navy} strokeWidth={116} strokeLinecap="round" />
-      <path d={d} fill="none" stroke="#e8f2fb" strokeWidth={102} strokeLinecap="round" />
-      <path d={d} fill="none" stroke="#fff" strokeOpacity={0.7} strokeWidth={10} strokeLinecap="round" transform="translate(-26 -4)" />
-      <rect x={1666} y={668} width={128} height={30} rx={8} fill="#c5d5e4" stroke={MAU_TG.navy} strokeWidth={4.5} />
-    </g>
-  );
-};
+/* Máng trượt hở: hai thanh ray mảnh + lòng máng nông + thanh ngang + chân chống, nhìn từ trên xuống dọc đường BEZ. Bề ngang tổng cộng dưới 40 px. */
+const W_MANG = 13; // nửa khoảng cách giữa hai tâm ray
+const mauMang = (() => {
+  const N = 72;
+  const diem = Array.from({length: N + 1}, (_, i) => {
+    const u = i / N;
+    const c = bezierAt(BEZ, u);
+    const a = (bezierAngle(BEZ, u) * Math.PI) / 180;
+    return {c, n: {x: -Math.sin(a), y: Math.cos(a)}};
+  });
+  const bien = (dau: number) => diem.map(({c, n}) => ({x: c.x + dau * W_MANG * n.x, y: c.y + dau * W_MANG * n.y}));
+  const duong = (p: Pt[]) => p.map((q, i) => `${i ? 'L' : 'M'} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' ');
+  const xa = bien(-1); // ray phía xa (bên trên/phải)
+  const gan = bien(1); // ray phía gần (bên dưới/trái)
+  // thanh ngang cách đều theo độ dài cung
+  const ngang: [Pt, Pt][] = [];
+  let dai = 0;
+  for (let i = 1; i <= N; i++) {
+    dai += Math.hypot(diem[i].c.x - diem[i - 1].c.x, diem[i].c.y - diem[i - 1].c.y);
+    if (dai >= 30) {
+      ngang.push([xa[i], gan[i]]);
+      dai = 0;
+    }
+  }
+  return {xa: duong(xa), gan: duong(gan), san: `${duong(xa)} ${duong(gan.slice().reverse()).replace('M', 'L')} Z`, ngang};
+})();
+/** chân chống: u trên đường BEZ, y chạm đất (sườn đồi hoặc mép thành mạch) */
+const CHAN_MANG = [
+  {u: 0.1, dat: 462},
+  {u: 0.5, dat: 680},
+  {u: 0.86, dat: 680},
+];
+const MangTruot = () => (
+  <g>
+    {/* chân chống (phía sau máng) */}
+    {CHAN_MANG.map(({u, dat}) => {
+      const c = bezierAt(BEZ, u);
+      return (
+        <g key={u}>
+          <rect x={c.x - 6} y={c.y} width={12} height={dat - c.y} rx={3} fill="#e3b783" stroke={MAU_TG.navy} strokeWidth={4.5} />
+          <rect x={c.x - 20} y={dat - 9} width={40} height={9} rx={4} fill="#e3b783" stroke={MAU_TG.navy} strokeWidth={4.5} />
+        </g>
+      );
+    })}
+    {/* ray xa */}
+    <path d={mauMang.xa} fill="none" stroke={MAU_TG.navy} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={mauMang.xa} fill="none" stroke="#f4d3ae" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+    {/* lòng máng */}
+    <path d={mauMang.san} fill="#b9d6ee" stroke="none" />
+    {mauMang.ngang.map(([p, q], i) => (
+      <path key={i} d={`M ${p.x.toFixed(1)} ${p.y.toFixed(1)} L ${q.x.toFixed(1)} ${q.y.toFixed(1)}`} stroke={MAU_TG.navy} strokeWidth={4.5} strokeLinecap="round" opacity={0.55} />
+    ))}
+    {/* ray gần */}
+    <path d={mauMang.gan} fill="none" stroke={MAU_TG.navy} strokeWidth={15} strokeLinecap="round" strokeLinejoin="round" />
+    <path d={mauMang.gan} fill="none" stroke="#f4d3ae" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+    {/* lỗ mở trên thành mạch: chìa rơi qua đây */}
+    <ellipse cx={LO_MACH.x} cy={LO_MACH.y} rx={52} ry={11} fill="#a8453f" stroke={MAU_TG.navy} strokeWidth={4.5} />
+    {/* hộc ra chìa dưới bụng xưởng: chìa hiện ra ở miệng hộc rồi mới trượt */}
+    <rect x={1470} y={340} width={148} height={100} rx={18} fill="#c98f2b" stroke={MAU_TG.navy} strokeWidth={5} />
+    <rect x={1486} y={356} width={116} height={68} rx={12} fill="#7a5320" />
+    <path d="M 1490 348 H 1590" stroke="#fff" strokeOpacity={0.4} strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
 
 export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
   const ok = (x0: number, y0: number, x1: number, y1: number, m = 120) => inView({x0, y0, x1, y1}, cam, 1, HOME, m);
@@ -303,12 +369,12 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
               </g>
             );
           })}
-          <OngDan />
           {ok(800, 80, 1700, 480) && (
             <g transform={`translate(${XUONG.x} ${XUONG.y})`}>
-              <XuongTuy t={t} nhip={1} />
+              <XuongTuy t={t} nhip={1} mieng={false} />
             </g>
           )}
+          <MangTruot />
           {ok(2400, 180, 3300, 1260) && (
             <g transform={`translate(${TAM_NHA.x} ${TAM_NHA.y})`}>
               <NhaTeBao t={t} sang1={sang1} sang2={sang2} gianSang={gianSang * (1 - 0.25 * dim)} nhin={nhinNha} ton={dim * 0.8} />
@@ -332,7 +398,7 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
           {chia
             .slice()
             .reverse()
-            .map(({c, p}) => (p ? <ChiaKhoa key={c.k} x={p.x} y={p.y} goc={p.goc} s={p.s} op={p.op} t={t} seed={c.k + 5} nhin={{x: 1, y: 0.1}} /> : null))}
+            .map(({c, p}) => (p ? <ChiaKhoa key={c.k} x={p.x} y={p.y} goc={p.goc} s={p.s} op={p.op} t={t} seed={c.k + 5} nhin={{x: 1, y: 0.1}} sang={0.4} /> : null))}
           <TamCua x={DOOR_X} y={LUMEN_Y} mo={cuaMo} />
           <g opacity={1 - smooth(clamp01((t - 21.25) / 0.4))}>
             <OKhoa x={OU.x} y={OU.y} mo={oMo} rung={rungOKhoa} />

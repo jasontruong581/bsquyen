@@ -265,7 +265,7 @@ export const NhaTeBao = ({t, sang1, sang2, gianSang, nhin, ton = 0}: {t: number;
 /* ---------- xưởng tuỵ: thân là một tạng tuỵ lớn, ống khói thở, cửa sổ tròn thấy chìa đang đúc, bánh răng quay ---------- */
 const TUY_D = 'M780 255 C790 205 880 190 940 215 C1010 240 1050 232 1072 250 C1092 270 1040 292 980 286 C920 282 880 302 820 294 C790 291 775 276 780 255 Z';
 const KHOI_VONG = [0, 1, 2, 3];
-export const XuongTuy = ({t, nhip = 1}: {t: number; /** 0..1: mức làm việc (khói, bánh răng, chìa trong cửa sổ); thiếu thì hạ thấp */ nhip?: number}) => {
+export const XuongTuy = ({t, nhip = 1, mieng = true}: {t: number; /** 0..1: mức làm việc (khói, bánh răng, chìa trong cửa sổ); thiếu thì hạ thấp */ nhip?: number; /** vẽ miệng ra ở đầu tuỵ; tắt khi cảnh tự vẽ hộc ra chìa riêng */ mieng?: boolean}) => {
   const th = tho(t, 1, 0.014);
   const gocBanh = t * 24 * nhip;
   return (
@@ -311,8 +311,12 @@ export const XuongTuy = ({t, nhip = 1}: {t: number; /** 0..1: mức làm việc 
         })}
       </g>
       {/* miệng ra: nơi chìa rời xưởng */}
-      <rect x={300} y={-8} width={64} height={78} rx={14} fill="#c98f2b" stroke={MAU_TG.navy} strokeWidth={5} />
-      <rect x={316} y={8} width={40} height={46} rx={8} fill="#7a5320" />
+      {mieng && (
+        <>
+          <rect x={300} y={-8} width={64} height={78} rx={14} fill="#c98f2b" stroke={MAU_TG.navy} strokeWidth={5} />
+          <rect x={316} y={8} width={40} height={46} rx={8} fill="#7a5320" />
+        </>
+      )}
     </g>
   );
 };
