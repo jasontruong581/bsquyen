@@ -117,7 +117,7 @@ export const NguyenNhan = ({frame}: {frame: number}) => {
             <g transform={`translate(${NGUOI_C41.x} ${NGUOI_C41.y}) scale(${(0.94 + 0.06 * pop1).toFixed(3)})`} opacity={1 - muot(t, NHAN_PK.type1.tu + 0.3, 0.6)}>
               <NguoiHatDau kieu="manh" mau="#f0b6a2" tho={t} />
               <The x={0} y={-300} chu={CHU_B.hoi} op={hoi1} co={64} />
-              <g transform="translate(215 -100)">
+              <g transform="translate(235 -270)">
                 <NhanMinhHoa chu={CHU.hinhMinhHoa} />
               </g>
             </g>

@@ -197,15 +197,14 @@ export const HuyChuong = ({t, p}: {t: number; p: number}) => {
   );
 };
 
-/** Đồng xu vẽ đơn giản: đĩa tròn, vòng trong, số 1 (không sao chép tiền thật); gốc ở tâm */
+/** Đồng xu vẽ đơn giản: đĩa tròn, vòng trong, huy hiệu trơn không số (chữ "1 đô la" đã có ở dòng viết tay; không sao chép tiền thật); gốc ở tâm */
 export const DongXu = ({r = 72, op = 1}: {r?: number; op?: number}) => (
   <g opacity={op}>
     <ellipse cx={r * 0.08} cy={r * 0.12} rx={r} ry={r * 0.96} fill={MUC} opacity={0.16} />
     <circle r={r} fill="#e8c35a" stroke={MUC} strokeWidth={5.5} />
     <circle r={r * 0.76} fill="none" stroke="#b98b2a" strokeWidth={3.4} strokeDasharray="3 11" strokeLinecap="round" />
-    <text y={r * 0.3} textAnchor="middle" fontFamily={FONT_IN} fontWeight={900} fontSize={r * 0.95} fill="#8a6a1f">
-      1
-    </text>
+    <circle r={r * 0.3} fill="none" stroke="#8a6a1f" strokeWidth={5} opacity={0.75} />
+    <circle r={r * 0.08} fill="#8a6a1f" opacity={0.75} />
     <path d={`M ${-r * 0.7} ${-r * 0.5} A ${r * 0.85} ${r * 0.85} 0 0 1 ${-r * 0.3} ${-r * 0.78}`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.55} />
   </g>
 );

@@ -84,9 +84,9 @@ export const KHOA_PK: CamKey[] = [
   K(KHUNG_CH4, 700, 690, 1.1), // mở bằng chuyển động tại chỗ: người bệnh và tấm bảng
   K(6430, 820, 670, 1.16),
   K(6472, 1000, 600, 1.28), // "Với type 1": tấm bảng
-  K(6540, 1030, 545, 1.37),
-  K(6605, 1080, 520, 1.5),
-  K(6650, 1250, 520, 1.34),
+  K(6540, 1060, 545, 1.31),
+  K(6605, 1170, 520, 1.38), // độ phóng ≤ 1,38: tấm bảng Type 1 và bàn cân không vượt 70% bề ngang; trượt sang phải thay cho phóng thêm
+  K(6650, 1330, 520, 1.32),
   K(6710, 1750, 520, 1.1), // sang bàn cân
   K(6760, 1900, 500, 1.04),
   K(6809, 2030, 490, 1.14),
