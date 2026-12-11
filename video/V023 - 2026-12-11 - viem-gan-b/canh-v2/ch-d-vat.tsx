@@ -31,15 +31,36 @@ export const Chu = ({x, y, s, co = 46, mau = N, vien = true, anchor = 'middle', 
   </text>
 );
 
-/** nhãn nổi trong thế giới: nảy lên tại `tu`, tan dần trước `den` (sống 1,5-3 giây) */
-export const NhanNoi = ({t, tu, den, x, y, s, co = 48, anchor = 'middle', mau = N}: {t: number; tu: number; den: number; x: number; y: number; s: string; co?: number; anchor?: 'start' | 'middle' | 'end'; mau?: string}) => {
+/** xuống dòng theo từ khi chữ rộng hơn `rong` (toạ độ thế giới; ước 0,57 cỡ chữ mỗi ký tự), giữ nguyên mọi ký tự; số dòng chọn theo `rong`, độ rộng dồn đều các dòng, dấu "·" đi liền chữ trước nó */
+export const ngatDong = (s: string, co: number, rong?: number): string[] => {
+  if (!rong || s.length * co * 0.57 <= rong) return [s];
+  const tu = s.split(/ (?!·)/);
+  const xep = (w: number) => {
+    const dong: string[] = [];
+    for (const t of tu) {
+      const cuoi = dong[dong.length - 1];
+      if (cuoi !== undefined && (cuoi.length + 1 + t.length) * co * 0.57 <= w) dong[dong.length - 1] = `${cuoi} ${t}`;
+      else dong.push(t);
+    }
+    return dong;
+  };
+  const n = xep(rong).length;
+  let w = Math.max(...tu.map((t) => t.length)) * co * 0.57;
+  while (xep(w).length > n) w += co * 0.57;
+  return xep(w);
+};
+
+/** nhãn nổi trong thế giới: nảy lên tại `tu`, tan dần trước `den` (sống 1,5-3 giây); `rong` (nếu có) là bề ngang tối đa, chữ dài xuống dòng và dòng sau nằm dưới `y` */
+export const NhanNoi = ({t, tu, den, x, y, s, co = 48, anchor = 'middle', mau = N, rong}: {t: number; tu: number; den: number; x: number; y: number; s: string; co?: number; anchor?: 'start' | 'middle' | 'end'; mau?: string; rong?: number}) => {
   if (t < tu || t > den) return null;
   const a = smooth(clamp01((t - tu) / 0.3)) * (1 - smooth(clamp01((t - (den - 0.35)) / 0.35)));
   if (a <= 0.01) return null;
   const k = Math.min(1.05, popScale(t - tu));
   return (
     <g opacity={a} transform={`translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`}>
-      <Chu x={x} y={y} s={s} co={co} anchor={anchor} mau={mau} />
+      {ngatDong(s, co, rong).map((d, i) => (
+        <Chu key={i} x={x} y={y + i * co * 1.1} s={d} co={co} anchor={anchor} mau={mau} />
+      ))}
     </g>
   );
 };

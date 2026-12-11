@@ -54,7 +54,7 @@ export const Chuong5 = ({frame}: Pick<KheProps, 'frame'>) => {
           <NhanNoi t={t} tu={T5.vacxin4} den={T5.c55 - 0.2} x={X5.tram3} y={226} s={C.d_chiVacxinKhongCo} co={48} />
           {KHACH_CONG.map((k, i) => {
             const {tu, den} = khoangNhanKhach(i);
-            return <NhanNoi key={k.ten} t={t} tu={tu} den={den} x={X5.cong - 10} y={430 + (i % 2) * 84} s={k.nhan} co={44} />;
+            return <NhanNoi key={k.ten} t={t} tu={tu} den={den} x={X5.cong - 10} y={430 + (i % 2) * 84} s={k.nhan} co={k.nhan.length > 16 ? 36 : 44} />;
           })}
           <NhanNoi t={t} tu={T5.hbv} den={T5.thuMen + 0.3} x={X5.binh} y={226} s={C.d_hbvDna} co={56} />
           <NhanNoi t={t} tu={T5.thuMen + 0.1} den={T5.sieuAm - 0.1} x={X5.dongHo} y={226} s={C.d_menGan} co={56} />

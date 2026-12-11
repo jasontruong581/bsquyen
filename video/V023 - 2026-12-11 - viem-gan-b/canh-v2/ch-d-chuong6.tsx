@@ -17,6 +17,7 @@ import {ManHinhSA} from './ch-d-vat5';
 import {CHU_D as C} from './chu-d';
 
 const HOME = HOME_D;
+const RONG_CONG6 = 320;
 const demManh = (t: number, ts: number[]) => ts.reduce((s, ti) => s + smooth((t - ti) / 0.35), 0);
 
 export const Chuong6 = ({frame}: Pick<KheProps, 'frame'>) => {
@@ -67,12 +68,13 @@ export const Chuong6 = ({frame}: Pick<KheProps, 'frame'>) => {
           <NhanNoi t={t} tu={T6.thuocKv} den={T6.giamNguyCo + 0.9} x={X6.nhaA - 60} y={296} s={C.d_thuocKhangVirus} co={46} />
           <NhanNoi t={t} tu={T6.kiemSoat} den={T6.khongNen - 0.15} x={X6.binhVirus - 230} y={Y_SAN - 520} s={C.d_kiemSoat} co={46} />
           <NhanNoi t={t} tu={T6.khongNen} den={T6.c68 - 0.15} x={X6.hopThuoc} y={Y_SAN - 340} s={C.d_hoiBacSiTruocKhiNgung} co={40} />
-          <NhanNoi t={t} tu={T6.sieuAm8} den={T6.khoang - 0.1} x={X6.manHinh + 150} y={Y_SAN - 560} s={C.d_sieuAmAfp} co={46} />
-          <NhanNoi t={t} tu={T6.khoang} den={T6.c69 + 0.35} x={X6.lichTreo} y={330} s={C.d_khoang6Thang} co={50} />
-          <NhanNoi t={t} tu={T6.xoGan} den={T6.nam + 0.4} x={X6.cong1} y={440} s={C.d_xoGanMoiTuoi} co={46} />
-          <NhanNoi t={t} tu={T6.nam} den={T6.chauA - 0.45} x={X6.cong2} y={440} s={C.d_nam40Nu50} co={42} />
-          <NhanNoi t={t} tu={T6.vung} den={T6.nguoiThan - 0.55} x={X6.cong2} y={530} s={C.d_vungBenhPhoBien} co={42} />
-          <NhanNoi t={t} tu={T6.nguoiThan} den={T6.c610 - 0.2} x={X6.cong3} y={440} s={C.d_nguoiThanBacMot} co={46} />
+          <NhanNoi t={t} tu={T6.sieuAm8} den={T6.khoang - 0.1} x={X6.manHinh - 150} y={222} s={C.d_sieuAmAfp} co={44} />
+          <NhanNoi t={t} tu={T6.khoang} den={T6.c69 + 0.35} x={X6.ongMau + 290} y={330} s={C.d_khoang6Thang} co={50} />
+          {/* nhãn của cổng nằm gọn giữa hai trụ (rộng 372): chữ dài xuống dòng; "Vùng bệnh phổ biến" nằm trên trời giữa hai cổng, không đè trụ hay cột đèn */}
+          <NhanNoi t={t} tu={T6.xoGan} den={T6.nam + 0.4} x={X6.cong1} y={450} s={C.d_xoGanMoiTuoi} co={46} rong={RONG_CONG6} />
+          <NhanNoi t={t} tu={T6.nam} den={T6.chauA - 0.45} x={X6.cong2} y={450} s={C.d_nam40Nu50} co={42} rong={RONG_CONG6} />
+          <NhanNoi t={t} tu={T6.vung} den={T6.nguoiThan - 0.55} x={X6.cong2 + 400} y={270} s={C.d_vungBenhPhoBien} co={42} />
+          <NhanNoi t={t} tu={T6.nguoiThan} den={T6.c610 - 0.2} x={X6.cong3} y={450} s={C.d_nguoiThanBacMot} co={46} rong={RONG_CONG6} />
         </Layer>
         <g opacity={0.3}>
           <TienCanh t={t} cam={cam} home={HOME} />
