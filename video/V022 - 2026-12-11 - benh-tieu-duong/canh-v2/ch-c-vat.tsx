@@ -1,8 +1,8 @@
-/* Vật mới của Chương 3 "Cơ chế" (khe C): lính gác tròn, lò đúc chìa (tế bào beta), kính xưởng (gian đúc chìa), hộp chìa ngoài, tờ lịch treo, phao triệu chứng.
+﻿/* Vật mới của Chương 3 "Cơ chế" (khe C): lính gác tròn, lò đúc chìa (tế bào beta), kính xưởng (gian đúc chìa), hộp chìa ngoài, tờ lịch treo, phao triệu chứng.
    Quy ước hình (huong-hinh-v2.md mục 2.2): vật có hai chấm mắt, không miệng; đoạn nặng mắt trung tính hoặc lo; không bạo lực, không máu, không kim tiêm, không cơ thể người bệnh.
    Mọi chuyển động tính từ giây t (không giữ trạng thái giữa các khung). */
 import {popScale} from '../../src/dai/flat-math';
-import {chop, clamp01, MAU_TG, Mat, smooth, tho, tron, type Pt} from '../../src/dai/the-gioi';
+import {MAU_TG, Mat, smooth, tho, tron, type Pt} from '../../src/dai/the-gioi';
 
 const N = MAU_TG.navy;
 
@@ -174,12 +174,8 @@ export const HopChia = ({t, quay}: {t: number; quay: number}) => (
     {/* khe ra chìa ở mặt phải */}
     <rect x={64} y={-46} width={30} height={24} rx={6} fill="#7a5320" stroke={N} strokeWidth={4.5} />
     <path d={`M ${-60 + 0} -18 h 120`} stroke="#fff" strokeOpacity={0.5} strokeWidth={4} strokeLinecap="round" />
-    <text x={0} y={-8} textAnchor="middle" fontSize={1} fill="none">
-      {' '}
-    </text>
     {/* khoan chân hộp */}
     <rect x={-60} y={-4} width={120} height={8} rx={4} fill="#9db1c4" stroke={N} strokeWidth={3.5} />
-    <circle cx={-58} cy={chop(t, 3) > 0.4 ? -110 : -110} r={0} fill="none" />
   </g>
 );
 
@@ -305,5 +301,5 @@ export const Phao = ({x, y, t, tu, ra, loai, seed}: {x: number; y: number; t: nu
   );
 };
 
-/** nhắm mắt mềm cho cảnh nặng (dùng ở nơi cần): tiện ích nhỏ */
-export const doTranh = (a: number, b: number, p: number) => a + (b - a) * clamp01(p);
+
+

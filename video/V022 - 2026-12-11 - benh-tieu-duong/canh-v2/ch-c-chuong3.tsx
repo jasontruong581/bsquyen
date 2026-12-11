@@ -1,4 +1,4 @@
-/* Chương 3 "Cơ chế" (c3-1 … c3-8) của V022 bản đầy đủ: trở lại đúng con phố của Chương 1 vào chiều muộn.
+﻿/* Chương 3 "Cơ chế" (c3-1 … c3-8) của V022 bản đầy đủ: trở lại đúng con phố của Chương 1 vào chiều muộn.
    c3-1 / c3-2: type 1 (lính gác tròn nhầm lẫn dán niêm phong lên lò đúc chìa nhìn qua kính xưởng; băng chuyền thưa dần rồi dừng; "mỗi ngày" một chìa từ hộp ngoài; đèn nhà tối nhanh).
    c3-3: type 2 (ổ khoá rỉ, ba nhà nhỏ cơ, mỡ, gan kháng insulin). c3-4: xưởng tăng ca rồi không theo kịp, đường dồn lại. c3-5: nhiều năm trôi qua, không thấy gì (lịch lật chậm).
    c3-6: triệu chứng thành sáu phao biểu tượng nối lần lượt theo lời. c3-7: con phố lùi thành MẢNH bản đồ, ba khu xa có kênh nhỏ bị bồi lắng dần. c3-8: thai kỳ → biển Type 2.
@@ -13,7 +13,6 @@ import {
   smooth,
   THI_SAI,
   TheGioiDefs,
-  tron,
   TienCanh,
   viewRect,
   ChiaKhoa,
@@ -23,7 +22,7 @@ import {
 import {CHU} from '../canh/chu-tren-hinh';
 import {FPS} from '../../src/timeline';
 import {BienChiDuong, NhaNho} from './bien-va-nha';
-import {Cay, NenGiua, NenXa, TroiXa} from './the-gioi-pho';
+import {NenGiua, NenXa, TroiXa} from './the-gioi-pho';
 import {
   BoDoi,
   CuaVaOKhoa,
@@ -106,7 +105,6 @@ const PhoNoiDung = ({t}: {t: number}) => {
   const ton = t < T3.c33 ? 0.35 : 0.85;
   const ho = hoPhach(t);
   const nhaGan = ok(2400, 180, 3300, 1260);
-  const keo = t >= T3.c32 + 1.4 && t < T3.c33;
   // chìa từ hộp ngoài
   const chiaHop = T_HOP.map((t0) => poseChiaHop(t - t0));
   // cửa mở khi chìa tới ổ: tính theo chìa hộp
@@ -214,7 +212,6 @@ const PhoNoiDung = ({t}: {t: number}) => {
       <HatBuiSang t={t} cam={cam} home={HOME} />
       <rect width={1920} height={1080} fill="url(#c3-chieu)" />
       <rect width={1920} height={1080} fill="url(#c3-vignet)" />
-      {keo && null}
     </g>
   );
 };
@@ -252,11 +249,9 @@ const CuoiBanDo = ({t}: {t: number}) => {
 
 const BanDoVaPho = ({t}: {t: number}) => {
   const c = camBanDo(t);
-  const tl = camPho3(t); // máy quay phố bên trong mảnh
   const toi = smooth((t - (T3.banDo + 1.5)) / 5);
   const khu = {mat: T3.mat, than: T3.than, chan: T3.chan};
   const tuBoi = T3.banDo + 1.0;
-  void tl;
   return (
     <g transform={`translate(${(960 - c.x * c.z).toFixed(2)} ${(540 - c.y * c.z).toFixed(2)}) scale(${c.z.toFixed(5)})`}>
       <BanDoNen />
@@ -326,5 +321,5 @@ export const Chuong3 = ({frame}: Pick<KheProps, 'frame'>) => {
     </AbsoluteFill>
   );
 };
-void tron;
-void Cay;
+
+

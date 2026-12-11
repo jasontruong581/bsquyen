@@ -104,7 +104,7 @@ test('Chương 5: nhãn nổi tối đa 2 cùng lúc; vật chính nằm trong k
   assert.ok(trong(T5.so65, X5.tram2 + 170, 500), 'đồng hồ trạm 2');
   assert.ok(trong(T5.so200, X5.tram3 + 170, 500), 'đồng hồ trạm 3');
   assert.ok(trong(T5.hai, X5.bang, 500), 'giá ống mẫu');
-  assert.ok(trong(T5.tien, X5.dongHo, 500), 'đồng hồ lớn');
+  assert.ok(trong(T5.tien, X5.dongHo, 720), 'đồng hồ lớn (nằm lệch trái để chừa chỗ cho nhãn bên phải)');
   assert.ok(trong(T5.thay, X5.nga + 300, 600), 'ngã rẽ');
   assert.ok(trong(T5.tuoi35, X5.bien35, 400) && trong(T5.moi3, X5.lich, 500) && trong(T5.thuaCan, X5.can, 500) && trong(T5.goc, X5.goc, 500));
   assert.ok(CAM5_HOME.x === 960);
@@ -117,4 +117,5 @@ test('Chương 5: số và chữ trên hình nằm trong NGUON.md (chữ số)',
   for (const so of chuoiSo) assert.ok(nguon.includes(so), `NGUON.md không có số "${so}"`);
   assert.ok(CHU_C.nguonAda.includes('ADA'));
 });
+
 

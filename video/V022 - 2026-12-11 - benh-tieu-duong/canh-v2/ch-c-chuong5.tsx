@@ -320,8 +320,8 @@ const VongLap = ({x, y, t, tu}: {x: number; y: number; t: number; tu: number}) =
   const rot = (t - tu) * 70;
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={a}>
-      <path d="M -195 0 A 195 195 0 1 1 0 -195" fill="none" stroke={MAU_TG.camDat} strokeWidth={13} strokeLinecap="round" strokeDasharray="1 0" />
-      <path d="M -8 -229 L 34 -195 L -10 -161" fill="none" stroke={MAU_TG.camDat} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -78 0 A 78 78 0 1 1 0 -78" fill="none" stroke={MAU_TG.camDat} strokeWidth={11} strokeLinecap="round" />
+      <path d="M -6 -98 L 20 -78 L -8 -58" fill="none" stroke={MAU_TG.camDat} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
 };
@@ -474,12 +474,12 @@ const PhoLab = ({t}: {t: number}) => {
         {/* c5-6: đồng hồ lớn */}
         {ok(X5.dongHo - 460, X5.dongHo + 460) && (
           <g>
-            <rect x={X5.dongHo - 22} y={Y_SAN - 150} width={44} height={150} rx={8} fill="#c99a63" stroke={N} strokeWidth={5.5} />
+            <rect x={X5.dongHo - 22} y={Y_SAN - 70} width={44} height={70} rx={8} fill="#c99a63" stroke={N} strokeWidth={5.5} />
             <ellipse cx={X5.dongHo} cy={Y_SAN} rx={110} ry={16} fill="#d9b27a" stroke={N} strokeWidth={5} />
-            <g transform={`translate(${X5.dongHo} ${Y_SAN - 250})`}>
+            <g transform={`translate(${X5.dongHo} ${Y_SAN - 200})`}>
               <DongHo
                 t={t}
-                r={200}
+                r={270}
                 kim={kimLon(t)}
                 seed={7}
                 sang={smooth((t - T5.tien) / 0.8)}
@@ -488,9 +488,9 @@ const PhoLab = ({t}: {t: number}) => {
                   {k: 0.64, text: CHU_C.so64, tu: T5.so64},
                 ]}
               />
-              <rect x={-110} y={124} width={220} height={64} rx={16} fill="#fff6dc" stroke={N} strokeWidth={5} /><text x={0} y={170} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={44} fill={N}>{CHU_C.hbA1c}</text>
+              <rect x={-110} y={146} width={220} height={58} rx={16} fill="#fff6dc" stroke={N} strokeWidth={5} /><text x={0} y={188} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={42} fill={N}>{CHU_C.hbA1c}</text>
             </g>
-            <NhanNoi t={t} tu={T5.tien - 0.1} den={T5.day + 1.2} x={X5.dongHo + 290} y={Y_SAN - 400} s={CHU_C.tienTieuDuong} co={54} anchor="start" />
+            <NhanNoi t={t} tu={T5.tien - 0.1} den={T5.day + 1.2} x={X5.dongHo + 350} y={Y_SAN - 420} s={CHU_C.tienTieuDuong} co={54} anchor="start" />
           </g>
         )}
         {ok(X5.nga - 300, X5.nga + 1000) && <NgaRe t={t} x={X5.nga} />}
@@ -501,13 +501,13 @@ const PhoLab = ({t}: {t: number}) => {
             <g transform={`translate(${X5.lich} ${Y_SAN})`}>
               <LichTreo t={t} t0={T5.moi3 - 0.3} nhip={0.9} hien={Math.min(1, popScale(t - T5.moi3 + 0.3))} />
             </g>
-            <VongLap x={X5.lich} y={Y_SAN - 435} t={t} tu={T5.moi3 - 0.1} />
+            <VongLap x={X5.lich + 330} y={Y_SAN - 290} t={t} tu={T5.moi3 - 0.1} />
             <NhanNoi t={t} tu={T5.moi3} den={T5.thuaCan - 0.2} x={X5.lich + 235} y={Y_SAN - 440} s={CHU_C.moi3Nam} co={42} anchor="start" />
           </g>
         )}
         {ok(X5.can - 400, X5.can + 400) && (
           <g>
-            <g transform={`translate(${X5.can - 260} ${Y_SAN + 8}) scale(1.5) translate(${-(X5.can - 260)} ${-(Y_SAN + 8)})`}><Can x={X5.can - 260} y={Y_SAN + 8} t={t} tu={T5.thuaCan} /></g>
+            <g transform={`translate(${X5.can - 260} ${Y_SAN + 8}) scale(1.8) translate(${-(X5.can - 260)} ${-(Y_SAN + 8)})`}><Can x={X5.can - 260} y={Y_SAN + 8} t={t} tu={T5.thuaCan} /></g>
             <BienDong t={t} tu={T5.thuaCan + 0.15} x={X5.can + 130} dong1={CHU_C.thuaCan} dong2={CHU_C.yeuToNguyCo} />
           </g>
         )}
@@ -551,6 +551,7 @@ export const Chuong5 = ({frame}: Pick<KheProps, 'frame'>) => {
   );
 };
 void tho;
+
 
 
 
