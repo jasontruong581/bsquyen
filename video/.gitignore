@@ -4,3 +4,4 @@ public/*/
 !public/music/
 out/
 */out/
+__pycache__/

@@ -10,6 +10,7 @@ job.json:
   "voice": "Hải Đăng",            # giọng có sẵn của VieNeu (tuỳ chọn)
   "ref_audio": "C:/.../giong.wav", # hoặc file mẫu 3–8 giây để nhân bản giọng
   "mode": null, "precision": null,
+  "pauses": "fixed" | "natural",  # nghỉ giữa các câu: 0,30 s đều (mặc định) hoặc theo dấu câu (natural_gap)
   "items": [{"id": "...", "narration": "...", "in_file": "...(files)", "out_wav": "...", "out_json": "..."}]
 }
 
@@ -31,7 +32,22 @@ for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, 'reconfigure'):
         _s.reconfigure(encoding='utf-8', errors='replace')
 
-GAP_BETWEEN_SENTENCES = 0.30  # giây chèn giữa các câu khi tự tổng hợp
+GAP_BETWEEN_SENTENCES = 0.30  # giây chèn giữa các câu khi tự tổng hợp, job "pauses": "fixed" (mặc định, hành vi cũ)
+
+
+def natural_gap(sentence):
+    """Giây nghỉ sau một câu khi job "pauses": "natural" (chép từ videogeneralknowledge/scripts/vieneu_tts.py):
+    câu kể 0,40 s; câu hỏi hoặc câu ≤ 3 chữ 0,50 s; câu cảm thán 0,45 s; câu kết bằng "…" 0,55 s."""
+    s = re.sub(r"[\s\"'”’)\]*]+$", '', sentence.strip())
+    if s.endswith('…') or s.endswith('...'):
+        return 0.55
+    if len(s.split()) <= 3:
+        return 0.50
+    if s.endswith('?'):
+        return 0.50
+    if s.endswith('!'):
+        return 0.45
+    return 0.40
 
 
 def read_wav(path):
@@ -243,6 +259,9 @@ def main():
         return
     job = json.load(open(sys.argv[1], encoding='utf-8'))
     items = job['items']
+    pauses = job.get('pauses') or 'fixed'
+    if pauses not in ('fixed', 'natural'):
+        sys.exit(f'"pauses" chỉ nhận "fixed" hoặc "natural", không phải "{pauses}"')
     tts = None
     if job['engine'] == 'vieneu':
         try:
@@ -282,7 +301,7 @@ def main():
                 parts.append(part)
                 pos += len(part)
                 if i < len(sents) - 1:
-                    gap = int(GAP_BETWEEN_SENTENCES * sr)
+                    gap = int((natural_gap(s) if pauses == 'natural' else GAP_BETWEEN_SENTENCES) * sr)
                     parts.append(np.zeros(gap, np.float32))
                     pos += gap
             x = np.concatenate(parts)

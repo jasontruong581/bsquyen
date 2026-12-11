@@ -122,6 +122,10 @@ export function kiemTraPostReel(post) {
     loi.push(`article sai dạng: "${post.article}" (slug bài Kiến thức, vd vi-khuan-hp-va-ung-thu-da-day; bỏ trường này nếu video không gắn bài)`);
   }
   if (typeof post.caption !== "string" || !gonCaption(post.caption)) loi.push("caption trống");
+  // `khung` tùy chọn: bỏ trống = Reels dọc; "ngang" = video dài 16:9 (luôn đăng qua /videos, xem chonDuongDang).
+  if (post.khung !== undefined && post.khung !== "ngang" && post.khung !== "doc") {
+    loi.push(`khung sai: "${post.khung}" (chỉ "ngang" hoặc "doc"; bỏ trường này nếu là Reels dọc)`);
+  }
   const loiNgay = kiemTraNgayDang(post.ngay_dang);
   if (loiNgay) loi.push(loiNgay);
   return loi;
@@ -159,8 +163,8 @@ export function taoBinhLuan(article, siteUrl) {
 /** API Reels (/video_reels) chỉ nhận 3–90 giây; dài hơn thì đăng qua /videos. */
 export const REEL_TOI_DA_GIAY = 90;
 
-/** "reel" (≤ 90 s, /video_reels) hay "videos" (> 90 s, /videos). */
-export const chonDuongDang = (giay) => (giay > REEL_TOI_DA_GIAY ? "videos" : "reel");
+/** "reel" (≤ 90 s, /video_reels) hay "videos" (> 90 s, /videos). Video khổ ngang (`khung: "ngang"`) không phải Reels nên luôn đi /videos. */
+export const chonDuongDang = (giay, khung) => (khung === "ngang" || giay > REEL_TOI_DA_GIAY ? "videos" : "reel");
 
 /**
  * Thời lượng (giây) của mp4 từ hộp moov/mvhd — không cần ffprobe.
