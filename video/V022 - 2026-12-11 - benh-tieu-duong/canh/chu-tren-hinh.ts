@@ -60,4 +60,14 @@ export const CHU = {
   chuongSo2: 'Chương 2',
   lich: {thang: 'Tháng 1 · 1922', ngay1: '11', ngay2: '23'},
   mocBieuDo: {ngay1: '11/01', ngay2: '23/01'},
+
+  /* ===== BẢN ĐẦY ĐỦ: mỗi khe chương chỉ thêm khoá có tiền tố riêng, TRONG khối của mình (a_ cho khe A, b_ khe B, c_ khe C, d_ khe D); mọi con số phải có trong NGUON.md ===== */
+  // ----- khe A (a_) -----
+  // ----- hết khe A -----
+  // ----- khe B (b_) -----
+  // ----- hết khe B -----
+  // ----- khe C (c_) -----
+  // ----- hết khe C -----
+  // ----- khe D (d_) -----
+  // ----- hết khe D -----
 } as const;

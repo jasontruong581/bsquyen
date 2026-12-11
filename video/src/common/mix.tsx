@@ -11,9 +11,9 @@ export type Sfx = {t: number; src: string; v?: number};
 
 // Chủ kênh thấy nhạc nền hơi ồn ở V002 (26/11/2026) nên giảm 20% so với mức 0.1 ban đầu.
 // Mọi bài trong catalog đã chuẩn hoá cùng mức với hope-piano nên giữ nguyên hằng số này.
-const MUSIC_VOLUME = 0.08;
+export const MUSIC_VOLUME = 0.08;
 // Chuyển bài giữa video: bài đầu tắt dần và bài sau vào dần trong ngần này giây.
-const CROSSFADE_SECONDS = 1.5;
+export const CROSSFADE_SECONDS = 1.5;
 // Đoạn kết mặc định cho bài thứ hai khi không chỉ định musicEndAt.
 const DEFAULT_END_SECONDS = 25;
 
@@ -30,17 +30,17 @@ export const resolveMusic = (music: string) => {
   return {src: music, durationSec: 0, gainDb: 0};
 };
 
-const resolveSfx = (x: Sfx) => {
+export const resolveSfx = (x: Sfx) => {
   const byPath = x.src.includes('/');
   const e = byPath ? undefined : SFX_ENTRIES.find((s) => s.id === x.src);
   if (!byPath && !e) throw new Error(`Không có SFX id "${x.src}" trong danh-muc-sfx.json`);
   return {src: e ? e.file : x.src, v: x.v ?? e?.v ?? 0.3, t: x.t - (e?.hitAt ?? 0)};
 };
 
-const db = (g: number) => Math.pow(10, g / 20);
+export const db = (g: number) => Math.pow(10, g / 20);
 
 /** Một bài nhạc từ khung `from` đến `to` (khung tuyệt đối của video), vào dần và ra dần; ngắn hơn đoạn cần thì lặp thủ công. */
-const Bed = ({src, durationSec, from, to, gain, fadeIn, fadeOut}: {src: string; durationSec: number; from: number; to: number; gain: number; fadeIn: number; fadeOut: number}) => {
+export const Bed = ({src, durationSec, from, to, gain, fadeIn, fadeOut}: {src: string; durationSec: number; from: number; to: number; gain: number; fadeIn: number; fadeOut: number}) => {
   const len = Math.max(1, Math.floor(durationSec * FPS));
   const repeats = Math.ceil((to - from) / len);
   const env = (g: number) => interpolate(g, [from, from + fadeIn, to - fadeOut, to], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
