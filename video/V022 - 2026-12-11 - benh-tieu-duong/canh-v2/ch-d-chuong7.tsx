@@ -277,7 +277,7 @@ export const Chuong7 = ({frame}: {frame: number}) => {
           {aDuoi70 > 0.01 && (
             <g opacity={Math.min(1, aDuoi70)}>
               <Chu x={470} y={792} size={104} text={C.duoi70} mau={CAM_DAT} />
-              <Chu x={470} y={848} size={48} text={C.donVi} />
+              <Chu x={470} y={856} size={58} text={C.donVi} />
             </g>
           )}
 
@@ -309,7 +309,7 @@ export const Chuong7 = ({frame}: {frame: number}) => {
                 </g>
                 <g opacity={Math.min(1, pop(t, T7.dung15 - 0.1))}>
                   <Chu x={0} y={150} size={76} text={C.duong15g.so} mau={CAM_DAT} />
-                  <Chu x={0} y={196} size={40} text={C.duong15g.don} />
+                  <Chu x={0} y={204} size={58} text={C.duong15g.don} />
                 </g>
               </Khung>
               <Mui x0={640} y0={560} x1={760} y1={560} ve={smooth((t - (T7.cho15 - 0.7)) / 0.4)} />
@@ -364,7 +364,7 @@ export const Chuong7 = ({frame}: {frame: number}) => {
             </g>
           </Khung>
           <NhanCo id="glucose" t={t} x={560} y={838} size={62} fin={S.c75 - 0.1} />
-          <NhanCo id="beoDam" t={t} x={1360} y={838} size={54} fin={S.c75 - 0.1} />
+          <NhanCo id="beoDam" t={t} x={1360} y={838} size={58} fin={S.c75 - 0.1} />
 
           {/* c7-5: lú lẫn nặng, không tự uống được, bất tỉnh */}
           {[
@@ -410,8 +410,8 @@ export const Chuong7 = ({frame}: {frame: number}) => {
                   <DauTich k={1.3} />
                 </g>
               </Khung>
-              <NhanCo id="glucagon" t={t} x={1390} y={660} size={54} fin={S.c77 - 0.1} />
-              <NhanCo id="huongDan" t={t} x={1530} y={740} size={46} fin={S.c77 - 0.1} />
+              <NhanCo id="glucagon" t={t} x={1390} y={660} size={58} fin={S.c77 - 0.1} />
+              <NhanCo id="huongDan" t={t} x={1440} y={754} size={58} fin={S.c77 - 0.1} />
             </g>
           )}
 
@@ -452,11 +452,11 @@ export const Chuong7 = ({frame}: {frame: number}) => {
                   <IconPhongCC />
                 </g>
               </g>
-              <NhanCo id="phongCapCuu" t={t} x={1430} y={792} size={56} fin={S.c79 - 0.1} />
+              <NhanCo id="phongCapCuu" t={t} x={1430} y={792} size={58} fin={S.c79 - 0.1} />
               <Khung x={500} y={405} w={640} h={250} op={aA}>
                 <Chu x={-110} y={44} size={170} text={C.so300} mau={CAM_DAT} />
-                <Chu x={200} y={-12} size={42} text={C.donVi} />
-                <Chu x={200} y={46} size={46} text={C.troLen} />
+                <Chu x={200} y={-20} size={58} text={C.donVi} />
+                <Chu x={200} y={44} size={58} text={C.troLen} />
               </Khung>
               <Khung x={500} y={670} w={640} h={210} op={aB}>
                 <g transform="translate(-110 -6) scale(1.8)">
@@ -469,7 +469,7 @@ export const Chuong7 = ({frame}: {frame: number}) => {
                   </g>
                 </g>
               </Khung>
-              <NhanCo id="nonNhieu" t={t} x={500} y={826} size={44} fin={S.c79 - 0.1} />
+              <NhanCo id="nonNhieu" t={t} x={655} y={834} size={58} fin={S.c79 - 0.1} />
               <Mui x0={850} y0={420} x1={1080} y1={500} ve={smooth((t - (T7.so300 + 0.3)) / 0.5)} mau={CAM_DAT} />
               <Mui x0={850} y0={670} x1={1080} y1={610} ve={smooth((t - (T7.nonNhieu + 0.3)) / 0.5)} mau={CAM_DAT} />
             </g>
