@@ -65,11 +65,12 @@ const TOI = {a0: 2538 / FPS, a1: 2584 / FPS, b0: 2888 / FPS, b1: (KHUNG_S6 - 2) 
 const T_RUI_TO_A = 2700 / FPS;
 const PHIEU_VAO = {x: 250, y: 300}; // chỗ phiếu nằm trên tờ giấy 1889 (cục bộ)
 const PHIEU_NANG = {x: -190, y: 330, goc: -8}; // chỗ phiếu bay tới: nhấc khỏi tờ giấy, lơ lửng bên trái
+/** mũi tên từ chữ "Manh mối" tới đống hạt: xuất phát DƯỚI chữ rồi đi ngang, không cắt qua chữ */
 const CAM_MUCTIEU: Bez = [
-  {x: 30, y: 250},
-  {x: 120, y: 420},
-  {x: 260, y: 480},
-  {x: 360, y: 520},
+  {x: 110, y: 462},
+  {x: 150, y: 512},
+  {x: 230, y: 532},
+  {x: 340, y: 524},
 ];
 
 export const LichSuTruoc = ({frame}: {frame: number}) => {
