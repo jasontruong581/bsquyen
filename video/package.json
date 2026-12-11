@@ -11,7 +11,7 @@
     "check:video": "tsx scripts/check-video.ts",
     "srt": "tsx scripts/xuat-srt.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test \"scripts/*.test.mjs\" \"src/dai/*.test.ts\" \"src/dai/the-gioi/*.test.ts\""
+    "test": "node --import tsx --test \"scripts/*.test.mjs\" \"src/dai/*.test.ts\" \"src/dai/the-gioi/*.test.ts\" \"src/dai/giay/*.test.ts\""
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.0",

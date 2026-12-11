@@ -3,6 +3,7 @@
    Chỉ đặt chữ và số ở đây, không đặt chú thích mã (chú thích số trong mã không bị kiểm). */
 export const CHU = {
   chuong1: 'Tiểu đường là gì',
+  theChuong1: 'Chương 1 · Tiểu đường là gì',
   chuong2: 'Lịch sử',
 
   // Chương 1: hoạt hình chìa khoá insulin
@@ -53,4 +54,9 @@ export const CHU = {
     chip1: 'Đường huyết: về mức bình thường',
     chip2: 'Ceton: biến mất',
   },
+
+  // bàn giấy lịch sử (hướng hình v2): dải chương, cuốn lịch xé, mốc ngày trên biểu đồ
+  chuongSo2: 'Chương 2',
+  lich: {thang: 'Tháng 1 · 1922', ngay1: '11', ngay2: '23'},
+  mocBieuDo: {ngay1: '11/01', ngay2: '23/01'},
 } as const;
