@@ -333,8 +333,8 @@ const NenXaLab = ({vr}: {vr: {x0: number; x1: number}}) => {
   const i1 = Math.ceil((vr.x1 + 200) / 240);
   const out = [];
   for (let i = i0; i <= i1; i++) {
-    const h = 180 + ((i * 97) % 5) * 52;
-    const w = 190 + ((i * 53) % 3) * 30;
+    const h = 180 + ((((i * 97) % 5) + 5) % 5) * 52; // i âm: % trả số âm, nên cộng 5 rồi % lần nữa (tránh chiều cao âm)
+    const w = 190 + ((((i * 53) % 3) + 3) % 3) * 30;
     out.push(
       <g key={i} transform={`translate(${i * 240} 880)`}>
         <rect x={-w / 2} y={-h} width={w} height={h} rx={10} fill={MauNha[((i % 5) + 5) % 5]} opacity={0.75} />
