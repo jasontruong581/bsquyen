@@ -16,8 +16,8 @@ const batDau = async () => {
 test('bảng ranh V023: dip ở 2→3, 3→4, 5→6, 6→7 và 4→5 tạm; không chạm các ranh nối bằng vật 0→1, 1→2, 7→8', {skip}, async () => {
   const {RANH_CHUYEN, KIEU_RANH, CAU_NOI_4_5_DA_CO_VAT, heSoChuyenChuong, ranhTaiKhung} = await import('./chuyen-chuong');
   const b = await batDau();
-  assert.equal(CAU_NOI_4_5_DA_CO_VAT, false);
-  assert.deepEqual(RANH_CHUYEN.map((r) => r.chuong), [3, 4, 5, 6, 7]);
+  assert.equal(CAU_NOI_4_5_DA_CO_VAT, true);
+  assert.deepEqual(RANH_CHUYEN.map((r) => r.chuong), [3, 4, 6, 7]);
   assert.deepEqual(KIEU_RANH.filter((r) => r.kieu === 'vat').map((r) => r.chuong), [1, 2, 8]);
   assert.equal(KIEU_RANH.find((r) => r.chuong === 5)!.kieu, 'cua-so');
   assert.deepEqual(KIEU_RANH.map((r) => r.chuong), [1, 2, 3, 4, 5, 6, 7, 8]);

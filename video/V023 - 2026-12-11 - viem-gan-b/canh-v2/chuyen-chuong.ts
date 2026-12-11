@@ -22,7 +22,7 @@ const khungBatDauChuong = (i: number) => Math.round(chuongs[i].start * FPS);
 const KEM = '#fbf1e1'; // kem giấy của thương hiệu (cùng KEM trong src/dai/the-gioi)
 
 /** Cầu nối 4→5 xuyên ô cửa sổ đã được vẽ bằng cảnh thật chưa (false = tạm dùng lớp kem ấm sáng) */
-export const CAU_NOI_4_5_DA_CO_VAT = false;
+export const CAU_NOI_4_5_DA_CO_VAT = true;
 
 /** Cách nối vào chương: 'vat' nối bằng vật (khe/khung ghép vẽ), 'cua-so' cầu nối xuyên cửa sổ (vật nếu đã làm, tạm dip nếu chưa), 'dip' dip-to-cream */
 export type KieuRanh = 'vat' | 'cua-so' | 'dip';
