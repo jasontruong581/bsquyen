@@ -32,7 +32,7 @@ import {T} from '../canh/moc';
 import {HOME} from './may-quay';
 import {BanAn, BepNen, CuaMach, HoiNong} from './bua-an';
 import {BienChiDuong, BIEN_BASE, BIEN_DANG, BienGo, DAY_NHA, NhaNho} from './bien-va-nha';
-import {HANG, HAT_U, moHoPhach, viTriHat, viTriHatU, xHang, yLan, DOOR_X} from './hat-pho';
+import {HANG, HAT_U, SO_HAT_BUA, moHoPhach, viTriHat, viTriHatU, xHang, yLan, DOOR_X} from './hat-pho';
 
 /* ---------- hình học ---------- */
 const LUMEN_Y = 880;
@@ -407,7 +407,10 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
           {ok(-1850, 380, -1100, 700) && <BanAn t={t} />}
           {ok(-780, 600, -500, 760) && <CuaMach />}
           {/* dãy nhà tế bào nhỏ ngủ gật bên bờ dưới sông */}
-          {DAY_NHA.map((x, i) => ok(x - 160, 1200, x + 160, 1480) && <NhaNho key={x} x={x} t={t} seed={i} />)}
+          {/* trong lúc máy quay lùi (26 - 29 s) các nhà còn ở sát đáy khung, nơi có phụ đề: hiện dần khi đã được nâng lên khỏi vùng này */}
+          <g opacity={t < 25 ? 1 : t < 28.4 ? 1 - smooth((t - 25) / 0.6) : smooth((t - 28.4) / 0.9)}>
+            {DAY_NHA.map((x, i) => ok(x - 160, 1200, x + 160, 1480) && <NhaNho key={x} x={x} t={t} seed={i} />)}
+          </g>
           {/* biển chỉ đường ba dạng bệnh (s5) */}
           {t >= BIEN_DANG[0].tu && BIEN_DANG.map((b) => ok(b.x - 200, 1150, b.x + 200, 1520) && <BienChiDuong key={b.text} x={b.x} base={BIEN_BASE} text={b.text} tu={b.tu} t={t} />)}
           {/* hồng cầu trôi (đĩa tròn, mờ) */}
@@ -457,7 +460,10 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
             if (pre === null) return null;
             if (pre) {
               if (!ok(pre.x - 60, pre.y - 60, pre.x + 60, pre.y + 60)) return null;
-              return <HatGlucose key={g.i} x={pre.x} y={pre.y} t={t} seed={g.i} nhin={pre.nhin} co={pre.s} sang={g.i === 0 ? smooth((t - T.energy) / 0.25) * (1 - smooth((t - T.energy - 0.9) / 0.6)) * 0.9 : 0} />;
+              // hạt thượng nguồn hiện dần sau khi máy quay rời cận đĩa ăn, để đáy khung (chỗ phụ đề) không có hạt
+              const opThuong = g.i < SO_HAT_BUA ? 1 : smooth((t - 4.7) / 0.5);
+              if (opThuong < 0.02) return null;
+              return <HatGlucose key={g.i} x={pre.x} y={pre.y} t={t} seed={g.i} nhin={pre.nhin} co={pre.s} op={opThuong} sang={g.i === 0 ? smooth((t - T.energy) / 0.25) * (1 - smooth((t - T.energy - 0.9) / 0.6)) * 0.9 : 0} />;
             }
             const p = glucosePos(g, t);
             if (!ok(p.x - 60, p.y - 60, p.x + 60, p.y + 60)) return null;

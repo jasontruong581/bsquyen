@@ -167,7 +167,7 @@ const NhanBanGiay = ({t, cam}: {t: number; cam: Cam}) => {
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={{x: ANH_IN.x - ANH_IN.w / 2 - 4, y: ANH_IN.y - 190}} lech={{x: -80, y: -120}} canh="end" dong={[{text: CHU.banting.ten, size: 56}]} tu={NHAN.banting.tu} den={NHAN.banting.den} seed={4} toiDaY={700} />
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={mepPhai} lech={{x: 80, y: -50}} dong={[{text: CHU.best.ten, size: 56}]} tu={NHAN.best.tu} den={NHAN.best.den} seed={6} toiDaY={700} />
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={{x: BO_LOC.x + 30, y: 760}} lech={{x: 230, y: -230}} dong={[{text: CHU.collip.ten, size: 56}, {text: CHU.collip.vai, size: 38}]} tu={NHAN.collip.tu} den={NHAN.collip.den} seed={8} />
-      <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={{x: GIUONG.x - GIUONG.w / 2 + 927, y: GIUONG.y - GIUONG.h / 2 + 232}} lech={{x: -20, y: -250}} canh="end" dong={[{text: `${CHU.thompson.ten}, ${CHU.thompson.phu}`, size: 52}]} tu={NHAN.leonard.tu} den={NHAN.leonard.den} seed={10} />
+      <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={{x: GIUONG.x - GIUONG.w / 2 + 927, y: GIUONG.y - GIUONG.h / 2 + 232}} lech={{x: -20, y: -300}} yThapNhat={100} canh="end" dong={[{text: `${CHU.thompson.ten}, ${CHU.thompson.phu}`, size: 52}]} tu={NHAN.leonard.tu} den={NHAN.leonard.den} seed={10} />
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={{x: KHAY.x - 90, y: KHAY.y - 40}} lech={{x: -60, y: -270}} canh="end" dong={[{text: CHU.ngay2.nhan, size: 50}]} tu={NHAN.loTot.tu} den={NHAN.loTot.den} seed={12} />
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={chuTraiPhai} lech={{x: -80, y: 210}} canh="start" tich khongDan dong={[{text: CHU.bieuDo.chip1, size: 46}]} tu={NHAN.chip1.tu} den={NHAN.chip1.den} seed={14} />
       <NhanVietTay t={t} cam={cam} home={HOME} mucTieu={chuTraiPhai} lech={{x: -80, y: 290}} canh="start" tich khongDan dong={[{text: CHU.bieuDo.chip2, size: 46}]} tu={NHAN.chip2.tu} den={NHAN.chip2.den} seed={16} />
@@ -196,8 +196,8 @@ const GhiCongAnh = ({t, cam}: {t: number; cam: Cam}) => {
   const a = muot(tl, 0.08, 0.1);
   if (a <= 0 || t < GIAY_BAT_DAU) return null;
   return (
-    <div style={{position: 'absolute', left: 40, bottom: 20, width: 440, boxSizing: 'border-box', padding: '8px 16px', borderRadius: 12, background: 'rgba(18,59,99,0.86)', color: '#fff', fontFamily: FONT, fontWeight: 600, fontSize: 28, lineHeight: 1.25, opacity: a}}>
-      {CHU.anhBanting.ghiCong}
+    <div style={{position: 'absolute', right: 40, bottom: 20, width: 440, boxSizing: 'border-box', padding: '8px 16px', borderRadius: 12, background: 'rgba(18,59,99,0.86)', color: '#fff', fontFamily: FONT, fontWeight: 600, fontSize: 28, lineHeight: 1.25, opacity: a}}>
+      {CHU.anhBanting.ghiCongDaChinh}
     </div>
   );
 };
@@ -278,7 +278,11 @@ export const PhanBanGiay = ({t, hienPhuDe = true}: {t: number; /** false: không
       <NhanBanGiay t={t} cam={cam} />
       <RuyBang t={t} />
       {veil > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(251,243,224,${veil})`}} />}
-      {hienPhuDe && t < T.end8 && <PhuDeNhe t={t} tl={timeline} />}
+      {hienPhuDe && t < T.end8 && (
+        <div style={{opacity: muot(t, GIAY_BAT_DAU, 0.35)}}>
+          <PhuDeNhe t={t} tl={timeline} />
+        </div>
+      )}
       <GhiCongAnh t={t} cam={cam} />
       <ManKetNgang t={t} at={T.end8} />
     </AbsoluteFill>

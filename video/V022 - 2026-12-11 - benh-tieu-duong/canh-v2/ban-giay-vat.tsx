@@ -45,7 +45,11 @@ export const BanGiayDefs = () => (
 export const ToPho = ({src}: {src: string | null}) => (
   <ToGiay x={TO_PHO.x} y={TO_PHO.y} w={TO_PHO.w} h={TO_PHO.h} goc={0} van={false}>
     {src ? (
-      <image href={src} x={0} y={0} width={TO_PHO.w} height={TO_PHO.h} preserveAspectRatio="none" />
+      <g>
+        <image href={src} x={0} y={0} width={TO_PHO.w} height={TO_PHO.h} preserveAspectRatio="none" />
+        {/* viền mực vẽ lại phía trên ảnh để khớp viền 4 px của phần phố (nét tâm nằm đúng mép tờ) */}
+        <rect width={TO_PHO.w} height={TO_PHO.h} fill="none" stroke={MUC} strokeWidth={4} />
+      </g>
     ) : (
       <g>
         <rect width={TO_PHO.w} height={TO_PHO.h} fill="#fbf1e1" />

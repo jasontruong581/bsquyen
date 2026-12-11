@@ -39,7 +39,7 @@ export const NhaNho = ({x, t, seed}: {x: number; t: number; seed: number}) => {
 /* ---------- biển ---------- */
 /** Biển chỉ đường mũi tên: nảy lên từ chân cột tại giây `tu` */
 export const BienChiDuong = ({x, base, text, tu, t}: {x: number; base: number; text: string; tu: number; t: number}) => {
-  const s = Math.min(1.06, popScale(t - tu));
+  const s = Math.min(1.06, popScale(t - tu)) * 1.18; // 1,18: biển đủ lớn khi máy quay đã lùi xa
   if (s <= 0.01) return null;
   const y0 = base - 330;
   return (

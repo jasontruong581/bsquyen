@@ -55,11 +55,11 @@ export const PhanPho = ({frame, hienPhuDe = true}: {frame: number; hienPhuDe?: b
   const choi = t <= T_DONG_BANG + 0.001; // chữ, nhãn, dấu thương hiệu chỉ có trước lúc co
   return (
     <AbsoluteFill style={{background: GIAY_NEN}}>
-      {p > 0 && <div style={{position: 'absolute', left: GIAY.x, top: GIAY.y + BONG_DY, width: GIAY.w, height: GIAY.h, background: MUC_NAU, opacity: 0.22 * smooth((p - 0.4) / 0.6)}} />}
+      {p > 0 && <div style={{position: 'absolute', left: GIAY.x, top: GIAY.y + BONG_DY, width: GIAY.w, height: GIAY.h, background: MUC_NAU, opacity: 0.17 * smooth((p - 0.4) / 0.6)}} />}
       <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, overflow: 'hidden', background: GIAY_MAU, transform: `scale(${co})`, transformOrigin: '50% 50%'}}>
         <CanhPho tw={tw} />
       </div>
-      {p > 0 && <div style={{position: 'absolute', left: GIAY.x, top: GIAY.y, width: GIAY.w, height: GIAY.h, boxSizing: 'border-box', border: `4px solid ${MUC_NAU}`, opacity: smooth((p - 0.7) / 0.3)}} />}
+      {p > 0 && <div style={{position: 'absolute', left: GIAY.x - 2, top: GIAY.y - 2, width: GIAY.w + 4, height: GIAY.h + 4, boxSizing: 'border-box', border: `4px solid ${MUC_NAU}`, opacity: smooth((p - 0.7) / 0.3)}} />}
       {choi && (
         <>
           <NhanGlucose t={t} cam={cam} />

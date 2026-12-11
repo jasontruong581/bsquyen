@@ -108,6 +108,7 @@ export const NhanVietTay = ({
   khongDan = false,
   seed = 1,
   toiDaY = 880,
+  yThapNhat = 190,
   canh,
 }: {
   t: number;
@@ -129,6 +130,8 @@ export const NhanVietTay = ({
   khongDan?: boolean;
   seed?: number;
   toiDaY?: number;
+  /** vị trí thấp nhất (gần mép trên màn hình nhất) của dòng chữ, px; mặc định 190 */
+  yThapNhat?: number;
   /** căn chữ so với điểm đặt; mặc định theo dấu của lech.x (lech.x ≥ 0: chữ chạy sang phải) */
   canh?: 'start' | 'end';
 }) => {
@@ -143,7 +146,7 @@ export const NhanVietTay = ({
   const lo = anchor === 'start' ? 120 : 120 + rong;
   const hi = anchor === 'start' ? 1800 - rong : 1800;
   const lx = Math.max(lo, Math.min(hi, s.x + lech.x));
-  const ly = Math.max(190, Math.min(toiDaY, s.y + lech.y));
+  const ly = Math.max(yThapNhat, Math.min(toiDaY, s.y + lech.y));
   const veDan = muot(t, tu, 0.42);
   const dau = anchor === 'start' ? -14 : 14;
   // đường dẫn cong nhẹ (bậc hai): đầu ở vật, cuối ở sát chữ

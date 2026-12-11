@@ -49,10 +49,10 @@ const DAU_PHO: CamKey[] = [
 ];
 const DUOI_PHO: CamKey[] = [
   [24.6, 2430, 770, 1.12], // lùi chậm, zoom 1,4 → 0,7 tới hết s4, hạ dần để thấy cả xưởng trên đồi lẫn dãy nhà bờ dưới
-  [27.0, 2280, 760, 0.92],
-  [29.5, 2130, 780, 0.78],
-  [32.0, 1980, 800, 0.70],
-  [35.0, 1900, 700, 0.6], // s5: góc rộng
+  [27.0, 2280, 780, 0.9],
+  [29.5, 2130, 862, 0.75], // nâng mục tiêu máy quay: dãy nhà nhỏ nằm trên vùng đáy 12% khung (chỗ phụ đề)
+  [32.0, 1990, 840, 0.67],
+  [35.0, 1900, 800, 0.59], // s5: góc rộng (ba biển chỉ đường vẽ to hơn để vẫn đọc được)
   [T_DONG_BANG, 1800, 600, 0.5],
 ];
 export const KHOA_PHO: CamKey[] = [...DAU_PHO, ...KHOA_MAY.slice(0, 10), ...DUOI_PHO];

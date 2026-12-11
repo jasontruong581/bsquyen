@@ -42,6 +42,7 @@ export const CHU = {
     ten: 'Banting và Best',
     phu: 'Toronto · tháng 8/1921',
     ghiCong: 'Ảnh: Thomas Fisher Rare Book Library, Đại học Toronto / Wikimedia Commons (CC BY 2.0)',
+    ghiCongDaChinh: 'Ảnh: Thomas Fisher Rare Book Library, Đại học Toronto / Wikimedia Commons (CC BY 2.0), đã chỉnh màu',
   },
   thompson: {ten: 'Leonard Thompson', phu: '14 tuổi'},
   ngay1: {lon: '11/01/1922', nhan: 'mũi insulin đầu tiên'},
