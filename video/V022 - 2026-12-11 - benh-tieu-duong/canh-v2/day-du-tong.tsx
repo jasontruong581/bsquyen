@@ -12,7 +12,7 @@ import {PhanA} from './ch-a';
 import {PhanB} from './ch-b';
 import {PhanC} from './ch-c';
 import {PhanD} from './ch-d';
-import {chuongTaiKhung, type KheProps} from './day-du-chung';
+import {chuongTaiKhung, khungBatDauChuong, type KheProps} from './day-du-chung';
 import {KHUNG_BAT_DAU_PHO} from './dong-bo-day-du';
 import {T_DONG_BANG, T_HET_PHO} from './may-quay';
 import {TONG_KHUNG, timelineDayDu} from './moc-day-du';
@@ -44,16 +44,38 @@ export const heSoDauThuongHieu = (t: number) => {
   return Math.min(1, Math.max(0, (t - (T_GIAY_NOI + 0.3)) / 0.6));
 };
 
+/* ---------- nối Chương 7 → Chương 8 bằng vật: tờ giấy co lại giữa màn hình rồi mở thành tranh phố đêm ---------- */
+const N_NOI_78 = 18; // khung mỗi nửa (0,6 s)
+const CO_NOI_78 = 0.5; // độ co của tờ giấy ở điểm nối
+const MAU_BAN_NOI = '#E3CFA6'; // mặt bàn giấy (cùng màu nền Chương 8)
+const eo = (u: number) => smooth(Math.min(1, Math.max(0, u)));
+/** Tỉ lệ của cả khung Chương 7 / Chương 8 ở khung `frame`: 1 = bình thường; co về CO_NOI_78 ở cuối Chương 7, mở ra từ CO_NOI_78 ở đầu Chương 8 */
+export const heSoNoi78 = (frame: number) => {
+  const b = khungBatDauChuong(8);
+  if (frame >= b - N_NOI_78 && frame < b) return 1 - (1 - CO_NOI_78) * eo((frame - (b - N_NOI_78) + 1) / N_NOI_78);
+  if (frame >= b && frame < b + N_NOI_78) return CO_NOI_78 + (1 - CO_NOI_78) * eo((frame - b + 1) / N_NOI_78);
+  return 1;
+};
+
 export const BanDayDu = ({hienPhuDe = true}: {hienPhuDe?: boolean}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   useFonts();
   const Khe = KHE[KHE_CUA_CHUONG[chuongTaiKhung(frame)]];
   const phuDe = hienPhuDe ? heSoPhuDe(t) : 0;
+  const coNoi = heSoNoi78(frame);
   return (
     <AbsoluteFill>
-      <Khe frame={frame} hienPhuDe={hienPhuDe} />
-      <div style={{opacity: heSoDauThuongHieu(t)}}>
+      {coNoi < 1 ? (
+        <AbsoluteFill style={{background: MAU_BAN_NOI}}>
+          <AbsoluteFill style={{transform: `scale(${coNoi})`, borderRadius: 18 / coNoi, overflow: 'hidden', boxShadow: '0 18px 36px rgba(59,42,30,0.28)'}}>
+            <Khe frame={frame} hienPhuDe={hienPhuDe} />
+          </AbsoluteFill>
+        </AbsoluteFill>
+      ) : (
+        <Khe frame={frame} hienPhuDe={hienPhuDe} />
+      )}
+      <div style={{opacity: heSoDauThuongHieu(t), filter: 'drop-shadow(0 0 5px rgba(251,241,225,0.95)) drop-shadow(0 0 2px rgba(251,241,225,0.9))'}}>
         <DauThuongHieu t={t} den={timelineDayDu.total - DUOI_KET} />
       </div>
       {phuDe > 0 && (
