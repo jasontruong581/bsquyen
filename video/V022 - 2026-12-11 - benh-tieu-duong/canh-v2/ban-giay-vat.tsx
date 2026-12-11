@@ -12,7 +12,7 @@ const FONT_IN = "'Be Vietnam Pro', sans-serif";
 const FONT_TAY = "'Ink Free','Segoe Print','Be Vietnam Pro',sans-serif";
 
 /** Hình vẽ mực: viền vẽ dần theo p (tới 0,8), phần tô hiện dần trong 0,55..1 */
-const HinhMuc = ({d, p, fill, w = 4, mau = MUC, op = 1}: {d: string; p: number; fill?: string; w?: number; mau?: string; op?: number}) => {
+export const HinhMuc = ({d, p, fill, w = 4, mau = MUC, op = 1}: {d: string; p: number; fill?: string; w?: number; mau?: string; op?: number}) => {
   if (p <= 0) return null;
   return (
     <g opacity={op}>
@@ -113,7 +113,8 @@ export const BienMacleod = ({t}: {t: number}) => {
 };
 
 /* ================= lọ nhỏ (gốc toạ độ ở giữa đáy lọ) ================= */
-const Lo = ({id, x, y, goc = 0, muc, nuoc, nhan = true, nap = false, op = 1}: {id: string; x: number; y: number; goc?: number; muc: number; nuoc: string; nhan?: boolean; nap?: boolean; op?: number}) => (
+/** Lọ nhỏ trong suốt (gốc toạ độ ở giữa đáy lọ): muc 0..1 mực nước, nuoc màu nước, nhan có nhãn giấy, nap có nắp */
+export const Lo = ({id, x, y, goc = 0, muc, nuoc, nhan = true, nap = false, op = 1}: {id: string; x: number; y: number; goc?: number; muc: number; nuoc: string; nhan?: boolean; nap?: boolean; op?: number}) => (
   <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${goc.toFixed(2)})`} opacity={op}>
     <ellipse cx={4} cy={4} rx={44} ry={9} fill={MUC} opacity={0.18} />
     <clipPath id={id}>

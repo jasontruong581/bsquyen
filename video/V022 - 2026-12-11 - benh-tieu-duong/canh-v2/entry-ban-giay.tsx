@@ -12,11 +12,12 @@ import {PhanBanGiay} from './ban-giay-phan';
 export const idBanGiay = 'V022-v2-ban-giay';
 
 const XemThu = ({hienPhuDe = true}: {hienPhuDe?: boolean}) => {
-  const t = useCurrentFrame() / FPS;
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
   useFonts();
   return (
     <AbsoluteFill>
-      <PhanBanGiay t={t} hienPhuDe={hienPhuDe} />
+      <PhanBanGiay frame={frame} batDau={1245} hienPhuDe={hienPhuDe} />
       <DauThuongHieu t={t} den={timeline.total - 2.45} />
     </AbsoluteFill>
   );

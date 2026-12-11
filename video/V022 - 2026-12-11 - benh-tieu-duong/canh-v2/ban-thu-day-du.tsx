@@ -44,7 +44,7 @@ export const BanThuDayDu = ({hienPhuDe = true, anChu = false}: {hienPhuDe?: bool
         <PhanPho frame={frame} hienPhuDe={hienPhuDe} />
       </Sequence>
       <Sequence from={KHUNG_PHO}>
-        <PhanBanGiay t={t} hienPhuDe={hienPhuDe} />
+        <PhanBanGiay frame={frame} batDau={KHUNG_PHO} hienPhuDe={hienPhuDe} />
         <div style={{opacity: dauHienDan(t)}}>
           <DauThuongHieu t={t} den={timeline.total - 2.45} />
         </div>

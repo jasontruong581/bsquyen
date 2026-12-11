@@ -45,8 +45,9 @@ const CanhPho = ({tw}: {tw: number}) => {
   );
 };
 
-export const PhanPho = ({frame, hienPhuDe = true}: {frame: number; hienPhuDe?: boolean}) => {
-  const t = frame / FPS;
+/** frame: khung tuyệt đối của composition (gọi useCurrentFrame ngoài mọi Sequence); batDau: khung mà giây 0 của phần phố rơi vào (bản thử 0; bản đầy đủ = đầu Chương 1, xem ch-a.tsx). hienPhuDe=false khi phụ đề do lớp ghép toàn video vẽ. */
+export const PhanPho = ({frame, batDau = 0, hienPhuDe = true}: {frame: number; batDau?: number; hienPhuDe?: boolean}) => {
+  const t = (frame - batDau) / FPS;
   useFonts();
   const tw = Math.min(t, T_DONG_BANG);
   const cam = mayPho(tw);
