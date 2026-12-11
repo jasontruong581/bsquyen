@@ -43,6 +43,8 @@ Ghi chú cách viết:
 
 Ghi chú: ảnh gốc ghi chụp ngày [August 1921] bởi Henry Mahon, tên tệp liệt kê "F.G. Banting and C.H. Best" nhưng không nói ai đứng bên nào, nên thẻ tên trên hình chỉ ghi "Banting và Best". Chú chó trong ảnh là Dog 408 (theo mô tả của Thư viện Fisher). Ảnh Ebers (CC BY 4.0, Wellcome) có trong báo cáo nghiên cứu nhưng không dùng trong bản thử.
 
+Bản dựng theo hướng hình v2 dùng ảnh Banting và Best đã nhuộm tông duotone navy–kem (tệp `canh-v2/ban-giay-anh-banting-duotone.jpg`, sinh từ `anh/banting-best-1921.jpg`, không cắt ghép thêm). Đây là bản sửa đổi của ảnh CC BY 2.0 nên dòng ghi công trên hình giữ nguyên nội dung gốc và thêm cụm "đã chỉnh màu".
+
 ## 4. Âm thanh
 
 - Giọng đọc: VieNeu "Ngọc Linh" (TTS, tạo bằng `npm run voice -- V022`).
