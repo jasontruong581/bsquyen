@@ -1,10 +1,16 @@
 /* KHE D của khung ghép toàn video V023: Chương 5 "Chẩn đoán" (c5-1…c5-8) và Chương 6 "Xử lý và phòng ngừa" (c6-1…c6-10).
-   Ghi đè tệp này nhưng giữ nguyên tên `PhanD` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame` (30 fps, cả video), trả null ngoài chương của mình.
-   Hiện là chỗ giữ: nền kem, "[CHỖ GIỮ: Chương N, cảnh id]" và lời đọc. Thay bằng cảnh thật tới đâu thì bỏ chỗ giữ tới đó (KheGiuCho trả null ngoài các chương cho trước).
-   Phụ đề, dấu thương hiệu, âm thanh do day-du-tong.tsx vẽ (không vẽ trong khe). Mốc: khungCanh('c5-2'), tuKhoa('c5-2', 'HBsAg') ở day-du-chung.tsx / moc-day-du.ts. Bộ vật dùng chung: vat-gan.tsx.
-   Ranh 4→5 (cầu nối xuyên cửa sổ): đầu c5-1 máy quay ra khỏi ô cửa sổ sáng đèn (khe B vẽ phần cuối c4-7); xem chuyen-chuong.ts.
-   Đoạn NGHIÊM của khe này: c6-6, c6-8, c6-9 (không SFX, nhạc hạ, virus vắng mặt hoặc rất nhỏ, không nét vui). SFX vui chỉ từ c6-10 trở đi.
-   Tệp riêng của khe này đặt tên ch-d-*.tsx / ch-d-*.ts; chữ trên hình ở chu-d.ts; SFX ở ch-d-sfx.ts. */
-import {KheGiuCho, type KheProps} from './day-du-chung';
+   Giữ tên `PhanD` và chữ ký {frame, hienPhuDe}: KheProps. Vẽ theo khung tuyệt đối `frame` (30 fps, cả video), trả null ngoài chương của mình.
+   Phụ đề, dấu thương hiệu, âm thanh do day-du-tong.tsx vẽ (không vẽ trong khe). Mốc: ch-d-moc.ts (tuKhoa). Bộ vật dùng chung: vat-gan.tsx; vật riêng ch-d-vat*.tsx.
+   Đoạn NGHIÊM của khe này: c6-6, c6-8, c6-9 (không SFX, nhạc hạ, virus vắng mặt hoặc rất nhỏ, không nét vui). SFX vui chỉ từ c6-10 trở đi (ch-d-sfx.ts).
+   Ranh 4→5 (cầu nối xuyên cửa sổ): đầu c5-1 máy quay đi qua ô cửa sổ vào phòng xét nghiệm (ch-d-cua-so.tsx). */
+import {type KheProps} from './day-du-chung';
+import {chuongTaiKhung} from './day-du-chung';
+import {Chuong5} from './ch-d-chuong5';
+import {Chuong6} from './ch-d-chuong6';
 
-export const PhanD = ({frame}: KheProps) => <KheGiuCho frame={frame} chuong={[5, 6]} />;
+export const PhanD = ({frame}: KheProps) => {
+  const c = chuongTaiKhung(frame);
+  if (c === 5) return <Chuong5 frame={frame} />;
+  if (c === 6) return <Chuong6 frame={frame} />;
+  return null;
+};
