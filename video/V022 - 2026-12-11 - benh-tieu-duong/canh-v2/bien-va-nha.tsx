@@ -60,13 +60,11 @@ export const BIEN_DANG = [
 ];
 export const BIEN_BASE = 1440;
 
-/** Biển gỗ cắm bờ sông: "Tiểu đường: đường huyết quá cao" (vật trong thế giới) */
-export const BienGo = ({t}: {t: number}) => {
-  const s = Math.min(1.06, popScale(t - T.thatIs));
+/** Biển gỗ cắm bờ sông (vật trong thế giới), hai dòng chữ (dòng 1 cam đất, dòng 2 navy): nảy lên tại giây `tu`; `cx` tâm ngang, `base` chân cột (mặc định: bờ sông gần nhà tế bào). */
+export const BienGoTong = ({t, tu, dong1, dong2, cx = 2180, base = 680}: {t: number; tu: number; dong1: string; dong2: string; cx?: number; base?: number}) => {
+  const s = Math.min(1.06, popScale(t - tu));
   if (s <= 0.01) return null;
-  const [l1, l2] = CHU.tieuDuong.split(': ');
-  const cx = 2180;
-  const base = 680;
+  const [l1, l2] = [dong1, dong2];
   return (
     <g transform={`translate(${cx} ${base}) scale(${s}) translate(${-cx} ${-base})`}>
       <rect x={cx - 150} y={520} width={22} height={base - 520} rx={5} fill="#c99a63" stroke={N} strokeWidth={5} />
@@ -74,7 +72,7 @@ export const BienGo = ({t}: {t: number}) => {
       <rect x={cx - 290} y={350} width={580} height={190} rx={16} fill="#e8c58e" stroke={N} strokeWidth={6} />
       <rect x={cx - 274} y={366} width={548} height={158} rx={10} fill="none" stroke="#b98a4e" strokeWidth={4} />
       <text x={cx} y={430} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={54} fill={MAU_TG.camDat}>
-        {l1 + ':'}
+        {l1}
       </text>
       <text x={cx} y={500} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={50} fill={N}>
         {l2}
@@ -83,12 +81,28 @@ export const BienGo = ({t}: {t: number}) => {
   );
 };
 
-/* ---------- thẻ số liệu "Hơn 90%": 10 hình người không mặt, 9 đổi màu cam ---------- */
-const Nguoi = ({x, y, mau, s}: {x: number; y: number; mau: string; s: number}) => (
+/** Biển gỗ của bản thử: "Tiểu đường: đường huyết quá cao", nảy lên lúc nói "Đó chính là" (s4) */
+export const BienGo = ({t}: {t: number}) => {
+  const [l1, l2] = CHU.tieuDuong.split(': ');
+  return <BienGoTong t={t} tu={T.thatIs} dong1={l1 + ':'} dong2={l2} />;
+};
+
+/* ---------- hàng người hạt đậu không mặt (thẻ số liệu "Hơn 90%": 10 hình người, 9 đổi màu cam) ---------- */
+export const Nguoi = ({x, y, mau, s}: {x: number; y: number; mau: string; s: number}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <circle cx={0} cy={-34} r={13} fill={mau} stroke={N} strokeWidth={3.5} />
     <path d="M -17 22 C -19 -6 -12 -17 0 -17 C 12 -17 19 -6 17 22 Z" fill={mau} stroke={N} strokeWidth={3.5} strokeLinejoin="round" />
   </g>
+);
+/** Hàng người không mặt (SVG, đặt trong <svg> hoặc <g>): người i nảy ra tại tu + 0.08 i; `soCam` người đầu đổi từ xám xanh sang cam tại tuCam + 0.07 i. x0/y = người đầu, buoc = khoảng cách ngang, co = cỡ. */
+export const HangNguoi = ({t, tu, tuCam, so = 10, soCam = 9, x0 = 566, y = 104, buoc = 38, co = 0.62}: {t: number; tu: number; tuCam: number; so?: number; soCam?: number; x0?: number; y?: number; buoc?: number; co?: number}) => (
+  <>
+    {Array.from({length: so}, (_, i) => {
+      const a = smooth((t - tu - 0.08 * i) / 0.25);
+      const cam = i < soCam ? smooth((t - tuCam - 0.07 * i) / 0.3) : 0;
+      return <Nguoi key={i} x={x0 + i * buoc} y={y + 8 * (1 - a)} s={co * (0.4 + 0.6 * a)} mau={tron('#aebdcc', '#f26e21', cam)} />;
+    })}
+  </>
 );
 export const THE_SO = {x: 900, y: 70, w: 940, h: 262};
 /** `ra` = giây thẻ bắt đầu mờ đi */
@@ -103,11 +117,7 @@ export const TheSoLieu = ({t, ra}: {t: number; ra: number}) => {
       <g transform={`translate(${THE_SO.x + THE_SO.w / 2} ${THE_SO.y + THE_SO.h / 2}) scale(${vao}) rotate(-0.6) translate(${-THE_SO.w / 2} ${-THE_SO.h / 2})`}>
         <rect x={6} y={10} width={THE_SO.w} height={THE_SO.h} rx={24} fill="#3b2a1e" opacity={0.18} />
         <rect x={0} y={0} width={THE_SO.w} height={THE_SO.h} rx={24} fill="#fffaf0" stroke={N} strokeWidth={5} />
-        {Array.from({length: 10}, (_, i) => {
-          const a = smooth((t - T.more - 0.08 * i) / 0.25);
-          const cam = i < 9 ? smooth((t - T.n90 - 0.07 * i) / 0.3) : 0;
-          return <Nguoi key={i} x={566 + i * 38} y={104 + 8 * (1 - a)} s={0.62 * (0.4 + 0.6 * a)} mau={tron('#aebdcc', '#f26e21', cam)} />;
-        })}
+        <HangNguoi t={t} tu={T.more} tuCam={T.n90} />
         <text x={36} y={118} fontFamily={FONT} fontWeight={800} fontSize={104} fill={MAU.cam}>
           {g.tienTo}
           {formatVi(Math.round(so))}
