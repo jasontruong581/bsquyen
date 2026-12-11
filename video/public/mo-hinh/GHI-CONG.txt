@@ -1,0 +1,22 @@
+Mô hình giải phẫu 3D trong thư mục này
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: BodyParts3D, The Database Center for Life Science (DBCLS), Nhật Bản.
+  Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Mô tả bộ dữ liệu: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+  Trang chủ: https://lifesciencedb.jp/bp3d/
+  Dữ liệu gốc dùng: bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99" (bản gốc ở dbarchive.biosciencedbc.jp/data/bodyparts3d/)
+Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+than-day-du.glb (V021 "Lắp quả thận"): thận phải (FJ3147) và thận trái (FJ3145), niệu quản phải (FJ3146) và trái (FJ3144), bàng quang (FJ3149),
+  động mạch chủ bụng (FJ1932), động mạch thận phải (FJ3576) và trái (FJ3476), tĩnh mạch chủ dưới (FJ3659 và FJ3441),
+  tĩnh mạch thận phải (FJ3577) và trái (FJ3477).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - đổi hệ trục (đơn vị cm, gốc ở giữa hai quả thận) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - gộp hai mảnh tĩnh mạch chủ dưới thành một; cắt bớt đoạn động mạch chủ và tĩnh mạch chủ lúc dựng hình;
+  - tô màu lúc dựng hình (file không mang màu).
+
+Mặt cắt bên trong thận (vỏ, tuỷ, bể thận), đơn vị lọc (cầu thận, ống thận), các hạt máu và nước tiểu trên hình trong video do tác giả video vẽ bằng mã lệnh,
+không nằm trong file này; chỉ là hình minh họa. Mặt cắt chỉ lấy đường viền từ mô hình thận thật.
