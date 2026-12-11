@@ -96,14 +96,14 @@ export const HOME_PK = {x: 2400, y: 560};
 export const QUAY_Y = 860;
 export const SAN_Y = 1060;
 export const QUAY_X0 = -300;
-export const QUAY_X1 = 3950;
-export const BANG_PK = {x: 1050, y: 500, w: 620, h: 470};
+export const QUAY_X1 = 3700;
+export const BANG_PK = {x: 1050, y: 520, w: 620, h: 470};
 /** Trục xoay của bàn cân (chân đế ở QUAY_Y) */
-export const CAN_PK = {x: 2000, y: 430};
+export const CAN_PK = {x: 2000, y: 330};
 /** Chỗ thùng "không trực tiếp gây bệnh": tâm đáy */
 export const THUNG_PK = {x: 2950, y: QUAY_Y};
 /** Người hạt đậu ở c4-1 (chân chạm sàn) và ba người ở c4-5 */
-export const NGUOI_C41 = {x: 520, y: SAN_Y + 50};
+export const NGUOI_C41 = {x: 520, y: SAN_Y - 30};
 export const NGUOI_C45 = [
   {x: 3300, y: SAN_Y + 50, kieu: 'manh' as const},
   {x: 3580, y: SAN_Y + 50, kieu: 'tron' as const},

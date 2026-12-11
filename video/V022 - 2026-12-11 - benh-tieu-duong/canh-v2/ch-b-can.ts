@@ -27,8 +27,8 @@ export type QuaCan = {tRoi: number; goc: number};
 /** Góc nghiêng của bàn cân tại t (độ): mỗi quả cân thêm `goc` theo lò xo từ lúc chạm */
 export const gocCan = (t: number, qua: QuaCan[]) => qua.reduce((s, q) => s + q.goc * nay(t - q.tRoi), 0);
 
-export const DAI_CAN = 360; // nửa chiều dài đòn cân
-export const DAY_TREO = 230; // dây treo từ đầu đòn xuống tâm miệng đĩa
+export const DAI_CAN = 400; // nửa chiều dài đòn cân
+export const DAY_TREO = 330; // dây treo từ đầu đòn xuống tâm miệng đĩa
 /** Vị trí hai đầu đòn và hai tâm miệng đĩa (đĩa luôn nằm ngang) ứng với góc nghiêng (độ) */
 export const hinhCan = (gocDo: number) => {
   const r = (gocDo * Math.PI) / 180;
