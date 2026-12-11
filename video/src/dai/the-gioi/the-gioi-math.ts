@@ -184,3 +184,18 @@ export const thuatNguLanDau = (words: {text: string; t0: number}[], terms: strin
   }
   return out;
 };
+
+/* ---------- chuyển động hình thang và co cảnh thành hình vẽ trên giấy ---------- */
+/** Quãng đã đi (0..1) khi p đi 0..1: tăng tốc đều trong `a` đầu, đi đều, giảm tốc đều trong `b` cuối (a + b < 1). Vận tốc liên tục, vận tốc cuối = 0. */
+export const hinhThang = (p: number, a = 0.05, b = 0.2) => {
+  const k = clamp01(p);
+  const v = 1 / (1 - (a + b) / 2); // vận tốc chuẩn hoá để tổng quãng bằng 1
+  if (a > 0 && k < a) return (v * k * k) / (2 * a);
+  if (k <= 1 - b) return v * (a / 2 + (k - a));
+  return 1 - (b > 0 ? (v * (1 - k) * (1 - k)) / (2 * b) : 0);
+};
+
+/** Tờ giấy ở điểm nối với cảnh bàn giấy: 1500x844 căn giữa khung 1920x1080 (góc trái trên (210, 118)) */
+export const GIAY = {x: 210, y: 118, w: 1500, h: 844, tiLe: 1500 / 1920} as const;
+/** Tỉ lệ co của cả nhóm cảnh phố trong khoảng nghỉ [t0, t1]: 1 → 1500/1920 theo smoothstep */
+export const tiLeCo = (t: number, t0: number, t1: number) => lerp(1, GIAY.tiLe, smooth((t - t0) / (t1 - t0)));

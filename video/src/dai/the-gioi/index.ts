@@ -5,3 +5,4 @@ export * from './nhan-the-gioi';
 export * from './phu-de-nhe';
 export * from './vat-an-du';
 export * from './hieu-ung-nen';
+export * from './phu-de-cum';

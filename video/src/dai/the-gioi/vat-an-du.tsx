@@ -118,10 +118,10 @@ const hexOf = (R: number) => {
   return s;
 };
 
-export const HatGlucose = ({x, y, t, seed = 0, R = 32, nhin, sang = 0, op = 1, xoay = 0}: {x: number; y: number; t: number; seed?: number; R?: number; nhin?: Pt; /** 0..1: hạt đã vào nhà, phát sáng */ sang?: number; op?: number; xoay?: number}) => {
+export const HatGlucose = ({x, y, t, seed = 0, R = 32, nhin, sang = 0, op = 1, xoay = 0, co = 1}: {x: number; y: number; t: number; seed?: number; R?: number; nhin?: Pt; /** 0..1: hạt đã vào nhà, phát sáng */ sang?: number; op?: number; xoay?: number; /** hệ số cỡ (nảy ra, co lại) */ co?: number}) => {
   const bob = tho(t, seed, 0.03);
   return (
-    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${xoay}) scale(${bob.toFixed(4)})`} opacity={op}>
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${xoay}) scale(${(bob * co).toFixed(4)})`} opacity={op}>
       {sang > 0.02 && <circle r={R * 2.1} fill="url(#tg-gold)" opacity={sang} />}
       <polygon points={hexOf(R)} fill={sang > 0.5 ? '#ffc933' : MAU_TG.glucose} stroke={MAU_TG.glucoseVien} strokeWidth={5} strokeLinejoin="round" />
       <path d={`M ${-R * 0.55} ${-R * 0.55} Q ${-R * 0.1} ${-R * 0.85} ${R * 0.35} ${-R * 0.6}`} fill="none" stroke="#fff" strokeOpacity={0.6} strokeWidth={4} strokeLinecap="round" />
@@ -155,7 +155,7 @@ export const ChiaKhoa = ({x, y, goc = 0, s = 1, t, seed = 0, nhin, op = 1, mat =
 
 /* ---------- ổ khoá và cửa ---------- */
 /** mo 0..1: ổ khoá mở (quai bật lên, thân chuyển xanh lá) */
-export const OKhoa = ({x, y, mo, rung = 0}: {x: number; y: number; mo: number; rung?: number}) => {
+export const OKhoa = ({x, y, mo, rung = 0, ri = 0}: {x: number; y: number; mo: number; rung?: number; /** 0..1: rỉ sét (thân ngả nâu, vệt cam) */ ri?: number}) => {
   const k = smooth(clamp01(mo));
   return (
     <g transform={`translate(${x} ${y}) rotate(${rung})`}>
@@ -163,8 +163,17 @@ export const OKhoa = ({x, y, mo, rung = 0}: {x: number; y: number; mo: number; r
         <path d="M -28 -48 V -76 a 28 28 0 0 1 56 0 V -48" fill="none" stroke={MAU_TG.navy} strokeWidth={21} strokeLinecap="round" />
         <path d="M -28 -48 V -76 a 28 28 0 0 1 56 0 V -48" fill="none" stroke="#8aa0b6" strokeWidth={11} strokeLinecap="round" />
       </g>
-      <rect x={-53} y={-52} width={106} height={104} rx={18} fill={tron('#7b8da0', '#2e9e6b', k)} stroke={MAU_TG.navy} strokeWidth={5} />
-      <rect x={-53} y={-52} width={106} height={34} rx={16} fill="#fff" opacity={0.18} />
+      <rect x={-53} y={-52} width={106} height={104} rx={18} fill={tron(tron('#7b8da0', '#2e9e6b', k), '#8a6a4a', ri * 0.55)} stroke={MAU_TG.navy} strokeWidth={5} />
+      <rect x={-53} y={-52} width={106} height={34} rx={16} fill="#fff" opacity={0.18 * (1 - ri)} />
+      {ri > 0.02 && (
+        <g opacity={ri}>
+          <path d="M -40 -44 C -20 -52 -6 -40 -14 -26 C -24 -22 -38 -28 -40 -44 Z" fill="#b5651d" opacity={0.85} />
+          <path d="M 18 14 C 36 6 50 20 42 36 C 30 46 14 34 18 14 Z" fill="#b5651d" opacity={0.8} />
+          <path d="M -26 40 C -14 30 2 36 -2 46 C -10 50 -22 50 -26 40 Z" fill="#c8782a" opacity={0.8} />
+          <path d="M 30 52 V 70" stroke="#b5651d" strokeWidth={6} strokeLinecap="round" />
+          <path d="M -34 52 V 62" stroke="#c8782a" strokeWidth={5} strokeLinecap="round" />
+        </g>
+      )}
       <rect x={-56} y={-9} width={26} height={18} rx={7} fill={MAU_TG.navy} />
       <circle cx={8} cy={0} r={9} fill={MAU_TG.navy} opacity={0.6} />
     </g>

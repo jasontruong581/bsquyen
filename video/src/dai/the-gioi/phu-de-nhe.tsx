@@ -1,9 +1,10 @@
-/* Phụ đề đốt cứng kiểu nhẹ cho khung 16:9: 1 dòng (≤ ~42 ký tự), 40 px đậm 700, chữ navy viền kem, KHÔNG hộp, đáy ở 94% chiều cao,
+/* Phụ đề đốt cứng kiểu nhẹ cho khung 16:9: 1 dòng (≤ 48 ký tự, chia theo cụm từ), 40 px đậm 700, chữ navy viền kem, KHÔNG hộp, đáy ở 94% chiều cao,
    chỉ tô cam thuật ngữ ở lần đầu xuất hiện. Một dải gradient rất nhẹ ở chân khung giúp đọc trên nền sáng có hoa văn. */
 import {FONT} from '../../common/overlays';
 import type {Timeline} from '../../timeline';
 import {MAU} from '../layout-ngang';
-import {chiaCumPhuDe, type CumPhuDe} from '../phu-de-chia';
+import type {CumPhuDe} from '../phu-de-chia';
+import {chiaCumTheoCum} from './phu-de-cum';
 import {wordsOf} from '../srt';
 import {thuatNguLanDau} from './the-gioi-math';
 
@@ -15,7 +16,7 @@ const duLieu = (tl: Timeline) => {
   let d = cache.get(tl);
   if (!d) {
     const words = wordsOf(tl);
-    d = {cum: chiaCumPhuDe(words, {maxChars: 42, nghiTach: 0.45, truoc: 0.05, sau: 0.3}), cam: thuatNguLanDau(words, THUAT_NGU)};
+    d = {cum: chiaCumTheoCum(words, {maxChars: 48, nghiTach: 0.45, truoc: 0.05, sau: 0.3}), cam: thuatNguLanDau(words, THUAT_NGU)};
     cache.set(tl, d);
   }
   return d;

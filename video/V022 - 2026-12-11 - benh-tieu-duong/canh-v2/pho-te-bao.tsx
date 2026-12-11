@@ -19,18 +19,22 @@ import {
   smooth,
   TamCua,
   TheGioiDefs,
+  tron,
   THI_SAI,
   TienCanh,
   XuongTuy,
   type Bez,
   type Cam,
+  viewRect,
   type Pt,
 } from '../../src/dai/the-gioi';
 import {T} from '../canh/moc';
 import {HOME} from './may-quay';
+import {BanAn, BepNen, CuaMach, HoiNong} from './bua-an';
+import {BienChiDuong, BIEN_BASE, BIEN_DANG, BienGo, DAY_NHA, NhaNho} from './bien-va-nha';
+import {HANG, HAT_U, moHoPhach, viTriHat, viTriHatU, xHang, yLan, DOOR_X} from './hat-pho';
 
 /* ---------- hình học ---------- */
-const DOOR_X = 2500;
 const LUMEN_Y = 880;
 const KEY_Y = 840; // làn của chìa, nằm trên hai làn glucose
 /** đường tâm của máng: sàn phẳng dưới hộc, dốc đứng ở giữa, cuối vẩy lên rồi mở ra lỗ ở thành mạch */
@@ -62,23 +66,30 @@ const MO = {
   mo: T.open,
 };
 /** k = 0 chìa chính (đầu răng chạm ổ khoá: tâm cách ổ 90 px), k = 1, 2 chìa phụ chờ ở khoảng giữa mạch; dich = trễ so với chìa chính; xCuoi = tâm chìa khi dừng */
-const CHIA = [
-  {k: 0, dich: 0, xCuoi: OU.x - 90, pop: MO.heroPop},
-  {k: 1, dich: 0.62, xCuoi: 2150, pop: MO.heroTruot + 0.62 - 0.5},
-  {k: 2, dich: 1.22, xCuoi: 1985, pop: MO.heroTruot + 1.22 - 0.5},
+type ChiaDef = {k: number; dich: number; xCuoi: number; pop: number; vai: 'chinh' | 'cho' | 'thu' | 'tre'; ts?: number; dur?: number};
+const CHIA: ChiaDef[] = [
+  {k: 0, dich: 0, xCuoi: OU.x - 90, pop: MO.heroPop, vai: 'chinh'},
+  {k: 1, dich: 0.62, xCuoi: 2150, pop: MO.heroTruot + 0.62 - 0.5, vai: 'cho'},
+  {k: 2, dich: 1.22, xCuoi: 1985, pop: MO.heroTruot + 1.22 - 0.5, vai: 'cho'},
+  // s4: băng chuyền chậm lại rồi trống. Chìa 'thu' tới ổ đã rỉ, rung mà không mở; chìa 'tre' xuống máng rất chậm rồi chìm vào đống đường.
+  {k: 3, dich: 0, xCuoi: OU.x - 90, pop: 21.9, vai: 'thu', ts: 22.4, dur: 1.9},
+  {k: 4, dich: 0, xCuoi: 2150, pop: 23.4, vai: 'tre', ts: 23.9, dur: 3.4},
 ];
+/** giây chìa 'thu' chạm ổ khoá và bắt đầu thử */
+const T_THU = 25.9;
 
 type Pose = {x: number; y: number; goc: number; s: number; op: number};
 /** tâm chìa theo giây: pop ở miệng xưởng → trượt ống dẫn → rơi vào mạch → trôi tới ổ (chìa chính vặn ổ rồi tan, chìa phụ chờ rồi tan) */
-const chiaPose = (c: (typeof CHIA)[number], t: number): Pose | null => {
+const chiaPose = (c: ChiaDef, t: number): Pose | null => {
   if (t < c.pop) return null;
-  const ts = MO.heroTruot + c.dich;
+  const ts = c.ts ?? MO.heroTruot + c.dich;
+  const dur = c.dur ?? MO.chamOng;
   const s = Math.min(1, popScale(t - c.pop));
   const A = BEZ[0];
   if (t < ts) return {x: A.x, y: A.y + 4 * Math.sin(t * 3 + c.k), goc: bezierAngle(BEZ, 0), s, op: 1};
-  const te = ts + MO.chamOng;
+  const te = ts + dur;
   if (t < te) {
-    const u = Math.pow((t - ts) / MO.chamOng, 1.7);
+    const u = Math.pow((t - ts) / dur, 1.7);
     const p = bezierAt(BEZ, u);
     return {...p, goc: bezierAngle(BEZ, u), s: 1, op: 1};
   }
@@ -94,9 +105,22 @@ const chiaPose = (c: (typeof CHIA)[number], t: number): Pose | null => {
   const p = clamp01((t - tf) / MO.troiDai);
   const x = xv0 + (c.xCuoi - xv0) * (1 - Math.pow(1 - p, 1.7));
   const y = KEY_Y + 6 * Math.sin(2 * Math.PI * 0.9 * t + c.k) * (1 - p) + 3 * Math.sin(t * 2.2 + c.k) * p;
-  if (c.k !== 0) {
+  if (c.vai === 'cho') {
     const op = 1 - smooth((t - 22.4) / 0.9);
     return op <= 0 ? null : {x, y, goc: 0, s: 1, op};
+  }
+  if (c.vai === 'tre') {
+    const op = 1 - smooth((t - (tf + 0.2)) / 0.7);
+    return op <= 0 ? null : {x, y, goc: 0, s: 1, op};
+  }
+  if (c.vai === 'thu') {
+    // thử ổ rỉ: đầu răng đẩy vào, chìa rung lắc, không vặn được, rồi lùi ra và chìm
+    const a = t - T_THU;
+    if (a < 0) return {x, y, goc: 0, s: 1, op: 1};
+    const rung = Math.exp(-a * 0.9);
+    const lui = smooth((a - 1.5) / 0.7);
+    const op = 1 - smooth((a - 1.9) / 0.6);
+    return op <= 0 ? null : {x: x - 8 * Math.abs(Math.sin(a * 7)) * rung - 90 * lui, y, goc: 14 * Math.sin(a * 11) * rung, s: 1, op};
   }
   // chìa chính: đầu răng vào ổ rồi vặn quanh đầu răng (đầu chìa nhấc lên), sau đó tan
   const tw = smooth((t - MO.cam) / (MO.mo - MO.cam));
@@ -110,9 +134,6 @@ const chiaPose = (c: (typeof CHIA)[number], t: number): Pose | null => {
 };
 
 /* ---------- glucose ---------- */
-const HANG = Array.from({length: 14}, (_, i) => ({i, col: i >> 1, lane: i & 1}));
-const xHang = (col: number) => 2450 - 76 * col;
-const yLan = (lane: number) => (lane === 0 ? 1000 : 932);
 const tRoi = (g: {col: number; lane: number}) => 21.3 + 0.13 * g.col + 0.05 * g.lane;
 const xCuoiNha = (g: {col: number}) => 2590 + 74 * (6 - g.col);
 const VAN_TOC_VAO = 560;
@@ -210,35 +231,50 @@ const NenGiua = () => (
 );
 
 /* ---------- cảnh chính ---------- */
-const MachMau = ({t}: {t: number}) => (
-  <g>
-    {/* đất dưới sông */}
-    <rect x={-900} y={1060} width={5200} height={700} fill="url(#tg-dat)" />
-    {[
-      [200, 1180, 34],
-      [820, 1260, 26],
-      [1500, 1190, 38],
-      [2150, 1280, 28],
-      [2900, 1200, 36],
-    ].map(([x, y, r], i) => (
-      <ellipse key={i} cx={x} cy={y} rx={r * 1.5} ry={r} fill="#e1c196" stroke="#cda878" strokeWidth={4} />
-    ))}
-    {/* thành mạch */}
-    <rect x={-900} y={680} width={3412} height={400} fill={MAU_TG.thanhMach} stroke={MAU_TG.navy} strokeWidth={5} />
-    {Array.from({length: 38}, (_, i) => (
-      <g key={i}>
-        <ellipse cx={-800 + i * 92} cy={700} rx={30} ry={7} fill="#d98c84" />
-        <ellipse cx={-760 + i * 92} cy={1060} rx={30} ry={7} fill="#d98c84" />
-      </g>
-    ))}
-    <rect x={-900} y={720} width={3400} height={320} fill="url(#tg-lumen)" stroke={MAU_TG.navy} strokeWidth={4} />
-    <rect x={-900} y={720} width={3400} height={34} fill="#b8514b" opacity={0.18} />
-    {/* vệt dòng chảy */}
-    {[760, 880, 985].map((y, i) => (
-      <path key={y} d={`M -900 ${y} H 2490`} stroke="#fff" strokeOpacity={0.55} strokeWidth={5} strokeLinecap="round" strokeDasharray="70 180" strokeDashoffset={-(t * (150 + i * 30))} />
-    ))}
-  </g>
-);
+const MachMau = ({t, x0, x1}: {t: number; x0: number; x1: number}) => {
+  const ho = moHoPhach(t);
+  const L = -2700;
+  return (
+    <g>
+      <defs>
+        <linearGradient id="pho-lumen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={tron('#ffeee8', '#fdd9a0', ho)} />
+          <stop offset="1" stopColor={tron('#f7c9c0', '#eeae52', ho)} />
+        </linearGradient>
+      </defs>
+      {/* đất dưới sông */}
+      <rect x={L} y={1060} width={7000} height={700} fill="url(#tg-dat)" />
+      {[
+        [200, 1180, 34],
+        [820, 1260, 26],
+        [1500, 1190, 38],
+        [2150, 1280, 28],
+        [2900, 1200, 36],
+        [-300, 1230, 30],
+      ].map(([x, y, r], i) => (
+        <ellipse key={i} cx={x} cy={y} rx={r * 1.5} ry={r} fill="#e1c196" stroke="#cda878" strokeWidth={4} />
+      ))}
+      {/* thành mạch */}
+      <rect x={L} y={680} width={2512 - L} height={400} fill={MAU_TG.thanhMach} stroke={MAU_TG.navy} strokeWidth={5} />
+      {Array.from({length: 56}, (_, i) => {
+        const x = -2600 + i * 92;
+        return x > x0 - 100 && x < x1 + 100 ? (
+          <g key={i}>
+            <ellipse cx={x} cy={700} rx={30} ry={7} fill="#d98c84" />
+            <ellipse cx={x + 40} cy={1060} rx={30} ry={7} fill="#d98c84" />
+          </g>
+        ) : null;
+      })}
+      <rect x={L} y={720} width={2500 - L} height={320} fill="url(#pho-lumen)" stroke={MAU_TG.navy} strokeWidth={4} />
+      <rect x={L} y={720} width={2500 - L} height={34} fill="#b8514b" opacity={0.18} />
+      {ho > 0.01 && <rect x={L} y={724} width={2500 - L} height={312} fill="#e8902a" opacity={0.2 * ho} />}
+      {/* vệt dòng chảy */}
+      {[760, 880, 985].map((y, i) => (
+        <path key={y} d={`M ${L} ${y} H 2490`} stroke="#fff" strokeOpacity={0.55 * (1 - 0.5 * ho)} strokeWidth={5} strokeLinecap="round" strokeDasharray="70 180" strokeDashoffset={-(t * (150 + i * 30) * (1 - 0.8 * ho))} />
+      ))}
+    </g>
+  );
+};
 
 const BoDoi = () => (
   <g>
@@ -325,21 +361,29 @@ const MangTruot = () => (
 
 export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
   const ok = (x0: number, y0: number, x1: number, y1: number, m = 120) => inView({x0, y0, x1, y1}, cam, 1, HOME, m);
+  const vr = viewRect(cam, 1, HOME);
   const chia = CHIA.map((c) => ({c, p: chiaPose(c, t)}));
   const hero = chia[0].p;
   const vao = soVao(t - 0.25);
-  // lời "thiếu insulin" (đầu s4): đèn bắt đầu dịu xuống, mi sụp nhẹ, báo trước cảnh đường ứ (cảnh s4 đầy đủ chưa dựng)
+  // lời "thiếu insulin" (đầu s4): đèn dịu xuống, mi sụp, cửa đóng lại, ổ khoá rỉ quay lại
   const dim = smooth((t - T.lack) / 1.8);
   const sang1 = smooth(clamp01((vao - 1) / 3)) * (1 - 0.45 * dim);
   const sang2 = smooth(clamp01((vao - 4) / 3)) * (1 - 0.45 * dim);
   const gianSang = Math.max(smooth(clamp01((t - 20.95) / 0.7)) * 0.55, smooth(clamp01(vao / 7)));
-  const cuaMo = smooth(clamp01((t - 20.95) / 0.5));
-  const oMo = smooth(clamp01((t - MO.mo) / 0.28));
-  const rungOKhoa = t > MO.cam - 0.05 && t < MO.cam + 0.5 ? 2.2 * Math.sin(80 * (t - MO.cam)) * Math.exp(-(t - MO.cam) * 5) : 0;
+  const dongCua = smooth((t - 23.9) / 0.6);
+  const cuaMo = smooth(clamp01((t - 20.95) / 0.5)) * (1 - dongCua);
+  const oMo = t < 23 ? smooth(clamp01((t - MO.mo) / 0.28)) : 0;
+  const oOp = t < 23 ? 1 - smooth(clamp01((t - 21.25) / 0.4)) : smooth((t - 23.9) / 0.5);
+  const ri = smooth((t - 24.2) / 1.6);
+  const rungThu = t > T_THU && t < T_THU + 2.2 ? 2.4 * Math.sin(70 * (t - T_THU)) * Math.exp(-(t - T_THU) * 1.4) : 0;
+  const rungOKhoa = t > MO.cam - 0.05 && t < MO.cam + 0.5 ? 2.2 * Math.sin(80 * (t - MO.cam)) * Math.exp(-(t - MO.cam) * 5) : rungThu;
   const heroNhin = hero ? hero : {x: OU.x, y: OU.y};
   const nhinNha = nhinToi({x: DOOR_X + 300, y: LUMEN_Y - 300}, heroNhin);
   const nhinGlu = t < MO.mo ? {x: 1, y: -0.25} : {x: 0.3, y: -0.5};
   const ringP = clamp01((t - MO.mo) / 0.55);
+  const aDen = smooth((t - 10.4) / 1.0) * (1 - smooth((t - 23.0) / 0.8)); // đường trôi sẵn trong máu
+  const bcOp = 1 - smooth((t - 25.6) / 1.0);
+  const nhipXuong = 1 - 0.75 * smooth((t - T.lack) / 2.0);
 
   return (
     <>
@@ -354,24 +398,34 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
         <Layer cam={cam} f={THI_SAI.giua} home={HOME}>
           <NenGiua />
         </Layer>
+        <Layer cam={cam} f={THI_SAI.giua} home={HOME} hop={{x0: -2100, y0: -260, x1: 150, y1: 1140}}>
+          <BepNen />
+        </Layer>
         <Layer cam={cam} f={THI_SAI.chinh} home={HOME}>
           <BoDoi />
-          <MachMau t={t} />
+          <MachMau t={t} x0={vr.x0} x1={vr.x1} />
+          {ok(-1850, 380, -1100, 700) && <BanAn t={t} />}
+          {ok(-780, 600, -500, 760) && <CuaMach />}
+          {/* dãy nhà tế bào nhỏ ngủ gật bên bờ dưới sông */}
+          {DAY_NHA.map((x, i) => ok(x - 160, 1200, x + 160, 1480) && <NhaNho key={x} x={x} t={t} seed={i} />)}
+          {/* biển chỉ đường ba dạng bệnh (s5) */}
+          {t >= BIEN_DANG[0].tu && BIEN_DANG.map((b) => ok(b.x - 200, 1150, b.x + 200, 1520) && <BienChiDuong key={b.text} x={b.x} base={BIEN_BASE} text={b.text} tu={b.tu} t={t} />)}
           {/* hồng cầu trôi (đĩa tròn, mờ) */}
-          {BC.map((b) => {
-            const x = ((b.x0 + b.v * t) % 3000) - 600;
-            if (x > 2420 || !ok(x - 40, b.y - 30, x + 40, b.y + 30)) return null;
-            const o = Math.min(1, (2420 - x) / 120) * 0.5;
-            return (
-              <g key={b.i} transform={`translate(${x.toFixed(1)} ${(b.y + 10 * Math.sin(t * 0.9 + b.i)).toFixed(1)}) rotate(${(t * 12 + b.i * 40) % 360})`} opacity={o}>
-                <ellipse rx={b.r} ry={b.r * 0.62} fill={MAU_TG.hongCau} />
-                <ellipse rx={b.r * 0.45} ry={b.r * 0.26} fill="#f2a29d" opacity={0.7} />
-              </g>
-            );
-          })}
+          {bcOp > 0.01 &&
+            BC.map((b) => {
+              const x = ((b.x0 + b.v * t) % 3000) - 600;
+              if (x > 2420 || !ok(x - 40, b.y - 30, x + 40, b.y + 30)) return null;
+              const o = Math.min(1, (2420 - x) / 120) * 0.5 * bcOp;
+              return (
+                <g key={b.i} transform={`translate(${x.toFixed(1)} ${(b.y + 10 * Math.sin(t * 0.9 + b.i)).toFixed(1)}) rotate(${(t * 12 + b.i * 40) % 360})`} opacity={o}>
+                  <ellipse rx={b.r} ry={b.r * 0.62} fill={MAU_TG.hongCau} />
+                  <ellipse rx={b.r * 0.45} ry={b.r * 0.26} fill="#f2a29d" opacity={0.7} />
+                </g>
+              );
+            })}
           {ok(800, 80, 1700, 480) && (
             <g transform={`translate(${XUONG.x} ${XUONG.y})`}>
-              <XuongTuy t={t} nhip={1} mieng={false} />
+              <XuongTuy t={t} nhip={nhipXuong} mieng={false} />
             </g>
           )}
           <MangTruot />
@@ -380,31 +434,47 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
               <NhaTeBao t={t} sang1={sang1} sang2={sang2} gianSang={gianSang * (1 - 0.25 * dim)} nhin={nhinNha} ton={dim * 0.8} />
             </g>
           )}
+          {/* biển gỗ cắm bờ sông (s4) */}
+          {t >= T.thatIs && <BienGo t={t} />}
           {/* glucose chạy trong mạch phía xa, chậm dần rồi nhoà vào hàng chờ */}
-          {AMBIENT.map((a) => {
-            const x = ((a.x0 + a.v * t) % 2300) - 400;
-            if (!ok(x - 40, a.y - 40, x + 40, a.y + 40)) return null;
-            const o = Math.min(1, (x + 400) / 150, (1930 - x) / 200);
-            return o > 0.02 ? <HatGlucose key={a.i} x={x} y={a.y + 12 * Math.sin(t * 1.1 + a.i)} t={t} seed={a.i + 20} nhin={{x: 1, y: 0}} op={o} /> : null;
-          })}
-          {/* hàng glucose chờ trước cửa rồi ùa vào nhà */}
+          {aDen > 0.01 &&
+            AMBIENT.map((a) => {
+              const x = ((a.x0 + a.v * t) % 2300) - 400;
+              if (!ok(x - 40, a.y - 40, x + 40, a.y + 40)) return null;
+              const o = Math.min(1, (x + 400) / 150, (1930 - x) / 200) * aDen;
+              return o > 0.02 ? <HatGlucose key={a.i} x={x} y={a.y + 12 * Math.sin(t * 1.1 + a.i)} t={t} seed={a.i + 20} nhin={{x: 1, y: 0}} op={o} /> : null;
+            })}
+          {/* đường ứ kín sông (s4): dồn từ cửa nhà ngược về sau */}
+          {t >= 23.4 &&
+            HAT_U.map((h) => {
+              const p = viTriHatU(h, t);
+              if (!p || !ok(p.x - 50, p.y - 50, p.x + 50, p.y + 50)) return null;
+              return <HatGlucose key={h.n} x={p.x} y={p.y} t={t} seed={h.n + 40} nhin={{x: 0.7, y: 0.1}} op={p.op} />;
+            })}
+          {/* hàng glucose: tách ra từ bữa ăn, vào cửa mạch, trôi tới cửa nhà xếp hàng, rồi ùa vào nhà */}
           {HANG.map((g) => {
+            const pre = t < tRoi(g) ? viTriHat(g, t) : undefined;
+            if (pre === null) return null;
+            if (pre) {
+              if (!ok(pre.x - 60, pre.y - 60, pre.x + 60, pre.y + 60)) return null;
+              return <HatGlucose key={g.i} x={pre.x} y={pre.y} t={t} seed={g.i} nhin={pre.nhin} co={pre.s} sang={g.i === 0 ? smooth((t - T.energy) / 0.25) * (1 - smooth((t - T.energy - 0.9) / 0.6)) * 0.9 : 0} />;
+            }
             const p = glucosePos(g, t);
             if (!ok(p.x - 60, p.y - 60, p.x + 60, p.y + 60)) return null;
             const nhin = p.trong ? {x: 0.2, y: -0.7} : nhinGlu;
-            return <HatGlucose key={g.i} x={p.x} y={p.y} t={t} seed={g.i} nhin={nhin} sang={p.trong ? smooth(clamp01((t - p.tVao) / 0.5)) : 0} />;
+            return <HatGlucose key={g.i} x={p.x} y={p.y} t={t} seed={g.i} nhin={nhin} sang={p.trong ? smooth(clamp01((t - p.tVao) / 0.5)) * (1 - 0.5 * dim) : 0} />;
           })}
           {/* chìa phụ rồi chìa chính (vẽ trước ổ khoá để đầu răng "chui" vào ổ) */}
           {chia
             .slice()
             .reverse()
-            .map(({c, p}) => (p ? <ChiaKhoa key={c.k} x={p.x} y={p.y} goc={p.goc} s={p.s} op={p.op} t={t} seed={c.k + 5} nhin={{x: 1, y: 0.1}} sang={0.4} /> : null))}
+            .map(({c, p}) => (p ? <ChiaKhoa key={c.k} x={p.x} y={p.y} goc={p.goc} s={p.s} op={p.op} t={t} seed={c.k + 5} nhin={{x: 1, y: 0.1}} sang={c.vai === 'tre' || c.vai === 'thu' ? 0.2 : 0.4} /> : null))}
           <TamCua x={DOOR_X} y={LUMEN_Y} mo={cuaMo} />
-          <g opacity={1 - smooth(clamp01((t - 21.25) / 0.4))}>
-            <OKhoa x={OU.x} y={OU.y} mo={oMo} rung={rungOKhoa} />
+          <g opacity={oOp}>
+            <OKhoa x={OU.x} y={OU.y} mo={oMo} rung={rungOKhoa} ri={ri} />
           </g>
           {/* vòng sáng khi ổ khoá bật */}
-          {ringP > 0 && ringP < 1 && <circle cx={OU.x} cy={OU.y} r={40 + 150 * smooth(ringP)} fill="none" stroke={MAU_TG.insulinSang} strokeWidth={10 * (1 - ringP)} opacity={0.9 * (1 - ringP)} />}
+          {ringP > 0 && ringP < 1 && t < 23 && <circle cx={OU.x} cy={OU.y} r={40 + 150 * smooth(ringP)} fill="none" stroke={MAU_TG.insulinSang} strokeWidth={10 * (1 - ringP)} opacity={0.9 * (1 - ringP)} />}
           {/* năng lượng: tia sáng bay từ hạt vừa vào nhà lên hai cửa sổ */}
           {HANG.map((g) => {
             const te = glucosePos(g, t).tVao + 0.15;
@@ -418,12 +488,20 @@ export const PhoTeBao = ({t, cam}: {t: number; cam: Cam}) => {
             return <path key={g.i} d="M 0 -13 L 4 -4 L 13 0 L 4 4 L 0 13 L -4 4 L -13 0 L -4 -4 Z" transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a * 120})`} fill="#ffd54a" stroke="#c97a00" strokeWidth={2.5} opacity={Math.sin(Math.PI * a)} />;
           })}
         </Layer>
+        {t < 9 && (
+          <Layer cam={cam} f={THI_SAI.tien} home={HOME}>
+            <HoiNong t={t} goc={{x: HOI_GOC.x, y: HOI_GOC.y}} />
+          </Layer>
+        )}
         <TienCanh t={t} cam={cam} home={HOME} />
         <HatBuiSang t={t} cam={cam} home={HOME} />
       </svg>
     </>
   );
 };
+
+/** gốc hơi nóng trong toạ độ lớp tiền cảnh 1,3: đặt sao cho khớp bát cơm lúc đầu cảnh (máy quay ở HOME + (-1520 - 1500, ...)) */
+const HOI_GOC = {x: -2471, y: 470};
 
 /** Nhãn gắn toạ độ thế giới (tối đa 2 cùng lúc): đặt trong một <svg> phủ riêng, trên cảnh */
 export const NHAN_S3 = [

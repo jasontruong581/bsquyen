@@ -191,3 +191,50 @@ test('thuatNguLanDau: chỉ chữ xuất hiện đầu tiên của thuật ngữ
   const s = thuatNguLanDau(words, ['glucose', 'insulin', 'tuỵ']);
   assert.deepEqual([...s].sort(), [1, 3]);
 });
+
+import {GIAY, hinhThang, tiLeCo} from './the-gioi-math';
+import {chiaCumTheoCum} from './phu-de-cum';
+
+test('hinhThang: đi từ 0 tới 1, đơn điệu, vận tốc đầu và cuối hợp lý', () => {
+  near(hinhThang(0), 0);
+  near(hinhThang(1), 1);
+  let prev = 0;
+  for (let i = 1; i <= 100; i++) {
+    const v = hinhThang(i / 100, 0.1, 0.3);
+    assert.ok(v >= prev - 1e-12);
+    prev = v;
+  }
+  near(hinhThang(0.5, 0.1, 0.3), (1 / 0.8) * (0.05 + 0.4), 1e-9); // đi đều sau pha tăng tốc
+  near(hinhThang(1 - 1e-4, 0.1, 0.3), 1, 1e-3);
+});
+
+test('tiLeCo: từ 1 về đúng 1500/1920 để khớp tờ giấy 1500x844', () => {
+  near(tiLeCo(0, 1, 3), 1);
+  near(tiLeCo(3, 1, 3), 1500 / 1920);
+  near(GIAY.x * 2 + GIAY.w, 1920);
+  near(GIAY.w * (1080 / 1920), 843.75);
+});
+
+const w = (text: string, t0: number, t1: number) => ({text, t0, t1});
+const lienTuc = (s: string) => s.split(' ').map((x, i) => w(x, i * 0.2, i * 0.2 + 0.2));
+
+test('chiaCumTheoCum: câu đủ ngắn giữ nguyên một cụm', () => {
+  const c = chiaCumTheoCum(lienTuc('Glucose là nguồn năng lượng chính của cơ thể.'));
+  assert.equal(c.length, 1);
+});
+
+test('chiaCumTheoCum: không để cụm kết thúc bằng "một" hay "chiếc", cụm đều không quá 48 ký tự', () => {
+  const c = chiaCumTheoCum(lienTuc('Có thể hình dung insulin như một chiếc chìa khoá mở cửa tế bào cho đường đi vào.'));
+  assert.ok(c.length >= 2);
+  for (const x of c) {
+    const ws = x.words.map((y) => y.text);
+    assert.ok(ws.join(' ').length <= 48, ws.join(' '));
+    assert.ok(!['một', 'chiếc', 'như'].includes(ws[ws.length - 1]), ws.join(' '));
+  }
+});
+
+test('chiaCumTheoCum: tách ở dấu phẩy khi câu dài', () => {
+  const c = chiaCumTheoCum(lienTuc('Khi cơ thể thiếu insulin, hoặc tế bào không còn đáp ứng tốt với insulin, đường ứ lại trong máu.'));
+  assert.equal(c[0].words.map((y) => y.text).join(' '), 'Khi cơ thể thiếu insulin,');
+  assert.equal(c[c.length - 1].words.map((y) => y.text).join(' '), 'đường ứ lại trong máu.');
+});
