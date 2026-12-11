@@ -4,13 +4,14 @@
    Ranh 4→5 (cửa sổ): cuối c4-7 vẽ ô cửa sổ sáng đèn (ch-b-nga-tu.tsx, O_CUA ở ch-b-hang.ts), máy quay lùi, dừng, hết câu thì tiến xuyên ô cửa; khe D vẽ phòng xét nghiệm đầu c5-1.
    Tệp riêng của khe: ch-b-*.tsx / ch-b-*.ts; chữ trên hình ở chu-b.ts; SFX ở ch-b-sfx.ts. */
 import {AbsoluteFill} from 'remotion';
-import {RuyBangChuong, chuongTaiKhung, khungBatDauChuong, nhanChuong, type KheProps} from './day-du-chung';
+import {KheGiuCho, RuyBangChuong, chuongTaiKhung, khungBatDauChuong, nhanChuong, type KheProps} from './day-du-chung';
 import {LichSu} from './ch-b-lich-su';
 import {NgaTu} from './ch-b-nga-tu';
 
 export const PhanB = ({frame}: KheProps) => {
   const c = chuongTaiKhung(frame);
-  if (c !== 2 && c !== 4) return null;
+  // KheGiuCho trả null ngoài các chương cho trước: giữ để hợp đồng khe (khung-day-du.test.ts) vẫn đọc được chuong={[2, 4]}
+  if (c !== 2 && c !== 4) return <KheGiuCho frame={frame} chuong={[2, 4]} />;
   return (
     <AbsoluteFill>
       {c === 2 ? <LichSu frame={frame} /> : <NgaTu frame={frame} />}
