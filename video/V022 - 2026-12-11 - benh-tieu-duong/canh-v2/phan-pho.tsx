@@ -46,7 +46,7 @@ const CanhPho = ({tw}: {tw: number}) => {
 };
 
 /** frame: khung tuyệt đối của composition (gọi useCurrentFrame ngoài mọi Sequence); batDau: khung mà giây 0 của phần phố rơi vào (bản thử 0; bản đầy đủ = đầu Chương 1, xem ch-a.tsx). hienPhuDe=false khi phụ đề do lớp ghép toàn video vẽ. */
-export const PhanPho = ({frame, batDau = 0, hienPhuDe = true}: {frame: number; batDau?: number; hienPhuDe?: boolean}) => {
+export const PhanPho = ({frame, batDau = 0, hienPhuDe = true, dauThuongHieu = true}: {frame: number; batDau?: number; hienPhuDe?: boolean; /** false khi dấu "HIỂU ĐÚNG Y KHOA" do khung ghép toàn video vẽ */ dauThuongHieu?: boolean}) => {
   const t = (frame - batDau) / FPS;
   useFonts();
   const tw = Math.min(t, T_DONG_BANG);
@@ -67,9 +67,11 @@ export const PhanPho = ({frame, batDau = 0, hienPhuDe = true}: {frame: number; b
           <NhanS3 t={t} cam={cam} />
           <RuyBang t={t} tu={0.2} den={3.0} text={CHU.theChuong1} />
           <TheSoLieu t={t} ra={T_DONG_BANG - 0.5} />
-          <div style={{opacity: 1 - smooth((t - (T_DONG_BANG - 0.4)) / 0.4)}}>
-            <DauThuongHieu t={t} />
-          </div>
+          {dauThuongHieu && (
+            <div style={{opacity: 1 - smooth((t - (T_DONG_BANG - 0.4)) / 0.4)}}>
+              <DauThuongHieu t={t} />
+            </div>
+          )}
           {hienPhuDe && <PhuDeNhe t={t} tl={timeline} />}
         </>
       )}
