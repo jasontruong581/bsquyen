@@ -177,7 +177,7 @@ const Nhan3 = ({t}: {t: number}) => {
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: 700, y: 540}} lech={{x: 140, y: -190}} text={CHU_C.c_95} tu={T3.t95} den={T3.t95 + 3.55} coChu={96} />
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={visLong} lech={{x: 120, y: -190}} text={CHU_C.c_5} tu={T3.t5} den={T3.t5 + 1.9} coChu={96} />
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: 1130, y: 560}} lech={{x: -100, y: -170}} text={CHU_C.c_tre1den5} tu={T3.t1den5} den={T3.t1den5 + 2.9} coChu={58} />
-      <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: 1930, y: 560}} lech={{x: -100, y: -170}} text={CHU_C.c_soSinh} tu={T3.soSinh + 0.1} den={T3.soSinh + 3.05} coChu={58} />
+      <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: 1930, y: 560}} lech={{x: 0, y: -170}} text={CHU_C.c_soSinh} tu={T3.soSinh + 0.1} den={T3.soSinh + 3.05} coChu={58} />
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: NHA_PHO[0], y: 570}} lech={{x: 150, y: -150}} text={CHU_C.c_khongTrieuChung} tu={T3.coThe} den={T3.khiCo - 0.1} coChu={50} />
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: X_LICH, y: 470}} lech={{x: 170, y: -110}} text={CHU_C.c_nhieuNam} tu={T3.nhieuNam - 0.1} den={T3.nhieuNam + 1.8} coChu={60} />
       <NhanTheGioi t={t} cam={cam} home={HOME3} mucTieu={{x: NHA_PHO[2], y: 735}} lech={{x: 170, y: -330}} text={CHU_C.c_xoGan} tu={T3.xoGan - 0.1} den={T3.xoGan + 3.2} coChu={64} />
