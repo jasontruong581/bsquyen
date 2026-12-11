@@ -35,7 +35,9 @@ test('Root.tsx: mọi mục video hiện có không khai width/height nên giữ
   }
   assert.ok(dem >= 16, `chỉ đọc được ${dem} mục video`);
   // Chỉ video khổ ngang mới được khai kích thước; khi có video như vậy thì post.json của nó phải ghi "khung": "ngang"
+  // Video khổ ngang chưa có thư mục canh/ (mới có kịch bản, giọng, nguồn) chưa được đưa vào Root.tsx nên chưa tính.
   const postNgang = listVideos()
+    .filter((v) => fs.existsSync(path.join(v.dir, 'canh')))
     .map((v) => JSON.parse(fs.readFileSync(path.join(v.dir, 'post.json'), 'utf8')))
     .filter((p) => p.khung === 'ngang');
   assert.equal(ngang.length, postNgang.length, `số mục khai kích thước (${ngang.length}) phải bằng số post.json có khung "ngang" (${postNgang.length})`);
