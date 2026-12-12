@@ -1,12 +1,15 @@
-/* KHE C của khung ghép toàn video V024: Chương 3 "Cơ chế" (c3-1…c3-8, phố chiều muộn, bốn mức) và Chương 7 "Khi nào cần đi khám hoặc cấp cứu" (c7-1…c7-6, bảng thông tin).
-   Ghi đè tệp này nhưng giữ nguyên tên `PhanC` và chữ ký ({frame, hienPhuDe}: KheProps). Vẽ theo khung tuyệt đối `frame` (30 fps, cả video), trả null ngoài chương của mình.
-   Hiện là chỗ giữ: nền kem, "[CHỖ GIỮ: Chương N, cảnh id]" và lời đọc. Thay bằng cảnh thật tới đâu thì bỏ chỗ giữ tới đó (KheGiuCho trả null ngoài các chương cho trước).
-   Phụ đề, dấu thương hiệu, âm thanh do day-du-tong.tsx vẽ (không vẽ trong khe). Mốc: khungCanh('c5-2'), tuKhoa('c5-2', 'cụm') ở day-du-chung.tsx / moc-day-du.ts. Bộ vật dùng chung: vat-mo.tsx, bieu-tuong-gan-mo.tsx (mới) và vat-gan.tsx của V023 (NhaGan, Gach, TuongGach, LaGan, HatDau*).
-   Đoạn NGHIÊM của khe này: c3-5 (mức bốn xơ gan: nhạc hạ, SFX im 153,07–164,23 s; kem trầm, be xám ấm, không đen, không đỏ, không nhân vật) và c7-2, c7-3 (cả Chương 7 im SFX, từ 383,15 đến 433,64 s). SFX vui chỉ từ c3-7 (sau 164,23 s).
-   Ranh 7→8 do day-du-tong.tsx co/mở cả khung (heSoNoi78); khe C cứ vẽ đủ khung Chương 7.
-   Vật chung dùng ở khe này: ThanhBonMuc, NhaMo (muc 1 đến 4), SoiSeo, LaGanMo, KhoMo, biểu tượng chuyển hoá (c3-8, c7-5).
-   NGHIÊM: c3-5, c7-2, c7-3.
-   Tệp riêng của khe này đặt tên ch-c-*.tsx / ch-c-*.ts; chữ trên hình ở chu-c.ts; SFX ở ch-c-sfx.ts. Thiết kế: plans/261212-0730-video-gan-nhiem-mo/huong-hinh-va-bang-canh-gan-nhiem-mo.md. */
-import {KheGiuCho, type KheProps} from './day-du-chung';
+/* KHE C của khung ghép toàn video V024: Chương 3 "Cơ chế" (c3-1…c3-8) và Chương 7 "Khi nào cần đi khám hoặc cấp cứu" (c7-1…c7-6).
+   Chương 3: ch-c-chuong3.tsx (phố gan chiều muộn bốn đoạn là bốn mức, thanh bốn mức, kho mỡ, sợi chỉ xám, gạch xám). Chương 7: ch-c-chuong7.tsx (bảng thông tin, máy quay gần đứng). Mốc/máy quay/nhãn: ch-c-moc.ts; vật: ch-c-vat.tsx.
+   Vẽ theo khung tuyệt đối `frame`, trả null ngoài hai chương này. Đoạn NGHIÊM: c3-5 (nhạc hạ, SFX im) và cả Chương 7 (SFX im, nhạc đã hạ trong bảng nhạc). Phụ đề, dấu thương hiệu, âm thanh do day-du-tong.tsx vẽ.
+   Ranh 7→8 do day-du-tong.tsx co/mở cả khung (heSoNoi78); khe C vẽ đủ khung Chương 7. Ranh 2→3, 3→4, 6→7 là dip kem do khung ghép lo. */
+import {chuongTaiKhung, KheGiuCho, type KheProps} from './day-du-chung';
+import {Chuong3} from './ch-c-chuong3';
+import {Chuong7} from './ch-c-chuong7';
 
-export const PhanC = ({frame, hienPhuDe}: KheProps) => <KheGiuCho frame={frame} chuong={[3, 7]} />;
+export const PhanC = ({frame}: KheProps) => {
+  const c = chuongTaiKhung(frame);
+  if (c === 3) return <Chuong3 frame={frame} />;
+  if (c === 7) return <Chuong7 frame={frame} />;
+  // KheGiuCho trả null ngoài các chương cho trước: giữ để hợp đồng khe (khung-day-du.test.ts) vẫn đọc được chuong={[3, 7]}
+  return <KheGiuCho frame={frame} chuong={[3, 7]} />;
+};
