@@ -21,6 +21,7 @@ import * as lapBoNao from '../V015 - 2026-11-27 - lap-bo-nao/canh-3d';
 import * as lapTraiTim from '../V016 - 2026-12-04 - lap-trai-tim/canh-3d';
 import * as benhTieuDuong from '../V022 - 2026-12-11 - benh-tieu-duong/canh';
 import {BanDayDu as ViemGanBDayDu, idFullFb as idViemGanBFb, idFullYt as idViemGanBYt, KHUNG_FULL as khungViemGanB} from '../V023 - 2026-12-11 - viem-gan-b/canh-v2';
+import {BanDayDu as GanNhiemMoDayDu, idFullFb as idGanNhiemMoFb, idFullYt as idGanNhiemMoYt, KHUNG_FULL as khungGanNhiemMo} from '../V024 - 2026-12-12 - gan-nhiem-mo/canh-v2';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
    Thêm video mới: import phần canh/ của nó và thêm vào danh sách.
@@ -59,6 +60,10 @@ const videos: {id: string; component: ComponentType;durationInFrames: number; wi
 const ViemGanBFb = () => <ViemGanBDayDu hienPhuDe />;
 const ViemGanBYt = () => <ViemGanBDayDu hienPhuDe={false} />;
 
+/* V024: video dài khổ ngang 16:9 "Gan nhiễm mỡ" (bản đầy đủ 7:52), cùng cách đăng ký như V023. Hình do bốn khe chương vẽ (V024.../canh-v2/ch-a…ch-d). Entry riêng: canh-v2/entry-full.tsx. */
+const GanNhiemMoFb = () => <GanNhiemMoDayDu hienPhuDe />;
+const GanNhiemMoYt = () => <GanNhiemMoDayDu hienPhuDe={false} />;
+
 export const Root = () => (
   <>
     {videos.map((v) => (
@@ -66,5 +71,7 @@ export const Root = () => (
     ))}
     <Composition id={idViemGanBFb} component={ViemGanBFb} durationInFrames={khungViemGanB} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
     <Composition id={idViemGanBYt} component={ViemGanBYt} durationInFrames={khungViemGanB} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
+    <Composition id={idGanNhiemMoFb} component={GanNhiemMoFb} durationInFrames={khungGanNhiemMo} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
+    <Composition id={idGanNhiemMoYt} component={GanNhiemMoYt} durationInFrames={khungGanNhiemMo} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
   </>
 );
