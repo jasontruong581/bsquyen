@@ -36,7 +36,7 @@ Cửa sổ mở lúc 19:30 ngày "Mở cửa sổ" (Facebook chỉ cho hẹn tro
 | V020 | lap-tai-trong | feat/video-v020 | 19/01/2027 19:30 | 22/12/2026 | CÓ |
 | V021 | lap-qua-than | feat/video-v021 | 22/01/2027 19:30 | 25/12/2026 | CÓ |
 | V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 23/01/2027 19:30 (khung ngang) | 26/12/2026 | CHỜ: chủ kênh chưa xác nhận ngày 23/01/2027 |
-| V023 | viem-gan-b | (chưa push) | 30/01/2027 19:30 (khung ngang) | 02/01/2027 | KHÔNG: chủ kênh chưa duyệt bản thử |
+| V023 | viem-gan-b | feat/video-viem-gan-b | 30/01/2027 19:30 (khung ngang) | 02/01/2027 | CHỜ: đã duyệt bản, đã có Release và PR #103 (không merge); chờ chủ kênh xác nhận ngày 30/01/2027 |
 | V024 | gan-nhiem-mo | (chưa push) | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: chưa duyệt giọng và dựng |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
