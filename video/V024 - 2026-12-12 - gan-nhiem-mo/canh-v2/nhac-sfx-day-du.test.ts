@@ -10,17 +10,63 @@ const day = path.dirname(fileURLToPath(import.meta.url));
 const goc = path.join(day, '..', '..', 'public');
 const skip = !fs.existsSync(path.join(goc, 'gan-nhiem-mo', 'timeline.json')) && 'thiếu timeline giọng V024';
 
-test('bảng nhạc: mỗi chương 0..8 đúng một dòng, id có trong danh-muc-nhac.json, giấy phép CC0 hoặc CC BY (không Mixkit, không rõ), Chương 7 là handel-la-paix hạ 2,5 dB', {skip}, async () => {
+/** Bảng nhạc V023 theo chương (để V024 không dùng cùng bài ở cùng chương) */
+const NHAC_V023 = ['soaring', 'mystery-bazaar', 'mystery-bazaar', 'sincerely', 'clear-air', 'scp-x6x-hopes', 'sincerely', 'handel-la-paix', 'reawakening'];
+
+test('bảng nhạc: mỗi chương 0..8 đúng một dòng, id có trong danh-muc-nhac.json, giấy phép CC0 hoặc CC BY có tệp trong repo (không Mixkit, không rõ), Chương 7 hạ 2,5 dB', {skip}, async () => {
   const {NHAC_THEO_CHUONG} = await import('./nhac-bang-day-du');
-  const dm = JSON.parse(fs.readFileSync(path.join(goc, 'music', 'danh-muc-nhac.json'), 'utf8')) as {tracks: {id: string; license: string}[]};
+  const dm = JSON.parse(fs.readFileSync(path.join(goc, 'music', 'danh-muc-nhac.json'), 'utf8')) as {tracks: {id: string; license: string; file: string; local: boolean}[]};
   const theoId = new Map(dm.tracks.map((t) => [t.id, t]));
   assert.deepEqual(NHAC_THEO_CHUONG.map((n) => n.chuong), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
   for (const n of NHAC_THEO_CHUONG) {
     const t = theoId.get(n.bai);
     assert.ok(t, `bài "${n.bai}" không có trong danh-muc-nhac.json`);
     assert.ok(['CC0-1.0', 'CC-BY-4.0'].includes(t.license), `bài "${n.bai}" giấy phép ${t.license}: V024 chỉ dùng CC0 hoặc CC BY`);
+    assert.equal(t.local, false, `bài "${n.bai}" chỉ có cục bộ`);
+    assert.ok(fs.existsSync(path.join(goc, t.file)), `thiếu tệp ${t.file}`);
   }
-  assert.deepEqual(NHAC_THEO_CHUONG.filter((n) => n.chuong === 7).map((n) => [n.bai, n.dB]), [['handel-la-paix', -2.5]]);
+  assert.equal(NHAC_THEO_CHUONG.find((n) => n.chuong === 7)!.dB, -2.5);
+});
+
+test('bảng nhạc: không chương nào dùng cùng bài với chương đó ở V023; không hai chương liền kề cùng bài khác dB', {skip}, async () => {
+  const {NHAC_THEO_CHUONG} = await import('./nhac-bang-day-du');
+  NHAC_THEO_CHUONG.forEach((n, i) => {
+    assert.notEqual(n.bai, NHAC_V023[i], `Chương ${i} trùng bài V023 (${n.bai})`);
+    if (i > 0 && n.bai === NHAC_THEO_CHUONG[i - 1].bai) assert.equal(n.dB ?? 0, NHAC_THEO_CHUONG[i - 1].dB ?? 0, `Chương ${i} cùng bài nhưng khác dB so với chương trước`);
+  });
+});
+
+test('ghi công: post.json ghi mọi bài CC BY đã dùng theo mẫu "Nhạc: ... – tác giả (website) – CC BY 4.0", bài CC0 không bắt buộc', {skip}, async () => {
+  const {NHAC_THEO_CHUONG} = await import('./nhac-bang-day-du');
+  const dm = JSON.parse(fs.readFileSync(path.join(goc, 'music', 'danh-muc-nhac.json'), 'utf8')) as {tracks: {id: string; title: string; license: string; artist: string}[]};
+  const post = JSON.parse(fs.readFileSync(path.join(day, '..', 'post.json'), 'utf8')) as {caption: string};
+  const dong = post.caption.split('\n').find((l) => l.startsWith('Nhạc: '));
+  assert.ok(dong, 'caption thiếu dòng "Nhạc: ..."');
+  for (const id of new Set(NHAC_THEO_CHUONG.map((n) => n.bai))) {
+    const t = dm.tracks.find((x) => x.id === id)!;
+    if (t.license === 'CC-BY-4.0') assert.ok(dong.includes(`"${t.title}"`), `caption thiếu ghi công "${t.title}"`);
+  }
+  assert.ok(dong.includes('Kevin MacLeod (incompetech.com)') && dong.includes('CC BY 4.0 (creativecommons.org/licenses/by/4.0/)'));
+});
+
+/** SFX V024 chỉ dùng id có nguồn rõ (chủ kênh quyết 12/12/2026): cấm các tệp có từ V001 chưa rõ nguồn và mọi SFX Mixkit/audio-local */
+const SFX_CAM = ['pop-01', 'pop-03', 'click-01', 'ping-01', 'ding-01', 'splash-01', 'whoosh-02', 'riser-01'];
+const SFX_CHO_PHEP = ['snap-fit-01', 'tick-core-01', 'tick-soft-01', 'swoosh-core-01', 'window-open-01', 'thump-soft-01', 'stamp-impact-01', 'chime-soft-01', 'levelup-01', 'riser-soft-01', 'heartbeat-soft-01'];
+
+test('SFX V024: mọi id (cả bảng đã lọc lẫn bảng từng khe) nằm trong danh sách nguồn rõ, không id cấm, không Mixkit/audio-local', {skip}, async () => {
+  const {SFX_DAY_DU} = await import('./nhac-bang-day-du');
+  const {SFX_A} = await import('./ch-a-sfx');
+  const {SFX_B} = await import('./ch-b-sfx');
+  const {SFX_C} = await import('./ch-c-sfx');
+  const {SFX_D} = await import('./ch-d-sfx');
+  const sfxCat = JSON.parse(fs.readFileSync(path.join(goc, 'sfx', 'danh-muc-sfx.json'), 'utf8')) as {sfx: {id: string; file: string; local?: boolean; license: string}[]};
+  const theoId = new Map(sfxCat.sfx.map((s) => [s.id, s]));
+  for (const x of [...SFX_DAY_DU, ...SFX_A, ...SFX_B, ...SFX_C, ...SFX_D]) {
+    assert.ok(!SFX_CAM.includes(x.src), `SFX cấm: ${x.src} ở ${x.t.toFixed(2)} s`);
+    assert.ok(SFX_CHO_PHEP.includes(x.src), `SFX ngoài danh sách cho phép: ${x.src} ở ${x.t.toFixed(2)} s`);
+    const e = theoId.get(x.src);
+    assert.ok(e && !e.local && !e.file.startsWith('audio-local/') && e.license !== 'mixkit-sfx-free', `SFX ${x.src} không phải nguồn rõ`);
+  }
 });
 
 test('đoạn nhạc: chương liền nhau cùng bài và cùng dB gộp một; đoạn đầu từ Chương 0; không hai đoạn liền kề trùng bài', {skip}, async () => {

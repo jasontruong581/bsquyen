@@ -1,6 +1,6 @@
 /* Bảng nhạc theo chương, vùng NGHIÊM (im SFX, nhạc hạ) và bảng SFX của V024. Hàm/bảng thuần (không React) để có test; nhac-sfx-day-du.tsx dùng lại để phát âm thanh.
    Thiết kế: plans/261212-0730-video-gan-nhiem-mo/huong-hinh-va-bang-canh-gan-nhiem-mo.md mục 4.2 (vùng NGHIÊM) và mục 5 (nhạc, SFX); id lấy đúng trong public/music/danh-muc-nhac.json.
-   Chỉ nhạc CC0 hoặc CC BY (không Mixkit, không hope-piano). CC BY cần dán attributionText trong danh-muc-nhac.json vào caption; handel-la-paix là CC0. */
+   Chỉ nhạc CC0 hoặc CC BY (không Mixkit, không hope-piano). CC BY cần dán attributionText trong danh-muc-nhac.json vào caption (post.json). */
 import type {Sfx} from '../../src/common/mix';
 import {smooth} from '../../src/dai/the-gioi/the-gioi-math';
 import {SFX_A} from './ch-a-sfx';
@@ -11,19 +11,19 @@ import {canh, chuongs, timelineDayDu} from './moc-day-du';
 
 /** Bảng nhạc: chương → bài (id trong danh-muc-nhac.json) và độ lớn chỉnh thêm (dB, âm = nhỏ hơn). Chương liền nhau cùng bài và cùng dB thì chạy liền một bài.
  *
- *  TẠM, CHỜ CHỌN LẠI ĐỂ KHÁC V023: đây là bảng của tài liệu hướng hình (nhạc Ch3, Ch5, Ch6 trùng bộ nhạc mà V023 bản dựng lại vừa chọn: Soaring, Mystery Bazaar, SCP-x6x Hopes,
- *  Sincerely, Clear Air, Reawakening, Handel). Đổi nhạc chỉ cần sửa MẢNG NÀY (id có trong danh-muc-nhac.json, test kiểm); mọi thứ khác (đoạn, đổi bài ở ranh, hạ nhạc) tự theo. */
+ *  Khác V023 ở MỌI chương (V023: Ch0 Soaring, Ch1-2 Mystery Bazaar, Ch3 Sincerely, Ch4 Clear Air, Ch5 SCP-x6x, Ch6 Sincerely, Ch7 Handel, Ch8 Reawakening); chỉ dùng bài CC BY có tệp trong public/music
+ *  (Late Night Radio là bài V023 chưa dùng). DB bù mức từng bài như V023. Đổi nhạc chỉ cần sửa MẢNG NÀY (id có trong danh-muc-nhac.json, test kiểm); mọi thứ khác (đoạn, đổi bài ở ranh, hạ nhạc) tự theo. */
 export type NhacChuong = {chuong: number; bai: string; dB?: number};
 export const NHAC_THEO_CHUONG: NhacChuong[] = [
-  {chuong: 0, bai: 'clear-air'},
-  {chuong: 1, bai: 'sincerely'},
-  {chuong: 2, bai: 'sincerely'},
-  {chuong: 3, bai: 'scp-x6x-hopes', dB: 1.5},
-  {chuong: 4, bai: 'reawakening'},
-  {chuong: 5, bai: 'soaring', dB: 2},
-  {chuong: 6, bai: 'mystery-bazaar', dB: 3.5},
-  {chuong: 7, bai: 'handel-la-paix', dB: -2.5}, // chương cấp cứu: bài trầm, hạ nhạc 2,5 dB cho cả chương
-  {chuong: 8, bai: 'clear-air'}, // cố ý lặp bài mở đầu để khép vòng
+  {chuong: 0, bai: 'mystery-bazaar', dB: 3.5}, // mở đầu tò mò, bí ẩn nhẹ 75 BPM; nâng 3,5 dB bù bài đã hạ sẵn
+  {chuong: 1, bai: 'clear-air'}, // giới thiệu ấm: guitar và piano, không trống
+  {chuong: 2, bai: 'clear-air'}, // cùng bài và cùng dB với Chương 1: chạy liền (102 s, bài dài 183 s)
+  {chuong: 3, bai: 'soaring', dB: 2}, // cơ chế bình tĩnh: pad gần như không tiếng gõ, không tranh với giọng, hợp cả c3-5 nghiêm; nâng 2 dB như V023
+  {chuong: 4, bai: 'scp-x6x-hopes', dB: 1.5}, // nguy cơ: piano và cello tối nhẹ; nâng 1,5 dB bù
+  {chuong: 5, bai: 'sincerely'}, // chẩn đoán tập trung: mức đều, gần như không chỗ lõm
+  {chuong: 6, bai: 'reawakening'}, // giải pháp ấm, hy vọng: piano và cello
+  {chuong: 7, bai: 'late-night-radio', dB: -2.5}, // chương cấp cứu: bài đêm lắng, hạ nhạc 2,5 dB cho cả chương
+  {chuong: 8, bai: 'clear-air'}, // kết ấm áp, khép lại bằng bài giới thiệu (không liền kề bài Chương 7)
 ];
 
 /** Ranh chương → bài mới vào trước đầu chương chừng này giây (như V022 và V023: 1,2 s) */
