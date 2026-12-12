@@ -1,7 +1,7 @@
 /* Bảng nhạc theo chương, vùng NGHIÊM (im SFX, nhạc hạ) và bảng SFX của V023. Hàm/bảng thuần (không React) để có test; nhac-sfx-day-du.tsx dùng lại để phát âm thanh.
    Bảng nhạc theo plans/261211-1700-video-viem-gan-b/huong-hinh-va-bang-canh-viem-gan-b.md mục 6; id lấy đúng trong public/music/danh-muc-nhac.json.
-   Nguồn nhạc: vastness, pop-06, hazy-after-hours là Mixkit (file ở public/audio-local/music, gitignore: CHỈ dùng cục bộ, bản đăng cần thay bằng bài có giấy phép);
-   sincerely, clear-air, reawakening là CC BY 4.0 (dán attributionText trong danh-muc-nhac.json vào caption); handel-la-paix là CC0. */
+   Nguồn nhạc: soaring, mystery-bazaar, scp-x6x-hopes, sincerely, clear-air, reawakening đều là CC BY 4.0 (Kevin MacLeod; dòng ghi công trong post.json phải liệt kê đủ từng bài đang dùng);
+   handel-la-paix là CC0. Không dùng bài Mixkit (chỉ cục bộ, chưa đăng được). Bài mới quiet hơn Mixkit cũ 3-4 dB nên Chương 0-2 và 5 được nâng dB để giữ nhạc thấp hơn giọng chừng 21-23 dB. */
 import type {Sfx} from '../../src/common/mix';
 import {smooth} from '../../src/dai/the-gioi/the-gioi-math';
 import {SFX_A} from './ch-a-sfx';
@@ -13,12 +13,12 @@ import {canh, chuongs, timelineDayDu} from './moc-day-du';
 /** Bảng nhạc: chương → bài (id trong danh-muc-nhac.json) và độ lớn chỉnh thêm (dB, âm = nhỏ hơn). Chương liền nhau cùng bài và cùng dB thì chạy liền một bài. */
 export type NhacChuong = {chuong: number; bai: string; dB?: number};
 export const NHAC_THEO_CHUONG: NhacChuong[] = [
-  {chuong: 0, bai: 'vastness'},
-  {chuong: 1, bai: 'pop-06'},
-  {chuong: 2, bai: 'pop-06'},
+  {chuong: 0, bai: 'soaring', dB: 2}, // pad huyền ảo mở đầu, vào dần; nâng 2 dB bù bài nhỏ hơn bản Mixkit cũ
+  {chuong: 1, bai: 'mystery-bazaar', dB: 3.5}, // bí ẩn nhẹ 75 BPM cho giới thiệu và lịch sử tìm ra kháng nguyên; nâng 3,5 dB bù
+  {chuong: 2, bai: 'mystery-bazaar', dB: 3.5}, // cùng bài và cùng dB với Chương 1: chạy liền
   {chuong: 3, bai: 'sincerely'},
   {chuong: 4, bai: 'clear-air'},
-  {chuong: 5, bai: 'hazy-after-hours'},
+  {chuong: 5, bai: 'scp-x6x-hopes', dB: 1.5}, // piano và cello tối nhẹ, ít dải 1-4 kHz: hợp chẩn đoán, tập trung; nâng 1,5 dB bù
   {chuong: 6, bai: 'sincerely'},
   {chuong: 7, bai: 'handel-la-paix', dB: -2.5}, // chương cấp cứu: bài trầm, hạ nhạc 2,5 dB cho cả chương
   {chuong: 8, bai: 'reawakening'},

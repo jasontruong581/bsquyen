@@ -15,14 +15,25 @@ test('bảng nhạc: đúng bài theo chương và mọi id có trong danh-muc-n
   const ids = new Set(dm.tracks.map((t) => t.id));
   assert.deepEqual(
     NHAC_THEO_CHUONG.map((n) => [n.chuong, n.bai, n.dB ?? 0]),
-    [[0, 'vastness', 0], [1, 'pop-06', 0], [2, 'pop-06', 0], [3, 'sincerely', 0], [4, 'clear-air', 0], [5, 'hazy-after-hours', 0], [6, 'sincerely', 0], [7, 'handel-la-paix', -2.5], [8, 'reawakening', 0]],
+    [[0, 'soaring', 2], [1, 'mystery-bazaar', 3.5], [2, 'mystery-bazaar', 3.5], [3, 'sincerely', 0], [4, 'clear-air', 0], [5, 'scp-x6x-hopes', 1.5], [6, 'sincerely', 0], [7, 'handel-la-paix', -2.5], [8, 'reawakening', 0]],
   );
   for (const n of NHAC_THEO_CHUONG) assert.ok(ids.has(n.bai), `bài "${n.bai}" không có trong danh-muc-nhac.json`);
 });
 
-test('đoạn nhạc: Chương 1-2 gộp một bài pop-06, mỗi ranh còn lại đổi bài', {skip}, async () => {
+test('bảng nhạc: chỉ dùng bài CC0 hoặc CC BY có file trong repo (không Mixkit, không giấy phép chưa rõ)', {skip}, async () => {
+  const {NHAC_THEO_CHUONG} = await import('./nhac-bang-day-du');
+  const dm = JSON.parse(fs.readFileSync(path.join(goc, 'music', 'danh-muc-nhac.json'), 'utf8')) as {tracks: {id: string; license: string; redistributable: boolean | null; file: string}[]};
+  for (const n of NHAC_THEO_CHUONG) {
+    const t = dm.tracks.find((x) => x.id === n.bai)!;
+    assert.ok(['CC0-1.0', 'CC-BY-4.0'].includes(t.license), `bài "${n.bai}" giấy phép ${t.license}`);
+    assert.equal(t.redistributable, true, `bài "${n.bai}" không được đăng lại`);
+    assert.ok(t.file.startsWith('music/') && fs.existsSync(path.join(goc, t.file)), `thiếu file ${t.file}`);
+  }
+});
+
+test('đoạn nhạc: Chương 1-2 gộp một bài mystery-bazaar, mỗi ranh còn lại đổi bài', {skip}, async () => {
   const {doanNhac} = await import('./nhac-bang-day-du');
-  assert.deepEqual(doanNhac().map((d) => [d.tuChuong, d.bai]), [[0, 'vastness'], [1, 'pop-06'], [3, 'sincerely'], [4, 'clear-air'], [5, 'hazy-after-hours'], [6, 'sincerely'], [7, 'handel-la-paix'], [8, 'reawakening']]);
+  assert.deepEqual(doanNhac().map((d) => [d.tuChuong, d.bai]), [[0, 'soaring'], [1, 'mystery-bazaar'], [3, 'sincerely'], [4, 'clear-air'], [5, 'scp-x6x-hopes'], [6, 'sincerely'], [7, 'handel-la-paix'], [8, 'reawakening']]);
 });
 
 test('vùng im SFX: phủ c3-6..c3-7, c6-6, c6-8..c6-9 và Chương 7 cộng 2 giây hai bên; c3-8 và c6-10 trở đi không bị im ngay đầu cảnh sau đệm', {skip}, async () => {
