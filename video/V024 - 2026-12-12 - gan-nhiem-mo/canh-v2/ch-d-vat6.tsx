@@ -453,7 +453,7 @@ export const BaNenTang = ({t}: {t: number}) => {
         const u = smooth((t - (m.tu - 0.1)) / 0.5);
         const k = pop(t, m.tu - 0.1);
         return (
-          <g key={i} opacity={0.62 + 0.38 * u} transform={`translate(${m.x} 800) scale(${1 + 0.06 * Math.sin(Math.PI * clamp01((t - m.tu) / 0.5))}) translate(${-m.x} -800)`}>
+          <g key={i} opacity={(0.62 + 0.38 * u) * Math.min(1, k)} transform={`translate(${m.x} 800) scale(${1 + 0.06 * Math.sin(Math.PI * clamp01((t - m.tu) / 0.5))}) translate(${-m.x} -800)`}>
             <circle cx={m.x} cy={660} r={118} fill="#FFF6DC" stroke={N} strokeWidth={4} opacity={0.94 * Math.min(1, k)} />
             <circle cx={m.x} cy={650} r={120} fill="url(#tg-gold)" opacity={0.75 * u * Math.min(1, k)} />
             <Be x={m.x} w={150} cao={52} />

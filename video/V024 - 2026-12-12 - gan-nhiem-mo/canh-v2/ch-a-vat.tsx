@@ -266,10 +266,10 @@ export const BienSoLieu = ({x, y, w, h, t, tu, z}: {x: number; y: number; w: num
         </text>
       </g>
       <g opacity={nguon}>
-        <text x={x} y={y + h / 2 - 78} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={f * 1.05} fill="#4a2f10">
+        <text x={x} y={y + h / 2 - 48 - f * 1.45} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={f * 1.05} fill="#4a2f10">
           {CHU_A.a_nguon1}
         </text>
-        <text x={x} y={y + h / 2 - 78 + f * 1.45} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={f * 1.05} fill="#4a2f10">
+        <text x={x} y={y + h / 2 - 48} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={f * 1.05} fill="#4a2f10">
           {CHU_A.a_nguon2}
         </text>
       </g>
