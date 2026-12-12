@@ -1,6 +1,6 @@
 # Lịch hẹn đăng video lên Facebook (cho máy NUC)
 
-Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 12/12/2026.
+Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 13/12/2026.
 
 ## Quy tắc an toàn (bắt buộc)
 
@@ -37,7 +37,7 @@ Cửa sổ mở lúc 19:30 ngày "Mở cửa sổ" (Facebook chỉ cho hẹn tro
 | V021 | lap-qua-than | feat/video-v021 | 22/01/2027 19:30 | 25/12/2026 | CÓ |
 | V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 23/01/2027 19:30 (khung ngang) | 26/12/2026 | CHỜ: chủ kênh chưa xác nhận ngày 23/01/2027 |
 | V023 | viem-gan-b | feat/video-viem-gan-b | 30/01/2027 19:30 (khung ngang) | 02/01/2027 | CHỜ: đã duyệt bản, đã có Release và PR #103 (không merge); chờ chủ kênh xác nhận ngày 30/01/2027 |
-| V024 | gan-nhiem-mo | (chưa push) | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: chưa duyệt giọng và dựng |
+| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
