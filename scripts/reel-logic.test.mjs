@@ -11,12 +11,15 @@ import {
   HASHTAG_MAC_DINH,
   REEL_TOI_DA_GIAY,
   chonDuongDang,
+  daHen,
   docThuMucVideo,
   khopReel,
   kiemTraPostReel,
+  kiemTraDaHen,
   kiemTraNgayDang,
   laKhoaVideo,
   taoBinhLuan,
+  tachVideoDaHen,
   taoCaptionReel,
   thoiLuongMp4TuBuffer,
   thoiLuongMp4TuFile,
@@ -316,4 +319,30 @@ test("kiemTraNgayDang và kiemTraPostReel: ngay_dang tùy chọn, có thì phả
   assert.deepEqual(kiemTraPostReel(post), []);
   assert.deepEqual(kiemTraPostReel({ ...post, ngay_dang: "2026-12-01" }), []);
   assert.equal(kiemTraPostReel({ ...post, ngay_dang: "01/12/2026" }).length, 1);
+});
+
+test("kiemTraDaHen và kiemTraPostReel: da_hen tùy chọn, nhận id video Facebook hoặc true", () => {
+  for (const ok of [undefined, null, false, true, "1488415630056871"]) assert.equal(kiemTraDaHen(ok), null, JSON.stringify(ok));
+  for (const sai of ["", "abc", "12a", 1488415630056871, "true", {}, []]) assert.match(kiemTraDaHen(sai) ?? "", /da_hen/, JSON.stringify(sai));
+  const post = { id: "V001", slug: "hp-va-da-day", caption: "Câu." };
+  assert.deepEqual(kiemTraPostReel({ ...post, da_hen: "2362186181233391" }), []);
+  assert.deepEqual(kiemTraPostReel({ ...post, da_hen: true }), []);
+  assert.equal(kiemTraPostReel({ ...post, da_hen: "Reel 123" }).length, 1);
+});
+
+test("daHen: chỉ cờ hợp lệ mới tính là đã hẹn", () => {
+  assert.equal(daHen({ da_hen: "123" }), true);
+  assert.equal(daHen({ da_hen: true }), true);
+  for (const p of [{}, { da_hen: false }, { da_hen: null }, { da_hen: "" }, { da_hen: "abc" }, null, undefined]) {
+    assert.equal(daHen(p), false, JSON.stringify(p));
+  }
+});
+
+test("tachVideoDaHen: video đã hẹn tay tách riêng; JSON hỏng và da_hen sai dạng vẫn đi tiếp để báo lỗi", () => {
+  const daHenTay = { thuMuc: "V017", duongDan: "video/V017/post.json", post: { ...post1, id: "V017", da_hen: "2362186181233391" } };
+  const daHenSai = { thuMuc: "V018", duongDan: "video/V018/post.json", post: { ...post1, id: "V018", da_hen: "Reel 1" } };
+  const { canDang, daHenRoi } = tachVideoDaHen([...muc, daHenTay, daHenSai]);
+  assert.deepEqual(daHenRoi, [daHenTay]);
+  assert.deepEqual(canDang, [...muc, daHenSai]);
+  assert.deepEqual(tachVideoDaHen([]), { canDang: [], daHenRoi: [] });
 });
