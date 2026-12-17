@@ -1,5 +1,45 @@
-/* Chữ và số hiển thị trên hình của khe B, không gồm phụ đề. scripts/kiem-nguon.test.mjs: mỗi chuỗi số ở đây phải có trong bảng của NGUON.md. */
+/* Chữ và số hiển thị trên hình của khe B (Chương 2, 4), không gồm phụ đề.
+   scripts/kiem-nguon.test.mjs: mỗi chuỗi số ở đây phải có trong bảng của NGUON.md. */
 export const CHU_B = {
   // ----- khe B (b_) -----
+  // Chương 2: lịch sử
+  b_nam1982: '1982',
+  b_nam1994: '1994',
+  b_nam2005: '2005',
+  b_niemTin: 'Niềm tin cũ',
+  b_loet: 'Loét dạ dày do...',
+  b_cangThang: 'Căng thẳng',
+  b_loiSong: 'Lối sống',
+  b_warren: 'Robin Warren',
+  b_marshall: 'Barry Marshall',
+  b_uc: 'Nhà nghiên cứu người Úc',
+  b_cong: 'Vi khuẩn hình cong',
+  b_viemDD: 'Viêm dạ dày',
+  b_loetDD: 'Loét dạ dày',
+  b_loetTT: 'Loét tá tràng',
+  b_chuaCo: 'Nội soi: chưa mang vi khuẩn',
+  b_tuNhiem: 'Cố ý tự làm mình nhiễm',
+  b_so2: '2',
+  b_tuan: 'tuần',
+  b_omNhe: 'Ốm nhẹ',
+  b_sinhThiet: 'Sinh thiết: dạ dày bị viêm',
+  b_iarc: 'Cơ quan Nghiên cứu Ung thư Quốc tế (IARC) · WHO',
+  b_tacNhan: 'Tác nhân gây ung thư ở người',
+  b_nobel: 'Giải Nobel Sinh lý học hoặc Y học',
+  b_haiNguoi: 'Warren và Marshall',
+  b_nguonLs: 'Theo Ahmed N., Ann Clin Microbiol Antimicrob 2005',
+  b_nguonNci: 'Theo Viện Ung thư Quốc gia Hoa Kỳ (NCI)',
+  // Chương 4: lây truyền
+  b_nguoiSangNguoi: 'Từ người sang người',
+  b_duongMieng: 'Qua đường miệng',
+  b_nuocBot: 'Nước bọt',
+  b_chatNon: 'Chất nôn',
+  b_phan: 'Phân',
+  b_dungChung: 'Dùng chung muỗng đũa',
+  b_khongSach: 'Thức ăn, nước uống không được làm sạch',
+  b_ruaTay: 'Rửa tay trước khi ăn, sau khi đi vệ sinh',
+  b_anChin: 'Ăn chín, uống sôi',
+  b_khongLoi: 'Không phải lỗi của ai',
+  b_tuBe: 'Đa số nhiễm từ khi còn bé',
   // ----- hết khe B -----
 };

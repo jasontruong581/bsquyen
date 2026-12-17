@@ -1,5 +1,46 @@
-/* Chữ và số hiển thị trên hình của khe C, không gồm phụ đề. scripts/kiem-nguon.test.mjs: mỗi chuỗi số ở đây phải có trong bảng của NGUON.md. */
+/* Chữ và số hiển thị trên hình của khe C (Chương 3, 7), không gồm phụ đề.
+   scripts/kiem-nguon.test.mjs: mỗi chuỗi số ở đây phải có trong bảng của NGUON.md. */
 export const CHU_C = {
   // ----- khe C (c_) -----
+  // Chương 3
+  c_viemKeoDai: 'Viêm kéo dài',
+  c_amTham: 'Thường rất âm thầm',
+  c_loet: 'Loét dạ dày, tá tràng',
+  c_haiNguyenNhan: 'HP: một trong hai nguyên nhân chính gây loét dạ dày',
+  c_viemTeo: 'Viêm teo',
+  c_diSan: 'Dị sản ruột',
+  c_viemMan: 'Viêm mạn',
+  c_tienUngThu: 'Thay đổi tiền ung thư',
+  c_ungThuDD: 'Ung thư dạ dày',
+  c_phanNho: 'Chỉ một phần nhỏ',
+  c_nhieuNam: 'Thường kéo dài nhiều năm',
+  c_nciCau: 'Phần lớn ca ung thư biểu mô tuyến dạ dày được cho là do nhiễm HP',
+  c_nciNguon: 'Theo Viện Ung thư Quốc gia Hoa Kỳ (NCI)',
+  c_chieuNguoc: 'Phần lớn người nhiễm HP sẽ không bị ung thư dạ dày',
+  c_thuocLa: 'Hút thuốc lá',
+  c_anMan: 'Ăn mặn',
+  c_thitCheBien: 'Thịt chế biến sẵn',
+  c_tangNguyCo: 'Làm nguy cơ tăng thêm',
+  c_noiSoiThay: 'Nội soi phát hiện được',
+  c_dieuTriDuoc: 'HP điều trị được',
+  // Chương 7
+  c_khongCho: 'Những dấu hiệu không nên chờ',
+  c_ngay: 'Đến cơ sở y tế ngay, hoặc gọi',
+  c_so115: '115',
+  c_nonMau: 'Nôn ra máu đỏ tươi',
+  c_baCaPhe: 'Chất nôn giống bã cà phê',
+  c_phanDen: 'Phân đen, dính, hoặc có máu',
+  c_dauBung: 'Đau bụng dữ dội',
+  c_dauNguc: 'Đau ngực xuất hiện đột ngột',
+  c_khamSom: 'Nên đi khám sớm',
+  c_nuotNghen: 'Nuốt nghẹn',
+  c_khoiBung: 'Sờ thấy khối ở bụng',
+  c_sutCan: 'Sụt cân không rõ lý do',
+  c_khoChiu: 'Khó chịu bụng trên kéo dài hơn 3 tuần',
+  c_nhieuBenh: 'Có thể do nhiều bệnh khác nhau, không nhất thiết là ung thư',
+  c_phatHienSom: 'Phát hiện sớm thì điều trị hiệu quả hơn',
+  c_khongHoang: 'Chỉ vừa biết mình nhiễm HP, không có dấu hiệu nào ở trên?',
+  c_henBacSi: 'Hẹn gặp bác sĩ để được tư vấn',
+  c_nguonNhs: 'Theo NHS (Dịch vụ Y tế Quốc gia Anh)',
   // ----- hết khe C -----
 };
