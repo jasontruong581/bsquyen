@@ -1,6 +1,51 @@
 # Video Reels minh hoạ cho bài Kiến thức
 
-Trạng thái: đang làm.
+Trạng thái: đang làm (cập nhật 17/12/2026).
+
+## Cập nhật ngày 17/12/2026
+
+**Cờ `da_hen` (PR #105, đã merge):** `post.json` nhận `"da_hen": "<id video Facebook>"` (hoặc `true`). Job push bỏ qua video có cờ này khi merge, chạy tay thật thì từ chối hẹn lại, cờ sai dạng thì job dừng. Lần hẹn tay thành công in sẵn dòng cần thêm. Chi tiết: `docs/tu-dong-dang-facebook.md`, mục *Video đã hẹn bằng tay*.
+
+**Quy trình hẹn video từ 17/12/2026 (thay đoạn "Quy trình hẹn video từ 04/12/2026" bên dưới):** vẫn hẹn bằng chạy tay `dang-reel.yml` từ nhánh khi cửa sổ 28 ngày mở (dry-run trước). Hẹn xong thì commit `"da_hen": "<id>"` lên nhánh, rồi **merge PR bình thường** để `post.json` vào `main` và job bình luận đăng được link. Không còn PR "KHÔNG MERGE".
+
+**Đã hẹn lịch trên page (đủ id, để ghi `da_hen` nếu cần):**
+
+| Video | Đăng lúc | Id Facebook | Hẹn từ | Trạng thái PR |
+|---|---|---|---|---|
+| V013 lắp tử cung | 19:30 01/01/2027 | 2358588504953082 | `main` | đã merge |
+| V014 lắp chiếc răng | 19:30 04/01/2027 | 1482569514005367 | `main` (run 48233714736) | đã merge |
+| V015 lắp bộ não | 19:30 07/01/2027 | 1488415630056871 | `main` (run 48552993199) | đã merge |
+| V016 lắp trái tim | 19:30 10/01/2027 | 1427791279197923 | `main` (run 49979930046, 17/12) | đã merge |
+| V017 nổ gas, sơ cứu bỏng | đã đăng 12:00 05/12/2026 | 2362186181233391 | `feat/video-v017` | có `da_hen`, PR #106 chờ merge |
+| V018 lắp cột sống | 19:30 13/01/2027 | 1319573940358815 | `feat/video-v018` (17/12) | có `da_hen`, PR #96 merge được |
+
+**Còn phải hẹn (chạy tay sau 19:30 ngày mở cửa sổ, rồi thêm `da_hen` và merge):**
+
+| Video | Ngày đăng | Nhánh / PR | Mở cửa sổ hẹn |
+|---|---|---|---|
+| V019 lắp con mắt | 16/01/2027 | `feat/video-v019` / #97 | 19/12/2026 |
+| V020 lắp tai trong | 19/01/2027 | `feat/video-v020` / #98 | 22/12/2026 |
+| V021 lắp quả thận | 22/01/2027 | `feat/video-v021` / #101 | 25/12/2026 |
+| V022 bệnh tiểu đường (dài 16:9) | 23/01/2027 | `feat/video-dai-tieu-duong` / #102 | 26/12/2026 |
+| V023 viêm gan B (dài 16:9) | 30/01/2027 | `feat/video-viem-gan-b` / #103 (base là nhánh V022) | 02/01/2027 |
+
+V022 còn chờ nghe 10 cảnh giọng nghi vấn và duyệt y khoa các dòng nguồn "suy ra" (mô tả PR #102). #103 có base là nhánh V022, nên merge #102 trước.
+
+### Quy trình làm video mới từ cloud (chủ kênh quyết định 17/12/2026)
+
+Phiên Claude chạy trên cloud không có VieNeu (giọng) và không phải máy render chính, nên chia việc:
+
+| Bước | Ở đâu | Việc |
+|---|---|---|
+| 1. Chữ | cloud | Brief, `script.json` (lời đọc, nhãn, `phat_am`), `post.json` (caption, `ngay_dang`), `NGUON.md`. |
+| 2. Duyệt chữ | cloud | Chủ kênh duyệt lời đọc và caption trước khi dựng hình. |
+| 3. Dựng code | cloud | `canh/*.tsx`, đăng ký trong `src/Root.tsx`. Kiểm bằng `npm run typecheck` và khung hình xem trước dựng từ timeline ước lượng (không commit, vì `public/<slug>/` bị gitignore). |
+| 4. Push | cloud | Nhánh `feat/video-vNNN` lên GitHub, mở PR (chưa có mp4). |
+| 5. Giọng + render | máy nhà | `git pull` nhánh, trong `video/`: `npm run voice -- VNNN`, `npm run render -- VNNN`, xem `out/khung-hinh.jpg` và mp4. Mốc chữ thật thay cho mốc ước lượng, hình tự khớp vì code tra mốc theo chữ (`W()`). |
+| 6. Release | máy nhà | `node scripts/tai-video-len-release.mjs VNNN` (ở gốc repo). Sửa phát âm thì sửa `phat_am` trong `script.json`, chạy lại bước 5. |
+| 7. Hẹn lịch | GitHub Actions | Khi cửa sổ 28 ngày mở: chạy tay `dang-reel.yml` từ nhánh (dry-run trước), thêm `da_hen`, merge PR. |
+
+Lỗi hình chỉ thấy sau khi có giọng thật (nhãn lệch, cảnh hụt thời gian) thì báo lại phiên cloud kèm `khung-hinh.jpg`, sửa code trên cùng nhánh rồi render lại.
 
 ## Tiến độ và backlog (cập nhật lúc 23:45 ngày 05/12/2026)
 
@@ -32,12 +77,12 @@ PR #99 (`feat/audio-da-dang`) là thư viện nhạc và SFX đa dạng từ V02
 | # | Việc | Khi nào | Ghi chú |
 |---|------|---------|---------|
 | 1 | ~~Hẹn lịch V013 (lắp tử cung, `ngay_dang` 01/01/2027)~~ | xong 20:00 ngày 04/12 | Facebook đã nhận lịch (video 2358588504953082, đăng 19:30 ngày 01/01/2027). |
-| 2 | Hẹn lịch V014 (lắp chiếc răng, 04/01/2027) | sau 19:30 ngày 07/12 | Như trên (nhắc 20:00). |
+| 2 | ~~Hẹn lịch V014 (lắp chiếc răng, 04/01/2027)~~ | xong 09/12 | Video 1482569514005367 (run 48233714736). |
 | 3 | Hẹn lịch V015 (lắp bộ não, 07/01/2027) | sau 19:30 ngày 10/12 | **Xong lúc 20:09 ngày 10/12/2026**: dry-run đúng 19:30 ngày 07/01/2027, chạy thật từ `main` (run 48552993199), "Đã hẹn lịch: Video 1488415630056871". Sửa hoặc huỷ trong Meta Business Suite nếu cần. |
-| 4 | Hẹn lịch V016 (lắp trái tim, `ngay_dang` 10/01/2027) bằng chạy tay workflow từ `main` | sau 19:30 ngày 13/12 | Đã đặt nhắc 20:00. PR #92 đã merge ngày 04/12 và job push bị từ chối do quá 28 ngày nên chưa có bài nào được hẹn. Dry-run trước. mp4 đã có trên Release `video-lap-trai-tim`. |
+| 4 | ~~Hẹn lịch V016 (lắp trái tim, `ngay_dang` 10/01/2027) bằng chạy tay workflow từ `main`~~ | **xong 17/12** (Video 1427791279197923, run 49979930046) | Đã đặt nhắc 20:00. PR #92 đã merge ngày 04/12 và job push bị từ chối do quá 28 ngày nên chưa có bài nào được hẹn. Dry-run trước. mp4 đã có trên Release `video-lap-trai-tim`. |
 | 5 | Chủ đề 3D còn lại: Cột sống, Mắt, Tai trong, Da, Thận, Bàn chân (xem `brief-3d-dai.md`) | sau 26/12 | Quyết định có làm thêm hay không sau khi có biểu đồ giữ chân người xem của V001 và V011 (đăng 26/12). |
 | 6 | Bản gan chi tiết hơn (thay thế hoặc bổ sung V011) | sau 26/12 | V011 hiện là bản đơn giản đã được duyệt. |
-| 7 | Link bình luận đầu tiên của V017 chưa được đăng | cần quyết định | Job `binh-luan-reel` ghép Reel với `post.json` trên `main` (quét lúc 08:20, 20:20, 22:20 giờ VN) và đã bỏ qua V017 vì `post.json` chỉ có ở nhánh `feat/video-v017`. Hệ quả chung của quy trình không merge: Reel hẹn từ nhánh sẽ không có bình luận link. Merge nhánh để có bình luận thì job push hẹn trùng Reel (19:30 gần nhất đã qua nên dời sang ngày sau). Hướng sửa đề xuất: thêm cờ `da_hen` vào `post.json` để job push bỏ qua, rồi merge được an toàn; cần sửa `scripts/dang-reel.mjs` kèm test. |
+| 7 | ~~Link bình luận đầu tiên của V017 chưa được đăng~~ | **xong 17/12**: cờ `da_hen` (#105), V017 có `da_hen` và PR #106; merge #106 là job bình luận đăng link | Ghi chú cũ: Job `binh-luan-reel` ghép Reel với `post.json` trên `main` (quét lúc 08:20, 20:20, 22:20 giờ VN) và đã bỏ qua V017 vì `post.json` chỉ có ở nhánh `feat/video-v017`. Hệ quả chung của quy trình không merge: Reel hẹn từ nhánh sẽ không có bình luận link. Merge nhánh để có bình luận thì job push hẹn trùng Reel (19:30 gần nhất đã qua nên dời sang ngày sau). Hướng sửa đề xuất: thêm cờ `da_hen` vào `post.json` để job push bỏ qua, rồi merge được an toàn; cần sửa `scripts/dang-reel.mjs` kèm test. |
 | 8 | Xem số liệu V017 (tiếp cận, giữ chân) sau vài ngày | từ 08/12 | Quyết định có làm video tiếp nối (ví dụ sơ cứu bỏng chi tiết hơn) và có tiếp tục làm video thời sự không. |
 | 9 | Chưa nghe lại giọng đọc V017 ("ga", "một một bốn", "một một năm", "hai mươi", "phô lô") | sớm | Video đã lên lịch; sửa hoặc huỷ trong Meta Business Suite nếu phát hiện lỗi. Lưu ý thêm: câu "khoá van bình gas trước rồi mới tắt bếp" lấy từ hướng dẫn của Cục Cảnh sát PCCC và CNCH nhưng có thể ngược thói quen người xem. |
 
