@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {laTimelineUocLuong} from '../../scripts/uoc-luong.mjs';
 
 const day = path.dirname(fileURLToPath(import.meta.url));
 const goc = path.join(day, '..', '..', 'public');
-const skip = !fs.existsSync(path.join(goc, 'viem-gan-b', 'timeline.json')) && 'thiếu timeline giọng V023';
+const skip = (!fs.existsSync(path.join(goc, 'viem-gan-b', 'timeline.json')) && 'thiếu timeline giọng V023') || (laTimelineUocLuong('viem-gan-b') && 'timeline ước lượng, cần giọng thật');
 
 test('timeline V023: 60 cảnh, 9 chương, tổng khung = ceil(tổng giây x 30)', {skip}, async () => {
   const {canh, chuongs, tong, TONG_KHUNG} = await import('./moc-day-du');
