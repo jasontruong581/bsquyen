@@ -19,6 +19,9 @@
 // `article` trong post.json là tùy chọn: video không gắn bài dùng hashtag mặc định và bình luận trỏ về /kien-thuc/.
 // Link bài không đặt trong caption mà trong bình luận đầu tiên: Facebook không cho bình luận
 // lên Reel đang hẹn giờ nên việc đó do binh-luan-reel.mjs làm sau giờ đăng.
+// Video đã hẹn bằng tay (thường chạy workflow từ nhánh PR) ghi `"da_hen": "<id video Facebook>"` vào post.json:
+// lúc merge, job push bỏ qua video đó; chạy tay với slug thì bị từ chối. Nhờ vậy PR video merge được mà không
+// hẹn trùng, và binh-luan-reel.mjs thấy post.json trên main để bình luận link.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -35,6 +38,7 @@ import {
   REEL_TOI_DA_GIAY,
   chonDuongDang,
   laKhoaVideo,
+  tachVideoDaHen,
   taoBinhLuan,
   taoCaptionReel,
   thoiLuongMp4TuFile,
@@ -319,9 +323,20 @@ const moTaDuong = (giay) =>
     : `≤ ${REEL_TOI_DA_GIAY} s → /video_reels (API Reels)`;
 
 async function main() {
-  const muc = doVideoMoi();
+  const { canDang: muc, daHenRoi } = tachVideoDaHen(doVideoMoi());
+  for (const m of daHenRoi) {
+    const thongBao = `${m.thuMuc} đã hẹn lịch bằng tay (da_hen = ${JSON.stringify(m.post.da_hen)} trong post.json) — không hẹn lại để tránh đăng trùng.`;
+    if (!khoaChiDinh) {
+      log(`· Bỏ qua ${thongBao}`);
+    } else if (dryRun) {
+      console.warn(`⚠ ${thongBao} Chạy thật sẽ bị từ chối.`);
+      muc.push(m); // dry run vẫn in caption và lịch để xem
+    } else {
+      chet(`${thongBao}\n  Nếu lịch đó đã bị huỷ trong Meta Business Suite và cần hẹn lại: xoá trường da_hen trong post.json rồi chạy lại.`);
+    }
+  }
   if (!muc.length) {
-    log("Không có video nào mới ở commit này — không đăng gì.");
+    log(daHenRoi.length ? "Mọi video mới ở commit này đã hẹn bằng tay — không đăng gì." : "Không có video nào mới ở commit này — không đăng gì.");
     return;
   }
   log(`Video cần đăng: ${muc.map((m) => m.thuMuc).join(", ")}${dryRun ? "  (DRY RUN)" : ""}`);
@@ -394,7 +409,9 @@ async function main() {
     const kq = duong === "videos" ? await dangVideoDai(file, video.caption, gio) : await dangReel(file, video.caption, gio);
     log(
       `✓ ${kq.xacNhan ? "Đã hẹn lịch" : "Đã gửi (chưa xác nhận lịch — kiểm tra Business Suite)"}: ${duong === "videos" ? "Video" : "Reel"} ${kq.id} — tự đăng lúc ${hienGioVN(gio)}.\n` +
-        `  Sửa hoặc huỷ trong Meta Business Suite → Nội dung → Đã lên lịch.`
+        `  Sửa hoặc huỷ trong Meta Business Suite → Nội dung → Đã lên lịch.\n` +
+        `  Ghi lại vào ${m.duongDan} (commit lên nhánh của PR video) trước khi merge, để job lúc merge không hẹn trùng:\n` +
+        `    "da_hen": "${kq.id}"`
     );
   }
 }

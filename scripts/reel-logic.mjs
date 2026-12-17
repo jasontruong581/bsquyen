@@ -75,6 +75,33 @@ export function kiemTraNgayDang(ngayDang) {
 }
 
 /**
+ * `da_hen` tùy chọn: video đã được hẹn lịch bằng tay (chạy workflow_dispatch, thường từ nhánh PR) thì ghi id
+ * video Facebook (chuỗi số) hoặc `true` nếu không còn id. Bỏ trống/false = chưa hẹn. Trả về chuỗi lỗi hoặc null.
+ */
+export function kiemTraDaHen(daHen) {
+  if (daHen === undefined || daHen === null || daHen === false || daHen === true) return null;
+  if (typeof daHen === "string" && /^\d+$/.test(daHen)) return null;
+  return `da_hen "${daHen}" sai dạng — dùng id video Facebook (chuỗi số, vd "1488415630056871") hoặc true; bỏ trường này nếu chưa hẹn`;
+}
+
+/**
+ * Video đã hẹn lịch bằng tay chưa (cờ `da_hen` hợp lệ trong post.json). `da_hen` sai dạng không tính là đã hẹn:
+ * video đó đi tiếp vào kiemTraPostReel và job dừng với lỗi rõ, thay vì lặng lẽ bỏ qua.
+ */
+export const daHen = (post) => Boolean(post && post.da_hen) && kiemTraDaHen(post.da_hen) === null;
+
+/**
+ * Tách danh sách video (kết quả docPostVideo) thành video cần đăng và video đã hẹn tay (`da_hen`).
+ * Mục JSON hỏng (không có `post`) giữ ở `canDang` để caller báo lỗi như cũ.
+ */
+export function tachVideoDaHen(muc) {
+  const canDang = [];
+  const daHenRoi = [];
+  for (const m of muc) (m.post && daHen(m.post) ? daHenRoi : canDang).push(m);
+  return { canDang, daHenRoi };
+}
+
+/**
  * Giờ hẹn của một Reel. Ưu tiên: `lich.gioHen` (input workflow_dispatch) > `ngayDang` (post.json) > quy tắc
  * mặc định của gio-dang.mjs. Trả về `{ gio (unix giây), nguon: "gio_hen" | "ngay_dang" | "mac_dinh", canhBao: [] }`.
  * - ngày sai dạng, hoặc xa hơn giới hạn hẹn giờ của Facebook → ném lỗi;
@@ -124,6 +151,8 @@ export function kiemTraPostReel(post) {
   if (typeof post.caption !== "string" || !gonCaption(post.caption)) loi.push("caption trống");
   const loiNgay = kiemTraNgayDang(post.ngay_dang);
   if (loiNgay) loi.push(loiNgay);
+  const loiDaHen = kiemTraDaHen(post.da_hen);
+  if (loiDaHen) loi.push(loiDaHen);
   return loi;
 }
 

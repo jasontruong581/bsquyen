@@ -2,6 +2,7 @@ name: Đăng Reel Kiến thức lên Facebook
 
 # Xuất bản = merge PR video vào main. Job chỉ đăng khi video/<V001 - YYYY-MM-DD - slug>/post.json được THÊM MỚI;
 # sửa post.json cũ không đăng lại. mp4 nằm ở GitHub Release video-<slug>, không nằm trong git.
+# post.json có "da_hen" (đã hẹn bằng tay từ nhánh) thì bỏ qua — xem docs/tu-dong-dang-facebook.md.
 on:
   push:
     branches: [main]
