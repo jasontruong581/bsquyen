@@ -40,7 +40,7 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 25/01/2027 17:30 (khung ngang) | 28/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
 | V026 | ung-thu-dai-truc-trang | feat/video-v025-dai-truc-trang | 27/01/2027 17:30 (khung ngang) | 30/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #108 (không merge). Số V026 là số mới (trước là V025), tên nhánh giữ số cũ |
 | V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 29/01/2027 17:30 (khung ngang) | 01/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
-| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR. Giờ giữ 19:30, chưa đổi sang 17:30: chờ chủ kênh quyết có đồng bộ không |
+| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 17:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
