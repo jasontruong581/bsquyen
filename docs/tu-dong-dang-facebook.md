@@ -208,7 +208,8 @@ Mỗi video một thư mục `video/V001 - YYYY-MM-DD - <slug>/` (tên **có d�
   (`article` là slug bài Kiến thức tương ứng, **tùy chọn**: video không gắn bài, như series
   3D về cơ thể, bỏ trường này — xem *Caption và bình luận*). **`id` và `slug` lấy từ nội dung
   post.json, không suy từ tên thư mục**; thư mục chỉ để người đọc.
-- `post.json` còn nhận trường tùy chọn `"ngay_dang": "YYYY-MM-DD"` — xem mục *Hẹn ngày đăng* dưới đây.
+- `post.json` còn nhận trường tùy chọn `"ngay_dang": "YYYY-MM-DD"` — xem mục *Hẹn ngày đăng* dưới đây —
+  và `"da_hen": "<id video Facebook>"` cho video đã hẹn bằng tay — xem mục *Video đã hẹn bằng tay*.
 - mp4 render ở local nằm tại `<thư mục>/out/<slug>.mp4`.
 - Release vẫn là tag `video-<slug>`, asset `<slug>.mp4`.
 
@@ -252,6 +253,37 @@ mỗi video nằm trong PR riêng nên nên merge trước ngày hẹn vài ngà
 (`node scripts/dang-reel.mjs --slug=<slug|V001> --dry-run`) in dòng
 `Lịch đăng: … — nguồn: gio_hen | ngay_dang | mặc định` để biết giờ cuối cùng đến từ đâu.
 
+### Video đã hẹn bằng tay (`da_hen`)
+
+Facebook chỉ nhận giờ hẹn trong vòng 28 ngày, nên video làm sớm thường được hẹn bằng **chạy tay
+workflow từ nhánh PR** khi tới mốc, thay vì merge. Trước đây PR đó không được merge: merge thì
+job push thấy `post.json` mới và hẹn thêm lần nữa (script không tự biết video đã lên lịch). Hệ
+quả là `post.json` không bao giờ vào `main`, nên job bình luận không ghép được Reel và **video
+không có bình luận link**.
+
+Cờ `da_hen` giải quyết việc này. Sau khi hẹn tay thành công, log của job in sẵn dòng cần thêm:
+
+```json
+{"id": "V018", "slug": "...", "caption": "...", "ngay_dang": "2027-01-13", "da_hen": "1234567890123456"}
+```
+
+Giá trị là id video Facebook mà log in ra (`✓ Đã hẹn lịch: Reel <id>`), hoặc `true` nếu không
+còn id. Commit dòng này lên nhánh PR rồi **merge bình thường**:
+
+| Tình huống | Kết quả |
+|---|---|
+| Merge PR có `post.json` mới mang `da_hen` (job push) | Bỏ qua video đó, ghi `· Bỏ qua … đã hẹn lịch bằng tay`, không gọi Facebook. Video khác cùng commit vẫn đăng như thường. |
+| Chạy tay với `slug` của video có `da_hen`, `dry_run` bật | Cảnh báo `⚠ … Chạy thật sẽ bị từ chối`, vẫn in caption và lịch để xem. |
+| Chạy tay với `slug`, `dry_run` tắt | Job **dừng**, không hẹn lại. |
+| `da_hen` sai dạng (`"Reel 123"`, số không có nháy…) | Job **dừng**, báo lỗi `da_hen` — không lặng lẽ bỏ qua. |
+
+Lịch bị huỷ trong Meta Business Suite và cần hẹn lại: xoá `da_hen` trong `post.json` rồi chạy
+tay như cũ. Job bình luận không đọc `da_hen`: mọi `post.json` trên `main` đều được ghép, nên
+merge xong là sau giờ đăng Reel có bình luận link. Video đã đăng từ trước (Reel đã công khai)
+mà chưa có bình luận thì chỉ cần merge; job bình luận xét Reel tải lên trong 60 ngày.
+
+Logic ở `kiemTraDaHen`, `daHen`, `tachVideoDaHen` trong `scripts/reel-logic.mjs`, có test.
+
 ### Luồng mỗi video
 
 ```
@@ -267,6 +299,7 @@ render ──► node scripts/tai-video-len-release.mjs <slug|V001> ──► PR
 4. Job **Đăng Reel Kiến thức lên Facebook** chạy khi `video/*/post.json` được **thêm mới**
    vào `main` (sửa post.json cũ không đăng lại), tải mp4 từ Release và hẹn Reel.
    Trước giờ đăng, sửa/đổi giờ/huỷ được trong Meta Business Suite → Nội dung → Đã lên lịch.
+   Video đã hẹn bằng tay từ nhánh: thêm `da_hen` vào `post.json` trước khi merge (mục trên).
 5. Sau giờ đăng, job **Bình luận link bài lên Reel của Page** đăng bình luận đầu tiên.
 
 Chạy tay: **Actions → Đăng Reel Kiến thức lên Facebook → Run workflow**, nhập `slug` (slug
@@ -339,7 +372,8 @@ chắc Reel chưa lên lịch.
 | Triệu chứng | Nguyên nhân thường gặp |
 |---|---|
 | `Không tải được release video-<slug>` / `không có file <slug>.mp4` | Chưa chạy `tai-video-len-release.mjs`, hoặc tên asset khác `<slug>.mp4`. Tải lên rồi Run workflow với slug đó. |
-| `post.json chưa đạt` | Thiếu/sai `id`, `slug`, `article` hoặc `caption`. Sửa trên `main` rồi Run workflow với slug hoặc id. |
+| `post.json chưa đạt` | Thiếu/sai `id`, `slug`, `article`, `caption`, `ngay_dang` hoặc `da_hen`. Sửa trên `main` rồi Run workflow với slug hoặc id. |
+| `… đã hẹn lịch bằng tay (da_hen = …)` | Video đã có lịch; job không hẹn lại. Cần hẹn lại (lịch cũ đã huỷ) thì xoá `da_hen` rồi chạy lại. |
 | `trỏ tới bài "…" nhưng không thấy kien-thuc/….md` | `article` sai hoặc bài chưa merge. |
 | `video_status=error` / `publish_status=error` | Facebook từ chối file (Reel chỉ nhận 9:16, 3–90 giây, codec/âm thanh hợp lệ). Log in nguyên văn lý do. |
 | `Token hoặc Page ID không dùng được` | Như bài ảnh: lấy lại token theo bước 3–4. |
