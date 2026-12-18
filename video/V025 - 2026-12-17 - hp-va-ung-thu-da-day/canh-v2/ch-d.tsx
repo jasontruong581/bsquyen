@@ -1,4 +1,4 @@
-/* KHE D của khung ghép toàn video V024: Chương 5 "Xét nghiệm" (c5-1…c5-8) và Chương 6 "Điều trị và phòng ngừa" (c6-1…c6-9).
+/* KHE D của khung ghép toàn video V025: Chương 5 "Xét nghiệm" (c5-1…c5-8) và Chương 6 "Điều trị và phòng ngừa" (c6-1…c6-9).
    Vẽ theo khung tuyệt đối `frame`, trả null ngoài hai chương. Bảng từng cảnh ở ch-d-bang.tsx; chữ ở chu-d.ts; SFX ở ch-d-sfx.ts. */
 import {BANG_D5, BANG_D6} from './ch-d-bang';
 import {KheGiuCho, chuongTaiKhung, type KheProps} from './day-du-chung';

@@ -1,5 +1,5 @@
-/* Test khung ghép V024: mốc từ timeline, bảng khe, hợp đồng bốn khe, chuyển chương, nhạc và vùng NGHIÊM.
-   Cần public/hp-va-ung-thu-da-day/timeline.json (không đưa vào git; trên cloud: npm run voice:uoc -- V024): thiếu thì bỏ qua phần cần mốc. */
+/* Test khung ghép V025: mốc từ timeline, bảng khe, hợp đồng bốn khe, chuyển chương, nhạc và vùng NGHIÊM.
+   Cần public/hp-va-ung-thu-da-day/timeline.json (không đưa vào git; trên cloud: npm run voice:uoc -- V025): thiếu thì bỏ qua phần cần mốc. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,10 +8,10 @@ import {fileURLToPath} from 'node:url';
 
 const day = path.dirname(fileURLToPath(import.meta.url));
 const goc = path.join(day, '..', '..', 'public');
-const skip = !fs.existsSync(path.join(goc, 'hp-va-ung-thu-da-day', 'timeline.json')) && 'thiếu timeline giọng V024';
+const skip = !fs.existsSync(path.join(goc, 'hp-va-ung-thu-da-day', 'timeline.json')) && 'thiếu timeline giọng V025';
 const CHUONG = ['Mở đầu', 'HP là gì', 'Lịch sử', 'HP gây hại thế nào', 'Lây truyền', 'Xét nghiệm', 'Điều trị và phòng ngừa', 'Khi nào cần đi khám hoặc cấp cứu', 'Kết'];
 
-test('timeline V024 khớp script.json: 56 cảnh, 9 chương đúng tên và thứ tự, tổng khung = ceil(tổng giây x 30)', {skip}, async () => {
+test('timeline V025 khớp script.json: 56 cảnh, 9 chương đúng tên và thứ tự, tổng khung = ceil(tổng giây x 30)', {skip}, async () => {
   const {canh, chuongs, tong, TONG_KHUNG} = await import('./moc-day-du');
   const script = JSON.parse(fs.readFileSync(path.join(day, '..', 'script.json'), 'utf8'));
   assert.equal(canh.length, 56);

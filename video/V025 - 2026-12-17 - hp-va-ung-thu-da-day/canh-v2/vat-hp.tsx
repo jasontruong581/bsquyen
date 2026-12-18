@@ -1,4 +1,4 @@
-/* Bộ vật vẽ của V024 (SVG, toạ độ khung 1920x1080): vi khuẩn HP (nhân vật của V001, mặt luôn thẳng), dạ dày, lát cắt thành dạ dày,
+/* Bộ vật vẽ của V025 (SVG, toạ độ khung 1920x1080): vi khuẩn HP (nhân vật của V001, mặt luôn thẳng), dạ dày, lát cắt thành dạ dày,
    quả địa cầu, và các biểu tượng (ống nội soi, túi hơi thở, lọ mẫu phân, ống máu, vỉ thuốc, lịch, huy chương, kính lúp, thuốc lá, lọ muối, xúc xích,
    vòi nước, bát cơm và đũa, điện thoại 115). Mỗi vật vẽ quanh gốc (0,0) và nhận `s` (cỡ); đặt vị trí bằng <g transform>. */
 import {HP as HPV001, type Mood} from '../../V001 - 2026-11-25 - hp-va-da-day/canh/Bacteria';
