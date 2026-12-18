@@ -1,0 +1,67 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {"Follow": "phô lô", "gas": "ga", "114": "một một bốn", "115": "một một năm", "20": "hai mươi"},
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Sau những vụ nổ gas gần đây, đây là điều ai cũng nên biết.",
+      "labels": [{"at": "Sau", "text": "NGHI RÒ RỈ GAS?"}]
+    },
+    {
+      "id": "s2",
+      "text": "Ngửi thấy mùi gas: không bật hay tắt công tắc điện, không bật lửa, không dùng điện thoại trong nhà.",
+      "labels": [{"at": "không", "text": "KHÔNG ĐIỆN, KHÔNG LỬA"}]
+    },
+    {
+      "id": "s3",
+      "text": "Nếu an toàn, khoá van bình gas và mở cửa cho thoáng.",
+      "labels": [{"at": "khoá", "text": "KHOÁ VAN, MỞ CỬA"}]
+    },
+    {
+      "id": "s4",
+      "text": "Rồi đưa mọi người ra ngoài. Ra đến sân hoặc ngõ mới gọi 114. Có người bị thương thì gọi 115.",
+      "labels": [{"at": "Ra", "text": "RA NGOÀI RỒI MỚI GỌI"}]
+    },
+    {
+      "id": "s5",
+      "text": "Nếu bị bỏng: dội vùng bỏng dưới vòi nước mát chảy liên tục khoảng 20 phút. Không dùng đá.",
+      "labels": [{"at": "dội", "text": "NƯỚC MÁT 20 PHÚT"}]
+    },
+    {
+      "id": "s6",
+      "text": "Tháo nhẫn, đồng hồ gần vết bỏng trước khi sưng. Quần áo dính vào da thì đừng gỡ.",
+      "labels": [{"at": "Tháo", "text": "THÁO NHẪN, ĐỒNG HỒ"}]
+    },
+    {
+      "id": "s7",
+      "text": "Không bôi kem đánh răng, bơ hay bất cứ thứ gì, không chọc vỡ bóng nước. Phủ nhẹ bằng gạc sạch hoặc màng bọc thực phẩm.",
+      "labels": [{"at": "Không", "text": "KHÔNG BÔI GÌ LÊN VẾT BỎNG"}]
+    },
+    {
+      "id": "s8",
+      "text": "Bỏng lớn, bỏng sâu, hoặc ở mặt, tay, chân, vùng kín thì đi cấp cứu ngay.",
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Hít phải khói hay khí nóng mà ho, khàn tiếng, khó thở, cháy lông mũi hay đờm đen: đi cấp cứu ngay. Kể cả khi thấy ổn, vẫn nên đi khám, vì có thể nặng lên nhanh.",
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Phòng ngừa: dùng xong, khoá van bình gas trước rồi mới tắt bếp. Đặt bình đứng, nơi thoáng.",
+      "labels": [{"at": "khoá", "text": "KHOÁ VAN SAU KHI DÙNG"}]
+    },
+    {
+      "id": "s11",
+      "text": "Kiểm tra dây và van; dây nứt, phồng thì thay. Thử rò bằng nước xà phòng, không bao giờ dùng lửa.",
+      "labels": [{"at": "Thử", "text": "THỬ RÒ BẰNG NƯỚC XÀ PHÒNG"}]
+    },
+    {
+      "id": "s12",
+      "text": "Lưu lại và gửi cho người nhà nhé. Đây là thông tin tham khảo, không thay thế tư vấn của bác sĩ. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "labels": []
+    }
+  ]
+}
