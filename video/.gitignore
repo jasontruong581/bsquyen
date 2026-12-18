@@ -5,3 +5,6 @@ public/*/
 out/
 */out/
 __pycache__/
+
+# khoa render dung chung cua cac khe dung hinh
+.render.lock

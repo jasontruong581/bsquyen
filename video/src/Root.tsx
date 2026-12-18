@@ -20,6 +20,7 @@ import * as lapChiecRang from '../V014 - 2026-11-27 - lap-chiec-rang/canh-3d';
 import * as lapBoNao from '../V015 - 2026-11-27 - lap-bo-nao/canh-3d';
 import * as lapTraiTim from '../V016 - 2026-12-04 - lap-trai-tim/canh-3d';
 import * as benhTieuDuong from '../V022 - 2026-12-11 - benh-tieu-duong/canh';
+import {BanDayDu as ViemGanBDayDu, idFullFb as idViemGanBFb, idFullYt as idViemGanBYt, KHUNG_FULL as khungViemGanB} from '../V023 - 2026-12-11 - viem-gan-b/canh-v2';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
    Thêm video mới: import phần canh/ của nó và thêm vào danh sách.
@@ -53,10 +54,17 @@ const videos: {id: string; component: ComponentType;durationInFrames: number; wi
   {id: benhTieuDuong.id, component: benhTieuDuong.BenhTieuDuongVideo, durationInFrames: benhTieuDuong.durationInFrames, ...KHUNG.ngang},
 ];
 
+/* V023: video dài khổ ngang 16:9 "Viêm gan B" (bản đầy đủ 8:01), hai bản cùng một cảnh: -fb có phụ đề đốt, -yt không phụ đề (dùng .srt).
+   Hình do bốn khe chương vẽ (V023.../canh-v2/ch-a…ch-d); mỗi khe còn là chỗ giữ cho tới khi dựng xong. Entry riêng chạy được không cần timeline video khác: canh-v2/entry-full.tsx. */
+const ViemGanBFb = () => <ViemGanBDayDu hienPhuDe />;
+const ViemGanBYt = () => <ViemGanBDayDu hienPhuDe={false} />;
+
 export const Root = () => (
   <>
     {videos.map((v) => (
       <Composition key={v.id} id={v.id} component={v.component} durationInFrames={v.durationInFrames} fps={FPS} {...kichThuoc(v)} />
     ))}
+    <Composition id={idViemGanBFb} component={ViemGanBFb} durationInFrames={khungViemGanB} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
+    <Composition id={idViemGanBYt} component={ViemGanBYt} durationInFrames={khungViemGanB} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
   </>
 );
