@@ -1,4 +1,4 @@
-/* Mốc theo lời đọc của V024 "HP và ung thư dạ dày" (Chương 0 đến 8, giọng ở public/hp-va-ung-thu-da-day/, sinh bằng `npm run voice -- V024`).
+/* Mốc theo lời đọc của V025 "HP và ung thư dạ dày" (Chương 0 đến 8, giọng ở public/hp-va-ung-thu-da-day/, sinh bằng `npm run voice -- V025`).
    Mọi mốc là giây TUYỆT ĐỐI trong video, tra theo mã cảnh ("c5-2"), không theo số thứ tự.
 
    Dùng:

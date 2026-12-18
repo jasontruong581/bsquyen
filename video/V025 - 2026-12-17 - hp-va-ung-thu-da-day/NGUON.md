@@ -1,4 +1,4 @@
-# V024 "HP và ung thư dạ dày" (khổ ngang): nguồn số liệu, ảnh và âm thanh
+# V025 "HP và ung thư dạ dày" (khổ ngang): nguồn số liệu, ảnh và âm thanh
 
 khung: ngang
 
@@ -148,7 +148,7 @@ Viết dạng danh sách, không dùng bảng, để các số ở đây không 
 ## Ảnh và âm thanh
 
 - Ảnh: chưa dùng ảnh tư liệu nào (Warren, Marshall). Nếu muốn dùng, cần ảnh có giấy phép rõ ràng và ghi công theo khuôn mục 3 của NGUON.md V022. Hình mặc định là minh hoạ vẽ bằng mã, nhãn "Hình minh họa" ở chỗ cần.
-- Giọng đọc: VieNeu "Ngọc Linh" (tạo trên máy nhà bằng `npm run voice -- V024`).
+- Giọng đọc: VieNeu "Ngọc Linh" (tạo trên máy nhà bằng `npm run voice -- V025`).
 - Nhạc nền và SFX: chưa chọn. Theo `docs/video-nhac-sfx.md`, không dùng cùng nhạc với V023 ở các chương liền kề. Bài CC BY thì thêm dòng ghi công vào caption của `post.json`.
 
 ## Điểm cần chủ kênh và bác sĩ duyệt

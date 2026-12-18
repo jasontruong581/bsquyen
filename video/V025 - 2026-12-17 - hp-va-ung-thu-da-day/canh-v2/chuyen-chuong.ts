@@ -1,4 +1,4 @@
-/* Chuyển chương cho khung ghép toàn video V024: mọi ranh là "dip to cream" (lớp kem phủ lên cảnh, dưới dấu thương hiệu và phụ đề).
+/* Chuyển chương cho khung ghép toàn video V025: mọi ranh là "dip to cream" (lớp kem phủ lên cảnh, dưới dấu thương hiệu và phụ đề).
    Mờ vào trong khoảng nghỉ không lời cuối chương (nghiSau 2,4 s trong script.json), kín ở hai khung quanh ranh, rồi mờ ra ở đầu chương kế.
    Hàm thuần (có test, không import React). Cùng công thức với V023 (chuyen-chuong.ts của V023), khác bảng ranh.
      0→1, 1→2, 2→3, 3→4, 4→5, 5→6, 8   dip kem

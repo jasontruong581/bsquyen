@@ -1,5 +1,5 @@
 /* Ghi public/<slug>/timeline.json ƯỚC LƯỢNG kèm giọng câm, cho máy không có VieNeu (phiên dựng code trên cloud).
-   Dùng:  npm run voice:uoc -- V024          một video
+   Dùng:  npm run voice:uoc -- V025          một video
           THU_MUC_RA=<thư mục> npm run voice:uoc -- V022   ghi vào public/<thư mục> như tao-giong.ts (vd bản đầy đủ V022)
           npm run voice:uoc -- --tat-ca      mọi video có script.json mà chưa có timeline (để chạy test, typecheck)
           thêm --ghi-de để ghi đè một timeline ước lượng cũ; --chi-canh <regex> chỉ lấy các cảnh có mã khớp
