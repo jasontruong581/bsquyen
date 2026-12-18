@@ -1,4 +1,4 @@
-/* Dùng chung cho khung ghép toàn video V026 và bốn khe chương (ch-a, ch-b, ch-c, ch-d). Chỉ ĐỌC từ đây, đừng sửa.
+/* Dùng chung cho khung ghép toàn video V027 và bốn khe chương (ch-a, ch-b, ch-c, ch-d). Chỉ ĐỌC từ đây, đừng sửa.
    Khung tuyệt đối: mọi khe nhận `frame` (khung 30 fps trong cả video), tự tra chương/cảnh bằng các hàm dưới và trả null ngoài phạm vi của mình.
    Giây <-> khung: giay = frame / FPS; sangKhung(giay) ở moc-day-du.ts. */
 import {AbsoluteFill} from 'remotion';

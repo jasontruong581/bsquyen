@@ -1,4 +1,4 @@
-/* Mốc theo lời đọc của V026 "Chăm sóc giảm nhẹ và kiểm soát đau" (Chương 0 đến 8, giọng ở public/cham-soc-giam-nhe-va-kiem-soat-dau/, sinh bằng `npm run voice -- V026`).
+/* Mốc theo lời đọc của V027 "Chăm sóc giảm nhẹ và kiểm soát đau" (Chương 0 đến 8, giọng ở public/cham-soc-giam-nhe-va-kiem-soat-dau/, sinh bằng `npm run voice -- V027`).
    Mọi mốc là giây TUYỆT ĐỐI trong video, tra theo mã cảnh ("c5-2"), không theo số thứ tự.
 
    Dùng:

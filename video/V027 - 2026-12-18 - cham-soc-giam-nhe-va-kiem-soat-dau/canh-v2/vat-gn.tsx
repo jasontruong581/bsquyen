@@ -1,13 +1,13 @@
-/* Vật vẽ riêng của V026 "Chăm sóc giảm nhẹ và kiểm soát đau": hai bàn tay nắm nhau, thang ba bậc, thước điểm đau 0-10, đồng hồ, sổ theo dõi,
+/* Vật vẽ riêng của V027 "Chăm sóc giảm nhẹ và kiểm soát đau": hai bàn tay nắm nhau, thang ba bậc, thước điểm đau 0-10, đồng hồ, sổ theo dõi,
    nhiệt kế, cột sống, ngôi nhà hospice, dải "điều trị / chăm sóc giảm nhẹ" song song, lưới người (tỉ lệ được nhận), mặt trăng, bong bóng lời.
-   Biểu tượng chung (điện thoại 115, chú ý, bác sĩ, viên thuốc, trái tim, tờ lịch, địa cầu, ngôi nhà...) lấy lại từ vat-hp.tsx (V024) và vat-dtt.tsx (V025).
+   Biểu tượng chung (điện thoại 115, chú ý, bác sĩ, viên thuốc, trái tim, tờ lịch, địa cầu, ngôi nhà...) lấy lại từ vat-hp.tsx (V025) và vat-dtt.tsx (V026).
    Không vẽ khuôn mặt đau đớn, không máu me; chữ hiển thị luôn truyền từ chu-*.ts (kiem-nguon.test.mjs quét số). Toạ độ trên khung 1920x1080. */
 import {FONT} from '../../src/common/overlays';
 import {clamp01, smooth} from '../../src/dai/the-gioi';
 import {CAM, DO, KEM, NAVY, XANH_LA} from './ve-chung';
 
-export {BacSi, ChuY, DienThoai, DiaCau, DongHoCat, ToLich, TraiTim, VienNen, VienThuoc} from '../../V024 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
-export {BungDau, ChaiThuoc, GhimViTri, NgoiNha, NguoiNgu, PinYeu} from '../../V025 - 2026-12-17 - ung-thu-dai-truc-trang/canh-v2/vat-dtt';
+export {BacSi, ChuY, DienThoai, DiaCau, DongHoCat, ToLich, TraiTim, VienNen, VienThuoc} from '../../V025 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
+export {BungDau, ChaiThuoc, GhimViTri, NgoiNha, NguoiNgu, PinYeu} from '../../V026 - 2026-12-17 - ung-thu-dai-truc-trang/canh-v2/vat-dtt';
 
 const NET = {stroke: NAVY, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 export const DA = '#f2c9a0';

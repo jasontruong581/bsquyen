@@ -1,4 +1,4 @@
-/* KHE D của khung ghép toàn video V026: Chương 5 "Morphin và những nỗi lo" (c5-1…c5-6) và Chương 6 "Chăm sóc tại nhà" (c6-1…c6-6).
+/* KHE D của khung ghép toàn video V027: Chương 5 "Morphin và những nỗi lo" (c5-1…c5-6) và Chương 6 "Chăm sóc tại nhà" (c6-1…c6-6).
    Vẽ theo khung tuyệt đối `frame`, trả null ngoài hai chương. Bảng từng cảnh ở ch-d-bang.tsx; chữ ở chu-d.ts; SFX ở ch-d-sfx.ts. */
 import {BANG_D5, BANG_D6} from './ch-d-bang';
 import {KheGiuCho, chuongTaiKhung, type KheProps} from './day-du-chung';

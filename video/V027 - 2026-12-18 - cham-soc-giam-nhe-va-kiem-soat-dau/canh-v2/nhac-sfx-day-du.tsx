@@ -1,4 +1,4 @@
-/* Âm thanh của khung ghép toàn video V026: giọng từng cảnh (timeline đầy đủ), nhạc nền THEO CHƯƠNG và SFX theo bảng.
+/* Âm thanh của khung ghép toàn video V027: giọng từng cảnh (timeline đầy đủ), nhạc nền THEO CHƯƠNG và SFX theo bảng.
    Bảng nhạc, vùng NGHIÊM và bảng SFX nằm ở nhac-bang-day-du.ts (thuần, có test). Cách trộn y như V023 (src/common/mix.tsx: Bed, mức nhạc, chuyển bài 1,5 s):
    bài đổi ở ranh chương, bài sau vào 1,2 s trước đầu chương, bài trước tắt dần 1,5 s; bài ngắn hơn đoạn cần thì lặp CHỒNG MÉP 1,5 s để không nghe tiếng cắt.
    Nhạc hạ thêm 2,5 dB ở hai cảnh nói về số người tử vong (NHOM_HA_NHAC, nhac-bang-day-du.ts); Chương 7 hạ ngay trong bảng nhạc. */

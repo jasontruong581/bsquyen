@@ -1,8 +1,8 @@
-# V026 "Chăm sóc giảm nhẹ và kiểm soát đau" (khổ ngang): nguồn số liệu, ảnh và âm thanh
+# V027 "Chăm sóc giảm nhẹ và kiểm soát đau" (khổ ngang): nguồn số liệu, ảnh và âm thanh
 
 khung: ngang
 
-Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V024, V025: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
+Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V025, V026: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
 
 ## Quy ước và giới hạn khi kiểm nguồn (đọc trước)
 
@@ -54,7 +54,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 |---|---|---|---|
 | c0-1 | Nhiều gia đình nghĩ "hết cách rồi" | BAI-2 | Suy ra từ BAI-2: "đây là câu nhiều gia đình nói khi lần đầu nghe đến khái niệm này". Lời dẫn. |
 | c0-2 | Bắt đầu từ lúc chẩn đoán, đi cùng hoá trị, xạ trị | NCI-PC | "Palliative care may be provided at any point during cancer care, from diagnosis to the end of life." ; "When a person receives palliative care, they may continue to receive cancer treatment." |
-| c0-3 | Năm 2024, Việt Nam hơn 177.000 ca ung thư mới | GLOBO-VN | Bảng "All cancers", cả hai giới: số ca mới 177 404 (đọc từ bản PDF đã lưu khi làm V025). "Hơn 177.000" làm tròn xuống. |
+| c0-3 | Năm 2024, Việt Nam hơn 177.000 ca ung thư mới | GLOBO-VN | Bảng "All cancers", cả hai giới: số ca mới 177 404 (đọc từ bản PDF đã lưu khi làm V026). "Hơn 177.000" làm tròn xuống. |
 | c0-4 | Lời dẫn nội dung video | Không cần nguồn | |
 
 ## Chương 1 "Chăm sóc giảm nhẹ là gì"
@@ -154,5 +154,5 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 
 ## Ảnh và âm thanh
 
-- Hình: dựng bằng code (khung bốn khe như V024, V025), không dùng ảnh chụp người bệnh. Chân dung Cicely Saunders: **không dùng ảnh thật** (chưa kiểm bản quyền), chỉ vẽ biểu tượng.
-- Nhạc và SFX: chọn khi dựng code, theo `docs/video-nhac-sfx.md`. Bài mở đầu phải khác bài mở đầu của V025 (`clear-air`). Ghi công CC BY sẽ thêm vào caption khi dựng.
+- Hình: dựng bằng code (khung bốn khe như V025, V026), không dùng ảnh chụp người bệnh. Chân dung Cicely Saunders: **không dùng ảnh thật** (chưa kiểm bản quyền), chỉ vẽ biểu tượng.
+- Nhạc và SFX: chọn khi dựng code, theo `docs/video-nhac-sfx.md`. Bài mở đầu phải khác bài mở đầu của V026 (`clear-air`). Ghi công CC BY sẽ thêm vào caption khi dựng.
