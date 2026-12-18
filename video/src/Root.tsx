@@ -24,6 +24,7 @@ import {BanDayDu as ViemGanBDayDu, idFullFb as idViemGanBFb, idFullYt as idViemG
 import {BanDayDu as HpDayDu, idFullFb as idHpFb, idFullYt as idHpYt, KHUNG_FULL as khungHp} from '../V024 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2';
 import {BanDayDu as DttDayDu, idFullFb as idDttFb, idFullYt as idDttYt, KHUNG_FULL as khungDtt} from '../V025 - 2026-12-17 - ung-thu-dai-truc-trang/canh-v2';
 import {BanDayDu as GnDayDu, idFullFb as idGnFb, idFullYt as idGnYt, KHUNG_FULL as khungGn} from '../V026 - 2026-12-18 - cham-soc-giam-nhe-va-kiem-soat-dau/canh-v2';
+import {BanDayDu as VuDayDu, idFullFb as idVuFb, idFullYt as idVuYt, KHUNG_FULL as khungVu} from '../V027 - 2026-12-18 - ung-thu-vu/canh-v2';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
    Thêm video mới: import phần canh/ của nó và thêm vào danh sách.
@@ -70,6 +71,9 @@ const DttYt = () => <DttDayDu hienPhuDe={false} />;
 /* V026: video dài khổ ngang 16:9 "Chăm sóc giảm nhẹ và kiểm soát đau", cùng khuôn với V024, V025 (bốn khe chương, entry riêng canh-v2/entry-full.tsx). */
 const GnFb = () => <GnDayDu hienPhuDe />;
 const GnYt = () => <GnDayDu hienPhuDe={false} />;
+/* V027: video dài khổ ngang 16:9 "Ung thư vú", cùng khuôn với V024–V026 (bốn khe chương, entry riêng canh-v2/entry-full.tsx). */
+const VuFb = () => <VuDayDu hienPhuDe />;
+const VuYt = () => <VuDayDu hienPhuDe={false} />;
 
 export const Root = () => (
   <>
@@ -84,5 +88,7 @@ export const Root = () => (
     <Composition id={idDttYt} component={DttYt} durationInFrames={khungDtt} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
     <Composition id={idGnFb} component={GnFb} durationInFrames={khungGn} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
     <Composition id={idGnYt} component={GnYt} durationInFrames={khungGn} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
+    <Composition id={idVuFb} component={VuFb} durationInFrames={khungVu} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
+    <Composition id={idVuYt} component={VuYt} durationInFrames={khungVu} fps={FPS} {...kichThuoc({...KHUNG.ngang})} />
   </>
 );
