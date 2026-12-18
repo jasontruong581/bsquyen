@@ -4,7 +4,7 @@ Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào
 
 ## Quy tắc an toàn (bắt buộc)
 
-- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
+- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107, #109: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
 - Không đăng video khi cột "Được chạy thật" chưa ghi **CÓ**. Dòng ghi KHÔNG hay CHỜ: chỉ báo cho chủ kênh, đừng chạy.
 - Mỗi video chỉ đăng **một lần**. Trước khi chạy thật, kiểm `gh run list --workflow dang-reel.yml --limit 40` và tệp trạng thái bên dưới; nếu slug này đã có lần chạy thật thành công thì dừng và báo.
 - Luôn chạy `dry_run=true` trước và đối chiếu giờ hẹn in ra với cột "Giờ hẹn". Lệch thì dừng, báo.
@@ -38,6 +38,7 @@ Cửa sổ mở lúc 19:30 ngày "Mở cửa sổ" (Facebook chỉ cho hẹn tro
 | V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 23/01/2027 19:30 (khung ngang) | 26/12/2026 | CHỜ: chủ kênh chưa xác nhận ngày 23/01/2027 |
 | V023 | viem-gan-b | feat/video-viem-gan-b | 30/01/2027 19:30 (khung ngang) | 02/01/2027 | CHỜ: đã duyệt bản, đã có Release và PR #103 (không merge); chờ chủ kênh xác nhận ngày 30/01/2027 |
 | V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 02/02/2027 19:30 (khung ngang) | 05/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
+| V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 09/02/2027 19:30 (khung ngang) | 12/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
 | V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
