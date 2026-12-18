@@ -1,0 +1,48 @@
+/* Chữ và số hiển thị trên hình của khe D (Chương 5 "Morphin và những nỗi lo", Chương 6 "Chăm sóc tại nhà"), không gồm phụ đề.
+   scripts/kiem-nguon.test.mjs: mỗi chuỗi số ở đây phải có trong bảng của NGUON.md. */
+export const CHU_D = {
+  // ----- khe D (d_) -----
+  // Chương 5
+  d_soNghien: '“Dùng morphin có bị nghiện không?”',
+  d_anToan: 'Phần lớn dùng thuốc an toàn',
+  d_khongBang0: 'Nguy cơ nghiện không phải bằng không',
+  d_noiThat: 'Nói thật với bác sĩ nếu từng lệ thuộc rượu hay chất gây nghiện',
+  d_nguonNci: 'Theo Viện Ung thư Quốc gia Hoa Kỳ (NCI)',
+  d_benhTien: 'Bệnh tiến triển',
+  d_dauNang: 'Đau nặng hơn',
+  d_lieuCao: 'Cần liều cao hơn',
+  d_khongNghien: 'Thường là bệnh thay đổi, không phải đã nghiện',
+  d_taoBon: 'Morphin hay gây táo bón',
+  d_nhuanTrang: 'Hỏi bác sĩ về thuốc nhuận tràng ngay từ đầu',
+  d_dung1: 'Tự tăng liều',
+  d_dung2: 'Tự giảm, tự ngưng thuốc',
+  d_dung3: 'Chia thuốc cho người khác',
+  d_dotNgot: 'Ngưng đột ngột có thể gây khó chịu',
+  d_khongHetHyVong: 'Kê morphin không có nghĩa là hết hy vọng',
+  d_theoMucDau: 'Chọn theo mức đau',
+  d_theoGiaiDoan: 'Không theo giai đoạn bệnh',
+  // Chương 6
+  d_taiNha: 'Chăm sóc tại nhà, có nhân viên y tế hướng dẫn',
+  d_nguonNci6: 'Theo Viện Ung thư Quốc gia Hoa Kỳ (NCI)',
+  d_so1: 'Giờ uống thuốc',
+  d_so2: 'Điểm đau trước và sau',
+  d_so3: 'Nhiệt độ',
+  d_so4: 'Ăn uống',
+  d_so5: 'Đi tiêu',
+  d_dsThuoc: 'Danh sách thuốc',
+  d_bacSi: 'Bác sĩ',
+  d_benhVien: 'Bệnh viện',
+  d_115: '115',
+  d_choDeThay: 'Dán ở chỗ dễ thấy',
+  d_coMat: 'Sự có mặt cũng là chăm sóc',
+  d_ngoiCanh: 'Ngồi cạnh',
+  d_troChuyen: 'Trò chuyện',
+  d_langNghe: 'Lắng nghe',
+  d_hoi1: '“Muốn điều trị ở đâu?”',
+  d_hoi2: '“Điều gì quan trọng nhất?”',
+  d_binhTinh: 'Nói lúc bình tĩnh, đừng chờ lúc khẩn cấp',
+  d_nangDo: 'Người chăm sóc cũng cần được nâng đỡ',
+  d_motNguoi: 'Đừng để một người gánh hết',
+  d_nguonAsco: 'Theo Hiệp hội Ung thư Lâm sàng Hoa Kỳ (ASCO)',
+  // ----- hết khe D -----
+};
