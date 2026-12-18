@@ -1,6 +1,6 @@
 # Lịch hẹn đăng video lên Facebook (cho máy NUC)
 
-Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 18/12/2026.
+Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 18/12/2026 (đổi nhịp 2 ngày, giờ 17:30).
 
 ## Quy tắc an toàn (bắt buộc)
 
@@ -16,35 +16,35 @@ Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào
 Yêu cầu: `gh` đã đăng nhập vào repo `jasontruong581/bsquyen`.
 
 1. Chạy thử (không gọi Facebook):
-   `gh workflow run dang-reel.yml --ref <ref> -f slug=<slug> -f dry_run=true`
+   `gh workflow run dang-reel.yml --ref <ref> -f slug=<slug> -f gio_hen="YYYY-MM-DD HH:MM" -f dry_run=true`
    rồi `gh run list --workflow dang-reel.yml --limit 1` lấy id và `gh run view <id> --log` đọc: caption, giờ hẹn, bình luận. Giờ hẹn phải đúng cột "Giờ hẹn" (giờ Việt Nam).
 2. Nếu khớp, chạy thật:
-   `gh workflow run dang-reel.yml --ref <ref> -f slug=<slug> -f dry_run=false`
+   `gh workflow run dang-reel.yml --ref <ref> -f slug=<slug> -f gio_hen="YYYY-MM-DD HH:MM" -f dry_run=false`
    rồi đợi chạy xong (`gh run watch <id>`), đọc log xác nhận đã hẹn thành công.
 3. Nếu job báo giờ hẹn nằm ngoài 28 ngày của Facebook: chưa tới cửa sổ, dừng, báo chủ kênh và đừng thử lại ngay.
 4. Ghi kết quả vào tệp trạng thái (mục dưới) rồi báo chủ kênh bằng tiếng Việt, ngắn gọn: video nào, đã hẹn giờ nào, thành công hay lỗi.
 
 ## Bảng việc
 
-Cửa sổ mở lúc 19:30 ngày "Mở cửa sổ" (Facebook chỉ cho hẹn trong 28 ngày). Mỗi ngày kiểm bảng một lần (khoảng 20:05): làm các dòng đã tới ngày, chưa có trong trạng thái, và cột "Được chạy thật" là CÓ.
+Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ hẹn" (Facebook chỉ cho hẹn trong 28 ngày; "Mở cửa sổ" = ngày hẹn trừ 28 ngày). Từ V019 giờ hẹn là 17:30; NUC truyền gio_hen theo cột Giờ hẹn. V016 và V018 là 19:30 (đã hẹn trước khi đổi). Nhịp thử từ V019: một video mỗi 2 ngày, thử 3–4 tuần rồi so số liệu Meta Insights. Mỗi ngày kiểm bảng một lần (khoảng 20:05): làm các dòng đã tới ngày, chưa có trong trạng thái, và cột "Được chạy thật" là CÓ.
 
 | Video | slug | ref | Giờ hẹn | Mở cửa sổ | Được chạy thật |
 |---|---|---|---|---|---|
 | V016 | lap-trai-tim | main | 10/01/2027 19:30 | 13/12/2026 | CÓ |
 | V018 | lap-cot-song | feat/video-v018 | 13/01/2027 19:30 | 16/12/2026 | CÓ |
-| V019 | lap-con-mat | feat/video-v019 | 16/01/2027 19:30 | 19/12/2026 | CÓ |
-| V020 | lap-tai-trong | feat/video-v020 | 19/01/2027 19:30 | 22/12/2026 | CÓ |
-| V021 | lap-qua-than | feat/video-v021 | 22/01/2027 19:30 | 25/12/2026 | CÓ |
-| V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 23/01/2027 19:30 (khung ngang) | 26/12/2026 | CHỜ: chủ kênh chưa xác nhận ngày 23/01/2027 |
-| V023 | viem-gan-b | feat/video-viem-gan-b | 30/01/2027 19:30 (khung ngang) | 02/01/2027 | CHỜ: đã duyệt bản, đã có Release và PR #103 (không merge); chờ chủ kênh xác nhận ngày 30/01/2027 |
-| V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 02/02/2027 19:30 (khung ngang) | 05/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
-| V026 | ung-thu-dai-truc-trang | feat/video-v025-dai-truc-trang | 05/02/2027 19:30 (khung ngang) | 08/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #108 (không merge). Số V026 là số mới (trước là V025), tên nhánh giữ số cũ |
-| V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 09/02/2027 19:30 (khung ngang) | 12/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
-| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
+| V019 | lap-con-mat | feat/video-v019 | 15/01/2027 17:30 | 18/12/2026 | CÓ |
+| V020 | lap-tai-trong | feat/video-v020 | 17/01/2027 17:30 | 20/12/2026 | CÓ |
+| V021 | lap-qua-than | feat/video-v021 | 19/01/2027 17:30 | 22/12/2026 | CÓ |
+| V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 21/01/2027 17:30 (khung ngang) | 24/12/2026 | CHỜ: ngày mới đề xuất, chờ chủ kênh xác nhận |
+| V023 | viem-gan-b | feat/video-viem-gan-b | 23/01/2027 17:30 (khung ngang) | 26/12/2026 | CHỜ: ngày mới đề xuất, chờ chủ kênh xác nhận; đã duyệt bản, đã có Release và PR #103 (không merge) |
+| V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 25/01/2027 17:30 (khung ngang) | 28/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
+| V026 | ung-thu-dai-truc-trang | feat/video-v025-dai-truc-trang | 27/01/2027 17:30 (khung ngang) | 30/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #108 (không merge). Số V026 là số mới (trước là V025), tên nhánh giữ số cũ |
+| V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 29/01/2027 17:30 (khung ngang) | 01/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
+| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 19:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR. Giờ giữ 19:30, chưa đổi sang 17:30: chờ chủ kênh quyết có đồng bộ không |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
-Ghi chú: các video đăng qua `workflow_dispatch` với `ref` là nhánh PR chưa merge (mp4 nằm trong GitHub Release `video-<slug>`, không nằm trong git). Nếu có `gio_hen` khác với `ngay_dang` trong `post.json` thì máy render sẽ ghi thêm vào bảng; mặc định workflow lấy `ngay_dang` trong `post.json` lúc 19:30.
+Ghi chú: các video đăng qua `workflow_dispatch` với `ref` là nhánh PR chưa merge (mp4 nằm trong GitHub Release `video-<slug>`, không nằm trong git). Cột "Giờ hẹn" là nguồn sự thật cho giờ: NUC truyền `-f gio_hen="YYYY-MM-DD HH:MM"` (đổi từ cột "Giờ hẹn", giờ Việt Nam) ở cả lần dry-run và lần chạy thật. `ngay_dang` trong `post.json` đã khớp ngày ở bảng; nếu không truyền `gio_hen` thì workflow lấy `ngay_dang` lúc 19:30, sai giờ.
 
 ## Tệp trạng thái (máy NUC ghi)
 
