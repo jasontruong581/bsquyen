@@ -23,6 +23,7 @@ Yêu cầu: `gh` đã đăng nhập vào repo `jasontruong581/bsquyen`.
    rồi đợi chạy xong (`gh run watch <id>`), đọc log xác nhận đã hẹn thành công.
 3. Nếu job báo giờ hẹn nằm ngoài 28 ngày của Facebook: chưa tới cửa sổ, dừng, báo chủ kênh và đừng thử lại ngay.
 4. Ghi kết quả vào tệp trạng thái (mục dưới) rồi báo chủ kênh bằng tiếng Việt, ngắn gọn: video nào, đã hẹn giờ nào, thành công hay lỗi.
+5. Hẹn thật thành công thì thêm dòng `"da_hen": "<video_id>"` vào `post.json` của video đó **trên nhánh `ref`** (ngay sau dòng `ngay_dang`), commit `chore(video): mark <Vxxx> as manually scheduled (da_hen)` và push nhánh đó (không push `main`, không merge). Có `da_hen` thì PR của video merge được mà không đăng trùng; báo chủ kênh PR nào đã an toàn để merge.
 
 ## Bảng việc
 
