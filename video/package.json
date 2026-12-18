@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "voice": "tsx scripts/tao-giong.ts",
+    "voice:uoc": "tsx scripts/timeline-uoc-luong.ts",
     "sample": "tsx scripts/mau-giong.ts",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",

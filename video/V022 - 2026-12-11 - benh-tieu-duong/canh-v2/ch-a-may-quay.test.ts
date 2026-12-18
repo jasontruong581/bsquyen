@@ -1,6 +1,7 @@
 /* Test máy quay và mốc của khe A (Chương 0 và Chương 8): nối khung cuối Chương 0 với khung đầu Chương 1, mốc tăng dần, đầu bút đơn điệu, máy quay luôn chuyển động. */
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {laTimelineUocLuong} from '../../scripts/uoc-luong.mjs';
 import {doChuyenDong, toScreen} from '../../src/dai/the-gioi';
 import {chuongs, timelineDayDu} from './moc-day-du';
 import {
@@ -46,7 +47,7 @@ test('Chương 0: máy quay chuyển động hầu hết thời gian, không đ�
   assert.ok(r.daiNhatDungYen < 2.5, `đứng yên tới ${r.daiNhatDungYen.toFixed(2)} s`);
 });
 
-test('Chương 8: mốc tăng dần, đầu bút đơn điệu và nằm trong chương', () => {
+test('Chương 8: mốc tăng dần, đầu bút đơn điệu và nằm trong chương', {skip: laTimelineUocLuong('benh-tieu-duong-day-du') && 'timeline ước lượng, cần giọng thật'}, () => {
   const T8 = chuongs[8].start;
   const moc = [M8.dauChuong, M8.nhanAiCap, M8.mucTu, M8.mocChia, M8.nhanNgayNay, M8.mucDen, M8.hangNguoi, M8.dauHoi, M8.nguon, M8.hon4, M8.yeuTo, M8.khat, M8.tieu, M8.sut, M8.hoi, M8.xetNghiem, M8.khongLoi, M8.khongDon];
   assert.ok(tang(moc), `mốc không tăng: ${moc.join(', ')}`);
