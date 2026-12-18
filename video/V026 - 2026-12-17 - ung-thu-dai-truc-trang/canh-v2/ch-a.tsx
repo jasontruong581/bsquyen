@@ -1,4 +1,4 @@
-/* KHE A của khung ghép toàn video V025: Chương 0 "Mở đầu" (c0-1…c0-4), Chương 1 "Đại trực tràng và polyp" (c1-1…c1-5) và Chương 8 "Kết" (c8-1…c8-5, màn kết).
+/* KHE A của khung ghép toàn video V026: Chương 0 "Mở đầu" (c0-1…c0-4), Chương 1 "Đại trực tràng và polyp" (c1-1…c1-5) và Chương 8 "Kết" (c8-1…c8-5, màn kết).
    Vẽ theo khung tuyệt đối `frame`, trả null ngoài chương của mình. Phụ đề, dấu thương hiệu, âm thanh do day-du-tong.tsx vẽ.
    Bảng từng cảnh ở ch-a-bang.tsx; chữ trên hình ở chu-a.ts; SFX ở ch-a-sfx.ts. */
 import {BANG_A0, BANG_A1, BANG_A8} from './ch-a-bang';

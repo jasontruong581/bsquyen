@@ -1,4 +1,4 @@
-/* V025 "Ung thư đại trực tràng", BẢN ĐẦY ĐỦ (1920x1080, 30 fps): khung ghép toàn video.
+/* V026 "Ung thư đại trực tràng", BẢN ĐẦY ĐỦ (1920x1080, 30 fps): khung ghép toàn video.
    Một lớp âm thanh chung (giọng theo timeline, nhạc theo chương, SFX theo bảng: nhac-sfx-day-du.tsx), dấu thương hiệu và phụ đề một dòng vẽ ở đây (trên mọi khe),
    còn hình từng chương do BỐN KHE vẽ: PhanA (ch-a.tsx: Chương 0, 1, 8), PhanB (ch-b.tsx: Chương 2, 4), PhanC (ch-c.tsx: Chương 3, 7), PhanD (ch-d.tsx: Chương 5, 6).
    Mọi ranh chương là lớp kem mờ vào/ra (chuyen-chuong.ts), dưới phụ đề và dấu thương hiệu. Mỗi khung chỉ dựng một khe; khe vẽ theo khung tuyệt đối.
@@ -17,8 +17,8 @@ import {chuongTaiKhung, type KheProps} from './day-du-chung';
 import {TONG_KHUNG, timelineDayDu} from './moc-day-du';
 import {AmThanhDayDu} from './nhac-sfx-day-du';
 
-export const idFullFb = 'V025-full-fb';
-export const idFullYt = 'V025-full-yt';
+export const idFullFb = 'V026-full-fb';
+export const idFullYt = 'V026-full-yt';
 export const KHUNG_FULL = TONG_KHUNG;
 
 /** Chương → khe vẽ nó (0 Mở đầu, 1 Đại trực tràng và polyp, 2 Lịch sử, 3 Ai có nguy cơ cao hơn, 4 Dấu hiệu, 5 Tầm soát, 6 Nội soi đại tràng, 7 Khi nào cần đi khám hoặc cấp cứu, 8 Kết) */

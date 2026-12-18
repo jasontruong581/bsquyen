@@ -1,7 +1,7 @@
-/* Bảng nhạc theo chương, vùng NGHIÊM (im SFX, nhạc hạ) và bảng SFX của V025. Thuần (không React) để có test; nhac-sfx-day-du.tsx dùng lại để phát.
+/* Bảng nhạc theo chương, vùng NGHIÊM (im SFX, nhạc hạ) và bảng SFX của V026. Thuần (không React) để có test; nhac-sfx-day-du.tsx dùng lại để phát.
    Nhạc: chỉ bài CC BY 4.0 (Kevin MacLeod) và CC0 có file trong repo (docs/video-nhac-sfx.md). Bài chính mở đầu là "Clear Air",
-   khác bài mở đầu của V024 (đăng liền trước: "Late Night Radio"). Caption trong post.json ghi công đủ các bài CC BY đang dùng.
-   Mức dB chỉnh thêm theo cách V023, V024 bù các bài nhỏ; nghe lại ở máy nhà sau khi có giọng thật (npm run check:video đo LUFS cả bài). */
+   khác bài mở đầu của V025 (đăng liền trước: "Late Night Radio"). Caption trong post.json ghi công đủ các bài CC BY đang dùng.
+   Mức dB chỉnh thêm theo cách V023, V025 bù các bài nhỏ; nghe lại ở máy nhà sau khi có giọng thật (npm run check:video đo LUFS cả bài). */
 import type {Sfx} from '../../src/common/mix';
 import {smooth} from '../../src/dai/the-gioi/the-gioi-math';
 import {SFX_A} from './ch-a-sfx';

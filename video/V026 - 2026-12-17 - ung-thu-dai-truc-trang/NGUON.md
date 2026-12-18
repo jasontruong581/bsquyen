@@ -1,8 +1,8 @@
-# V025 "Ung thư đại trực tràng" (khổ ngang): nguồn số liệu, ảnh và âm thanh
+# V026 "Ung thư đại trực tràng" (khổ ngang): nguồn số liệu, ảnh và âm thanh
 
 khung: ngang
 
-Ngày truy cập tất cả nguồn: **17/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V023, V024: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
+Ngày truy cập tất cả nguồn: **17/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V023, V025: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
 
 ## Quy ước và giới hạn khi kiểm nguồn (đọc trước)
 
@@ -11,7 +11,7 @@ Ngày truy cập tất cả nguồn: **17/12/2026**, trừ khi ghi khác. Khuôn
   - Bài gốc NEJM 2012 của National Polyp Study (Zauber và cs.): HTTP 403. Con số 53% lấy qua bài giảng Pochapin 2018 (PMC, nguồn thứ cấp).
   - Trang số liệu và tỷ lệ sống của Hiệp hội Ung thư Hoa Kỳ (ACS): chỉ đọc được bản tóm tắt, không có câu nguyên văn, nên **lời đọc không dùng** số ca ở Mỹ hay tỷ lệ sống 5 năm.
   - Thời gian "khoảng 10 đến 15 năm" từ polyp tới ung thư: **không thấy** ở trang nào đã mở (NCI, CDC, ACS, NHS). Lời đọc chỉ nói "nhiều năm".
-- Khuyến cáo tầm soát là của Mỹ (USPSTF, CDC); mức khẩn là của Anh (NHS). Chưa đối chiếu hướng dẫn Bộ Y tế Việt Nam (như V023, V024).
+- Khuyến cáo tầm soát là của Mỹ (USPSTF, CDC); mức khẩn là của Anh (NHS). Chưa đối chiếu hướng dẫn Bộ Y tế Việt Nam (như V023, V025).
 - Thịt đỏ, thịt chế biến: NCI ghi bằng chứng **chưa thống nhất** ("Some studies have shown … but other studies have not"), nên lời đọc nói "chưa thống nhất", không liệt kê là yếu tố nguy cơ.
 
 ## Danh sách nguồn chính
@@ -139,8 +139,8 @@ Ngày truy cập tất cả nguồn: **17/12/2026**, trừ khi ghi khác. Khuôn
 
 ## Ảnh và âm thanh
 
-- Hình: vẽ 2D bằng mã như V024 (không ảnh chụp, không chân dung thật của Wolff, Shinya). Nếu thêm ảnh lịch sử, phải có giấy phép rõ và ghi công trên hình.
-- Nhạc: chỉ bài CC BY 4.0 có file trong repo hoặc CC0; bài mở đầu khác bài mở đầu của V024 ("Late Night Radio"). Ghi công trong caption khi dựng.
+- Hình: vẽ 2D bằng mã như V025 (không ảnh chụp, không chân dung thật của Wolff, Shinya). Nếu thêm ảnh lịch sử, phải có giấy phép rõ và ghi công trên hình.
+- Nhạc: chỉ bài CC BY 4.0 có file trong repo hoặc CC0; bài mở đầu khác bài mở đầu của V025 ("Late Night Radio"). Ghi công trong caption khi dựng.
 
 ## Điểm cần bác sĩ duyệt
 

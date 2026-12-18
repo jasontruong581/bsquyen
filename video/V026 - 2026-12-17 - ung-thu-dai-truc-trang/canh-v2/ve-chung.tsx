@@ -1,4 +1,4 @@
-/* Bộ vẽ dùng chung của bốn khe V025: nền giấy theo chương, khung "bảng cảnh" (mỗi cảnh lời một bảng, mờ chéo khi đổi cảnh, máy quay trôi chậm),
+/* Bộ vẽ dùng chung của bốn khe V026: nền giấy theo chương, khung "bảng cảnh" (mỗi cảnh lời một bảng, mờ chéo khi đổi cảnh, máy quay trôi chậm),
    hàm hiện/ẩn theo mốc lời, thẻ chữ, nhãn, biểu tượng nét. Mọi toạ độ trên khung 1920x1080; vùng hình y 120-900 (phụ đề một dòng ở đáy 94%).
    Chữ hiển thị lấy từ chu-*.ts của từng khe (kiem-nguon.test.mjs quét số). */
 import type {ReactNode} from 'react';

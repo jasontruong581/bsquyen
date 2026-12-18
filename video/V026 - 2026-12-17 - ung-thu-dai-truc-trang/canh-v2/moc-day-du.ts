@@ -1,4 +1,4 @@
-/* Mốc theo lời đọc của V025 "Ung thư đại trực tràng" (Chương 0 đến 8, giọng ở public/ung-thu-dai-truc-trang/, sinh bằng `npm run voice -- V025`).
+/* Mốc theo lời đọc của V026 "Ung thư đại trực tràng" (Chương 0 đến 8, giọng ở public/ung-thu-dai-truc-trang/, sinh bằng `npm run voice -- V026`).
    Mọi mốc là giây TUYỆT ĐỐI trong video, tra theo mã cảnh ("c5-2"), không theo số thứ tự.
 
    Dùng:

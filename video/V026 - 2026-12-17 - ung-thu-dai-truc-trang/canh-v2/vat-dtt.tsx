@@ -1,10 +1,10 @@
-/* Vật vẽ riêng của V025 "Ung thư đại trực tràng": ruột già nhìn toàn cảnh (đường giữa có toạ độ để đặt polyp và cho ống soi chạy theo),
+/* Vật vẽ riêng của V026 "Ung thư đại trực tràng": ruột già nhìn toàn cảnh (đường giữa có toạ độ để đặt polyp và cho ống soi chạy theo),
    lát cắt thành ruột có polyp lớn dần, vòng dây cắt polyp, thước tuổi, vài biểu tượng (giọt máu, cân, pin, xe, nhà, ADN, máy chụp cắt lớp).
-   Biểu tượng chung (điện thoại 115, chú ý, bác sĩ, lọ mẫu, tờ lịch, ống soi, thuốc lá, ly...) lấy lại từ vat-hp.tsx của V024. Toạ độ trên khung 1920x1080. */
+   Biểu tượng chung (điện thoại 115, chú ý, bác sĩ, lọ mẫu, tờ lịch, ống soi, thuốc lá, ly...) lấy lại từ vat-hp.tsx của V025. Toạ độ trên khung 1920x1080. */
 import {FONT} from '../../src/common/overlays';
 import {CAM, DO, KEM, NAVY, XANH_LA} from './ve-chung';
 
-export {BacSi, ChuY, DienThoai, DiaCau, DongHoCat, KinhLup, LoMau, Ly, OngNoiSoi, ThuocLa, ToLich, XucXich} from '../../V024 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
+export {BacSi, ChuY, DienThoai, DiaCau, DongHoCat, KinhLup, LoMau, Ly, OngNoiSoi, ThuocLa, ToLich, XucXich} from '../../V025 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
 
 const NET = {stroke: NAVY, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 export const HONG_RUOT = '#f2aaa0';

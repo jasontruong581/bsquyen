@@ -1,4 +1,4 @@
-/* V025 "Ung thư đại trực tràng" (16:9, 56 cảnh, 9 chương): cửa vào của bộ dựng. src/Root.tsx chỉ cần import từ đây.
+/* V026 "Ung thư đại trực tràng" (16:9, 56 cảnh, 9 chương): cửa vào của bộ dựng. src/Root.tsx chỉ cần import từ đây.
    Khung ghép: day-du-tong.tsx · bốn khe chương: ch-a.tsx … ch-d.tsx · bộ vẽ dùng chung: ve-chung.tsx, vat-dtt.tsx · mốc: moc-day-du.ts · âm thanh: nhac-sfx-day-du.tsx. */
 export {BanDayDu, idFullFb, idFullYt, KHUNG_FULL, KHE_CUA_CHUONG} from './day-du-tong';
 export {PhanA} from './ch-a';
