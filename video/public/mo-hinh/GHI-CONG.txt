@@ -18,3 +18,16 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+la-phoi-day-du.glb (V029 "Lắp lá phổi"): khí quản (FJ2541), thanh quản (sụn giáp FJ2808 và sụn nhẫn FJ2440), phế quản gốc phải (FJ2539) và trái (FJ2450),
+  97 mảnh cây phế quản FJ2441 đến FJ2538 (trừ FJ2450; phế quản thùy và phân thùy, chia phổi phải/trái theo vị trí từng mảnh), cơ hoành (FJ3131),
+  khung xương ngực mờ làm mốc: 24 xương sườn (FJ3225 đến FJ3236, FJ3330 đến FJ3332, FJ3334, FJ3336, FJ3338, FJ3340, FJ3342, FJ3344, FJ3346 đến FJ3348) và 14 sụn sườn
+  (FJ3239, FJ3242, FJ3245, FJ3248, FJ3251, FJ3254, FJ3255, FJ3333, FJ3335, FJ3337, FJ3339, FJ3341, FJ3343, FJ3345), xương ức (FJ3290, FJ3178, FJ3153),
+  12 đốt sống ngực (FJ3154 đến FJ3156, FJ3158, FJ3160, FJ3163, FJ3166, FJ3169, FJ3171, FJ3173 đến FJ3175), hai xương đòn (FJ3237, FJ3362),
+  và tim mờ làm mốc (thành tâm thất FJ2428, thành tâm nhĩ trái FJ2438, thành tâm nhĩ phải FJ2439).
+  Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc các bộ phận kể trên và gộp các mảnh cùng nhóm (cây phế quản phải, cây phế quản trái, xương sườn và sụn sườn, đốt sống ngực, tim) thành từng nút;
+  - đổi hệ trục (đơn vị cm, gốc ở giữa ngực, trục y hướng lên, phía trước là +z) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - lúc dựng hình: cắt bớt hai trụ dài của cơ hoành, tô màu (file không mang màu).
+  BodyParts3D không có mô phổi: hai bao phổi trong video do tác giả video dựng bằng mã lệnh quanh cây phế quản thật (bao lồi quanh các mảnh phế quản, làm trơn, cắt theo trung thất và cơ hoành).
+  Màng phổi, nhánh tiểu phế quản, phế nang, mao mạch, lông chuyển, chất nhầy, khói, hạt khí và hạt máu cũng do tác giả video vẽ bằng mã lệnh, không nằm trong file này; chỉ là hình minh họa.

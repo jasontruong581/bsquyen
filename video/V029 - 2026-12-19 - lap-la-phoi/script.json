@@ -1,0 +1,43 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "12": "mười hai",
+    "15": "mười lăm",
+    "17": "mười bảy",
+    "20": "hai mươi",
+    "29": "hai mươi chín",
+    "50": "năm mươi",
+    "70": "bảy mươi",
+    "80": "tám mươi",
+    "140": "một trăm bốn mươi",
+    "tennis": "ten nít",
+    "xyanua": "xi a nua"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Mỗi phút bạn hít thở khoảng 12 đến 20 lần mà chẳng cần nghĩ. Hôm nay bạn làm kỹ sư: lắp một lá phổi, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: khí quản, ống dẫn khí. Không khí đi qua thanh quản rồi vào khí quản. Nhưng bạn có hai lá phổi, mà mới có một ống.", "labels": []},
+    {"id": "s3", "text": "Bản 2: hai phế quản gốc. Trái và phải, chúng nối vào đáy khí quản, dẫn khí vào hai lá phổi.", "labels": []},
+    {"id": "s4", "text": "Bản 3: cây phế quản. Các ống cứ chia nhánh nhỏ dần, đến tận những đường thở nhỏ nhất gọi là tiểu phế quản.", "labels": []},
+    {"id": "s5", "text": "Bản 4: phế nang. Tiểu phế quản kết thúc bằng cụm túi khí li ti, mỗi túi có mạng mao mạch. Ôxy đi vào máu, khí cacbonic đi ra.", "labels": []},
+    {"id": "s6", "text": "Bản 5: màng phổi, hai lớp bọc quanh phổi. Chất lỏng trơn giữa hai lớp giúp chúng trượt lên nhau, nên phổi không cọ vào thành ngực.", "labels": []},
+    {"id": "s7", "text": "Bản 6: cơ hoành. Phổi nằm trên cơ hoành. Khi hít vào, cơ hoành kéo xuống, tạo thêm chỗ trong lồng ngực để không khí đi vào.", "labels": []},
+    {"id": "s8", "text": "Bản 7: chất nhầy và lông chuyển. Chất nhầy lót phế quản bẫy bụi và vi trùng, lông chuyển li ti đẩy chúng ra ngoài.", "labels": []},
+    {"id": "s9", "text": "Xong rồi! Khí quản đưa khí đến phế nang, màng phổi cho phổi trượt êm, cơ hoành kéo khí vào, lông chuyển dọn bụi.", "labels": []},
+    {"id": "s10", "text": "Bạn có biết? Giữ nhịp ấy cả ngày, bạn thở khoảng 17 nghìn đến gần 29 nghìn lần.", "labels": []},
+    {"id": "s11", "text": "Người ta hay ví diện tích bề mặt phổi bằng một sân tennis. Nhưng ước tính chỉ từ 70 đến 140 mét vuông, chưa tới một sân.", "labels": []},
+    {"id": "s12", "text": "Khói thuốc nhắm thẳng vào bản 7. Hắc ín và khí độc xyanua làm tê liệt lông chuyển, nên phổi dễ nhiễm trùng hơn.", "labels": []},
+    {"id": "s13", "text": "Tin vui: sau khi bỏ thuốc, lông chuyển mọc lại sau vài tháng. Mức hồi phục tùy bạn hút bao lâu.", "labels": []},
+    {"id": "s14", "text": "Hãy đi khám nếu bạn ho hơn 3 tuần, ho ra máu, hoặc sụt cân không rõ lý do. Thường là do bệnh khác, nhưng vẫn nên kiểm tra. Khó thở nặng hoặc đau ngực dữ dội thì cần cấp cứu.", "labels": []},
+    {"id": "s15", "text": "Nếu bạn từ 50 đến 80 tuổi, hút thuốc nhiều năm, đang hút hoặc mới bỏ trong 15 năm qua, hãy hỏi bác sĩ về tầm soát ung thư phổi.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một lá phổi! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
