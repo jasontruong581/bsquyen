@@ -1,0 +1,39 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "S": "ét",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "12": "mười hai",
+    "24": "hai mươi bốn",
+    "31": "ba mươi mốt",
+    "619": "sáu trăm mười chín",
+    "2020": "hai nghìn không trăm hai mươi"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Ngồi cả ngày là lưng kêu? Hôm nay bạn làm kỹ sư: thiết kế một cột sống, thử qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: một thanh xương dài. Đứng thì rất vững. Nhưng không cúi được, cũng không xoay được.", "labels": []},
+    {"id": "s3", "text": "Bản 2: cắt thành 24 khúc di động, gọi là đốt sống. 7 khúc ở cổ, 12 khúc ở ngực, 5 khúc ở thắt lưng.", "labels": []},
+    {"id": "s4", "text": "Giờ thì cúi được, xoay được. Nhưng xương cọ vào xương thì sẽ mòn.", "labels": []},
+    {"id": "s5", "text": "Bản 3: thêm một miếng đệm giữa các khúc, gọi là đĩa đệm. Vỏ ngoài dai chắc, còn lõi bên trong thì mềm.", "labels": []},
+    {"id": "s6", "text": "Phần dưới chịu lực nhiều hơn, nên đĩa đệm ở thắt lưng dày nhất, còn ở cổ thì mỏng.", "labels": []},
+    {"id": "s7", "text": "Bản 4: cần một cái nền. Xương cùng gồm 5 đốt dính liền, xương cụt gồm 4 đốt nhỏ. Cả chồng xương đứng trên nền này.", "labels": []},
+    {"id": "s8", "text": "Nhưng cột thẳng đuột thì cứng. Bản 5: uốn thành những đường cong nhẹ. Nhìn nghiêng, nó giống chữ S.", "labels": []},
+    {"id": "s9", "text": "Bản 6: thêm dây chằng, những dải dai chạy dọc phía trước và phía sau, buộc các khúc xương lại với nhau.", "labels": []},
+    {"id": "s10", "text": "Rồi đến cơ. Cơ lưng và cơ bụng ôm quanh, giúp cột sống đứng vững và giữ các đường cong tự nhiên.", "labels": []},
+    {"id": "s11", "text": "Bản 7: xuyên giữa các khúc xương là một ống rỗng. Trong ống là tủy sống, đường dây chính nối não với cơ thể. Tủy sống chạy xuống tới khoảng đốt thắt lưng thứ nhất.", "labels": []},
+    {"id": "s12", "text": "Từ tủy sống, 31 cặp dây thần kinh thò ra qua khe giữa các khúc xương, để đi khắp cơ thể.", "labels": []},
+    {"id": "s13", "text": "Xong rồi! Một cột sống vừa vững, vừa mềm dẻo, lại che chở cho dây thần kinh.", "labels": []},
+    {"id": "s14", "text": "Bạn có biết? Năm 2020, khoảng 619 triệu người trên thế giới bị đau thắt lưng, và đây là nguyên nhân hàng đầu khiến con người sống với hạn chế sinh hoạt.", "labels": []},
+    {"id": "s15", "text": "Ngồi cả ngày thì sao? Việc bàn giấy có thể góp phần gây đau lưng, nhất là khi ngồi sai tư thế. Nên thỉnh thoảng hãy đứng dậy, đi lại, vận động nhẹ.", "labels": []},
+    {"id": "s16", "text": "Nếu lưng đau kéo dài, hoặc kèm tê, yếu chân, thì nên đi khám nhé.", "labels": []},
+    {"id": "s17", "text": "Bạn vừa thiết kế xong một cột sống! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
