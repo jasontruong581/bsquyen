@@ -1,4 +1,4 @@
-/* Mốc theo lời đọc của V027 "Ung thư vú" (Chương 0 đến 8, giọng ở public/ung-thu-vu/, sinh bằng `npm run voice -- V027`).
+/* Mốc theo lời đọc của V028 "Ung thư vú" (Chương 0 đến 8, giọng ở public/ung-thu-vu/, sinh bằng `npm run voice -- V028`).
    Mọi mốc là giây TUYỆT ĐỐI trong video, tra theo mã cảnh ("c5-2"), không theo số thứ tự.
 
    Dùng:

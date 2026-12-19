@@ -1,16 +1,16 @@
-/* Vật vẽ riêng của V027 "Ung thư vú": sơ đồ vú nhìn nghiêng (thuỳ, tiểu thuỳ, ống dẫn sữa, mô mỡ, hạch bạch huyết, khối u, nốt vôi hoá),
+/* Vật vẽ riêng của V028 "Ung thư vú": sơ đồ vú nhìn nghiêng (thuỳ, tiểu thuỳ, ống dẫn sữa, mô mỡ, hạch bạch huyết, khối u, nốt vôi hoá),
    sơ đồ thân trước kiểu tranh giáo dục (đường đi tay khi tự khám, hạch nách và trên xương đòn), ô phóng to vùng da và núm vú,
    gương với ba tư thế, máy chụp nhũ ảnh, đầu dò siêu âm, dao mổ, kim sinh thiết, ruy băng hồng, giày thể thao, mẹ bế con.
-   Biểu tượng chung lấy lại từ vat-hp.tsx (V024), vat-dtt.tsx (V025) và vat-gn.tsx (V026).
+   Biểu tượng chung lấy lại từ vat-hp.tsx (V025), vat-dtt.tsx (V026) và vat-gn.tsx (V027).
    Hình kiểu sơ đồ y khoa: nét đơn, không ảnh thật, không chi tiết gợi cảm; không vẽ khuôn mặt đau đớn, không máu me.
    Chữ hiển thị luôn truyền từ chu-*.ts (kiem-nguon.test.mjs quét số). Toạ độ trên khung 1920x1080. */
 import {FONT} from '../../src/common/overlays';
 import {clamp01, smooth} from '../../src/dai/the-gioi';
 import {CAM, DO, KEM, NAVY, XANH_LA} from './ve-chung';
 
-export {BacSi, ChuY, DiaCau, KinhLup, ThuocLa, ToLich, TraiTim} from '../../V024 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
-export {CanSucKhoe, ChuoiADN, LyBia, NgoiNha, ThuocTuoi} from '../../V025 - 2026-12-17 - ung-thu-dai-truc-trang/canh-v2/vat-dtt';
-export {BongBong, DongHo, LuoiNguoi, NhietKe} from '../../V026 - 2026-12-18 - cham-soc-giam-nhe-va-kiem-soat-dau/canh-v2/vat-gn';
+export {BacSi, ChuY, DiaCau, KinhLup, ThuocLa, ToLich, TraiTim} from '../../V025 - 2026-12-17 - hp-va-ung-thu-da-day/canh-v2/vat-hp';
+export {CanSucKhoe, ChuoiADN, LyBia, NgoiNha, ThuocTuoi} from '../../V026 - 2026-12-17 - ung-thu-dai-truc-trang/canh-v2/vat-dtt';
+export {BongBong, DongHo, LuoiNguoi, NhietKe} from '../../V027 - 2026-12-18 - cham-soc-giam-nhe-va-kiem-soat-dau/canh-v2/vat-gn';
 
 const NET = {stroke: NAVY, strokeWidth: 7, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 export const DA = '#f4d2b4';

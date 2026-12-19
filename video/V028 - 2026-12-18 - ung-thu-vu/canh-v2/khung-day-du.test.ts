@@ -1,5 +1,5 @@
-/* Test khung ghép V027: mốc từ timeline, bảng khe, hợp đồng bốn khe, chuyển chương, nhạc và vùng NGHIÊM.
-   Cần public/ung-thu-vu/timeline.json (không đưa vào git; trên cloud: npm run voice:uoc -- V027): thiếu thì bỏ qua phần cần mốc. */
+/* Test khung ghép V028: mốc từ timeline, bảng khe, hợp đồng bốn khe, chuyển chương, nhạc và vùng NGHIÊM.
+   Cần public/ung-thu-vu/timeline.json (không đưa vào git; trên cloud: npm run voice:uoc -- V028): thiếu thì bỏ qua phần cần mốc. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,10 +8,10 @@ import {fileURLToPath} from 'node:url';
 
 const day = path.dirname(fileURLToPath(import.meta.url));
 const goc = path.join(day, '..', '..', 'public');
-const skip = !fs.existsSync(path.join(goc, 'ung-thu-vu', 'timeline.json')) && 'thiếu timeline giọng V027';
+const skip = !fs.existsSync(path.join(goc, 'ung-thu-vu', 'timeline.json')) && 'thiếu timeline giọng V028';
 const CHUONG = ['Mở đầu', 'Ung thư vú là gì', 'Lịch sử', 'Ai có nguy cơ cao hơn', 'Dấu hiệu', 'Tự khám vú', 'Tầm soát', 'Khi nào đi khám sớm', 'Kết'];
 
-test('timeline V027 khớp script.json: 51 cảnh, 9 chương đúng tên và thứ tự, tổng khung = ceil(tổng giây x 30)', {skip}, async () => {
+test('timeline V028 khớp script.json: 51 cảnh, 9 chương đúng tên và thứ tự, tổng khung = ceil(tổng giây x 30)', {skip}, async () => {
   const {canh, chuongs, tong, TONG_KHUNG} = await import('./moc-day-du');
   const script = JSON.parse(fs.readFileSync(path.join(day, '..', 'script.json'), 'utf8'));
   assert.equal(canh.length, 51);
@@ -50,12 +50,12 @@ test('chuyển chương: mọi ranh 0→1 … 7→8 có lớp kem, kín ở ranh
   }
 });
 
-test('nhạc: chỉ CC0/CC BY có file; bài mở đầu khác V026; caption ghi công đủ các bài CC BY', {skip}, async () => {
+test('nhạc: chỉ CC0/CC BY có file; bài mở đầu khác V027; caption ghi công đủ các bài CC BY', {skip}, async () => {
   const {NHAC_THEO_CHUONG, doanNhac} = await import('./nhac-bang-day-du');
   const dm = JSON.parse(fs.readFileSync(path.join(goc, 'music', 'danh-muc-nhac.json'), 'utf8')) as {tracks: {id: string; title: string; license: string; redistributable: boolean | null; file: string}[]};
   const post = JSON.parse(fs.readFileSync(path.join(day, '..', 'post.json'), 'utf8'));
   assert.deepEqual(NHAC_THEO_CHUONG.map((n) => n.chuong), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
-  assert.notEqual(NHAC_THEO_CHUONG[0].bai, 'late-night-radio', 'V026 (đăng liền trước) mở bằng Late Night Radio');
+  assert.notEqual(NHAC_THEO_CHUONG[0].bai, 'late-night-radio', 'V027 (đăng liền trước) mở bằng Late Night Radio');
   for (const n of NHAC_THEO_CHUONG) {
     const t = dm.tracks.find((x) => x.id === n.bai);
     assert.ok(t, `bài "${n.bai}" không có trong danh mục`);

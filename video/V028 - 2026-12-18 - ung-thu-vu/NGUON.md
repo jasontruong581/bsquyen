@@ -1,8 +1,8 @@
-# V027 "Ung thư vú" (khổ ngang): nguồn số liệu, ảnh và âm thanh
+# V028 "Ung thư vú" (khổ ngang): nguồn số liệu, ảnh và âm thanh
 
 khung: ngang
 
-Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V024–V026: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
+Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn theo `NGUON.md` của V025–V027: mỗi câu hoặc số liệu trong lời đọc có một dòng, kèm nguồn và câu trích nguyên văn (tiếng Anh, đúng chữ trong dấu ngoặc kép). Mã cảnh ở cột đầu trỏ tới `script.json`.
 
 ## Quy ước và giới hạn khi kiểm nguồn (đọc trước)
 
@@ -51,7 +51,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 | Cảnh | Trong lời | Nguồn | Câu trích nguyên văn |
 |---|---|---|---|
 | c0-1 | Tình cờ sờ thấy chỗ cộm khi tắm; "có phải ung thư không?" | BAI-2 | Theo bài Kiến thức: "bàn tay tình cờ chạm vào một chỗ cộm cộm ở vú" ; "'Có phải ung thư không?' là câu hỏi đầu tiên hiện ra". Lời dẫn. |
-| c0-2 | Phổ biến nhất ở phụ nữ Việt Nam; năm 2024 hơn 25.700 ca mới | GLOBO-VN | Bảng cả hai giới: Breast xếp hạng 1, số ca mới 25 711 (14,5%); ở nữ xếp hạng 1 (28,1%). Đọc từ bản PDF đã lưu khi làm V025. "Hơn 25.700" làm tròn xuống. |
+| c0-2 | Phổ biến nhất ở phụ nữ Việt Nam; năm 2024 hơn 25.700 ca mới | GLOBO-VN | Bảng cả hai giới: Breast xếp hạng 1, số ca mới 25 711 (14,5%); ở nữ xếp hạng 1 (28,1%). Đọc từ bản PDF đã lưu khi làm V026. "Hơn 25.700" làm tròn xuống. |
 | c0-3 | Phần lớn khối sờ thấy là lành tính; phát hiện sớm có nhiều lựa chọn điều trị hơn | WHO-BC, BAI-1 | "Most breast lumps are not cancer." ; theo bài Kiến thức: "Phát hiện sớm mở rộng lựa chọn điều trị". |
 | c0-4 | Lời dẫn nội dung video | Không cần nguồn | |
 
@@ -154,5 +154,5 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 
 ## Ảnh và âm thanh
 
-- Hình: dựng bằng code (khung bốn khe như V024–V026), dùng hình vẽ biểu tượng (sơ đồ thuỳ, ống dẫn sữa, bàn tay, gương, máy chụp nhũ ảnh). **Không dùng ảnh chụp ngực thật hay ảnh người bệnh.** Chân dung Halsted: không dùng ảnh thật, chỉ vẽ biểu tượng.
-- Nhạc và SFX: chọn khi dựng code, theo `docs/video-nhac-sfx.md`. Bài mở đầu phải khác bài mở đầu của V026 (`late-night-radio`). Ghi công CC BY sẽ thêm vào caption khi dựng.
+- Hình: dựng bằng code (khung bốn khe như V025–V027), dùng hình vẽ biểu tượng (sơ đồ thuỳ, ống dẫn sữa, bàn tay, gương, máy chụp nhũ ảnh). **Không dùng ảnh chụp ngực thật hay ảnh người bệnh.** Chân dung Halsted: không dùng ảnh thật, chỉ vẽ biểu tượng.
+- Nhạc và SFX: chọn khi dựng code, theo `docs/video-nhac-sfx.md`. Bài mở đầu phải khác bài mở đầu của V027 (`late-night-radio`). Ghi công CC BY sẽ thêm vào caption khi dựng.

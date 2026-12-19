@@ -1,8 +1,8 @@
-/* Entry Remotion riêng của BẢN ĐẦY ĐỦ V027: hai composition cùng một cảnh, khác nhau ở phụ đề đốt.
-   V027-full-fb: có phụ đề đốt (Facebook) · V027-full-yt: không phụ đề đốt (YouTube, dùng tệp .srt) · 1920x1080, 30 fps.
+/* Entry Remotion riêng của BẢN ĐẦY ĐỦ V028: hai composition cùng một cảnh, khác nhau ở phụ đề đốt.
+   V028-full-fb: có phụ đề đốt (Facebook) · V028-full-yt: không phụ đề đốt (YouTube, dùng tệp .srt) · 1920x1080, 30 fps.
    Hai composition cũng được đăng ký trong src/Root.tsx; entry này chạy được riêng, không cần timeline của các video khác.
-   Khung tĩnh (trong video/): npx remotion still "V027 - 2026-12-18 - ung-thu-vu/canh-v2/entry-full.tsx" V027-full-fb out.png --frame=N --concurrency=1 --gl=angle
-   Trên máy không có giọng thật: npm run voice:uoc -- V027 trước (timeline ước lượng, chỉ để xem thử). */
+   Khung tĩnh (trong video/): npx remotion still "V028 - 2026-12-18 - ung-thu-vu/canh-v2/entry-full.tsx" V028-full-fb out.png --frame=N --concurrency=1 --gl=angle
+   Trên máy không có giọng thật: npm run voice:uoc -- V028 trước (timeline ước lượng, chỉ để xem thử). */
 import {Composition, registerRoot} from 'remotion';
 import {KHUNG, kichThuoc} from '../../src/khung-hinh.mjs';
 import {FPS} from '../../src/timeline';

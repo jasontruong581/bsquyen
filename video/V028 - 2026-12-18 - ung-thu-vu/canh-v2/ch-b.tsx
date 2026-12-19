@@ -1,4 +1,4 @@
-/* KHE B của khung ghép toàn video V027: Chương 2 "Lịch sử" (c2-1…c2-7, giấy cũ, ruy băng giấy) và Chương 4 "Dấu hiệu" (c4-1…c4-6).
+/* KHE B của khung ghép toàn video V028: Chương 2 "Lịch sử" (c2-1…c2-7, giấy cũ, ruy băng giấy) và Chương 4 "Dấu hiệu" (c4-1…c4-6).
    Vẽ theo khung tuyệt đối `frame`, trả null ngoài hai chương. Bảng từng cảnh ở ch-b-bang.tsx; chữ ở chu-b.ts; SFX ở ch-b-sfx.ts. */
 import {BANG_B2, BANG_B4} from './ch-b-bang';
 import {KheGiuCho, chuongTaiKhung, type KheProps} from './day-du-chung';
