@@ -18,3 +18,24 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+----------------------------------------------------------------------
+Mô hình giải phẫu 3D (co-hong-day-du.glb), dùng cho video "Lắp cổ họng"
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: BodyParts3D, The Database Center for Life Science (DBCLS), Nhật Bản.
+  Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Mô tả bộ dữ liệu: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+  Trang chủ: https://lifesciencedb.jp/bp3d/
+  Dữ liệu gốc dùng: bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99"
+Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc một số bộ phận (lưỡi, hàm trên và dưới, răng, vòm miệng mềm, các cơ họng, nắp thanh quản, xương móng, sụn giáp, sụn nhẫn, sụn phễu, dây chằng và cơ thanh âm, khí quản, hai phế quản chính, thực quản, dạ dày, bảy đốt sống cổ);
+  - gộp các mảnh cùng một bộ phận thành một nút;
+  - đổi hệ trục (đơn vị cm, trục y hướng lên, phía trước là +z, gốc ở giữa thanh quản) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu và cắt mặt cắt dọc giữa lúc dựng hình (file không mang màu).
+
+Miếng ăn, hạt khí, vòng sụn chữ C, sóng nhu động, vòng cơ hai đầu thực quản, hình dây thanh nhìn từ trên xuống, vật lọt nhầm và hơi ho trong video không nằm trong file này:
+tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
