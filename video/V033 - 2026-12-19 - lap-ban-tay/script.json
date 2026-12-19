@@ -1,0 +1,35 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "8": "tám",
+    "14": "mười bốn",
+    "27": "hai mươi bảy"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Thử ngay nhé! Úp bàn tay xuống bàn, gập ngón giữa xuống dưới, rồi nhấc ngón áp út lên. Khó, đúng không? Hôm nay bạn làm kỹ sư: lắp một bàn tay, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: cổ tay. Tám xương nhỏ xếp thành hai hàng, làm nền cho cả bàn tay.", "labels": []},
+    {"id": "s3", "text": "Bản 2: xương bàn tay. Năm xương nằm trong lòng bàn tay, tạo nên hình dáng của nó.", "labels": []},
+    {"id": "s4", "text": "Bản 3: xương ngón tay. Mười bốn xương nhỏ, riêng ngón cái chỉ có hai đốt.", "labels": []},
+    {"id": "s5", "text": "Bản 4: ngón cái đối diện. Khớp ở gốc ngón cái xoay được, nên ngón cái chạm được vào các ngón khác, giúp bạn cầm nắm thật tinh tế.", "labels": []},
+    {"id": "s6", "text": "Bản 5: gân gấp. Như dây cáp, chúng giúp các ngón co lại, và chạy qua cổ tay tới ngón.", "labels": []},
+    {"id": "s7", "text": "Bản 6: gân duỗi, giúp ngón thẳng ra. Một cơ duỗi chung chia thành bốn gân, đi tới bốn ngón, từ ngón trỏ đến ngón út.", "labels": []},
+    {"id": "s8", "text": "Ngón trỏ và ngón út được thêm một cơ duỗi riêng, nên cử động riêng dễ hơn. Ngón áp út thì không có.", "labels": []},
+    {"id": "s9", "text": "Giữa các gân duỗi còn có những dải nối nhỏ, nên các ngón khó duỗi riêng rẽ.", "labels": []},
+    {"id": "s10", "text": "Bản 7: ống cổ tay. Dây thần kinh giữa đi qua đây, giúp ngón cái, trỏ, giữa và nửa ngón áp út có cảm giác.", "labels": []},
+    {"id": "s11", "text": "Xong rồi! Xương cổ tay, xương bàn tay, xương ngón, cùng gân gấp, gân duỗi và dây thần kinh giữa.", "labels": []},
+    {"id": "s12", "text": "Quay lại trò ban đầu. Ngón áp út không có cơ duỗi riêng, gân của nó lại nối với gân bên cạnh. Khi ngón giữa gập xuống, ngón áp út bị níu theo, nên khó nhấc lên. Đó là cách bàn tay được lắp, không phải bạn yếu hay bị bệnh.", "labels": []},
+    {"id": "s13", "text": "Bạn có biết? Mỗi bàn tay có 27 xương: 8 ở cổ tay, 5 ở lòng bàn tay và 14 ở các ngón.", "labels": []},
+    {"id": "s14", "text": "Và phần lớn cơ điều khiển ngón tay nằm ở cẳng tay, không phải trong bàn tay. Chúng kéo ngón bằng gân dài qua cổ tay.", "labels": []},
+    {"id": "s15", "text": "Nếu tay hay bị tê, ngứa ran, nhất là về đêm, hoặc yếu, khó cầm nắm, hãy đi khám nếu nặng dần hoặc không hết. Có thể là hội chứng ống cổ tay, nhưng chỉ bác sĩ mới xác định được.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một bàn tay! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}

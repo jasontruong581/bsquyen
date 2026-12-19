@@ -18,3 +18,15 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+ban-tay-day-du.glb (V033 "Lắp bàn tay"): xương bàn tay phải của BodyParts3D gồm 8 xương cổ tay (thuyền FJ3383, nguyệt FJ3374, tháp FJ3390, đậu FJ3382, thang FJ3388, thê FJ3389, cả FJ3361, móc FJ3367),
+  5 xương bàn tay I-V (FJ3350, FJ3352, FJ3354, FJ3356, FJ3358), 14 xương ngón (ngón cái: FJ3327, FJ3198; ngón trỏ: FJ3322, FJ3303, FJ3193; ngón giữa: FJ3325, FJ3306, FJ3196;
+  ngón áp út: FJ3326, FJ3292, FJ3197; ngón út: FJ3323, FJ3304, FJ3194), xương quay (FJ3349), xương trụ (FJ3391), dây chằng giữ gân gấp ở cổ tay (FJ1471),
+  cơ duỗi các ngón (FJ1492), cơ duỗi ngón út (FJ1491), cơ duỗi ngón trỏ (FJ1493), cơ duỗi ngón cái dài (FJ1495) và ngắn (FJ1494), cơ dạng ngón cái dài (FJ1484),
+  cơ gấp các ngón nông (FJ1475 và FJ1499), cơ gấp các ngón sâu (FJ1497), cơ gấp ngón cái dài (FJ1498).
+  Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc các bộ phận trên (cơ có kèm đoạn gân của chính cơ đó trong dữ liệu gốc);
+  - đổi hệ trục (đơn vị cm, gốc ở giữa cổ tay, ngón tay hướng lên, lòng bàn tay quay ra phía trước) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu lúc dựng hình (file không mang màu); xoay từng đốt ngón tay quanh khớp lúc dựng hình để diễn tả cử động (gập, duỗi, ngón cái chạm ngón khác).
+  Dây thần kinh giữa, dải nối giữa các gân duỗi (juncturae tendinum), gân duỗi vẽ theo tư thế ngón ở cảnh trò chơi, mặt bàn, xung sáng chạy dọc gân trong video do tác giả video vẽ bằng mã lệnh,
+  không nằm trong file này; chỉ là hình minh họa.
