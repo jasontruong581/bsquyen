@@ -11,6 +11,8 @@ Máy NUC ghi tệp này trên nhánh `ops/nuc-trang-thai` (không PR). Máy rend
 | V019 | lap-con-mat | 17/12/2026 12:57 | dry-run | 49987851615 | LỖI (dự kiến): ngay_dang 16/01/2027 còn ngoài cửa sổ 28 ngày của Facebook (lúc đó còn 30 ngày). Chưa hẹn gì, không có lần chạy thật. Thử lại từ 19/12/2026 |
 | V019 | lap-con-mat | 19/12/2026 20:05 | dry-run | 50490905950 | Khớp: 17:30 15/01/2027 |
 | V019 | lap-con-mat | 19/12/2026 20:05 | thật | 50490968235 | ĐÃ HẸN: video_id 1884332186150438, tự đăng 17:30 15/01/2027 |
+| V020 | lap-tai-trong | 20/12/2026 20:05 | dry-run | 50628919996 | Khớp: 17:30 17/01/2027 |
+| V020 | lap-tai-trong | 20/12/2026 20:05 | thật | 50628965798 | ĐÃ HẸN: video_id 1763824481740945, tự đăng 17:30 17/01/2027 |
 
 ## Ghi chú
 
