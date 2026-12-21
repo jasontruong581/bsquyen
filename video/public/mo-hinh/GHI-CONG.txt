@@ -18,3 +18,21 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+----------------------------------------------------------------------
+Mô hình giải phẫu 3D trong thư mục này (tuy-day-du.glb)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc, trang giấy phép và bộ dữ liệu gốc: như phần trên (bộ OBJ giảm 99% "isa_BP3D_4.0_obj_99", CC BY 4.0).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc một số bộ phận: tuyến tuỵ (FJ1895), ống tuỵ (FJ1896), tá tràng (FJ2573), dạ dày (FJ2564), lách (FJ2561), túi mật (FJ2817),
+    các ống mật (FJ3079, FJ3080, FJ3096, FJ3123), gan (FJ2816, FJ2819 đến FJ2824), cột sống đoạn T11 đến L3 (FJ3155, FJ3156, FJ3157, FJ3159, FJ3162);
+  - đơn giản hóa lưới (giảm số mặt tam giác) cho gan và cột sống;
+  - tách rời từng bộ phận thành các nút riêng, gộp các mảnh cùng loại (gan, ống mật, cột sống) thành một nút;
+  - đổi hệ trục (đơn vị cm, trục y hướng lên, phía trước là +z) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu lúc dựng hình (file không mang màu); đầu, thân, đuôi tuỵ được tô vùng bằng mã lệnh vì tuyến tuỵ trong bộ dữ liệu là một khối.
+
+Các tiểu đảo tuỵ, tế bào, insulin, glucagon, cửa tế bào, men tiêu hoá và thức ăn trong video không nằm trong file này:
+tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
