@@ -1,4 +1,4 @@
-Mô hình giải phẫu 3D trong thư mục này (cot-song-day-du.glb)
+Mô hình giải phẫu 3D trong thư mục này (cot-song-day-du.glb, khop-goi-day-du.glb)
 
 BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
 
@@ -18,3 +18,16 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+khop-goi-day-du.glb (V030 "Lắp khớp gối"): chân phải gồm xương đùi (FJ3365), xương chày (FJ3387), xương mác (FJ3366), xương bánh chè (FJ3381),
+  cơ thẳng đùi (FJ1433), cơ rộng ngoài (FJ1442), cơ rộng trong (FJ1443) và cơ rộng giữa (FJ1441).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc tám bộ phận kể trên, tách rời từng bộ phận thành các nút riêng;
+  - đổi hệ trục (đơn vị cm, gốc ở giữa khe khớp gối phải, trục y hướng lên, phía trước là +z) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - nhấc cụm xương đùi, xương bánh chè và bốn cơ tứ đầu lên 0,55 cm so với vị trí gốc để có khe cho sụn và sụn chêm (mô hình gốc để xương đùi chạm xương chày);
+  - cắt ngắn xương và cơ lúc dựng hình (xương đùi và cơ ở 13,5 cm trên khe khớp, xương chày và xương mác ở 15 cm dưới khe khớp), phủ mặt cắt bằng màu;
+  - tô màu lúc dựng hình (file không mang màu); phần đuôi cơ tứ đầu được tô màu ngà để chỉ gân cơ tứ đầu và gân bánh chè.
+
+Sụn khớp (lớp mỏng tạo từ chính mặt xương thật), sụn chêm, dây chằng chéo, dây chằng bên, màng hoạt dịch, lớp dịch khớp, bọt khí và mũi tên lực trong video
+do tác giả video vẽ bằng mã lệnh, không nằm trong file này; chỉ là hình minh họa.

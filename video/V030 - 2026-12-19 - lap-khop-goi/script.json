@@ -1,0 +1,33 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "C": "xê",
+    "X": "ích",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Mỗi bước bạn đi bộ, lực truyền qua khớp gối khoảng 2 đến 3 lần trọng lượng cơ thể. Hôm nay bạn làm kỹ sư: lắp một khớp gối, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: hai khúc xương lớn. Xương đùi ở trên, xương chày ở dưới. Nhưng hai đầu xương trần mà cọ vào nhau thì chưa ổn.", "labels": []},
+    {"id": "s3", "text": "Bản 2: sụn khớp. Một lớp sụn phủ đầu xương đùi và xương chày. Sụn khỏe ít ma sát hơn cả lưỡi giày trượt băng trên mặt băng.", "labels": []},
+    {"id": "s4", "text": "Bản 3: sụn chêm. Mỗi gối có hai sụn chêm hình chữ C, nằm giữa xương đùi và xương chày, làm đệm giảm xóc.", "labels": []},
+    {"id": "s5", "text": "Bản 4: hai dây chằng chéo, bắt chéo nhau thành hình chữ X ở giữa gối. Chúng kiểm soát cách gối chuyển động từ trước ra sau.", "labels": []},
+    {"id": "s6", "text": "Bản 5: dây chằng bên. Một dây ở mặt trong gối, một dây ở mặt ngoài. Chúng không cho gối lắc sang hai bên quá nhiều.", "labels": []},
+    {"id": "s7", "text": "Bản 6: xương bánh chè, xương thứ ba của khớp gối, che chắn phía trước khớp. Gân cơ tứ đầu nối các cơ mặt trước đùi vào xương bánh chè, gân bánh chè nối xuống xương chày.", "labels": []},
+    {"id": "s8", "text": "Bản 7: màng hoạt dịch, lót khoảng giữa các xương, giúp bảo vệ và bôi trơn khớp. Trên bề mặt khớp có một lớp dịch mỏng.", "labels": []},
+    {"id": "s9", "text": "Xong rồi! Hai xương lớn, sụn trơn, sụn chêm làm đệm, dây chằng giữ vững, xương bánh chè cùng gân, và màng bôi trơn.", "labels": []},
+    {"id": "s10", "text": "Bạn có biết? Khớp gối là khớp lớn nhất cơ thể. Khi xuống cầu thang, lực qua gối còn lớn hơn: đo ở người đã thay khớp gối là hơn 3 lần trọng lượng cơ thể.", "labels": []},
+    {"id": "s11", "text": "Sụn khớp không có mạch máu, nên nếu bị tổn thương thì khó lành hơn.", "labels": []},
+    {"id": "s12", "text": "Còn tiếng lục cục? Dịch khớp có chứa khí. Khi áp suất trong khớp đổi, các túi khí hình thành hoặc dịch chuyển, tạo ra tiếng kêu. Không đau, không sưng thì thường không đáng lo.", "labels": []},
+    {"id": "s13", "text": "Nhưng nếu gối kêu kèm đau, sưng, kẹt hoặc khuỵu, hãy đi khám. Cũng hãy hỏi bác sĩ nếu gối sưng to, biến dạng, không đặt chân xuống được, hoặc đau vài tuần không đỡ.", "labels": []},
+    {"id": "s14", "text": "Việc bạn làm được: tập cho các cơ nâng đỡ gối khỏe hơn, để giúp giảm áp lực lên khớp. Nếu tập mà đau, hãy dừng lại và hỏi bác sĩ.", "labels": []},
+    {"id": "s15", "text": "Chúc mừng! Bạn vừa lắp xong một khớp gối! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
