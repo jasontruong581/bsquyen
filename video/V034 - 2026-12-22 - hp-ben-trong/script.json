@@ -1,0 +1,98 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"HP": "hát pê", "Follow": "phô lô"},
+  "khuon": "ngan-ben-trong",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đây là vi khuẩn HP. Nó có thể đang sống trong dạ dày bạn.",
+      "tu_khoa": [{"at": "HP", "text": "VI KHUẨN HP"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Ngâm mình giữa axit. Mà vẫn sống khoẻ.",
+      "tu_khoa": [{"at": "axit", "text": "AXIT"}],
+      "labels": [{"at": "axit", "text": "Axit dạ dày"}]
+    },
+    {
+      "id": "s3",
+      "text": "Tua lại lúc mọi chuyện bắt đầu.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Một mâm cơm chung. Một chén nước chấm. Đũa gắp qua, gắp lại.",
+      "tu_khoa": [{"at": "chung", "text": "ĂN CHUNG"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "HP theo nước bọt, trôi xuống dạ dày.",
+      "tu_khoa": [{"at": "nước", "text": "NƯỚC BỌT"}],
+      "labels": [{"at": "trôi", "text": "Thực quản"}]
+    },
+    {
+      "id": "s6",
+      "text": "Ở đây, rất ít vi khuẩn sống nổi. Nhưng HP có hai bí kíp.",
+      "tu_khoa": [{"at": "hai", "text": "2 BÍ KÍP"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Một: tiết men, trung hoà axit quanh mình. Hai: thân xoắn như mũi khoan, chui vào lớp nhầy.",
+      "tu_khoa": [{"at": "trung", "text": "TRUNG HOÀ AXIT"}, {"at": "khoan", "text": "MŨI KHOAN"}],
+      "labels": [{"at": "lớp", "text": "Lớp nhầy"}]
+    },
+    {
+      "id": "s8",
+      "text": "Nó bám vào lớp tế bào lót dạ dày. Rồi ở lì, nhiều năm liền.",
+      "tu_khoa": [{"at": "năm", "text": "NHIỀU NĂM"}],
+      "labels": [{"at": "tế", "text": "Tế bào lót"}]
+    },
+    {
+      "id": "s9",
+      "text": "Niêm mạc viêm âm ỉ. Thường chẳng đau gì.",
+      "tu_khoa": [{"at": "viêm", "text": "VIÊM ÂM Ỉ"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Nhiễm HP là sắp ung thư? Không phải. Đa số người nhiễm không bị ung thư dạ dày.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Nhưng HP là nguyên nhân hàng đầu của ung thư dạ dày.",
+      "tu_khoa": [{"at": "hàng", "text": "HÀNG ĐẦU"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Tin vui: thổi vào một túi nhỏ là biết. Điều trị đủ đợt theo bác sĩ, rồi kiểm tra lại.",
+      "tu_khoa": [{"at": "thổi", "text": "TEST HƠI THỞ"}, {"at": "đủ", "text": "ĐỦ ĐỢT"}],
+      "labels": []
+    },
+    {
+      "id": "s13",
+      "text": "Diệt HP giúp giảm gần một nửa số ca ung thư dạ dày.",
+      "tu_khoa": [{"at": "nửa", "text": "GẦN 1/2"}],
+      "labels": []
+    },
+    {
+      "id": "s14",
+      "text": "Đi khám nếu đau bụng trên quá ba tuần, nuốt nghẹn, sụt cân không rõ lý do. Nôn ra máu, phân đen: đi cấp cứu ngay.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s15",
+      "text": "Hơn nửa thế giới mang HP mà không biết. Có thể là bạn. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [{"at": "nửa", "text": "HƠN 1/2 THẾ GIỚI"}],
+      "labels": []
+    }
+  ]
+}
