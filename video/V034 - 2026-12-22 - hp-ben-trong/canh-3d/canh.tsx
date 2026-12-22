@@ -18,9 +18,9 @@ const C = {
   hp: '#86DB45',
   hpSheen: '#E6FFB8',
   hpGlow: '#3F9E1A',
-  cell: new THREE.Color('#F3A5AE'),
-  cellAlt: new THREE.Color('#EE8F9C'),
-  cellInflam: new THREE.Color('#C8102E'),
+  cell: new THREE.Color('#EE8796'),
+  cellAlt: new THREE.Color('#E57086'),
+  cellInflam: new THREE.Color('#B00C28'),
   floor: '#C8505F',
   dome: '#9E2F45',
   eso: '#D86A78',
@@ -58,7 +58,7 @@ const useMats = () =>
       hp: wet(C.hp, {sheen: 0.6, sheenColor: new THREE.Color(C.hpSheen), emissive: new THREE.Color(C.hpGlow), emissiveIntensity: 0.25, transparent: true}),
       flag: wet('#B8EE85', {roughness: 0.5, transparent: true}),
       colony: wet(C.hp, {emissive: new THREE.Color(C.hpGlow), emissiveIntensity: 0.6, transparent: true}),
-      cell: wet('#ffffff', {roughness: 0.42, sheen: 0.4, sheenColor: new THREE.Color('#FFD6DC')}),
+      cell: wet('#ffffff', {roughness: 0.45, clearcoat: 0.7, sheen: 0.25, sheenColor: new THREE.Color('#FFC2CC')}),
       mucus: new THREE.MeshPhysicalMaterial({color: C.mucus, roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide, alphaMap: radialAlpha()}),
       floor: wet(C.floor, {roughness: 0.45}),
       dome: wet(C.dome, {side: THREE.BackSide, roughness: 0.5}),
@@ -95,7 +95,7 @@ const Env = () => {
   }, [gl]);
   useEffect(() => {
     scene.environment = env;
-    scene.environmentIntensity = 0.6;
+    scene.environmentIntensity = 0.42;
     return () => {
       scene.environment = null;
     };
@@ -124,8 +124,10 @@ const Lights = ({t}: {t: number}) => {
   const fwd = new THREE.Vector3().setFromMatrixColumn(m, 2).negate();
   const d = Math.max(8, c.eye.distanceTo(new THREE.Vector3(0, 0, 0)) * 0.2);
   const at = (r: number, u: number, f: number) => c.eye.clone().addScaledVector(right, r * d).addScaledVector(up, u * d).addScaledVector(fwd, f * d);
-  const meal = zoneAt(t) === 'mam';
-  const dist = distAt(t);
+  // độ sáng đèn rọi theo khoảng cách tới mặt gần nhất: trong ống là thành ống (~7), trong khoang là sàn; tránh cháy trắng khi camera lướt nhanh
+  const zone = zoneAt(t);
+  const dist = Math.min(distAt(t), zone === 'ong' ? 8 : Math.max(6, c.eye.y + 2));
+  const meal = zone === 'mam';
   return (
     <>
       <hemisphereLight args={[meal ? '#FFF1DD' : '#FFC6CF', meal ? '#5A3A22' : '#3A0A14', meal ? 1.1 : 0.9]} />

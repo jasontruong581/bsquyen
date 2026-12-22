@@ -140,12 +140,13 @@ export const VienTheoDoi = ({t, frame, from, to, ten, top = 1030}: {t: number; f
 };
 
 /* ---------- hiệu ứng tua lại ---------- */
-export const TuaLai = ({t, from, to, nhan = 'TUA LẠI'}: {t: number; from: number; to: number; nhan?: string}) => {
+/** `tu`: giây hiện trên đồng hồ lúc bắt đầu tua; đồng hồ chạy lùi về 0 trong khoảng tua */
+export const TuaLai = ({t, from, to, nhan = 'TUA LẠI', tu = 7}: {t: number; from: number; to: number; nhan?: string; tu?: number}) => {
   if (t < from || t > to) return null;
   const a = P(t, from, 0.15) * (1 - P(t, to - 0.25, 0.25));
   const scan = (t * 900) % 1920;
   const blink = Math.floor(t * 4) % 2 === 0;
-  const clock = Math.max(0, 9 - (t - from) * 30);
+  const clock = Math.max(0, tu * (1 - (t - from) / Math.max(0.1, to - from - 0.3)));
   return (
     <div style={{position: 'absolute', inset: 0, opacity: a, pointerEvents: 'none'}}>
       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px)'}} />
@@ -156,7 +157,7 @@ export const TuaLai = ({t, from, to, nhan = 'TUA LẠI'}: {t: number; from: numb
         <span>{nhan}</span>
       </div>
       <div style={{position: 'absolute', right: SAFE.rightMargin, top: SAFE.labelTop + 130, fontFamily: 'monospace', fontWeight: 700, fontSize: 48, color: '#fff', textShadow: '0 2px 6px #000'}}>
-        -00:0{Math.floor(clock)}:{String(Math.floor((clock % 1) * 60)).padStart(2, '0')}
+        00:{String(Math.floor(clock)).padStart(2, '0')}:{String(Math.floor((clock % 1) * 30)).padStart(2, '0')}
       </div>
     </div>
   );

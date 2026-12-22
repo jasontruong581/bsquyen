@@ -134,7 +134,7 @@ export const sfxList = (): Sfx[] => [
 export const HpBenTrongOverlay = ({t, frame}: {t: number; frame: number}) => (
   <AbsoluteFill>
     <Labels t={t} />
-    <TuaLai t={t} from={T.tua - 0.05} to={S(4) + 0.1} />
+    <TuaLai t={t} from={T.tua - 0.05} to={S(4) + 0.1} tu={T.tua} />
     <TuKhoa t={t} frame={frame} items={TU_KHOA} />
     <Nguon t={t} />
     <VienTheoDoi t={t} frame={frame} from={10.2} to={12.6} ten="Hiểu Đúng Y Khoa" />
