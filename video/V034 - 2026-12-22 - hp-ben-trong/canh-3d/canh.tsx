@@ -6,11 +6,11 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {cameraAt, configureCamera, distAt, zoneAt} from './may-quay';
-import {T, clamp01, sm} from './moc';
+import {E, T, clamp01, sm} from './moc';
 import {MUCUS_TOP, SAUCE_Y, TABLE_Y, chopAt, co2At, colonyAt, heroAt, inflamAt, inflamRadiusAt, othersAt, pillsAt, worldHpAt} from './nhan-vat';
 import {
   CELLS, HP_LEN, buildCell, buildChopstick, buildDome, buildEsophagus, buildFlagellum, buildFloor, buildHpBody, buildMucusTop, buildPlate,
-  buildPillHalf, buildRice, buildRiceBowl, buildRod, buildSauceBowl, floorHeight, mulberry, radialAlpha, woodTexture, SAUCE_R,
+  buildPillHalf, buildRice, buildRiceBowl, buildRod, buildSauceBowl, floorHeight, mulberry, radialAlpha, woodTexture, ESO_R, SAUCE_R,
 } from './hinh';
 
 /* ---------- màu ---------- */
@@ -74,7 +74,8 @@ const useMats = () =>
       table: new THREE.MeshStandardMaterial({map: woodTexture(), roughness: 0.55}),
       ceramic: new THREE.MeshPhysicalMaterial({color: '#F7F3EA', roughness: 0.18, clearcoat: 1}),
       blueRim: new THREE.MeshPhysicalMaterial({color: '#2F5DA8', roughness: 0.2, clearcoat: 1}),
-      sauce: new THREE.MeshPhysicalMaterial({color: '#7A3410', roughness: 0.06, clearcoat: 1, emissive: new THREE.Color('#2A0D02'), emissiveIntensity: 0.4}),
+      // mặt nước chấm để nhám: phẳng và bóng như gương thì ô đèn của môi trường phản chiếu thành mảng cháy trắng khi máy lao xuống
+      sauce: new THREE.MeshPhysicalMaterial({color: '#7A3410', roughness: 0.55, clearcoat: 0, emissive: new THREE.Color('#2A0D02'), emissiveIntensity: 0.4}),
       rice: new THREE.MeshStandardMaterial({color: '#FBF8F1', roughness: 0.8}),
       greens: wet('#3E9B35', {roughness: 0.45}),
       meat: wet('#B86B3C', {roughness: 0.5}),
@@ -424,6 +425,9 @@ export const Scene = ({t}: {t: number}) => {
   const eyeY = cameraAt(t).eye.y;
   const inBody = zone !== 'mam';
   const nearWall = eyeY < 70;
+  // s5 → s6: máy lùi ra ngoài ống thực quản thì ẩn ống, kẻo thành ngoài che kín khung
+  const eye = cameraAt(t).eye;
+  const hideEso = t > E(5) - 0.6 && t < T.biKip && Math.hypot(eye.x, eye.z) > ESO_R - 3;
   return (
     <>
       <Env />
@@ -432,7 +436,7 @@ export const Scene = ({t}: {t: number}) => {
       {!inBody && <Meal t={t} mats={mats} />}
       {inBody && (
         <>
-          <mesh geometry={GEO.eso} material={mats.eso} />
+          {!hideEso && <mesh geometry={GEO.eso} material={mats.eso} />}
           <mesh geometry={GEO.dome} material={mats.dome} />
           <mesh geometry={GEO.floor} material={mats.floor} />
           {nearWall ? <Cells t={t} mats={mats} /> : null}
