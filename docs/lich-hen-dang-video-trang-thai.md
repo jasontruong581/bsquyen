@@ -13,6 +13,8 @@ Máy NUC ghi tệp này trên nhánh `ops/nuc-trang-thai` (không PR). Máy rend
 | V019 | lap-con-mat | 19/12/2026 20:05 | thật | 50490968235 | ĐÃ HẸN: video_id 1884332186150438, tự đăng 17:30 15/01/2027 |
 | V020 | lap-tai-trong | 20/12/2026 20:05 | dry-run | 50628919996 | Khớp: 17:30 17/01/2027 |
 | V020 | lap-tai-trong | 20/12/2026 20:05 | thật | 50628965798 | ĐÃ HẸN: video_id 1763824481740945, tự đăng 17:30 17/01/2027 |
+| V021 | lap-qua-than | 22/12/2026 20:05 | dry-run | 51064795594 | Khớp: 17:30 19/01/2027 |
+| V021 | lap-qua-than | 22/12/2026 20:05 | thật | 51064895556 | ĐÃ HẸN: video_id 1961540334809985, tự đăng 17:30 19/01/2027 |
 
 ## Ghi chú
 
