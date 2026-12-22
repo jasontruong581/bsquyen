@@ -58,5 +58,8 @@ export const makeCamera = (keys: CamKey[], fov = 32, lift = 0.26) => {
     return {x: (v.x * 0.5 + 0.5) * 1080, y: (1 - (v.y * 0.5 + 0.5)) * 1920};
   };
 
-  return {cameraAt, project};
+  /** Khoảng cách camera tới điểm nhìn lúc t (vd để chỉnh độ sáng đèn rọi theo camera) */
+  const distAt = (t: number) => spline(t)[2];
+
+  return {cameraAt, project, distAt};
 };
