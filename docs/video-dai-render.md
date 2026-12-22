@@ -18,6 +18,23 @@ Cách dựng bản cuối cho dòng video bệnh khổ ngang (khung bốn khe `c
 
 Mỗi bản mất khoảng 15–18 phút cho video 6–7 phút.
 
+## Đường render nhanh bằng seek2mp4 (thử nghiệm, chỉ Windows + GPU NVIDIA)
+
+`npm run render:seek` dựng hình bằng seek2mp4 0.2.9 (Electron + NVENC), vẫn lấy tiếng từ Remotion, chạy song song với đường cũ chứ không thay nó. Đo ngày 22/12/2026 trên V028 (454,5 giây): khoảng 1,5 phút mỗi bản, SSIM trung bình 0,996 so với bản Remotion cả ở 1080p và 1440p.
+
+Chuẩn bị một lần: `npx -y seek2mp4@0.2.9 setup` (tải Electron khoảng 160 MB). Đã cài sẵn ở thư mục khác thì đặt biến `SEEK2MP4_DIR` trỏ tới thư mục đó.
+
+```powershell
+npm run render:seek -- Vxxx --entry "<thư mục>/canh-v2/entry-full.tsx" --comp Vxxx-full-fb --name vxxx-day-du-facebook-1080p
+npm run render:seek -- Vxxx --entry "<thư mục>/canh-v2/entry-full.tsx" --comp Vxxx-full-yt --name vxxx-day-du-youtube-1440p --scale 1.3333333333333333 --qp 20
+```
+
+- Script tự giữ khoá GPU `<repo>/.worktrees/.gpu.lock` (đổi bằng `GPU_LOCK`), làm loudnorm hai lượt, chặn đỉnh, ghép AAC 192k và xuất `khung-hinh.jpg`, `poster.jpg`. Bản sao `<slug>.mp4` và tệp `.srt` vẫn làm tay.
+- `--qp` mặc định 23 (càng nhỏ tệp càng to). seek2mp4 dùng QP cố định của NVENC, không phải `--crf` của x264.
+- `--scale` không phải tính năng của seek2mp4 mà do `scripts/render-seek-shim.js` phóng khung. Mới kiểm trên video 2D; video 3D dùng `--scale` phải xem lại khung trước.
+- `--seconds 60` để thử đoạn đầu.
+- Shim bám vào chi tiết bên trong Remotion và seek2mp4: nâng phiên bản một trong hai thì thử lại, và chạy đủ mục kiểm tra bên dưới cho mọi bản render bằng đường này.
+
 ## Kiểm tra trước khi đưa chủ kênh xem
 
 - ffprobe: 1920x1080 và 2560x1440, độ dài hình và tiếng lệch dưới 0,05 giây.
