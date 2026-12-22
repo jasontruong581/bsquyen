@@ -25,7 +25,27 @@ npm run render:seek -- Vxxx --entry "<thư mục>/canh-v2/entry-full.tsx" --comp
 - `--scale` không phải tính năng của seek2mp4 mà do `scripts/render-seek-shim.js` phóng khung. `--seconds 60` để thử đoạn đầu; `--out-dir` để không ghi đè `out/`.
 - Nhánh video chưa có script này thì merge `main` vào trước.
 
-**Shim phụ thuộc phiên bản:** đã kiểm với Remotion 4.0.535 và seek2mp4 0.2.9. Đổi phiên bản một trong hai thì phải thử lại (so vài khung với bản Remotion) trước khi dùng.
+**Shim phụ thuộc phiên bản:** đã kiểm với Remotion 4.0.535 và seek2mp4 0.2.9. Đổi phiên bản một trong hai thì phải thử lại (đếm khung trễ, mục dưới) trước khi dùng.
+
+### Kiểm khung trễ
+
+seek2mp4 chụp ngay khi `remotion_renderReady = true`, lúc cờ còn của khung trước, nên canvas WebGL (R3F) có thể mang nội dung khung cũ: ở điểm cắt lộ một khung của cảnh trước. Lớp DOM (video 2D) cũng thỉnh thoảng trễ (V028: 0–3 khung mỗi lần dựng). Shim đã đợi trang commit và canvas vẽ xong mới cho chụp. `check:video`, soi khung đen/trắng và SSIM trung bình **không** bắt được lỗi này.
+
+Cần kiểm lại khi đổi phiên bản Remotion, seek2mp4, three/R3F hoặc sửa shim (kể cả để tăng tốc: bỏ đợi ở video 2D làm khung trễ quay lại), và khi video có kiểu canvas mới. Dựng cùng một đoạn bằng cả hai đường (đoạn phải có điểm cắt cảnh 3D; `render:seek` luôn dựng từ khung 0) rồi so:
+
+```powershell
+npm run render:seek -- Vxxx --seconds 60 --out-dir "$env:TEMP\kiem-tre"
+npx remotion render src/index.ts <comp> "$env:TEMP\kiem-tre\goc.mp4" --frames=0-1799 --gl=angle
+npm run check:tre -- "$env:TEMP\kiem-tre\<comp>.mp4" "$env:TEMP\kiem-tre\goc.mp4"
+```
+
+Đạt khi `khung trễ: 0`; lệnh thoát mã 1 nếu có khung trễ. Số đo ngày 23/12/2026: V034 trước sửa trễ 46/1934 khung, sau sửa 0; V028 sau sửa 0/13635.
+
+Cái giá: mỗi khung thêm khoảng 2,7 ms (V034 phần dựng hình 18 → 29 s; V028 1080p tổng khoảng 90 → 130 s, chưa kể bundle), vẫn nhanh hơn Remotion nhiều.
+
+### Video dài và bộ nhớ
+
+Repo videogeneralknowledge gặp `electron.exe` rò bộ nhớ (`RADAR_PRE_LEAK_64`), Windows reset driver GPU (`nvlddmkm` sự kiện 153) rồi seek2mp4 dừng "stream stalled" khi dựng 22.417 khung 1440p trong một lần; họ phải dựng theo đoạn 3000 khung rồi ghép. Ở đây V028 (13.635 khung, 1080p và 1440p) dựng trọn một lần không lỗi nên script **không** chia đoạn. Video dài hơn nhiều mà gặp dấu hiệu trên thì mới thêm chia đoạn.
 
 Số đo ngày 22/12/2026, V028 (454,5 giây, RTX 2060), tính cả bundle:
 
