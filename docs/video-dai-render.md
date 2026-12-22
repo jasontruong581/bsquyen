@@ -8,15 +8,43 @@ Cách dựng bản cuối cho dòng video bệnh khổ ngang (khung bốn khe `c
 - `src/Root.tsx` đăng ký mọi video trên nhánh. Nhánh chồng nhau (V025 → V026 → V027) thì **phải có đủ `public/<slug>/timeline.json` của mọi video đã đăng ký**, thiếu một cái là render lỗi ngay. Bản sao giọng của mọi video đã render nằm ở `D:\Project\bsquyen\video\public\` trên máy render.
 - GPU (RTX 2060) dùng chung với dự án khác. Trước khi render, kiểm không còn tiến trình `remotion` nào; đang có thì chờ, **không kill tiến trình không phải của mình**. Chỉ chạy một job GPU một lúc, giữ tệp `.render.lock` trong thư mục video trong lúc render.
 
-## Lệnh
+## Lệnh (cách chính: `render:seek`)
+
+`npm run render:seek` dựng hình bằng seek2mp4 0.2.9 (Electron + NVENC, chỉ Windows + GPU NVIDIA), tiếng vẫn do Remotion xuất, chạy song song.
+
+Chuẩn bị một lần: `npx -y seek2mp4@0.2.9 setup` (tải Electron khoảng 160 MB). Script mặc định gọi `npx -y seek2mp4@0.2.9`, nằm trong cache npm: không cần cài toàn máy hay đặt biến môi trường. Xoá cache npm hoặc đổi driver thì seek2mp4 báo `SETUP_REQUIRED`: chạy lại `setup`.
+
+```powershell
+npm run render:seek -- Vxxx --entry "<thư mục>/canh-v2/entry-full.tsx" --comp Vxxx-full-fb --name vxxx-day-du-facebook-1080p
+npm run render:seek -- Vxxx --entry "<thư mục>/canh-v2/entry-full.tsx" --comp Vxxx-full-yt --name vxxx-day-du-youtube-1440p --scale 1.3333333333333333 --qp 20
+```
+
+- Script tự giữ khoá GPU `<repo>/.worktrees/.gpu.lock` (đổi bằng `GPU_LOCK`), làm loudnorm hai lượt (`I=-14:TP=-1.5:LRA=11`), chặn đỉnh ở -2 dB, ghép AAC 192k với hình copy thẳng và xuất `khung-hinh.jpg`, `poster.jpg` vào `out/` của video.
+- Làm tay thêm: bản sao `<slug>.mp4` (tên dùng cho Release) và `vxxx-day-du-youtube.srt` (`npm run srt -- Vxxx` rồi đổi tên).
+- `--qp` mặc định 23 (càng nhỏ tệp càng to). seek2mp4 dùng QP cố định của NVENC, không phải `--crf` của x264.
+- `--scale` không phải tính năng của seek2mp4 mà do `scripts/render-seek-shim.js` phóng khung. `--seconds 60` để thử đoạn đầu; `--out-dir` để không ghi đè `out/`.
+- Nhánh video chưa có script này thì merge `main` vào trước.
+
+**Shim phụ thuộc phiên bản:** đã kiểm với Remotion 4.0.535 và seek2mp4 0.2.9. Đổi phiên bản một trong hai thì phải thử lại (so vài khung với bản Remotion) trước khi dùng.
+
+Số đo ngày 22/12/2026, V028 (454,5 giây, RTX 2060), tính cả bundle:
+
+| Bản | `render:seek` | Remotion (dự phòng) | SSIM so với Remotion |
+|---|---|---|---|
+| Facebook 1080p, 62 MB | khoảng 1,6 phút | khoảng 17 phút (riêng dựng hình 990 giây) | 0,996 (thấp nhất 0,968) |
+| YouTube 1440p, 105 MB | khoảng 1,7 phút | 15–18 phút | 0,996 (thấp nhất 0,972) |
+
+Video 3D: thử 10 giây đầu V018 với `--scale`, SSIM 0,992 so với `remotion --scale`.
+
+### Dự phòng: render bằng Remotion (khi `render:seek` lỗi)
+
+Giữ tệp khoá GPU khi render. Mỗi bản mất khoảng 15–18 phút cho video 6–7 phút.
 
 1. Bản Facebook 1080p:
    `npx remotion render "<thư mục>/canh-v2/entry-full.tsx" Vxxx-full-fb out/raw-fb.mp4 --concurrency=1 --gl=angle --color-space=bt709`
 2. Bản YouTube 1440p: như trên với `Vxxx-full-yt`, thêm `--scale=1.3333333333333333 --crf=16` (giữ đủ chữ số, ít hơn là Remotion từ chối kích thước).
 3. Tiếng: loudnorm hai lượt (lượt 1 đo, lượt 2 áp `measured_*`), `I=-14:TP=-1.5:LRA=11`, ra WAV 48 kHz; rồi ghép AAC 192k với hình copy thẳng từ raw, `-movflags +faststart`. Xong thì xoá `raw-*.mp4`.
-4. Tệp ra trong `out/`: `vxxx-day-du-facebook-1080p.mp4`, bản sao `<slug>.mp4` (tên dùng cho Release), `vxxx-day-du-youtube-1440p.mp4`, `vxxx-day-du-youtube.srt` (`npm run srt -- Vxxx` rồi đổi tên), `khung-hinh.jpg` (fps=1/3, tile 6xN, rộng 240), `poster.jpg`.
-
-Mỗi bản mất khoảng 15–18 phút cho video 6–7 phút.
+4. Tệp ra trong `out/`: `vxxx-day-du-facebook-1080p.mp4`, bản sao `<slug>.mp4`, `vxxx-day-du-youtube-1440p.mp4`, `vxxx-day-du-youtube.srt`, `khung-hinh.jpg` (fps=1/3, tile 6xN, rộng 240), `poster.jpg`.
 
 ## Kiểm tra trước khi đưa chủ kênh xem
 

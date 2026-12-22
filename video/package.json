@@ -7,6 +7,7 @@
     "sample": "tsx scripts/mau-giong.ts",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
+    "render:seek": "node scripts/render-seek.mjs",
     "typecheck": "tsc --noEmit",
     "test": "node --test scripts/phat-am.test.mjs scripts/danh-muc-nhac.test.mjs"
   },
