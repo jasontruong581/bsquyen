@@ -1,10 +1,10 @@
 # Lịch hẹn đăng video lên Facebook (cho máy NUC)
 
-Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 18/12/2026 (đổi nhịp 2 ngày, giờ 17:30).
+Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào `main`). Máy NUC chỉ **đọc** tệp này và làm đúng các việc tới hạn. Cập nhật lần cuối: 22/12/2026 (thêm V028–V033).
 
 ## Quy tắc an toàn (bắt buộc)
 
-- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107, #108, #109: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
+- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107, #108, #109, #110: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
 - Không đăng video khi cột "Được chạy thật" chưa ghi **CÓ**. Dòng ghi KHÔNG hay CHỜ: chỉ báo cho chủ kênh, đừng chạy.
 - Mỗi video chỉ đăng **một lần**. Trước khi chạy thật, kiểm `gh run list --workflow dang-reel.yml --limit 40` và tệp trạng thái bên dưới; nếu slug này đã có lần chạy thật thành công thì dừng và báo.
 - Luôn chạy `dry_run=true` trước và đối chiếu giờ hẹn in ra với cột "Giờ hẹn". Lệch thì dừng, báo.
@@ -41,7 +41,13 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 25/01/2027 17:30 (khung ngang) | 28/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
 | V026 | ung-thu-dai-truc-trang | feat/video-v025-dai-truc-trang | 27/01/2027 17:30 (khung ngang) | 30/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #108 (không merge). Số V026 là số mới (trước là V025), tên nhánh giữ số cũ |
 | V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 29/01/2027 17:30 (khung ngang) | 01/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
+| V028 | ung-thu-vu | feat/video-v027-ung-thu-vu | 31/01/2027 17:30 (khung ngang) | 03/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release và PR #110 (không merge). Số V028 là số mới (trước là V027), tên nhánh giữ số cũ |
+| V029 | lap-la-phoi | feat/video-v029-lap-la-phoi | 02/02/2027 17:30 | 05/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
+| V030 | lap-khop-goi | feat/video-v030-lap-khop-goi | 04/02/2027 17:30 | 07/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
+| V031 | lap-co-hong | feat/video-v031-lap-co-hong | 08/02/2027 17:30 | 11/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 17:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
+| V032 | lap-tuyen-tuy | feat/video-v032-lap-tuyen-tuy | 12/02/2027 17:30 | 15/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
+| V033 | lap-ban-tay | feat/video-v033-lap-ban-tay | 14/02/2027 17:30 | 17/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
