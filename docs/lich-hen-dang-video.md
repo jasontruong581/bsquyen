@@ -4,7 +4,7 @@ Tệp này do **máy render** ghi (nhánh `ops/lich-hen-dang`, không merge vào
 
 ## Quy tắc an toàn (bắt buộc)
 
-- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107, #108, #109, #110: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
+- Không push lên `main`. Không merge bất kỳ PR video nào. Tuyệt đối không merge PR #96, #97, #98, #101, #102, #107, #108, #109, #110, #113: video đã hẹn đăng, merge sẽ đăng trùng lên Facebook. (#99 và #100 là PR hạ tầng và tài liệu, merge không đăng gì.)
 - Không đăng video khi cột "Được chạy thật" chưa ghi **CÓ**. Dòng ghi KHÔNG hay CHỜ: chỉ báo cho chủ kênh, đừng chạy.
 - Mỗi video chỉ đăng **một lần**. Trước khi chạy thật, kiểm `gh run list --workflow dang-reel.yml --limit 40` và tệp trạng thái bên dưới; nếu slug này đã có lần chạy thật thành công thì dừng và báo.
 - Luôn chạy `dry_run=true` trước và đối chiếu giờ hẹn in ra với cột "Giờ hẹn". Lệch thì dừng, báo.
@@ -48,6 +48,7 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 17:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
 | V032 | lap-tuyen-tuy | feat/video-v032-lap-tuyen-tuy | 12/02/2027 17:30 | 15/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V033 | lap-ban-tay | feat/video-v033-lap-ban-tay | 14/02/2027 17:30 | 17/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
+| V034 | hp-ben-trong | feat/video-v034-hp-ngan | 16/02/2027 17:30 | 19/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release và PR #113 (không merge); video ngắn dọc khuôn mới |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
