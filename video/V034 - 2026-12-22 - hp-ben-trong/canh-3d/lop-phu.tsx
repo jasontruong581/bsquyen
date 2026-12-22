@@ -123,7 +123,7 @@ export const sfxList = (): Sfx[] => [
   {t: T.bam, src: 'snap-fit-01', v: 0.3},
   {t: T.viem, src: 'heartbeat-soft-01', v: 0.3},
   {t: T.khong, src: 'stamp-impact-01', v: 0.3},
-  {t: T.tinVui, src: 'chime-soft-01', v: 0.3},
+  {t: T.thoi + 0.55, src: 'chime-soft-01', v: 0.3},
   {t: T.dieuTri, src: 'whoosh-02', v: 0.2},
   {t: T.giam, src: 'thump-soft-01', v: 0.35},
   {t: S(14), src: 'tick-soft-01'},
@@ -144,6 +144,6 @@ export const HpBenTrongOverlay = ({t, frame}: {t: number; frame: number}) => (
     <MienTru t={t} />
     <PhuDeKaraoke t={t} tl={timeline} />
     <Dau />
-    <Mix tl={timeline} sfx={sfxList()} music="sci-fi-game" musicEnd="digital-clouds" musicEndAt={T.tinVui - 0.5} />
+    <Mix tl={timeline} sfx={sfxList()} music="sci-fi-game" musicEnd="digital-clouds" musicEndAt={T.thoi} />
   </AbsoluteFill>
 );
