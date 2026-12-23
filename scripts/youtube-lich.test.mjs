@@ -16,11 +16,12 @@ import {
   kiemTraMuc,
   kiemTraVideo,
   nhanDien,
+  thieuTaiSanLaLoi,
   thoiDiemCongKhai,
   tinhLich,
 } from "./youtube-lich.mjs";
 
-import { chonTep } from "./dang-youtube.mjs";
+import { ThieuTaiSan, chonTep } from "./dang-youtube.mjs";
 
 const SITE = "https://bsquyen.vercel.app";
 const muc = (id, ngay_fb, extra = {}) => ({
@@ -165,15 +166,24 @@ test("kiemTraMuc: tiêu đề phải ngắn đủ để không bị cắt trên 
   assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia_khung: 9 }), SITE).join("|"), /bia_khung/);
 });
 
-test("chonTep: ảnh bìa cho cả Shorts; video dài ưu tiên bản YouTube kèm phụ đề; thiếu tệp chính thì lỗi", () => {
+test("chonTep: Shorts dùng bản Facebook; video dài BẮT BUỘC có bản YouTube và phụ đề, không rơi về bản Facebook đốt phụ đề", () => {
   const taiSan = (...ten) => new Set(ten);
   const shorts = muc("V001", "2026-11-26");
   assert.deepEqual(chonTep(shorts, taiSan("video-v001.mp4", "video-v001-poster.jpg", "video-v001.srt")), { chinh: "video-v001.mp4", anhBia: "video-v001-poster.jpg", phuDe: null });
+  assert.throws(() => chonTep(shorts, taiSan("video-v001-poster.jpg")), ThieuTaiSan);
   const dai = muc("V022", "2027-01-21", { loai: "dai", slug: "benh" });
   assert.deepEqual(chonTep(dai, taiSan("benh.mp4", "benh-youtube.mp4", "benh.srt", "benh-poster.jpg")), { chinh: "benh-youtube.mp4", anhBia: "benh-poster.jpg", phuDe: "benh.srt" });
-  // chỉ có bản Facebook đốt phụ đề: dùng tạm, không đặt phụ đề (sẽ trùng chữ)
-  assert.deepEqual(chonTep(dai, taiSan("benh.mp4", "benh.srt")), { chinh: "benh.mp4", anhBia: null, phuDe: null });
-  assert.throws(() => chonTep(dai, taiSan("benh-poster.jpg")), /thiếu benh\.mp4/);
+  assert.deepEqual(chonTep(dai, taiSan("benh-youtube.mp4", "benh.srt")), { chinh: "benh-youtube.mp4", anhBia: null, phuDe: "benh.srt" }); // ảnh bìa không bắt buộc
+  // chỉ có bản Facebook đốt phụ đề: chưa đăng, nêu rõ thiếu gì và lệnh cho máy render
+  assert.throws(() => chonTep(dai, taiSan("benh.mp4")), (e) => e instanceof ThieuTaiSan && /thiếu benh-youtube\.mp4, benh\.srt/.test(e.message) && /tai-ban-youtube-len-release\.mjs benh/.test(e.message));
+  assert.throws(() => chonTep(dai, taiSan("benh.mp4", "benh-youtube.mp4")), (e) => e instanceof ThieuTaiSan && /thiếu benh\.srt/.test(e.message)); // thiếu phụ đề cũng chưa đăng
+});
+
+test("thieuTaiSanLaLoi: thiếu tệp chỉ là sự cố khi ngày YouTube còn tối đa 3 ngày", () => {
+  assert.equal(thieuTaiSanLaLoi({ ngay_yt: "2027-01-21" }, "2027-01-04"), false); // còn 17 ngày: chờ máy render
+  assert.equal(thieuTaiSanLaLoi({ ngay_yt: "2027-01-21" }, "2027-01-17"), false); // còn 4 ngày
+  assert.equal(thieuTaiSanLaLoi({ ngay_yt: "2027-01-21" }, "2027-01-18"), true); // còn đúng 3 ngày
+  assert.equal(thieuTaiSanLaLoi({ ngay_yt: "2027-01-21" }, "2027-01-25"), true); // đã quá hạn
 });
 
 test("kiemTraVideo: Shorts phải dọc và không quá 180 giây; video dài phải ngang", () => {
