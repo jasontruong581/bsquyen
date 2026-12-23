@@ -131,8 +131,9 @@ function taiSanRelease(slug) {
 export function chonTep(m, tenTaiSan) {
   const chinh = m.loai === "dai" && tenTaiSan.has(`${m.slug}-youtube.mp4`) ? `${m.slug}-youtube.mp4` : `${m.slug}.mp4`;
   if (!tenTaiSan.has(chinh)) throw new Error(`Release video-${m.slug} thiếu ${chinh}.`);
-  const phu = (ten) => (m.loai === "dai" && tenTaiSan.has(ten) ? ten : null);
-  return { chinh, anhBia: phu(`${m.slug}-poster.jpg`), phuDe: phu(`${m.slug}.srt`) };
+  const co = (ten) => (tenTaiSan.has(ten) ? ten : null);
+  // Ảnh bìa dùng cho cả Shorts và video dài; phụ đề .srt chỉ đi cùng bản YouTube không đốt phụ đề của video dài.
+  return { chinh, anhBia: co(`${m.slug}-poster.jpg`), phuDe: m.loai === "dai" && chinh.endsWith("-youtube.mp4") ? co(`${m.slug}.srt`) : null };
 }
 
 function ffprobe(tep) {

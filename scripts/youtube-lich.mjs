@@ -3,8 +3,12 @@
 import { readFileSync } from "node:fs";
 
 export const GIO_MAC_DINH = "17:30";
-export const TIEU_DE_TOI_DA = 100; // ký tự
-export const MO_TA_TOI_DA = 5000; // byte UTF-8
+export const TIEU_DE_TOI_DA = 100; // giới hạn của YouTube (ký tự)
+export const TIEU_DE_NEN = 70; // tiêu đề dài hơn bị cắt trên điện thoại; quy tắc của kênh
+export const MO_TA_TOI_DA = 5000; // giới hạn của YouTube (byte UTF-8)
+export const MO_TA_KY_TU_TOI_DA = 3000; // quy tắc của kênh: mô tả ngắn gọn
+export const BIA_SO_DONG_TOI_DA = 3;
+export const BIA_DONG_TOI_DA = 20; // ký tự mỗi dòng chữ trên ảnh bìa
 export const THE_TOI_DA = 480; // ký tự (giới hạn của YouTube là 500, chừa lề)
 export const SHORTS_TOI_DA_GIAY = 180;
 export const MIEN_TRU = "Thông tin mang tính tham khảo, không thay thế tư vấn của bác sĩ.";
@@ -81,12 +85,20 @@ export function kiemTraMuc(m, siteUrl = "https://example.invalid") {
   else {
     const n = [...m.tieu_de].length;
     if (n > TIEU_DE_TOI_DA) loi.push(`tieu_de dài ${n} ký tự (tối đa ${TIEU_DE_TOI_DA})`);
+    else if (n > TIEU_DE_NEN) loi.push(`tieu_de dài ${n} ký tự: dài hơn ${TIEU_DE_NEN} thì bị cắt trên điện thoại`);
     if (/[<>]/.test(m.tieu_de)) loi.push("tieu_de không được có < hoặc >");
   }
+  const bia = m.bia;
+  if (!Array.isArray(bia) || bia.length < 1 || bia.length > BIA_SO_DONG_TOI_DA || bia.some((d) => typeof d !== "string" || !d.trim() || [...d].length > BIA_DONG_TOI_DA)) {
+    loi.push(`bia (chữ trên ảnh bìa) phải là 1–${BIA_SO_DONG_TOI_DA} dòng, mỗi dòng 1–${BIA_DONG_TOI_DA} ký tự`);
+  }
+  if (m.bia_khung !== undefined && !(Number.isInteger(m.bia_khung) && m.bia_khung >= 1 && m.bia_khung <= 8)) loi.push("bia_khung phải là số nguyên từ 1 đến 8");
   if (!m.mo_ta?.trim()) loi.push("thiếu mo_ta");
   else {
     const mota = dungMoTa(m, siteUrl);
     const byte = Buffer.byteLength(mota, "utf8");
+    const kyTu = [...mota].length;
+    if (kyTu >= MO_TA_KY_TU_TOI_DA) loi.push(`mô tả dài ${kyTu} ký tự (phải dưới ${MO_TA_KY_TU_TOI_DA})`);
     if (byte > MO_TA_TOI_DA) loi.push(`mô tả dài ${byte} byte (tối đa ${MO_TA_TOI_DA})`);
     if (/[<>]/.test(mota)) loi.push("mô tả không được có < hoặc >");
   }

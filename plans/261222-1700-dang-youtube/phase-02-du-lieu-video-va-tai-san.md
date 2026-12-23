@@ -14,14 +14,22 @@
 | `tieu_de` | ≤ 100 ký tự, không nêu tên bác sĩ |
 | `mo_ta` | ≤ 5.000 byte UTF-8: ý chính, link bài Kiến thức liên quan, dòng "Thông tin tham khảo, không thay thế tư vấn của bác sĩ", ghi công nhạc CC BY nếu có (`docs/video-nhac-sfx.md`) |
 | `the` | thẻ, ít và sát chủ đề |
+| `bia` | 1–3 dòng chữ to trên ảnh bìa, mỗi dòng tối đa 20 ký tự, dạng câu hỏi hoặc con số gây tò mò nhưng đúng nội dung video; `bia_khung` (1–8) chọn khung hình nền |
 | `duoc_chay` | `true` chỉ khi video đã được chủ kênh duyệt (cột "Được chạy thật" của bảng NUC); mặc định `false` |
 
 Video dài thêm mốc chương lấy từ `timeline.json` (mốc đầu 00:00).
 
+## Quy tắc trình bày (chủ kênh chốt 23/12/2026)
+
+- Tiêu đề kiểu gây tò mò (câu hỏi, con số) nhưng **câu trả lời có thật trong video**, không hù doạ, không hứa hẹn kết quả; tối đa 70 ký tự để không bị cắt trên điện thoại.
+- Mô tả ngắn gọn, dưới 3.000 ký tự (hiện dài nhất khoảng 1.200); test chặn.
+- Ảnh bìa: chữ to, tương phản mạnh, dòng cuối màu vàng. Dựng bằng `scripts/tao-anh-bia-youtube.mjs` (nền navy, khung hình video trong thẻ cam; video dài thêm nhãn "VIDEO ĐẦY ĐỦ"), ra `youtube/anh-bia/<slug>-poster.jpg` (git-ignore), rồi đẩy lên Release bằng `--len-release`.
+
 ## Tài sản
 
 - Shorts: dùng lại `<slug>.mp4` trên Release đã có (bản đăng Facebook).
-- Video dài: bản Facebook có đốt phụ đề, không dùng cho YouTube. Cần `vxxx-day-du-youtube-1440p.mp4`, `.srt` và `poster.jpg` (từ `out/` trên máy render). Mở rộng `scripts/tai-video-len-release.mjs` để đẩy thêm ba tệp này lên cùng Release, rồi chạy lại cho V022–V028.
+- Video dài: bản Facebook có đốt phụ đề, không dùng cho YouTube. Cần bản `<slug>-youtube.mp4` (1440p, không phụ đề) và `<slug>.srt` từ `out/` trên máy render (`vxxx-day-du-youtube-1440p.mp4`, `vxxx-day-du-youtube.srt`). Chưa có thì uploader dùng tạm bản Facebook và không đặt `.srt`. Hiện đẩy tay: `gh release upload video-<slug> <tệp> --clobber` với đúng tên tài sản (chưa sửa `tai-video-len-release.mjs`).
+- Ảnh bìa `<slug>-poster.jpg` cho mọi video (Shorts và dài), tạo như mục trên. Cần kênh bật tính năng nâng cao (xem pha 1), nếu chưa thì uploader chỉ cảnh báo.
 - Kiểm từng video bằng ffprobe: khuôn hình và độ dài khớp `loai`; khai báo `shorts` mà dài hơn 180 giây thì lỗi.
 
 ## Việc làm

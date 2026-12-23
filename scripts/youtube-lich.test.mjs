@@ -18,6 +18,8 @@ import {
   tinhLich,
 } from "./youtube-lich.mjs";
 
+import { chonTep } from "./dang-youtube.mjs";
+
 const SITE = "https://bsquyen.vercel.app";
 const muc = (id, ngay_fb, extra = {}) => ({
   id,
@@ -26,6 +28,7 @@ const muc = (id, ngay_fb, extra = {}) => ({
   loai: "shorts",
   tieu_de: `Tiêu đề ${id}`,
   mo_ta: "Mô tả ngắn.",
+  bia: ["DÒNG MỘT", "DÒNG HAI?"],
   duoc_chay: true,
   ...extra,
 });
@@ -123,6 +126,32 @@ test("kiemTraMuc: bắt tiêu đề quá dài, mô tả quá dài, ký tự cấ
   assert.match(kiemTraMuc(muc("V001", "2026-11-26", { duoc_chay: "true" }), SITE).join("|"), /duoc_chay/);
   assert.match(kiemTraMuc(muc("V022", "2027-01-21", { chuong: [["00:05", "a"], ["01:00", "b"], ["02:00", "c"]] }), SITE).join("|"), /00:00/);
   assert.match(kiemTraMuc(muc("V022", "2027-01-21", { chuong: [["00:00", "a"], ["00:05", "b"], ["02:00", "c"]] }), SITE).join("|"), /cách nhau/);
+});
+
+test("kiemTraMuc: tiêu đề phải ngắn đủ để không bị cắt trên điện thoại, mô tả dưới 3000 ký tự, ảnh bìa có chữ", () => {
+  assert.deepEqual(kiemTraMuc(muc("V001", "2026-11-26", { tieu_de: "a".repeat(70) }), SITE), []);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { tieu_de: "a".repeat(71) }), SITE).join("|"), /bị cắt trên điện thoại/);
+  // 2.900 ký tự ASCII (2.900 byte) cộng phần link/miễn trừ vượt 3.000 ký tự dù chưa tới giới hạn 5.000 byte của YouTube
+  const dai = kiemTraMuc(muc("V001", "2026-11-26", { mo_ta: "a".repeat(2900) }), SITE).join("|");
+  assert.match(dai, /phải dưới 3000/);
+  assert.doesNotMatch(dai, /byte/);
+  assert.deepEqual(kiemTraMuc(muc("V001", "2026-11-26", { mo_ta: "a".repeat(2500) }), SITE), []);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia: undefined }), SITE).join("|"), /bia/);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia: [] }), SITE).join("|"), /bia/);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia: ["a", "b", "c", "d"] }), SITE).join("|"), /bia/);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia: ["x".repeat(21)] }), SITE).join("|"), /bia/);
+  assert.match(kiemTraMuc(muc("V001", "2026-11-26", { bia_khung: 9 }), SITE).join("|"), /bia_khung/);
+});
+
+test("chonTep: ảnh bìa cho cả Shorts; video dài ưu tiên bản YouTube kèm phụ đề; thiếu tệp chính thì lỗi", () => {
+  const taiSan = (...ten) => new Set(ten);
+  const shorts = muc("V001", "2026-11-26");
+  assert.deepEqual(chonTep(shorts, taiSan("video-v001.mp4", "video-v001-poster.jpg", "video-v001.srt")), { chinh: "video-v001.mp4", anhBia: "video-v001-poster.jpg", phuDe: null });
+  const dai = muc("V022", "2027-01-21", { loai: "dai", slug: "benh" });
+  assert.deepEqual(chonTep(dai, taiSan("benh.mp4", "benh-youtube.mp4", "benh.srt", "benh-poster.jpg")), { chinh: "benh-youtube.mp4", anhBia: "benh-poster.jpg", phuDe: "benh.srt" });
+  // chỉ có bản Facebook đốt phụ đề: dùng tạm, không đặt phụ đề (sẽ trùng chữ)
+  assert.deepEqual(chonTep(dai, taiSan("benh.mp4", "benh.srt")), { chinh: "benh.mp4", anhBia: null, phuDe: null });
+  assert.throws(() => chonTep(dai, taiSan("benh-poster.jpg")), /thiếu benh\.mp4/);
 });
 
 test("kiemTraVideo: Shorts phải dọc và không quá 180 giây; video dài phải ngang", () => {
