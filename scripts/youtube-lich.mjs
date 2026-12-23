@@ -45,14 +45,32 @@ export function tinhLich(cfg) {
   });
 }
 
+// Mã theo dõi gắn vào link về website: Umami tự ghi utm_source/utm_campaign nên biết khách đến từ video nào.
+// Không chứa dữ liệu cá nhân, và thẻ canonical của trang bài không có query nên Google không coi là trang trùng.
+export const maTheoDoi = (m) => `?utm_source=youtube&utm_medium=video&utm_campaign=${m.slug}`;
+
 export function dungMoTa(m, siteUrl) {
   const phan = [m.mo_ta.trim()];
   if (m.chuong?.length) phan.push(m.chuong.map(([moc, ten]) => `${moc} ${ten}`).join("\n"));
-  phan.push(m.bai ? `Đọc bài đầy đủ trên website: ${siteUrl}/kien-thuc/${m.bai}/` : `Kiến thức y khoa dễ hiểu: ${siteUrl}/kien-thuc/`);
+  const utm = maTheoDoi(m);
+  phan.push(m.bai ? `Đọc bài đầy đủ trên website: ${siteUrl}/kien-thuc/${m.bai}/${utm}` : `Kiến thức y khoa dễ hiểu: ${siteUrl}/kien-thuc/${utm}`);
   phan.push(MIEN_TRU);
   if (m.ghi_cong) phan.push(m.ghi_cong.trim());
   phan.push(m.loai === "shorts" ? "#Shorts #HieuDungYKhoa" : "#HieuDungYKhoa");
   return phan.join("\n\n");
+}
+
+// So tiêu đề, mô tả, thẻ đang có trên YouTube (snippet của videos.list) với bảng lịch; trả về tên các trường khác nhau.
+const gonMd = (s) => String(s ?? "").replace(/\r\n/g, "\n").trim();
+export function khacBiet(snippet, m, siteUrl) {
+  const kq = [];
+  if (gonMd(snippet.title) !== gonMd(m.tieu_de)) kq.push("tieu_de");
+  if (gonMd(snippet.description) !== gonMd(dungMoTa(m, siteUrl))) kq.push("mo_ta");
+  // YouTube trả thẻ theo thứ tự chữ cái chứ không theo thứ tự đã gửi, nên so sánh theo tập hợp.
+  const the = new Set(dungThe(m));
+  const co = new Set(snippet.tags ?? []);
+  if (the.size !== co.size || [...the].some((t) => !co.has(t))) kq.push("the");
+  return kq;
 }
 
 export function dungThe(m) {

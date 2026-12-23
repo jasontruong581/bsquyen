@@ -46,6 +46,7 @@ jobs:
           args=()
           if [ -n "$INPUT_DEN_NGAY" ]; then args+=("--den-ngay=$INPUT_DEN_NGAY"); fi
           node scripts/bao-cao-kenh.mjs "${args[@]}" > bao-cao.md
+          cat bao-cao.md # in cả ra log: tóm tắt của lần chạy không đọc được bằng gh/API khi cần gỡ lỗi
           cat bao-cao.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Mở issue báo cáo
