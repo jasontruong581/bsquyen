@@ -10,12 +10,6 @@ import {S, T, clamp01, sm, smooth, win} from './moc';
 const toV = (a: number[]) => new THREE.Vector3(a[0], a[1], a[2]);
 const C = (data as {centers: Record<string, number[][]>}).centers;
 const pts = (k: string) => C[k].map(toV);
-/** Nối nhiều đoạn thành một đường; điểm đầu của đoạn sau bỏ nếu trùng điểm cuối đoạn trước */
-const join = (...parts: THREE.Vector3[][]) => {
-  const out: THREE.Vector3[] = [];
-  for (const p of parts) for (const v of p) if (!out.length || out[out.length - 1].distanceTo(v) > 0.05) out.push(v.clone());
-  return out;
-};
 
 /* Đường tâm lấy từ BodyParts3D lệch 0,1–0,5 cm so với tâm các lỗ ngang C3–C6 của xương trong cot-song-day-du.glb
    (đo bằng tia thẳng đứng xuyên lưới từng đốt). Dịch nhẹ theo độ cao để ống đi đúng giữa lỗ; trên C3 dịch tắt dần về 0. */
@@ -34,25 +28,58 @@ const veLo = (line: THREE.Vector3[], k: [number, number, number][]) =>
     const s = u * u * (3 - 2 * u);
     return p.clone().add(new THREE.Vector3(a[1] + (b[1] - a[1]) * s, 0, a[2] + (b[2] - a[2]) * s));
   });
-export const DS_PHAI = veLo(pts('dsPhai'), SAU_LO.phai);
-export const DS_TRAI = veLo(pts('dsTrai'), SAU_LO.trai);
-export const NEN = pts('nen');
-export const NHANH_PHAI = join(pts('FJ1675'), pts('FJ1687'));
-export const NHANH_TRAI = join(pts('FJ1675M'), pts('FJ1687M'));
-/** Chỗ cục máu đông mắc lại: 60% chiều dài nhánh sau bên phải; phần xa hơn bị thiếu máu */
-export const NHANH_MAC = Math.round(NHANH_PHAI.length * 0.6);
-/** Đường đi đầy đủ của cục máu đông (bên phải) */
-export const DUONG_CUC = join(DS_PHAI, NEN, NHANH_PHAI);
-export const CHI_SO_TEAR = (() => {
-  // điểm trên động mạch đốt sống phải ở độ cao y ≈ 33,0 (đoạn giữa C2 và C1, nơi hay bị bóc tách)
+/* Đường tâm gốc là chuỗi điểm thưa (cách nhau ~1 cm, nhiều điểm lặp liên tiếp, có chỗ đi lố rồi quay lại). Dựng ống thẳng trên chuỗi đó
+   cho ra các đoạn trụ thẳng nối nhau, mỗi chỗ nối gãy góc và khung xoay khác nhau. Nên: bỏ điểm lặp và đoạn đi lố, nội suy một đường cong
+   Catmull-Rom liên tục, lấy mẫu đều theo độ dài cung (BUOC cm một điểm). Mọi ống, cửa sổ cắt, đường đi cục máu đông, máy quay dùng đường đã làm mượt. */
+export const BUOC = 0.1;
+const sach = (raw: THREE.Vector3[]) => {
+  const out: THREE.Vector3[] = [];
+  for (const v of raw) {
+    if (out.length && out[out.length - 1].distanceTo(v) < 0.03) continue;
+    // quay lại gần một điểm đã đi qua: cắt bỏ đoạn đi lố nằm giữa
+    for (let j = 0; j < out.length - 2; j++)
+      if (out[j].distanceTo(v) < 0.12) {
+        out.length = j + 1;
+        break;
+      }
+    out.push(v.clone());
+  }
+  return out;
+};
+const muot = (raw: THREE.Vector3[]) => {
+  const p = sach(raw);
+  if (p.length < 3) return p;
+  const curve = new THREE.CatmullRomCurve3(p, false, 'centripetal');
+  curve.arcLengthDivisions = p.length * 200;
+  return curve.getSpacedPoints(Math.max(2, Math.round(curve.getLength() / BUOC)));
+};
+const rawDsPhai = veLo(pts('dsPhai'), SAU_LO.phai);
+const rawNen = pts('nen');
+const rawNhanhPhai = [...pts('FJ1675'), ...pts('FJ1687')];
+export const DS_PHAI = muot(rawDsPhai);
+export const DS_TRAI = muot(veLo(pts('dsTrai'), SAU_LO.trai));
+export const NEN = muot(rawNen);
+export const NHANH_PHAI = muot(rawNhanhPhai);
+export const NHANH_TRAI = muot([...pts('FJ1675M'), ...pts('FJ1687M')]);
+const gan = (line: THREE.Vector3[], q: THREE.Vector3) => {
   let best = 0;
-  DS_PHAI.forEach((p, i) => {
-    if (Math.abs(p.y - 33.0) < Math.abs(DS_PHAI[best].y - 33.0)) best = i;
+  line.forEach((p, i) => {
+    if (p.distanceTo(q) < line[best].distanceTo(q)) best = i;
   });
   return best;
+};
+/** Chỗ cục máu đông mắc lại: điểm ở 60% số điểm gốc (bỏ điểm lặp) của nhánh sau bên phải; phần xa hơn bị thiếu máu */
+export const NHANH_MAC = (() => {
+  const g = rawNhanhPhai.filter((p, i, a) => i === 0 || a[i - 1].distanceTo(p) > 0.05);
+  return gan(NHANH_PHAI, g[Math.round(g.length * 0.6)]);
 })();
+/** Đường đi đầy đủ của cục máu đông (bên phải): một đường cong liền qua cả ba đoạn */
+export const DUONG_CUC = muot([...sach(rawDsPhai), ...sach(rawNen), ...sach(rawNhanhPhai)]);
+// điểm trên động mạch đốt sống phải ở độ cao y ≈ 33,0 (đoạn giữa C2 và C1, nơi hay bị bóc tách), lấy từ điểm gốc y = 32,812
+const TEAR_GOC = rawDsPhai.reduce((b, p) => (Math.abs(p.y - 33.0) < Math.abs(b.y - 33.0) ? p : b), rawDsPhai[0]);
+export const CHI_SO_TEAR = gan(DS_PHAI, TEAR_GOC);
 export const TEAR = DS_PHAI[CHI_SO_TEAR].clone();
-export const BO_CAT = 7; // nửa cửa sổ cắt, tính theo số điểm (≈ 1,3 cm mỗi bên)
+export const BO_CAT = Math.round(1.3 / BUOC); // nửa cửa sổ cắt, tính theo số điểm (≈ 1,3 cm mỗi bên)
 
 /* ---------- dáng cổ: nghiêng quanh trục Z, xoay quanh trục Y; trọng số theo độ cao (đầu 1, vai 0) ---------- */
 export const PIVOT = new THREE.Vector3(0, 24, 0);
@@ -115,15 +142,8 @@ export const atLen = (d: Duong, s: number, out = new THREE.Vector3()) => {
 };
 export const CUC = makeDuong(DUONG_CUC);
 /** Độ dài cung của điểm bóc tách và của chỗ mắc trên DUONG_CUC */
-export const S_TEAR = CUC.cum[CHI_SO_TEAR];
-export const S_MAC = (() => {
-  const lo = NHANH_PHAI[NHANH_MAC];
-  let best = 0;
-  DUONG_CUC.forEach((p, i) => {
-    if (p.distanceTo(lo) < DUONG_CUC[best].distanceTo(lo)) best = i;
-  });
-  return CUC.cum[best];
-})();
+export const S_TEAR = CUC.cum[gan(DUONG_CUC, TEAR)];
+export const S_MAC = CUC.cum[gan(DUONG_CUC, NHANH_PHAI[NHANH_MAC])];
 
 /* ---------- hiệu ứng ở chỗ bóc tách ---------- */
 /** Vết rách lớp trong: 0 → 1 lúc "rách"; lành lại ở s11 */

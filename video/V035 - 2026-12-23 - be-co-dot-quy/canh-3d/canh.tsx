@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {configureCamera, distAt, cameraAt, JOINT} from './may-quay';
 import {useModels, useReleaseOnFirstFrame, type Geos} from './mo-hinh';
-import {S, E, T, sm, win} from './moc';
+import {S, E, T, clamp01, sm, smooth, win} from './moc';
 import {
   BO_CAT, CHI_SO_TEAR, CUC, DS_PHAI, DS_TRAI, NEN, NHANH_MAC, NHANH_PHAI, NHANH_TRAI, S_MAC, S_TEAR, atLen, cangAt, diuAt, dongAt,
   keyed, manhAt, mauTuAt, poseAt, rachAt, rigid, sangDoAt, thieuMauAt, warp, warpAll, wAt, type Pose,
@@ -29,7 +29,7 @@ const useMats = () =>
       stem: wet('#E59DAE', {roughness: 0.45, transparent: true, depthWrite: false}),
       art: wet('#E3333F', {roughness: 0.32, transparent: true, emissive: new THREE.Color('#8E0F1A'), emissiveIntensity: 0.55}),
       artThin: wet('#D8505C', {roughness: 0.4, transparent: true, depthWrite: false, emissive: new THREE.Color('#6B0C16'), emissiveIntensity: 0.35}),
-      adv: wet('#E7C3AA', {roughness: 0.55, side: THREE.DoubleSide, transparent: true}),
+      adv: wet('#E7C3AA', {roughness: 0.55, side: THREE.DoubleSide, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2}),
       med: wet('#B2202E', {roughness: 0.5, side: THREE.DoubleSide, transparent: true, emissive: new THREE.Color('#4A0710'), emissiveIntensity: 0.4}),
       intima: wet('#FFC2CE', {roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, side: THREE.DoubleSide, vertexColors: true, transparent: true, emissive: new THREE.Color('#A8505F'), emissiveIntensity: 0.28}),
       tear: new THREE.MeshBasicMaterial({color: '#FFD28A', transparent: true, side: THREE.DoubleSide, depthWrite: false}),
@@ -237,7 +237,7 @@ const makeSeg = (src: THREE.Vector3[], rad: (i: number) => number): Seg => ({
   src,
   cur: src.map((p) => p.clone()),
   frames: makeFrames(src),
-  tube: new OngDay(src.length, 14),
+  tube: new OngDay(src.length, 28),
   rad,
 });
 const taper = (n: number, r0: number, r1: number) => (i: number) => r0 + (r1 - r0) * (i / Math.max(1, n - 1));
@@ -247,22 +247,30 @@ const updateSeg = (s: Seg, pose: Pose) => {
   s.tube.update(s.cur, s.frames, s.rad);
 };
 
-const IA = CHI_SO_TEAR;
-const SEG_LOW = DS_PHAI.slice(0, IA - BO_CAT + 1);
-const SEG_HIGH = DS_PHAI.slice(IA + BO_CAT);
-const SEG_MID = DS_PHAI.slice(IA - BO_CAT, IA + BO_CAT + 1);
+/* Động mạch đốt sống phải là MỘT ống liền; cửa sổ cắt hé dùng cùng điểm và cùng khung của ống đó ở các hàng [A0, A1], và khi cửa sổ mở thì chỉ chừa các hàng này khỏi ống (lưới con dùng chung đỉnh) */
+const A0 = CHI_SO_TEAR - BO_CAT;
+const A1 = CHI_SO_TEAR + BO_CAT;
+const WIN_ROWS = A1 - A0 + 1;
+/** Khi cửa sổ mới mở/sắp khép, ống đỏ liền nằm dưới các lớp thành mạch (thu nhỏ nhẹ để không trùng mặt) và các lớp mờ dần, nên không có khung nào đổi hình đột ngột */
+const OPEN_FADE = 0.15;
+const dsShrink = {v: 0};
+const winBump = (i: number) => smooth(clamp01(Math.min(i - A0, A1 - i) / 6));
 const stretchR = (n: number, base: number, centerFrac: number) => (c: number) => (i: number) => base * (1 - 0.32 * c * Math.exp(-(((i / (n - 1)) - centerFrac) ** 2) / 0.03));
 
 const useArteries = () =>
   useMemo(() => {
-    const low = makeSeg(SEG_LOW, () => RADIUS);
-    const high = makeSeg(SEG_HIGH, () => RADIUS);
-    const mid = makeSeg(SEG_MID, () => RADIUS);
+    const ds = makeSeg(DS_PHAI, (i) => RADIUS * (1 - dsShrink.v * winBump(i)));
+    const mid = {
+      cur: ds.cur.slice(A0, A1 + 1),
+      frames: {T: ds.frames.T.slice(A0, A1 + 1), N: ds.frames.N.slice(A0, A1 + 1), B: ds.frames.B.slice(A0, A1 + 1)},
+    };
+    const low = ds.tube.slice(0, A0);
+    const high = ds.tube.slice(A1, DS_PHAI.length - 1);
     const trai = makeSeg(DS_TRAI, () => RADIUS);
     const nen = makeSeg(NEN, () => RADIUS * 1.02);
     const nhP = makeSeg(NHANH_PHAI, taper(NHANH_PHAI.length, RADIUS * 0.82, RADIUS * 0.5));
     const nhT = makeSeg(NHANH_TRAI, taper(NHANH_TRAI.length, RADIUS * 0.82, RADIUS * 0.5));
-    return {low, high, mid, trai, nen, nhP, nhT, all: [low, high, mid, trai, nen, nhP, nhT]};
+    return {ds, mid, low, high, trai, nen, nhP, nhT, all: [ds, trai, nen, nhP, nhT]};
   }, []);
 type Arteries = ReturnType<typeof useArteries>;
 
@@ -275,12 +283,12 @@ const angDiff = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a
 
 const useWindow = () =>
   useMemo(() => {
-    const rows = SEG_MID.length;
+    const rows = WIN_ROWS;
     return {
       rows,
-      adv: new LopCat(rows, 31),
-      med: new LopCat(rows, 31),
-      intima: new LopCat(rows, 31, true),
+      adv: new LopCat(rows, 47),
+      med: new LopCat(rows, 47),
+      intima: new LopCat(rows, 47, true),
       sect: Array.from({length: 6}, () => new VanhQuat(18)),
       tear: new Luoi(4, 14),
     };
@@ -303,6 +311,9 @@ const shell = (lop: LopCat, pts: THREE.Vector3[], f: Frames, theta0: (i: number)
   }
 };
 
+const ART_COLOR = new THREE.Color('#E3333F');
+const ART_EMISSIVE = new THREE.Color('#8E0F1A');
+const ADV_COLOR = new THREE.Color('#E7C3AA');
 const UW = 0.3;
 /** Mức phồng vào trong của lớp trong tại (hàng a, góc th) */
 const bumpAt = (a: number, rows: number, th: number, thB: number, k: number) => {
@@ -359,7 +370,7 @@ const WindowCut = ({t, win_, arts, mats, pose, open}: {t: number; win_: Win; art
   for (let r = 0; r < 4; r++)
     for (let j = 0; j < 14; j++) {
       const th = tcen - 0.55 + (j / 13) * 1.1 + 0.18 * Math.sin(j * 1.7);
-      const aa = ac + (r - 1.5) * 0.16 * (1 + 0.5 * Math.sin(j * 2.3));
+      const aa = ac + (r - 1.5) * 0.3 * (1 + 0.5 * Math.sin(j * 2.3));
       const a0 = Math.floor(aa);
       const fr = aa - a0;
       const pa = ringPoint(pts, f, a0, th, (R_INT[0] - bumpAt(a0, rows, th, thB(a0), k)) * squeeze(a0) - 0.003, new THREE.Vector3());
@@ -367,12 +378,19 @@ const WindowCut = ({t, win_, arts, mats, pose, open}: {t: number; win_: Win; art
       ts.set(r, j, p.copy(pa).lerp(pb, fr));
     }
   ts.finish();
-  mats.tear.opacity = rach * (0.95 - 0.35 * k);
+  const fade = clamp01(open / OPEN_FADE);
+  mats.tear.opacity = rach * (0.95 - 0.35 * k) * fade;
   mats.tear.color.set(k > 0.5 ? '#7A0A14' : '#FFD28A');
-  const show = open > 0.02;
-  mats.adv.opacity = 0.96;
-  mats.med.opacity = 0.97;
-  mats.intima.opacity = 0.93;
+  const show = open > 0.002;
+  // lớp ngoài mới hiện ra đổi dần từ màu ống động mạch sang màu be khi cửa sổ mở (không đổi màu một khung)
+  const e = smooth(clamp01(open / 0.6));
+  mats.adv.color.copy(ART_COLOR).lerp(ADV_COLOR, e);
+  mats.adv.emissive.copy(ART_EMISSIVE).multiplyScalar(1 - e);
+  mats.adv.emissiveIntensity = 0.55;
+  mats.adv.roughness = 0.32 + 0.23 * e;
+  mats.adv.opacity = 0.96 * fade;
+  mats.med.opacity = 0.97 * fade;
+  mats.intima.opacity = 0.93 * fade;
   void pose;
   return show ? (
     <>
@@ -401,7 +419,7 @@ const Flow = ({t, arts, mats, vis}: {t: number; arts: Arteries; mats: Mats; vis:
     return m;
   }, [mats]);
   // ba đường: động mạch đốt sống phải (cur ghép), trái, rồi nhánh phải; hạt chạy từ dưới lên
-  const lines: THREE.Vector3[][] = [[...arts.low.cur, ...arts.mid.cur.slice(1), ...arts.high.cur, ...arts.nen.cur, ...arts.nhP.cur], [...arts.trai.cur, ...arts.nen.cur, ...arts.nhT.cur], [...arts.trai.cur, ...arts.nen.cur]];
+  const lines: THREE.Vector3[][] = [[...arts.ds.cur, ...arts.nen.cur, ...arts.nhP.cur], [...arts.trai.cur, ...arts.nen.cur, ...arts.nhT.cur], [...arts.trai.cur, ...arts.nen.cur]];
   const p = new THREE.Vector3();
   FLOW.forEach((c, i) => {
     const L = lines[c.line];
@@ -548,7 +566,6 @@ const World = ({t, models}: {t: number; models: NonNullable<ReturnType<typeof us
   const win_ = useWindow();
   const skin = useSkin(models.spine);
   const pose = poseAt(t);
-  for (const s of arts.all) updateSeg(s, pose);
   // độ hiện của từng nhóm theo cảnh
   const artOp = keyed(t, [[0, 0], [S(4) - 0.3, 0], [S(4) + 0.4, 1], [S(13) - 0.4, 1], [S(13) + 0.3, 0]]);
   mats.art.opacity = 0.92 * artOp;
@@ -556,6 +573,8 @@ const World = ({t, models}: {t: number; models: NonNullable<ReturnType<typeof us
   // cửa sổ cắt hé ở chỗ bóc tách: mở ở s6, khép lúc nhìn cả cổ xoay, mở lại ở s7 cuối đến hết s9, mở ở s11 để thấy lành
   const open = keyed(t, [[0, 0], [S(6) + 0.2, 0], [S(6) + 1.0, 1], [S(7) + 0.1, 1], [S(7) + 0.7, 0], [T.hiem - 0.2, 0], [T.hiem + 0.5, 1], [S(10) - 0.5, 1], [S(10) + 0.3, 0], [S(11) - 0.2, 0], [S(11) + 0.4, 1], [T.lanh + 2.2, 1], [T.lanh + 3.0, 0]]);
   const flowVis = keyed(t, [[0, 0], [S(4) + 0.6, 0], [S(4) + 1.2, 1], [S(6) - 0.3, 1], [S(6) + 0.3, 0], [S(10) + 0.3, 0], [S(10) + 1.0, 1], [S(11) - 0.3, 1], [S(11) + 0.1, 0], [S(12) - 0.3, 0], [S(12) + 0.5, 1], [S(13) - 0.6, 1], [S(13) - 0.1, 0]]);
+  dsShrink.v = 0.03 * clamp01(open / OPEN_FADE);
+  for (const s of arts.all) updateSeg(s, pose);
   const skinOp = keyed(t, [[0, 0.3], [S(2) + 0.6, 0.3], [S(2) + 2.0, 0], [S(13) - 0.4, 0], [S(13) + 0.8, 0.3]]);
   return (
     <>
@@ -565,9 +584,14 @@ const World = ({t, models}: {t: number; models: NonNullable<ReturnType<typeof us
       <Anatomy t={t} models={models} mats={mats} pose={pose} />
       {artOp > 0.01 && (
         <>
-          <mesh geometry={arts.low.tube.mesh.geo} material={mats.art} renderOrder={4} frustumCulled={false} />
-          <mesh geometry={arts.high.tube.mesh.geo} material={mats.art} renderOrder={4} frustumCulled={false} />
-          {open < 0.02 && <mesh geometry={arts.mid.tube.mesh.geo} material={mats.art} renderOrder={4} frustumCulled={false} />}
+          {open < OPEN_FADE ? (
+            <mesh geometry={arts.ds.tube.mesh.geo} material={mats.art} renderOrder={3} frustumCulled={false} />
+          ) : (
+            <>
+              <mesh geometry={arts.low} material={mats.art} renderOrder={4} frustumCulled={false} />
+              <mesh geometry={arts.high} material={mats.art} renderOrder={4} frustumCulled={false} />
+            </>
+          )}
           <mesh geometry={arts.trai.tube.mesh.geo} material={mats.art} renderOrder={4} frustumCulled={false} />
           <mesh geometry={arts.nen.tube.mesh.geo} material={mats.art} renderOrder={4} frustumCulled={false} />
           <mesh geometry={arts.nhP.tube.mesh.geo} material={mats.artThin} renderOrder={4} frustumCulled={false} />

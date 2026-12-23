@@ -82,8 +82,8 @@ export class Luoi {
     this.col![k + 1] = g;
     this.col![k + 2] = b;
   }
-  /** Gọi sau khi đặt hết đỉnh: tính lại pháp tuyến theo sai phân hai chiều */
-  finish(flip = false) {
+  /** Gọi sau khi đặt hết đỉnh: tính lại pháp tuyến theo sai phân hai chiều. closed: cột đầu và cột cuối trùng nhau (vòng kín), nên lấy láng giềng vòng quanh để không hiện đường nối */
+  finish(flip = false, closed = false) {
     const {rows, cols, pos, nor} = this;
     const a = new THREE.Vector3();
     const b = new THREE.Vector3();
@@ -93,7 +93,9 @@ export class Luoi {
     for (let i = 0; i < rows; i++)
       for (let j = 0; j < cols; j++) {
         g(Math.min(rows - 1, i + 1), j, a).sub(g(Math.max(0, i - 1), j, c));
-        g(i, Math.min(cols - 1, j + 1), b).sub(g(i, Math.max(0, j - 1), c));
+        const jn = closed && j === cols - 1 ? 1 : Math.min(cols - 1, j + 1);
+        const jp = closed && j === 0 ? cols - 2 : Math.max(0, j - 1);
+        g(i, jn, b).sub(g(i, jp, c));
         n.crossVectors(b, a).normalize();
         if (flip) n.negate();
         const k = (i * cols + j) * 3;
@@ -124,7 +126,23 @@ export class OngDay {
       const r = radius(ii);
       for (let j = 0; j <= this.radial; j++) this.mesh.set(i, j, ringPoint(pts, f, ii, (j / this.radial) * Math.PI * 2, r, tmp));
     }
-    this.mesh.finish();
+    this.mesh.finish(false, true);
+  }
+  /** Lưới con dùng chung đỉnh và pháp tuyến với ống nhưng chỉ vẽ các hàng [r0, r1] (để chừa cửa sổ cắt mà không có chỗ nối) */
+  slice(r0: number, r1: number) {
+    const cols = this.mesh.cols;
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', this.mesh.geo.getAttribute('position'));
+    g.setAttribute('normal', this.mesh.geo.getAttribute('normal'));
+    const idx: number[] = [];
+    for (let i = r0; i < r1; i++)
+      for (let j = 0; j < cols - 1; j++) {
+        const a = i * cols + j;
+        idx.push(a, a + 1, a + cols, a + 1, a + cols + 1, a + cols);
+      }
+    g.setIndex(idx);
+    g.boundingSphere = this.mesh.geo.boundingSphere;
+    return g;
   }
 }
 
