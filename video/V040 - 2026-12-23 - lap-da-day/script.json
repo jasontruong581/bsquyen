@@ -1,0 +1,35 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "HP": "hát pê",
+    "pH": "pê hát",
+    "bicarbonat": "bi các bô nát",
+    "prostaglandin": "prô xta glan đin",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Axit trong dạ dày rất mạnh, độ pH chỉ từ một đến ba. Vậy mà dạ dày không tự tiêu hóa chính mình. Vì sao? Hôm nay bạn làm kỹ sư: lắp một dạ dày, qua 6 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: túi cơ. Thành dạ dày có bốn lớp, và lớp cơ có ba lớp nhỏ: chéo ở trong, vòng ở giữa, dọc ở ngoài. Chúng ép rồi thả liên tục để nhào trộn thức ăn.", "labels": []},
+    {"id": "s3", "text": "Bản 2: tuyến axit. Mặt trong dạ dày có nhiều tuyến nhỏ. Tế bào thành của tuyến tiết ra axit clohiđric, nên dịch vị có độ pH chỉ từ một đến ba.", "labels": []},
+    {"id": "s4", "text": "Bản 3: lớp chắn nhầy. Tế bào bề mặt tiết ra chất nhầy bám sát mặt trong, cùng với bicarbonat. Nhờ lớp chắn này, sát tế bào, độ pH gần trung tính, khoảng bảy, trong khi trong lòng dạ dày chỉ từ một đến ba.", "labels": []},
+    {"id": "s5", "text": "Bản 4: mối nối kín. Các tế bào lót được nối sát nhau bằng những mối nối chặt, để axit không lọt qua kẽ hở giữa chúng.", "labels": []},
+    {"id": "s6", "text": "Bản 5: lớp lót luôn được thay mới. Các tế bào mầm liên tục sinh ra tế bào mới, đẩy dần lên bề mặt. Tế bào nhầy ở mặt trong được thay rất nhanh, khoảng ba ngày một lần.", "labels": []},
+    {"id": "s7", "text": "Bản 6: prostaglandin, chất bảo vệ do chính cơ thể tạo ra. Chúng giúp tăng chất nhầy và bicarbonat, và giữ dòng máu nuôi niêm mạc.", "labels": []},
+    {"id": "s8", "text": "Xong rồi! Ba lớp cơ nhào trộn thức ăn, tuyến tiết axit, và bốn lớp phòng thủ: chất nhầy cùng bicarbonat, mối nối kín, lớp lót thay mới, và prostaglandin.", "labels": []},
+    {"id": "s9", "text": "Nhưng lá chắn này cũng có thể yếu đi. Hai nguyên nhân thường gặp là nhiễm vi khuẩn HP, và dùng lâu dài các thuốc giảm đau kháng viêm.", "labels": []},
+    {"id": "s10", "text": "Vi khuẩn HP làm giảm khả năng bảo vệ của niêm mạc. Còn nhóm thuốc giảm đau này chặn cả prostaglandin có ích, nên lớp chắn bị suy yếu.", "labels": []},
+    {"id": "s11", "text": "Khi lá chắn yếu đi, axit và men tiêu hóa dễ làm tổn thương niêm mạc. Chỗ đó có thể thành vết loét, một vết loét ở niêm mạc dạ dày hoặc tá tràng.", "labels": []},
+    {"id": "s12", "text": "Chuyện này khám được, nên đừng tự chịu đựng. Hãy đi khám nếu đau bụng cứ quay lại, khó tiêu mãi không hết, hoặc mau no và đầy hơi.", "labels": []},
+    {"id": "s13", "text": "Nếu nôn ra máu đỏ tươi hoặc chất giống bã cà phê, đi ngoài phân đen, dính, mùi rất hôi, hoặc đau bụng dữ dội đột ngột, hãy đi cấp cứu ngay.", "labels": []},
+    {"id": "s14", "text": "Và nếu bạn đang dùng thuốc giảm đau kháng viêm kéo dài, hãy hỏi bác sĩ, đừng tự ý ngưng hay tự thêm thuốc.", "labels": []},
+    {"id": "s15", "text": "Quay lại câu hỏi ban đầu. Axit không tự ăn mình nhờ lớp nhầy cùng bicarbonat, mối nối kín, lớp lót thay mới, và prostaglandin.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một dạ dày! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}
