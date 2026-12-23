@@ -178,7 +178,7 @@ const c11: Bang = ({t, b, k}) => (
       {[0, 1, 2].map((i) => (
         <g key={i} opacity={hien(t, k('oxy'), 0.5)} transform={`translate(${1250 + i * 8} ${340 + i * 125})`}>
           <circle r={56} fill="#8fb3d9" />
-          <text y={11} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={30} fill="#fff">{i === 0 ? C.a_oxy : i === 1 ? C.a_duong : C.a_oxy}</text>
+          <text y={11} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={26} fill="#fff">{i === 0 ? C.a_oxy : i === 1 ? C.a_duong : C.a_oxy}</text>
         </g>
       ))}
       <MuiTen t={t} at={k('oxy')} x1={1220} y1={480} x2={1000} y2={500} cong={-60} mau={NAVY} w={6} d={0.7} />
@@ -406,13 +406,13 @@ const c73: Bang = ({t, b, k}) => {
           <NguoiTap s={0.9} ao="#e9a48e" />
         </g>
       </Svg>
-      <Vb t={t} at={tTuan} x={560} y={540} text={C.a_tuan} co={38} w={280} />
-      <Vb t={t} at={k('vài', 1)} x={1000} y={620} text={C.a_thang} co={38} w={280} />
-      <Vb t={t} at={k('vài', 2)} x={1400} y={480} text={C.a_nam} co={38} w={280} />
+      <Vb t={t} at={tTuan} x={560} y={705} text={C.a_tuan} co={38} w={280} />
+      <Vb t={t} at={k('vài', 1)} x={1000} y={790} text={C.a_thang} co={38} w={280} />
+      <Vb t={t} at={k('vài', 2)} x={1400} y={650} text={C.a_nam} co={38} w={280} />
       <Vb t={t} at={tAi} x={560} y={270} text={C.a_hoanToan} co={42} w={780} mau={XANH_LA} />
       <Vb t={t} at={k('còn')} x={1360} y={270} text={C.a_lauDai} co={42} w={780} mau={CAM} />
-      <Vb t={t} at={k('mỗi')} x={960} y={820} text={C.a_moiNguoi} co={52} dam={900} />
-      <Vb t={t} at={k('sự')} x={960} y={890} text={C.a_kienNhan} co={36} mau={CHU_PHU} dam={700} w={1000} />
+      <Vb t={t} at={k('mỗi')} x={960} y={875} text={C.a_moiNguoi} co={52} dam={900} />
+      <Vb t={t} at={k('sự')} x={960} y={930} text={C.a_kienNhan} co={36} mau={CHU_PHU} dam={700} w={1000} />
     </>
   );
 };
