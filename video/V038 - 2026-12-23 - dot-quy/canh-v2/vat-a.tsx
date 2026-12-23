@@ -243,3 +243,208 @@ export const TamGiacCanhBao = ({s = 1}: {s?: number}) => (
 );
 
 export const TICH = XANH_LA;
+
+/* ===================== bộ vẽ chi tiết (bản nâng cấp) ===================== */
+
+/** Biểu tượng nét trắng cho từng chữ BE-FAST, vẽ trong hộp -50..50 */
+export const IconBefast = ({chu, mau = '#fff', w = 6}: {chu: string; mau?: string; w?: number}) => (
+  <g fill="none" stroke={mau} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
+    {chu === 'B' && (
+      <g transform="rotate(-12)">
+        <circle cx={0} cy={-30} r={9} fill={mau} stroke="none" />
+        <path d="M 0 -18 L 3 10 M -22 -4 L 0 -12 L 22 -18 M 3 10 L -12 34 M 3 10 L 20 30" />
+        <path d="M -34 42 Q -17 34 0 42 Q 17 50 34 42" strokeWidth={w * 0.7} />
+      </g>
+    )}
+    {chu === 'E' && (
+      <g>
+        <path d="M -40 0 Q 0 -34 40 0 Q 0 34 -40 0 Z" />
+        <circle r={13} fill={mau} stroke="none" />
+      </g>
+    )}
+    {chu === 'F' && (
+      <g>
+        <circle r={32} />
+        <circle cx={-12} cy={-8} r={4} fill={mau} stroke="none" />
+        <path d="M 8 -6 H 18" />
+        <path d="M -16 14 Q 0 22 16 10" />
+      </g>
+    )}
+    {chu === 'A' && (
+      <g>
+        <circle cx={0} cy={-6} r={9} fill={mau} stroke="none" />
+        <path d="M 0 4 L 0 36 M -8 14 L -28 -26 M 8 14 L 30 4" />
+        <path d="M 34 -14 L 34 -2 M 28 -8 L 34 -2 L 40 -8" strokeWidth={w * 0.6} />
+      </g>
+    )}
+    {chu === 'S' && (
+      <g>
+        <path d="M -36 -26 H 36 V 16 H -6 L -22 32 V 16 H -36 Z" />
+        <path d="M -24 -6 Q -16 -14 -8 -6 Q 0 2 8 -6 Q 16 -14 24 -6" strokeWidth={w * 0.7} />
+      </g>
+    )}
+    {chu === 'T' && (
+      <g>
+        <circle r={33} />
+        <path d="M 0 -20 V 0 L 14 10" />
+        <path d="M -12 -44 H 12" />
+      </g>
+    )}
+  </g>
+);
+
+/** Thẻ chữ BE-FAST hoàn chỉnh (SVG): dải màu trên có chữ cái lớn, phần dưới trắng có biểu tượng màu; tâm gốc, rộng w */
+export const TheChuBefast = ({chu, mau, w = 200, ten}: {chu: string; mau: string; w?: number; ten?: string}) => {
+  const h = w * 1.25;
+  return (
+    <g>
+      <rect x={-w / 2 + 4} y={-h / 2 + 12} width={w} height={h} rx={26} fill="#3a2614" opacity={0.12} />
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={26} fill="#fffdf8" stroke="#efe2cb" strokeWidth={3} />
+      <path d={`M ${-w / 2} ${-h / 2 + 26} Q ${-w / 2} ${-h / 2} ${-w / 2 + 26} ${-h / 2} H ${w / 2 - 26} Q ${w / 2} ${-h / 2} ${w / 2} ${-h / 2 + 26} V ${-h / 2 + w * 0.5} H ${-w / 2} Z`} fill={mau} />
+      <path d={`M ${-w / 2 + 14} ${-h / 2 + 12} H ${w / 2 - 14}`} stroke="#fff" strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />
+      <text x={0} y={-h / 2 + w * 0.38} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={w * 0.36} fill="#fff">{chu}</text>
+      <g transform={`translate(0 ${h / 2 - w * 0.36}) scale(${w / 190})`}>
+        <IconBefast chu={chu} mau={mau} w={7} />
+      </g>
+      {ten && (
+        <text x={0} y={h / 2 + 46} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={34} fill={NAVY}>{ten}</text>
+      )}
+    </g>
+  );
+};
+
+/** Khung thẻ SVG (bảng có dải tiêu đề màu, bóng mềm). Gốc ở góc trên trái. */
+export const KhungThe = ({w, h, mau = NAVY, tieuDe, co = 38}: {w: number; h: number; mau?: string; tieuDe?: string; co?: number}) => (
+  <g>
+    <rect x={6} y={16} width={w} height={h} rx={30} fill="#3a2614" opacity={0.1} />
+    <rect x={0} y={0} width={w} height={h} rx={30} fill="#fffdf8" stroke="#efe2cb" strokeWidth={3} />
+    {tieuDe && (
+      <g>
+        <path d={`M 0 30 Q 0 0 30 0 H ${w - 30} Q ${w} 0 ${w} 30 V 76 H 0 Z`} fill={mau} />
+        <text x={w / 2} y={52} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={co} fill="#fff">{tieuDe}</text>
+      </g>
+    )}
+  </g>
+);
+
+/** Đầu nghiêng (nhìn sang trái) trong suốt, chứa não; toạ độ cùng hệ với <Nao/> (não ở gốc). Cổ xuống tới y = 340. */
+export const DauNghieng = ({op = 1}: {op?: number}) => (
+  <g opacity={op}>
+    <path
+      d="M 60 -262 C -130 -276, -262 -176, -264 -24 C -266 26, -272 48, -298 92 C -306 106, -298 116, -278 118 C -280 138, -274 150, -270 160 C -278 174, -270 188, -256 192 C -258 216, -246 238, -204 240 C -170 242, -140 240, -124 254 L -112 340 L 118 340 C 108 292, 124 252, 176 204 C 258 124, 282 22, 272 -62 C 258 -196, 176 -262, 60 -262 Z"
+      fill="#f6d5bd"
+      stroke="#e2b08a"
+      strokeWidth={5}
+    />
+    <path d="M 176 204 C 258 124, 282 22, 272 -62 C 258 -196, 176 -262, 60 -262 C 160 -230, 230 -150, 236 -40 C 242 60, 210 150, 150 220 Z" fill="#000" opacity={0.05} />
+  </g>
+);
+
+/** Tế bào thần kinh (thân tròn + nhánh), `xam` 0..1 nhạt dần thành xám. Không mặt. */
+export const TeBaoTK = ({s = 1, xam = 0, xoay = 0}: {s?: number; xam?: number; xoay?: number}) => {
+  const mau = xam > 0.5 ? '#c7beb5' : '#f0a59b';
+  const vien = xam > 0.5 ? '#a49b92' : '#d97f73';
+  return (
+    <g transform={`rotate(${xoay}) scale(${s})`} opacity={1 - 0.35 * xam}>
+      <g stroke={vien} strokeWidth={5} strokeLinecap="round" fill="none">
+        <path d="M 0 0 L -34 -22 L -50 -18 M -34 -22 L -40 -40" />
+        <path d="M 0 0 L 30 -30 L 34 -48 M 30 -30 L 48 -34" />
+        <path d="M 0 0 L -30 26 L -46 30" />
+        <path d="M 0 0 C 30 10, 60 20, 92 12" strokeWidth={6} />
+      </g>
+      <circle r={17} fill={mau} stroke={vien} strokeWidth={4} />
+      <circle r={6} fill={vien} opacity={0.6} />
+    </g>
+  );
+};
+
+/** Đoạn mạch máu cắt dọc (ống có thành hai lớp), dài `dai`, hạt máu chảy theo `t`; `chan` 0..1 có cục máu đông chặn ở `xChan`. Gốc ở đầu trái, trục giữa. */
+export const MachCat = ({t = 0, dai = 760, r = 46, chan = 0, xChan = 0.55, mau = true}: {t?: number; dai?: number; r?: number; chan?: number; xChan?: number; mau?: boolean}) => {
+  const xc = dai * xChan;
+  return (
+    <g>
+      <rect x={0} y={-r - 14} width={dai} height={2 * r + 28} rx={r + 14} fill="#e58f84" />
+      <rect x={0} y={-r - 14} width={dai} height={10} rx={5} fill="#fff" opacity={0.25} />
+      <rect x={0} y={-r} width={dai} height={2 * r} rx={r} fill="#fbe1da" />
+      <rect x={0} y={-r} width={dai} height={2 * r} rx={r} fill="#f7c9bf" opacity={0.5} />
+      {mau &&
+        Array.from({length: 11}, (_, i) => {
+          const u = (((t * 0.22 + i / 11) % 1) + 1) % 1;
+          let x = 20 + (dai - 40) * u;
+          if (chan > 0.2 && x > xc - 60) x = xc - 60 - (i % 4) * 26 * chan;
+          const y = ((i * 37) % 5 - 2) * r * 0.28;
+          return (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${(i * 47) % 180})`}>
+              <ellipse rx={15} ry={10} fill="#d9483b" stroke="#a8322b" strokeWidth={2} />
+              <ellipse rx={6} ry={4} fill="#b33a30" />
+            </g>
+          );
+        })}
+      {mau && chan > 0.2 && (
+        <g opacity={chan}>
+          {Array.from({length: 4}, (_, i) => (
+            <g key={i} transform={`translate(${xc + 70 + i * 60} ${((i * 29) % 3 - 1) * r * 0.3})`} opacity={0.35}>
+              <ellipse rx={15} ry={10} fill="#d9483b" />
+            </g>
+          ))}
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** Máy chụp cắt lớp (vòng máy + bàn trượt có người nằm), `vao` 0..1 bàn trượt vào. Gốc ở tâm vòng máy. */
+export const MayChupCT = ({s = 1, vao = 0, t = 0}: {s?: number; vao?: number; t?: number}) => {
+  const dx = -260 + 200 * smooth(clamp01(vao));
+  return (
+    <g transform={`scale(${s})`}>
+      <ellipse cx={0} cy={250} rx={380} ry={30} fill="url(#vg-bong)" />
+      <rect x={-420} y={150} width={520} height={44} rx={16} fill="#c9d3dc" />
+      <rect x={-380} y={194} width={60} height={56} rx={10} fill="#b4c0cb" />
+      <g transform={`translate(${dx} 0)`}>
+        <rect x={-180} y={112} width={440} height={40} rx={18} fill="#e9eef2" stroke="#c9d3dc" strokeWidth={4} />
+        <path d="M -150 112 C -150 70, -90 68, -70 92 C -40 70, 140 72, 200 98 C 220 104, 220 112, 200 112 Z" fill="#8fb3d9" />
+        <circle cx={-150} cy={86} r={30} fill={DA} stroke="#e2b08a" strokeWidth={3} />
+        <path d="M -176 76 C -174 52, -128 50, -124 74 Z" fill="#d5d0ca" />
+      </g>
+      <circle r={210} fill="#eef2f5" stroke="#c9d3dc" strokeWidth={10} />
+      <circle r={210} fill="none" stroke="#fff" strokeWidth={6} strokeDasharray="200 1100" transform="rotate(-140)" opacity={0.7} />
+      <circle r={120} fill="#3b4c60" />
+      <circle r={120} fill="none" stroke="#7fa6c9" strokeWidth={8} opacity={0.5 + 0.3 * Math.sin(t * 3)} />
+      <circle r={96} fill="#2d3f55" />
+      <rect x={-60} y={-178} width={120} height={22} rx={8} fill="#5b8fd1" opacity={0.85} />
+      <circle cx={150} cy={-120} r={9} fill="#5fe08f" opacity={0.6 + 0.4 * Math.sin(t * 4)} />
+    </g>
+  );
+};
+
+/** Toà bệnh viện nhỏ (biểu tượng có chi tiết), gốc ở giữa chân */
+export const BenhVienNho = ({s = 1}: {s?: number}) => (
+  <g transform={`scale(${s})`}>
+    <ellipse cx={0} cy={6} rx={170} ry={16} fill="url(#vg-bong)" />
+    <rect x={-150} y={-200} width={300} height={200} rx={10} fill="#f6f1e8" stroke="#d9cdb8" strokeWidth={4} />
+    <rect x={-60} y={-260} width={120} height={70} rx={8} fill="#f6f1e8" stroke="#d9cdb8" strokeWidth={4} />
+    <path d="M -12 -250 H 12 V -236 H 26 V -212 H 12 V -198 H -12 V -212 H -26 V -236 H -12 Z" fill={DO} />
+    {[-110, -60, 40, 90].map((x) => [-170, -110].map((y) => <rect key={`${x}${y}`} x={x} y={y} width={30} height={34} rx={4} fill="#a9cbe0" />))}
+    <rect x={-34} y={-70} width={68} height={70} rx={6} fill="#8fb3d9" />
+    <path d="M 0 -70 V 0" stroke="#fff" strokeWidth={4} />
+  </g>
+);
+
+/** Thanh song song tập đi (hai thanh vịn ngang trên bốn cột), gốc giữa mặt sàn, rộng `dai` */
+export const ThanhSongSong = ({dai = 360, cao = 260}: {dai?: number; cao?: number}) => (
+  <g>
+    <ellipse cx={0} cy={6} rx={dai * 0.6} ry={14} fill="url(#vg-bong)" />
+    {[-dai / 2, dai / 2].map((x) => (
+      <g key={x}>
+        {/* cột sau (xa) và thanh vịn chạy vào trong */}
+        <rect x={x * 0.82 - 6} y={-cao - 70} width={12} height={cao + 20} rx={5} fill="#b4c0cb" />
+        <path d={`M ${x} ${-cao} L ${x * 0.82} ${-cao - 70}`} stroke="#c9d3dc" strokeWidth={18} strokeLinecap="round" />
+        <path d={`M ${x} ${-cao} L ${x * 0.82} ${-cao - 70}`} stroke="#fff" strokeOpacity={0.5} strokeWidth={5} strokeLinecap="round" />
+        <rect x={x - 8} y={-cao} width={16} height={cao} rx={6} fill="#9aa7b5" />
+        <rect x={x - 26} y={-10} width={52} height={12} rx={6} fill="#7f8c99" />
+        <circle cx={x} cy={-cao} r={11} fill="#c9d3dc" stroke="#9aa7b5" strokeWidth={3} />
+      </g>
+    ))}
+  </g>
+);

@@ -628,10 +628,11 @@ export const TheThongTin = ({t, at, x, y, w, tieuDe, dong = [], mau = NAVY, bieu
           )}
           <div style={{fontSize: coTieuDe, fontWeight: 900, color: '#fff', lineHeight: 1.15}}>{tieuDe}</div>
         </div>
-        {(dong.length > 0 || children) && (
+        {(dong.some((d) => d.at === undefined || t >= d.at) || children) && (
           <div style={{padding: '22px 30px 26px'}}>
             {dong.map((d, i) => {
               const p = d.at !== undefined ? hien(t, d.at, 0.35) : 1;
+              if (p <= 0) return null; // dòng chưa tới lượt không chiếm chỗ (thẻ lớn dần theo lời)
               return (
                 <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, marginTop: i === 0 ? 0 : 14, opacity: p, transform: `translateX(${14 * (1 - p)}px)`}}>
                   <div style={{width: 16, height: 16, borderRadius: 99, background: d.mau ?? mauDai, flex: 'none'}} />

@@ -72,6 +72,17 @@ export const CHU_A = {
   a_chiaSe: 'Chia sẻ cho người thân',
   a_ongBa: 'Nhất là ông bà và cha mẹ',
   a_so115: '115',
+  // bản nâng cấp hình
+  a_coTheDotQuy: 'Có thể là đột quỵ',
+  a_dongMachLon: 'Động mạch lớn',
+  a_machNho: 'Mạch nhỏ li ti',
+  a_hdChan: 'Tắc mạch',
+  a_hdChay: 'Chảy máu',
+  a_dotQuyNho: '“Đột quỵ nhỏ”',
+  a_xuatHien: 'Xuất hiện',
+  a_tuHet: 'Tự hết',
+  a_thamKhao: 'Chỉ để tham khảo, không thay thế tư vấn của bác sĩ',
+  a_hoiPhucDuong: 'Hành trình hồi phục',
   // màn kết
   a_loiKet: 'Nhận ra sớm, gọi kịp lúc.',
   a_moi: 'Follow để hiểu rõ hơn về cơ thể mình',
