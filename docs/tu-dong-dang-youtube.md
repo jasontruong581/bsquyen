@@ -1,7 +1,10 @@
 # Tự động đăng video lên YouTube (@hieudungykhoa)
 
-Mỗi ngày lúc 09:07 giờ VN, GitHub Actions đăng video có "ngày YouTube" đã tới: upload ở chế độ riêng tư kèm
-hẹn công khai lúc 17:30 cùng ngày, nên YouTube tự công khai đúng giờ. Không cần máy bật hay task scheduler nào.
+Mỗi ngày lúc 09:07 giờ VN, GitHub Actions đăng sẵn các video có "ngày YouTube" trong **17 ngày tới** (biến
+`DANG_SAN_NGAY` trong workflow), tối đa 6 video mỗi lần: upload ở chế độ riêng tư kèm hẹn công khai lúc 17:30 đúng ngày của video, nên YouTube tự công khai đúng
+giờ. Đăng sẵn như vậy giúp một ngày job lỗi cũng không làm lỡ video. Không cần máy bật hay task scheduler nào.
+Chạm giới hạn upload 24 giờ của YouTube thì job dừng và lần sau làm tiếp; chỉ báo lỗi khi video của chính ngày
+hôm nay (hoặc đã quá hạn) chưa lên được.
 
 - Workflow: `.github/workflows/dang-youtube.yml`
 - Script: `scripts/dang-youtube.mjs` (lịch và kiểm quy tắc ở `scripts/youtube-lich.mjs`)
@@ -15,7 +18,9 @@ hẹn công khai lúc 17:30 cùng ngày, nên YouTube tự công khai đúng gi�
 Xem lịch đã tính và video nào đã có trên kênh: `npm run yt-dang -- --list`.
 
 Mỗi lần chạy chỉ đăng video **đã duyệt** (`duoc_chay: true`), **chưa có trên kênh** (nhận diện bằng thẻ
-`bsq-<slug>` gắn trên mỗi video) và có ngày YouTube từ hôm nay trở về trước. Video quá hạn vẫn được đăng (công
+`bsq-<slug>` gắn trên mỗi video) và có ngày YouTube từ hôm nay đến 17 ngày tới. Video đã đăng sẵn không tự cập nhật
+khi sửa bảng: sửa tiêu đề, mô tả trong YouTube Studio. **Video dài phải có bản YouTube trên Release (`<slug>-youtube.mp4`,
+`<slug>.srt`) trước mốc 17 ngày**; chưa có thì job đăng tạm bản Facebook đốt phụ đề. Video quá hạn vẫn được đăng (công
 khai sau 10 phút) và job báo lỗi để chủ kênh biết lịch bị lỡ.
 
 ## Thêm một video mới
