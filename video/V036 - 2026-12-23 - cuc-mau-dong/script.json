@@ -1,0 +1,98 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"115": "một một năm", "Follow": "phô lô", "fibrin": "phi brin"},
+  "khuon": "ngan-ben-trong",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đứt tay một cái, vài phút sau máu tự cầm. Thứ cứu bạn lúc ấy là cục máu đông. Nhưng cũng chính nó, nếu nằm sai chỗ, có thể gây đột quỵ.",
+      "tu_khoa": [{"at": "cục", "text": "CỤC MÁU ĐÔNG"}, {"at": "đột", "text": "ĐỘT QUỴ"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Mình chui vào vết đứt, xem cơ thể vá mạch máu thế nào.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Bước một: mạch máu bị thương co hẹp lại, để máu bớt chảy ra.",
+      "tu_khoa": [{"at": "co", "text": "1. CO MẠCH"}],
+      "labels": [{"at": "mạch", "text": "Mạch máu bị thương"}]
+    },
+    {
+      "id": "s4",
+      "text": "Bước hai: tiểu cầu, những mảnh tế bào rất nhỏ, đổi hình dạng, dính hơn, bám vào chỗ rách và kết lại thành một cái nút.",
+      "tu_khoa": [{"at": "nút", "text": "2. NÚT TIỂU CẦU"}],
+      "labels": [{"at": "tiểu", "text": "Tiểu cầu"}]
+    },
+    {
+      "id": "s5",
+      "text": "Bước ba: những sợi fibrin dài và dính tạo thành tấm lưới, giữ chặt nút tiểu cầu và bẫy cả hồng cầu. Thế là thành cục máu đông.",
+      "tu_khoa": [{"at": "lưới", "text": "3. LƯỚI FIBRIN"}],
+      "labels": [{"at": "fibrin", "text": "Sợi fibrin"}, {"at": "hồng", "text": "Hồng cầu"}]
+    },
+    {
+      "id": "s6",
+      "text": "Khi mạch máu lành lại, cơ thể tự làm tan dần cục máu. Vá xong thì dọn.",
+      "tu_khoa": [{"at": "tan", "text": "TỰ TAN"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Rắc rối bắt đầu khi cục máu đông hình thành ngay trong lòng mạch, dù chẳng có vết thương nào.",
+      "tu_khoa": [{"at": "trong", "text": "SAI CHỖ"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Ví dụ, mảng bám trong động mạch nứt ra. Tiểu cầu kéo đến vá, và cục máu mọc ngay trên mảng bám.",
+      "tu_khoa": [],
+      "labels": [{"at": "mảng", "text": "Mảng bám nứt"}]
+    },
+    {
+      "id": "s9",
+      "text": "Hay ngồi yên quá lâu, như chuyến bay hơn bốn tiếng. Máu trong tĩnh mạch sâu ở chân chảy chậm lại, dễ đông hơn.",
+      "tu_khoa": [{"at": "ngồi", "text": "NGỒI LÂU"}],
+      "labels": [{"at": "tĩnh", "text": "Tĩnh mạch sâu ở chân"}]
+    },
+    {
+      "id": "s10",
+      "text": "Hay tim đập không đều, máu ứ lại trong tim, dễ tạo cục máu hơn.",
+      "tu_khoa": [],
+      "labels": [{"at": "tim", "text": "Rung nhĩ"}]
+    },
+    {
+      "id": "s11",
+      "text": "Một mảnh cục máu có thể vỡ ra, trôi theo dòng máu. Kẹt ở phổi là thuyên tắc phổi. Kẹt ở động mạch tim là nhồi máu cơ tim. Kẹt ở não là đột quỵ.",
+      "tu_khoa": [{"at": "phổi", "text": "PHỔI"}, {"at": "động", "text": "TIM"}, {"at": "não", "text": "NÃO"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Bạn có biết: gần chín trong mười ca đột quỵ là do mạch máu bị tắc.",
+      "tu_khoa": [{"at": "chín", "text": "GẦN 9/10"}],
+      "labels": []
+    },
+    {
+      "id": "s13",
+      "text": "Tin vui là nhiều cục máu đông phòng được. Ngồi lâu thì mỗi giờ đứng dậy đi lại, khi ngồi thì co duỗi chân. Giữ huyết áp ổn và bỏ thuốc lá.",
+      "tu_khoa": [{"at": "đi", "text": "ĐỨNG DẬY ĐI LẠI"}],
+      "labels": []
+    },
+    {
+      "id": "s14",
+      "text": "Một bên chân sưng đau bất thường thì nên đi khám. Kèm khó thở, đau ngực, hoặc méo miệng, yếu tay, nói khó, hãy gọi 115 ngay.",
+      "tu_khoa": [{"at": "115", "text": "GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s15",
+      "text": "Cục máu đông là người hùng khi vá vết thương, chỉ nguy hiểm khi nằm sai chỗ. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
