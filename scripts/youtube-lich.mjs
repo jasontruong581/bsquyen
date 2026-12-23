@@ -140,6 +140,10 @@ export function chonCanUpload(lich, daCo, { denNgay, toiDa = 1, slug } = {}) {
   return lich.filter(dk).sort((a, b) => a.ngay_yt.localeCompare(b.ngay_yt) || a.id.localeCompare(b.id)).slice(0, toiDa);
 }
 
+// Hết lượt upload 24 giờ: chỉ là sự cố khi video này đã tới hạn (ngày YouTube là hôm nay hoặc đã qua);
+// video đăng sẵn cho ngày sau thì để lần chạy sau, không báo lỗi.
+export const hetLuotLaLoi = (m, homNay) => m.ngay_yt <= homNay;
+
 // Giờ công khai: giờ cố định của ngày YouTube; quá hạn thì công khai sau 10 phút nữa (YouTube cần thời gian xử lý).
 export function gioCongKhai(m, gio, now = new Date()) {
   const dich = new Date(thoiDiemCongKhai(m.ngay_yt, gio));

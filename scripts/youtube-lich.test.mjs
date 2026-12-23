@@ -9,6 +9,7 @@ import {
   dungMoTa,
   dungThe,
   gioCongKhai,
+  hetLuotLaLoi,
   homNayVN,
   kiemTraLich,
   kiemTraMuc,
@@ -83,6 +84,12 @@ test("chonCanUpload: chỉ video đã duyệt, chưa đăng, tới ngày; quá h
   assert.deepEqual(slugs(chonCanUpload(l, new Set(["video-v001"]), { denNgay: "2026-12-28" })), ["V003"]); // V001 đã có trên kênh
   assert.deepEqual(slugs(chonCanUpload(l, new Set(), { slug: "video-v004" })), ["V004"]);
   assert.deepEqual(slugs(chonCanUpload(l, new Set(), { slug: "video-v002" })), []); // chưa duyệt thì không ép được
+});
+
+test("hetLuotLaLoi: hết lượt upload chỉ là lỗi khi video đã tới hạn", () => {
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-05" }, "2027-01-05"), true); // hôm nay là ngày của nó
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-04" }, "2027-01-05"), true); // quá hạn
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-06" }, "2027-01-05"), false); // đăng sẵn cho ngày mai: chờ lần sau
 });
 
 test("gioCongKhai: giờ cố định của ngày YouTube; quá hạn thì sau 10 phút", () => {

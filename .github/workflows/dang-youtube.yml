@@ -1,7 +1,8 @@
 name: Đăng video lên YouTube
 
-# Mỗi ngày 09:00 giờ VN đăng video có ngày YouTube đã tới theo youtube/lich-dang.json: upload riêng tư kèm hẹn
-# công khai 17:30 cùng ngày. mp4 nằm ở GitHub Release video-<slug>. Chi tiết: docs/tu-dong-dang-youtube.md
+# Mỗi ngày 09:07 giờ VN đăng sẵn các video có ngày YouTube trong 17 ngày tới theo youtube/lich-dang.json: upload
+# riêng tư kèm hẹn công khai 17:30 đúng ngày của video. mp4 nằm ở GitHub Release video-<slug>.
+# Chi tiết: docs/tu-dong-dang-youtube.md
 # Chạy tay: Actions → Đăng video lên YouTube → Run workflow (mặc định dry_run bật, không upload).
 on:
   schedule:
@@ -17,7 +18,7 @@ on:
         required: false
         type: string
       toi_da:
-        description: "Số video tối đa mỗi lần chạy (1–6)"
+        description: "Số video tối đa mỗi lần chạy tay (1–6)"
         required: false
         type: string
         default: "1"
@@ -63,6 +64,8 @@ jobs:
           INPUT_ANH_BIA: ${{ inputs.anh_bia }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           IS_DISPATCH: ${{ github.event_name == 'workflow_dispatch' }}
+          # Đăng sẵn trước bao nhiêu ngày. Video dài cần bản YouTube (<slug>-youtube.mp4, .srt) trên Release trước mốc này.
+          DANG_SAN_NGAY: "17"
           GH_TOKEN: ${{ github.token }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -72,12 +75,18 @@ jobs:
           SITE_URL: https://bsquyen.vercel.app
         run: |
           args=()
-          # Lịch tự chạy (schedule) luôn đăng thật; chạy tay chỉ đăng thật khi tắt dry_run.
-          if [ "$IS_DISPATCH" = "true" ] && [ "$INPUT_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
-          if [ -n "$INPUT_SLUG" ]; then args+=("--slug=$INPUT_SLUG"); fi
-          if [ -n "$INPUT_DEN_NGAY" ]; then args+=("--den-ngay=$INPUT_DEN_NGAY"); fi
-          if [ -n "$INPUT_TOI_DA" ]; then args+=("--toi-da=$INPUT_TOI_DA"); fi
-          if [ "$INPUT_ANH_BIA" = "true" ]; then args+=(--anh-bia); fi
+          if [ "$IS_DISPATCH" = "true" ]; then
+            # Chạy tay: chỉ đăng thật khi tắt dry_run.
+            if [ "$INPUT_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+            if [ -n "$INPUT_SLUG" ]; then args+=("--slug=$INPUT_SLUG"); fi
+            if [ -n "$INPUT_DEN_NGAY" ]; then args+=("--den-ngay=$INPUT_DEN_NGAY"); fi
+            if [ -n "$INPUT_TOI_DA" ]; then args+=("--toi-da=$INPUT_TOI_DA"); fi
+            if [ "$INPUT_ANH_BIA" = "true" ]; then args+=(--anh-bia); fi
+          else
+            # Lịch tự chạy luôn đăng thật: đăng sẵn mọi video có ngày YouTube trong DANG_SAN_NGAY ngày tới (video hẹn
+            # công khai đúng ngày của nó), tối đa 6 mỗi lần. Chạm giới hạn upload 24 giờ của YouTube thì dừng, lần sau làm tiếp.
+            args+=("--den-ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+${DANG_SAN_NGAY} days" +%F)" --toi-da=6)
+          fi
           node scripts/dang-youtube.mjs "${args[@]}"
 
       # Lỗi im lặng là sự cố đã xảy ra ở repo videobds (gần ba tuần không ai biết), nên job lỗi phải mở issue.

@@ -27,6 +27,7 @@ import {
   dungThe,
   docLich,
   gioCongKhai,
+  hetLuotLaLoi,
   homNayVN,
   kiemTraLich,
   kiemTraVideo,
@@ -260,7 +261,16 @@ async function main() {
       console.log(`  Tệp: ${t.chinh}${t.anhBia ? ` + ${t.anhBia}` : ""}${t.phuDe ? ` + ${t.phuDe}` : ""} (dry-run: không tải, không upload)`);
       continue;
     }
-    await dangMot(token, m, gio);
+    try {
+      await dangMot(token, m, gio);
+    } catch (e) {
+      // Hết lượt upload 24 giờ của YouTube (kênh mới ~6 video): dừng, các video còn lại để lần chạy sau.
+      // Chỉ là lỗi khi chính video này đã tới hạn mà chưa lên; đăng sẵn trước ngày thì không cần báo lỗi.
+      if (!/uploadLimitExceeded/.test(e.message)) throw e;
+      console.warn(`⏸ ${m.id}: hết lượt upload 24 giờ của YouTube, dừng và thử lại lần chạy sau.`);
+      if (hetLuotLaLoi(m, homNay)) throw new Error(`${m.id} đã tới hạn (${m.ngay_yt}) mà chưa upload được vì hết lượt upload.`);
+      return;
+    }
   }
 }
 
