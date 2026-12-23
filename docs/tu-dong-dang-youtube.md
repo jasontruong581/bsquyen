@@ -19,7 +19,8 @@ Xem lịch đã tính và video nào đã có trên kênh: `npm run yt-dang -- -
 
 Mỗi lần chạy chỉ đăng video **đã duyệt** (`duoc_chay: true`), **chưa có trên kênh** (nhận diện bằng thẻ
 `bsq-<slug>` gắn trên mỗi video) và có ngày YouTube từ hôm nay đến 17 ngày tới. Video đã đăng sẵn không tự cập nhật
-khi sửa bảng: sửa tiêu đề, mô tả trong YouTube Studio. **Video dài phải có bản YouTube trên Release (`<slug>-youtube.mp4`,
+khi sửa bảng: chạy `npm run yt-dang -- --dong-bo` (thêm `--dry-run` để xem trước) để cập nhật tiêu đề, mô tả, thẻ của video đã
+đăng cho khớp bảng. Lệnh chỉ đụng trường `snippet`, giờ hẹn công khai giữ nguyên; sửa tay trong Studio sẽ bị ghi đè. **Video dài phải có bản YouTube trên Release (`<slug>-youtube.mp4`,
 `<slug>.srt`) trước mốc 17 ngày**; chưa có thì job đăng tạm bản Facebook đốt phụ đề. Video quá hạn vẫn được đăng (công
 khai sau 10 phút) và job báo lỗi để chủ kênh biết lịch bị lỡ.
 
