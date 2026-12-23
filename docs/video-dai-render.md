@@ -43,6 +43,16 @@ npm run check:tre -- "$env:TEMP\kiem-tre\<comp>.mp4" "$env:TEMP\kiem-tre\goc.mp4
 
 Cái giá: mỗi khung thêm khoảng 2,7 ms (V034 phần dựng hình 18 → 29 s; V028 1080p tổng khoảng 90 → 130 s, chưa kể bundle), vẫn nhanh hơn Remotion nhiều.
 
+### Màu lệch giữa hai bản: so cùng một entry
+
+seek2mp4 không đổi màu: cùng một bundle thì hai đường cho cùng màu. Màu lệch là do hai bản **dựng từ hai entry khác nhau**. `THREE.ColorManagement.enabled` là cờ toàn cục và màu tạo ở cấp module chốt theo cờ lúc nạp. Bundle chính (`src/index.ts`) tắt cờ trước mọi video (`src/common/mau-three.ts`; trước đây do V005 tắt). Một entry thử chỉ có một video thì không tắt, nên màu ra khác bản đã duyệt.
+
+Ví dụ ngày 23/12/2026: bản V034 dựng từ entry chỉ có V034 có nền đỏ rượu tối (58,14,24), còn bản đã đăng có nền hồng tím (131,66,88). Hai số này đúng là cùng mã `#3A0E18` khi có và khi không đổi từ sRGB sang linear. Dựng lại bằng entry có tắt cờ trước thì 510 khung đầu đạt SSIM thấp nhất 0,937 so với bản đã đăng, không còn khung nào dưới 0,9.
+
+- So hai đường thì dùng đúng entry của bản cần so. Video trong Root thì dùng `src/index.ts`, đó cũng là mặc định của `render:seek`.
+- Entry mới cho video trong Root (entry thử, entry riêng) phải `import './common/mau-three'` (sửa đường dẫn cho đúng) **đầu tiên**.
+- Video 3D mới: đừng đặt cờ này trong code video. Bật lại cờ trong component (như V018, V034) chỉ đổi màu tạo lúc render, còn màu cấp module vẫn theo trạng thái tắt, nên kết quả khó đoán.
+
 ### Video dài và bộ nhớ
 
 Repo videogeneralknowledge gặp `electron.exe` rò bộ nhớ (`RADAR_PRE_LEAK_64`), Windows reset driver GPU (`nvlddmkm` sự kiện 153) rồi seek2mp4 dừng "stream stalled" khi dựng 22.417 khung 1440p trong một lần; họ phải dựng theo đoạn 3000 khung rồi ghép. Ở đây V028 (13.635 khung, 1080p và 1440p) dựng trọn một lần không lỗi nên script **không** chia đoạn. Video dài hơn nhiều mà gặp dấu hiệu trên thì mới thêm chia đoạn.
