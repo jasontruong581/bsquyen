@@ -45,7 +45,7 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V029 | lap-la-phoi | feat/video-v029-lap-la-phoi | 02/02/2027 17:30 | 05/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V030 | lap-khop-goi | feat/video-v030-lap-khop-goi | 04/02/2027 17:30 | 07/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V031 | lap-co-hong | feat/video-v031-lap-co-hong | 08/02/2027 17:30 | 11/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
-| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 17:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | KHÔNG: bản thử chờ chủ kênh duyệt; chưa có bản cuối, chưa có Release và PR |
+| V024 | gan-nhiem-mo | feat/video-gan-nhiem-mo | 10/02/2027 17:30 (khung ngang, mùng 5 Tết) | 13/01/2027 | CÓ: chủ kênh đã duyệt bản làm lại hình (bỏ ẩn dụ nhà/phố, thêm gan 3D) 23/12/2026, đã có Release; chưa có PR (không cần) |
 | V032 | lap-tuyen-tuy | feat/video-v032-lap-tuyen-tuy | 12/02/2027 17:30 | 15/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V033 | lap-ban-tay | feat/video-v033-lap-ban-tay | 14/02/2027 17:30 | 17/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V034 | hp-ben-trong | feat/video-v034-hp-ngan | 16/02/2027 17:30 | 19/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release và PR #113 (không merge); video ngắn dọc khuôn mới |
