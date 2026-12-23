@@ -59,6 +59,9 @@ Giữ tệp khoá GPU khi render. Mỗi bản mất khoảng 15–18 phút cho v
 ## Sau khi chủ kênh duyệt
 
 1. `node scripts/tai-video-len-release.mjs <slug>` từ gốc repo. Release theo **slug** (`video-<slug>`), không theo số video: đổi số không ảnh hưởng Release.
+   **Rồi đẩy bản YouTube:** `node scripts/tai-ban-youtube-len-release.mjs <slug>` (thêm `--dry-run` để xem trước). Lệnh lấy `*youtube-1440p.mp4` và
+   `*youtube.srt` trong `out/`, kiểm tra (khuôn ngang ≥ 1080p, SRT hợp lệ) và đẩy lên cùng Release với tên `<slug>-youtube.mp4`, `<slug>.srt`.
+   Job đăng YouTube **không đăng** video dài nếu thiếu hai tệp này; xong **trước sáng ngày `ngày đăng − 17`** (xem `docs/tu-dong-dang-youtube.md`).
 2. Đổi tiêu đề và thêm dòng trạng thái vào PR (ghi rõ **KHÔNG MERGE**).
 3. Thêm dòng vào bảng `docs/lich-hen-dang-video.md` trên nhánh `ops/lich-hen-dang` (máy NUC đọc bảng này và tự hẹn); push bằng `git push origin ops/lich-hen-dang:ops/lich-hen-dang`.
 4. Chép `out/` và `public/<slug>/` về checkout chính `D:\Project\bsquyen\video\` rồi xoá worktree.

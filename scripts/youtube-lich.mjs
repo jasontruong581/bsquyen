@@ -162,6 +162,10 @@ export function chonCanUpload(lich, daCo, { denNgay, toiDa = 1, slug } = {}) {
 // video đăng sẵn cho ngày sau thì để lần chạy sau, không báo lỗi.
 export const hetLuotLaLoi = (m, homNay) => m.ngay_yt <= homNay;
 
+// Thiếu tệp trên Release (video dài chưa có bản YouTube): đăng sẵn 17 ngày nên còn nhiều thời gian chờ máy render.
+// Chỉ coi là sự cố khi ngày YouTube chỉ còn tối đa 3 ngày nữa (hoặc đã qua).
+export const thieuTaiSanLaLoi = (m, homNay) => m.ngay_yt <= congNgay(homNay, 3);
+
 // Giờ công khai: giờ cố định của ngày YouTube; quá hạn thì công khai sau 10 phút nữa (YouTube cần thời gian xử lý).
 export function gioCongKhai(m, gio, now = new Date()) {
   const dich = new Date(thoiDiemCongKhai(m.ngay_yt, gio));

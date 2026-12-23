@@ -21,8 +21,9 @@ Mỗi lần chạy chỉ đăng video **đã duyệt** (`duoc_chay: true`), **ch
 `bsq-<slug>` gắn trên mỗi video) và có ngày YouTube từ hôm nay đến 17 ngày tới. Video đã đăng sẵn không tự cập nhật
 khi sửa bảng: chạy `npm run yt-dang -- --dong-bo` (thêm `--dry-run` để xem trước) để cập nhật tiêu đề, mô tả, thẻ của video đã
 đăng cho khớp bảng. Lệnh chỉ đụng trường `snippet`, giờ hẹn công khai giữ nguyên; sửa tay trong Studio sẽ bị ghi đè. **Video dài phải có bản YouTube trên Release (`<slug>-youtube.mp4`,
-`<slug>.srt`) trước mốc 17 ngày**; chưa có thì job đăng tạm bản Facebook đốt phụ đề. Video quá hạn vẫn được đăng (công
-khai sau 10 phút) và job báo lỗi để chủ kênh biết lịch bị lỡ.
+`<slug>.srt`) trước mốc 17 ngày.** Thiếu một trong hai thì job **không đăng** (không rơi về bản Facebook đốt phụ đề): ghi cảnh báo kèm
+lệnh cho máy render, và chỉ báo lỗi (mở issue) khi ngày đăng chỉ còn tối đa 3 ngày. Video quá hạn vẫn được đăng (công
+khai sau 10 phút) và job báo lỗi để chủ kênh biết lịch bị lỡ. Video dài đăng **đúng ngày Facebook** (`ngay_yt` = `ngay_fb` khi đã bắt kịp).
 
 ## Thêm một video mới
 
@@ -31,8 +32,10 @@ khai sau 10 phút) và job báo lỗi để chủ kênh biết lịch bị lỡ.
    ngang), `tieu_de` (≤ 70 ký tự, gây tò mò nhưng đúng nội dung), `mo_ta`, `the`, `bia` (chữ ảnh bìa), `duoc_chay`.
    `npm test` kiểm mọi quy tắc (mô tả dưới 3.000 ký tự, giới hạn của YouTube, ngày hợp lệ…).
 3. Tạo và đẩy ảnh bìa: `node scripts/tao-anh-bia-youtube.mjs --slug=<slug> --len-release`.
-4. Video dài: nếu có bản YouTube (1440p, không đốt phụ đề) thì đẩy thêm lên cùng Release với đúng tên
-   `<slug>-youtube.mp4` và `<slug>.srt`; không có thì dùng tạm bản Facebook.
+4. **Video dài (bắt buộc):** máy render chạy `node scripts/tai-ban-youtube-len-release.mjs <slug>`: lệnh tìm bản YouTube 1440p
+   không đốt phụ đề và file `.srt` trong `out/`, kiểm tra rồi đẩy lên Release với đúng tên `<slug>-youtube.mp4` và `<slug>.srt`.
+   Hạn chót là sáng ngày `ngày đăng − 17`. Nên thêm mốc chương vào mục (`chuong`: `[["00:00","Mở đầu"],["01:10","…"],…]`, tối thiểu 3 mốc,
+   mốc đầu `00:00`, cách nhau ≥ 10 giây): lấy từ `timeline.json`, hiện thành chương trên thanh tua của YouTube.
 5. Đặt `duoc_chay: true` sau khi chủ kênh duyệt tiêu đề và mô tả (nội dung y tế công khai).
 
 Muốn đăng sớm hơn lịch (vd đăng sẵn cả đợt): `npm run yt-dang -- --den-ngay=2027-01-10 --toi-da=6` chạy trên máy có

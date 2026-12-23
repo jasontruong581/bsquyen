@@ -33,6 +33,7 @@ import {
   khacBiet,
   kiemTraLich,
   kiemTraVideo,
+  thieuTaiSanLaLoi,
   nhanDien,
   tinhLich,
 } from "./youtube-lich.mjs";
@@ -127,20 +128,31 @@ const gh = (args) => spawnSync("gh", args, { encoding: "utf8" });
 function taiSanRelease(slug) {
   const tag = `video-${slug}`;
   const r = gh(["release", "view", tag, "--json", "assets"]);
-  if (r.status !== 0) throw new Error(`Không thấy Release ${tag}: ${r.stderr?.trim() || "gh lỗi"}`);
+  if (r.status !== 0) throw new ThieuTaiSan(`Không thấy Release ${tag}: ${r.stderr?.trim() || "gh lỗi"}`);
   return new Set(JSON.parse(r.stdout).assets.map((a) => a.name));
 }
 
+// Video chưa đủ tệp trên Release: chưa đăng được nhưng không phải lỗi hệ thống (máy render chưa đẩy bản YouTube lên).
+export class ThieuTaiSan extends Error {}
+
 // Tệp sẽ dùng cho một video, theo các tài sản có trên Release.
+// Shorts dùng thẳng bản Facebook. Video dài BẮT BUỘC có bản YouTube 1440p không đốt phụ đề (<slug>-youtube.mp4) cùng phụ đề
+// (<slug>.srt): không rơi về bản Facebook vì bản đó đốt phụ đề và nhỏ hơn. Đẩy lên bằng scripts/tai-ban-youtube-len-release.mjs.
 export function chonTep(m, tenTaiSan) {
-  const chinh = m.loai === "dai" && tenTaiSan.has(`${m.slug}-youtube.mp4`) ? `${m.slug}-youtube.mp4` : `${m.slug}.mp4`;
-  if (!tenTaiSan.has(chinh)) throw new Error(`Release video-${m.slug} thiếu ${chinh}.`);
   const co = (ten) => (tenTaiSan.has(ten) ? ten : null);
-  // Ảnh bìa dùng cho cả Shorts và video dài; phụ đề .srt chỉ đi cùng bản YouTube không đốt phụ đề của video dài.
-  return { chinh, anhBia: co(`${m.slug}-poster.jpg`), phuDe: m.loai === "dai" && chinh.endsWith("-youtube.mp4") ? co(`${m.slug}.srt`) : null };
+  const anhBia = co(`${m.slug}-poster.jpg`);
+  if (m.loai !== "dai") {
+    if (!tenTaiSan.has(`${m.slug}.mp4`)) throw new ThieuTaiSan(`Release video-${m.slug} thiếu ${m.slug}.mp4.`);
+    return { chinh: `${m.slug}.mp4`, anhBia, phuDe: null };
+  }
+  const thieu = [`${m.slug}-youtube.mp4`, `${m.slug}.srt`].filter((t) => !tenTaiSan.has(t));
+  if (thieu.length) {
+    throw new ThieuTaiSan(`Video dài ${m.id} chưa đủ tệp YouTube trên Release video-${m.slug}: thiếu ${thieu.join(", ")}. Máy render chạy: node scripts/tai-ban-youtube-len-release.mjs ${m.slug}`);
+  }
+  return { chinh: `${m.slug}-youtube.mp4`, anhBia, phuDe: `${m.slug}.srt` };
 }
 
-function ffprobe(tep) {
+export function ffprobe(tep) {
   const r = spawnSync(process.env.FFPROBE || "ffprobe", ["-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", tep], { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`ffprobe lỗi: ${r.stderr?.trim() || r.error?.message}`);
   const j = JSON.parse(r.stdout);
@@ -285,14 +297,23 @@ async function main() {
     console.log(`  Tiêu đề: ${m.tieu_de}`);
     console.log(`  Mô tả: ${moTa.length} ký tự, ${Buffer.byteLength(moTa, "utf8")} byte | thẻ: ${dungThe(m).join(", ")}`);
     console.log(`  Công khai lúc: ${publishAt}`);
-    if (dryRun) {
-      const t = chonTep(m, taiSanRelease(m.slug));
-      console.log(`  Tệp: ${t.chinh}${t.anhBia ? ` + ${t.anhBia}` : ""}${t.phuDe ? ` + ${t.phuDe}` : ""} (dry-run: không tải, không upload)`);
-      continue;
-    }
     try {
+      if (dryRun) {
+        const t = chonTep(m, taiSanRelease(m.slug));
+        console.log(`  Tệp: ${t.chinh}${t.anhBia ? ` + ${t.anhBia}` : ""}${t.phuDe ? ` + ${t.phuDe}` : ""} (dry-run: không tải, không upload)`);
+        continue;
+      }
       await dangMot(token, m, gio);
     } catch (e) {
+      // Chưa đủ tệp trên Release: bỏ qua video này, làm tiếp các video khác. Chỉ báo lỗi khi sắp tới hạn (máy render còn kịp).
+      if (e instanceof ThieuTaiSan) {
+        console.warn(`⏸ ${m.id}: ${e.message}`);
+        if (thieuTaiSanLaLoi(m, homNay)) {
+          console.error(`✖ ${m.id} sắp tới hạn (${m.ngay_yt}) mà vẫn thiếu tệp.`);
+          process.exitCode = 1;
+        }
+        continue;
+      }
       // Hết lượt upload 24 giờ của YouTube (kênh mới ~6 video): dừng, các video còn lại để lần chạy sau.
       // Chỉ là lỗi khi chính video này đã tới hạn mà chưa lên; đăng sẵn trước ngày thì không cần báo lỗi.
       if (!/uploadLimitExceeded/.test(e.message)) throw e;
