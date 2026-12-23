@@ -74,9 +74,9 @@ export const heSoNhacNghiem = (t: number) => {
 /* ---------- SFX ---------- */
 /** Bảng SFX chung (giây tuyệt đối). SFX của từng cảnh do các khe thêm ở ch-a-sfx.ts … ch-d-sfx.ts (mốc theo lời của cảnh, không đặt tay). */
 const SFX_CHUNG: Sfx[] = [
-  {t: chuongs[1].start - 1.2, src: 'swoosh-core-01', v: 0.2}, // 0→1: tờ tranh Phố gan lớn dần lấp khung
-  {t: chuongs[2].start - 2.4, src: 'swoosh-core-01', v: 0.2}, // 1→2: Phố gan co thành tờ giấy trên bàn
-  {t: canhTheoId('c4-8').ketThuc + 0.1, src: 'window-open-01', v: 0.5}, // 4→5: đẩy xuyên ô cửa nhà ở, sau câu cuối c4-8 (khe B không thêm lại)
+  {t: chuongs[1].start - 1.2, src: 'swoosh-core-01', v: 0.2}, // 0→1: cuối Mở đầu, gan 3D chuyển sang Chương 1
+  {t: chuongs[2].start - 2.4, src: 'swoosh-core-01', v: 0.2}, // 1→2: cuối Chương 1, chuyển sang Chương 2 (lịch sử tên gọi)
+  {t: canhTheoId('c4-8').ketThuc + 0.1, src: 'window-open-01', v: 0.5}, // 4→5: sau câu cuối c4-8, người trong phòng mở cửa sổ đón sáng (khe B không thêm lại)
   {t: timelineDayDu.total - 1.87, src: 'chime-soft-01'}, // chuông nhẹ ở màn kết
 ];
 /** Ranh 7→8 (tờ giấy co rồi mở) nằm trong vùng im của Chương 7 nên không có SFX ở đó. */

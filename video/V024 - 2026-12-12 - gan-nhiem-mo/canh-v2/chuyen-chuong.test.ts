@@ -13,17 +13,14 @@ const batDau = async () => {
   return (i: number) => Math.round(chuongs[i].start * 30);
 };
 
-test('bảng ranh V024: 3 vật (0→1, 1→2, 7→8), 1 cửa sổ (4→5), 4 dip (2→3, 3→4, 5→6, 6→7); ranh vật không bị chạm', {skip}, async () => {
-  const {RANH_CHUYEN, KIEU_RANH, CAU_NOI_4_5_DA_CO_VAT, heSoChuyenChuong, ranhTaiKhung} = await import('./chuyen-chuong');
+test('bảng ranh V024: dip kem ở 0→1 tới 6→7, vật ở 7→8; ranh vật không bị chạm', {skip}, async () => {
+  const {RANH_CHUYEN, KIEU_RANH, heSoChuyenChuong, ranhTaiKhung} = await import('./chuyen-chuong');
   const b = await batDau();
-  assert.deepEqual(KIEU_RANH.map((r) => [r.chuong, r.kieu]), [[1, 'vat'], [2, 'vat'], [3, 'dip'], [4, 'dip'], [5, 'cua-so'], [6, 'dip'], [7, 'dip'], [8, 'vat']]);
-  // ranh 4→5 chỉ nằm trong bảng dip khi cầu nối thật chưa có (lớp kem ấm sáng tạm)
-  assert.deepEqual(RANH_CHUYEN.map((r) => r.chuong), CAU_NOI_4_5_DA_CO_VAT ? [3, 4, 6, 7] : [3, 4, 5, 6, 7]);
-  for (const ch of [1, 2, 8]) {
-    for (let f = b(ch) - 60; f <= b(ch) + 60; f++) {
-      assert.equal(heSoChuyenChuong(f), 0, `ranh vào Chương ${ch}, khung ${f}`);
-      assert.equal(ranhTaiKhung(f), undefined);
-    }
+  assert.deepEqual(KIEU_RANH.map((r) => [r.chuong, r.kieu]), [[1, 'dip'], [2, 'dip'], [3, 'dip'], [4, 'dip'], [5, 'dip'], [6, 'dip'], [7, 'dip'], [8, 'vat']]);
+  assert.deepEqual(RANH_CHUYEN.map((r) => r.chuong), [1, 2, 3, 4, 5, 6, 7]);
+  for (let f = b(8) - 60; f <= b(8) + 60; f++) {
+    assert.equal(heSoChuyenChuong(f), 0, `ranh vào Chương 8, khung ${f}`);
+    assert.equal(ranhTaiKhung(f), undefined);
   }
   // cửa sổ các ranh không chồng nhau
   const cuaSo = RANH_CHUYEN.map((r) => [b(r.chuong) - r.vao, b(r.chuong) + r.ra]);
@@ -65,18 +62,10 @@ test('heSoRanh: vào tăng ngặt, ra giảm ngặt, ngoài cửa sổ bằng 0'
   }
 });
 
-test('kieuLopChuyen: null ngoài cửa sổ; màu kem ở ranh dip thường, kem trầm ở 6→7; ranh 4→5 theo cờ cầu nối thật (chưa có: kem ấm sáng từ giữa khung, có rồi: không lớp phủ)', {skip}, async () => {
-  const {kieuLopChuyen, CAU_NOI_4_5_DA_CO_VAT} = await import('./chuyen-chuong');
+test('kieuLopChuyen: null ngoài cửa sổ; màu kem ở ranh dip thường, kem trầm ở 6→7', {skip}, async () => {
+  const {kieuLopChuyen} = await import('./chuyen-chuong');
   const b = await batDau();
-  assert.equal(kieuLopChuyen(b(3) - 5)!.background, '#fbf1e1');
-  assert.equal(kieuLopChuyen(b(4) - 5)!.background, '#fbf1e1');
-  assert.equal(kieuLopChuyen(b(6) - 5)!.background, '#fbf1e1');
+  for (const ch of [1, 2, 3, 4, 5, 6]) assert.equal(kieuLopChuyen(b(ch) - 5)!.background, '#fbf1e1', `Chương ${ch}`);
   assert.equal(kieuLopChuyen(b(7) - 4)!.background, '#f1e2c8');
-  if (CAU_NOI_4_5_DA_CO_VAT) {
-    for (let f = b(5) - 30; f <= b(5) + 30; f++) assert.equal(kieuLopChuyen(f), null, `khung ${f} không được có lớp kem`);
-  } else {
-    assert.ok(kieuLopChuyen(b(5) - 1), 'ranh 4→5 tạm phải có lớp kem ấm sáng');
-    assert.equal(kieuLopChuyen(b(5) - 1)!.opacity, 1);
-    assert.equal(kieuLopChuyen(b(5) - 40), null);
-  }
+  assert.equal(kieuLopChuyen(b(5) - 40), null);
 });

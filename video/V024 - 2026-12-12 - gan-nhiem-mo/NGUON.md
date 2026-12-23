@@ -139,6 +139,14 @@ Ngày truy cập tất cả nguồn: **12/12/2026**, trừ khi ghi khác. Khuôn
 | c8-3 | Thay đổi nhỏ đều đặn: ăn uống cân bằng, vận động, hạn chế rượu bia, làm được ngay | NIDDK-Tx; EASL24 | Xem c6-1 đến c6-6. |
 | c8-4, c8-5 | Lời kết và câu bắt buộc | Không cần nguồn | "Bạn không có lỗi, bạn không đơn độc", "chỉ để tham khảo, không thay thế tư vấn của bác sĩ", "Follow để hiểu rõ hơn về cơ thể mình nhé!" |
 
+## Mô hình 3D và hình minh hoạ (bản dựng lại hình 23/12/2026)
+
+- Lá gan 3D trong video (Chương 0, 1, 3) dùng mô hình giải phẫu thật **BodyParts3D**, © The Database Center for Life Science licensed under CC Attribution 4.0 International (CC BY 4.0).
+  - Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  - Trang chủ dữ liệu: https://lifesciencedb.jp/bp3d/
+  - Giấy phép CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  - File dùng: `video/public/mo-hinh/gan-day-du.glb` (gan, túi mật, tĩnh mạch cửa, động mạch gan, tĩnh mạch chủ dưới và tĩnh mạch gan, ống mật; mã FJ và phần đã chỉnh sửa ghi ở `GHI-CONG.txt` cạnh file). Như V018, ghi công nằm ở file này và GHI-CONG.txt, không ghi trong video và caption.
+- Bề mặt gan theo bốn mức (mỡ, viêm, xơ hoá, xơ gan) và toàn bộ cận cảnh mô gan (tiểu thùy, tế bào gan, giọt mỡ, tế bào viêm, sợi xơ) là hình minh hoạ vẽ bằng mã lệnh, không theo tỉ lệ thật; trên hình có nhãn "Hình minh hoạ". Hình chỉ minh hoạ đúng các câu đã có nguồn ở bảng Chương 3 (mức 1 có mỡ, hầu như chưa viêm; mức 2 thêm viêm và tổn thương; mức 3 sẹo thay mô gan; mức 4 sẹo nhiều), không thêm khẳng định mới.
 ## Dữ kiện đã kiểm nhưng không đưa vào lời đọc (để khôi phục nếu cần)
 
 | Nội dung | Nguồn | Câu trích nguyên văn hoặc ghi chú |

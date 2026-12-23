@@ -1,68 +1,58 @@
-/* SFX riêng của khe D (giây TUYỆT ĐỐI trong video, lấy từ tuKhoa; id âm ở public/sfx, xem src/common/mix.tsx).
-   nhac-sfx-day-du gộp bảng này vào bảng chung và tự loại SFX rơi vào vùng im (VUNG_IM_SFX: c3-5 và cả Chương 7, cộng 2 giây trước và sau) và SFX vui trong c2-4, c5-7, c6-6 (nhac-bang-day-du.ts).
-   Chỉ dùng id có nguồn rõ: snap-fit-01, tick-soft-01, thump-soft-01, chime-soft-01 (swoosh-core-01 để bảng chung dùng ở hai ranh vật; test bảng chung đếm đúng 2 swoosh) (chủ kênh quyết 12/12/2026; không pop, ding, click, ping, splash, whoosh).
-   Nhãn hiện ra = tick-soft-01 hoặc snap-fit-01. SFX vui (chime-soft-01) chỉ từ c6-10; Chương 5 và c6-1…c6-9 chỉ tiếng nhỏ trung tính. c5-7 (mẫu mô) và c6-6 (ly mờ dần) không SFX vui.
-   Bảng chung đã có: swoosh ở ranh 0→1 và 1→2, window-open ở ranh 4→5, chuông nhẹ ở màn kết. */
+/* SFX riêng của khe D (Chương 5, 6), giây TUYỆT ĐỐI trong video; id âm ở public/sfx (src/common/mix.tsx).
+   Thời điểm giữ đúng bản tiếng đã duyệt (12/12/2026): khi làm lại hình, mốc SFX được chốt thành số, hình mới hiện vật đúng các mốc này (ghi chú: cảnh và giây kể từ đầu lời cảnh).
+   nhac-sfx-day-du gộp bảng này vào bảng chung và tự loại SFX rơi vào vùng im và SFX vui trong cảnh mềm (c5-7, c6-6). SFX vui (chime) chỉ ở c6-10.
+   Bảng chung đã có: window-open ở ranh 4→5. */
 import type {Sfx} from '../../src/common/mix';
-import {T5, T6} from './ch-d-moc';
-
-const V = 0.5;
-const tick = (t: number, v = V): Sfx => ({t, src: 'tick-soft-01', v});
-const snap = (t: number, v = V): Sfx => ({t, src: 'snap-fit-01', v});
-const thump = (t: number, v = V): Sfx => ({t, src: 'thump-soft-01', v});
 
 export const SFX_D: Sfx[] = [
-  // Chương 5: trạm xét nghiệm
-  tick(T5.xet), // ống mẫu hạ xuống giá
-  snap(T5.chan), // đầu dò hiện trên khay
-  tick(T5.men), // hai đồng hồ men gan
-  tick(T5.chuaChac), // dấu hỏi nhỏ
-  tick(T5.mo3), // vùng sáng (mỡ) trên màn hình
-  tick(T5.viem3), // dấu hỏi ở vùng viêm, xơ hoá
-  snap(T5.diemSo), // thẻ điểm
-  snap(T5.goi + 0.1, 0.55), // nhãn FIB-4
-  tick(T5.xem5 + 0.05), // áo gile
-  snap(T5.do5), // máy đo đặt lên áo
-  tick(T5.xoCung5), // sóng tới lá gan nhỏ
-  tick(T5.tieuDuong6), // biển thứ nhất
-  tick(T5.beoBung6), // biển thứ hai
-  tick(T5.sinh7), // kính hiển vi, mẫu mô (không SFX vui)
-  snap(T5.luc8 + 0.55, 0.55), // hai bàn tay đỡ lá gan
-  // Chương 6: phố ban ngày
-  tick(T6.an1),
-  tick(T6.van1),
-  tick(T6.can1),
-  snap(T6.giam2), // biển 3 đến 5%
-  tick(T6.so5),
-  thump(T6.mo2, 0.5), // kho vơi một nấc
-  snap(T6.giam2b), // biển 7 đến 10%
-  thump(T6.viem2 - 0.5, 0.5), // quầng cam tan
-  tick(T6.tuTu3 + 0.3),
-  tick(T6.tuTu3 + 1.3),
-  tick(T6.tuTu3 + 2.3),
-  snap(T6.dia4 + 0.1), // rau và cá
-  tick(T6.dia4 + 0.7), // dấu tích xanh
-  thump(T6.han4 + 0.25, 0.5), // hộp trơn lùi xa
-  thump(T6.tranh4 + 0.1, 0.5), // ly trơn lùi xa
-  thump(T6.c65 + 0.3, 0.5), // đôi giày bước nhanh
-  tick(T6.so150), // đồng hồ quét một vòng
-  tick(T6.loi5), // trái tim nhỏ
-  tick(T6.han6), // c6-6: tiếng rất nhẹ, không vui
-  snap(T6.c67 + 0.3), // bàn ăn
-  tick(T6.dieuDo7 + 0.15), // dấu tích xanh
-  tick(T6.duong8), // giọt đường
-  tick(T6.huyetAp8), // huyết áp
-  tick(T6.moMau8), // mỡ máu
-  snap(T6.chamSoc8), // lá gan sáng
-  tick(T6.tim8), // trái tim
-  snap(T6.hien9 - 0.1), // kệ hộp thuốc trơn
-  snap(T6.co9 + 1.4), // cửa phòng khám mở
-  tick(T6.an9),
-  tick(T6.van9),
-  tick(T6.nen9),
-  tick(T6.dung10 + 0.95), // dấu chấm than nhẹ
-  snap(T6.hoi10 - 0.05), // thành biểu tượng bác sĩ
-  tick(T6.hoi10 + 0.5), // dấu tích xanh
-  // c6-10: vui nhẹ, sau mọi cảnh mềm và trước vùng im của Chương 7 (từ 383,15 s)
-  {t: T6.hoi10 + 1.0, src: 'chime-soft-01', v: 0.55},
+  {t: 250.436, src: 'tick-soft-01', v: 0.5}, // c5-1 +3.25 s
+  {t: 251.308, src: 'snap-fit-01', v: 0.5}, // c5-1 +4.12 s
+  {t: 254.136, src: 'tick-soft-01', v: 0.5}, // c5-2 +1.63 s
+  {t: 256.408, src: 'tick-soft-01', v: 0.5}, // c5-2 +3.90 s
+  {t: 259.7, src: 'tick-soft-01', v: 0.5}, // c5-3 +1.56 s
+  {t: 263.002, src: 'tick-soft-01', v: 0.5}, // c5-3 +4.86 s
+  {t: 269.642, src: 'snap-fit-01', v: 0.5}, // c5-4 +4.88 s
+  {t: 272.07, src: 'snap-fit-01', v: 0.55}, // c5-4 +7.31 s
+  {t: 274.3, src: 'tick-soft-01', v: 0.5}, // c5-5 +0.63 s
+  {t: 275.614, src: 'snap-fit-01', v: 0.5}, // c5-5 +1.94 s
+  {t: 276.039, src: 'tick-soft-01', v: 0.5}, // c5-5 +2.37 s
+  {t: 284.412, src: 'tick-soft-01', v: 0.5}, // c5-6 +4.15 s
+  {t: 285.752, src: 'tick-soft-01', v: 0.5}, // c5-6 +5.49 s
+  {t: 288.3, src: 'tick-soft-01', v: 0.5}, // c5-7 +0.10 s
+  {t: 300.971, src: 'snap-fit-01', v: 0.55}, // c5-8 +4.73 s
+  {t: 307.767, src: 'tick-soft-01', v: 0.5}, // c6-1 +2.50 s
+  {t: 308.4, src: 'tick-soft-01', v: 0.5}, // c6-1 +3.13 s
+  {t: 309, src: 'tick-soft-01', v: 0.5}, // c6-1 +3.73 s
+  {t: 312.29, src: 'snap-fit-01', v: 0.5}, // c6-2 +2.56 s
+  {t: 313.143, src: 'tick-soft-01', v: 0.5}, // c6-2 +3.41 s
+  {t: 314.85, src: 'thump-soft-01', v: 0.5}, // c6-2 +5.12 s
+  {t: 315.94, src: 'snap-fit-01', v: 0.5}, // c6-2 +6.21 s
+  {t: 317.933, src: 'thump-soft-01', v: 0.5}, // c6-2 +8.20 s
+  {t: 319.82, src: 'tick-soft-01', v: 0.5}, // c6-3 +0.83 s
+  {t: 320.82, src: 'tick-soft-01', v: 0.5}, // c6-3 +1.83 s
+  {t: 321.82, src: 'tick-soft-01', v: 0.5}, // c6-3 +2.83 s
+  {t: 327.05, src: 'snap-fit-01', v: 0.5}, // c6-4 +2.50 s
+  {t: 327.65, src: 'tick-soft-01', v: 0.5}, // c6-4 +3.10 s
+  {t: 328.17, src: 'thump-soft-01', v: 0.5}, // c6-4 +3.62 s
+  {t: 329.762, src: 'thump-soft-01', v: 0.5}, // c6-4 +5.21 s
+  {t: 331.38, src: 'thump-soft-01', v: 0.5}, // c6-5 +0.30 s
+  {t: 332.887, src: 'tick-soft-01', v: 0.5}, // c6-5 +1.81 s
+  {t: 337.209, src: 'tick-soft-01', v: 0.5}, // c6-5 +6.13 s
+  {t: 341.948, src: 'tick-soft-01', v: 0.5}, // c6-6 +2.68 s
+  {t: 347.33, src: 'snap-fit-01', v: 0.5}, // c6-7 +0.30 s
+  {t: 352.455, src: 'tick-soft-01', v: 0.5}, // c6-7 +5.43 s
+  {t: 357.365, src: 'tick-soft-01', v: 0.5}, // c6-8 +0.73 s
+  {t: 358.09, src: 'tick-soft-01', v: 0.5}, // c6-8 +1.45 s
+  {t: 358.636, src: 'tick-soft-01', v: 0.5}, // c6-8 +2.00 s
+  {t: 360.274, src: 'snap-fit-01', v: 0.5}, // c6-8 +3.63 s
+  {t: 361.783, src: 'tick-soft-01', v: 0.5}, // c6-8 +5.14 s
+  {t: 363.99, src: 'snap-fit-01', v: 0.5}, // c6-9 +1.51 s
+  {t: 368.82, src: 'snap-fit-01', v: 0.5}, // c6-9 +6.34 s
+  {t: 373.13, src: 'tick-soft-01', v: 0.5}, // c6-9 +10.65 s
+  {t: 373.787, src: 'tick-soft-01', v: 0.5}, // c6-9 +11.31 s
+  {t: 374.662, src: 'tick-soft-01', v: 0.5}, // c6-9 +12.18 s
+  {t: 376.48, src: 'tick-soft-01', v: 0.5}, // c6-10 +1.05 s
+  {t: 381.546, src: 'snap-fit-01', v: 0.5}, // c6-10 +6.12 s
+  {t: 382.096, src: 'tick-soft-01', v: 0.5}, // c6-10 +6.67 s
+  {t: 382.596, src: 'chime-soft-01', v: 0.55}, // c6-10 +7.17 s
 ];

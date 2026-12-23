@@ -1,0 +1,39 @@
+Mô hình giải phẫu 3D trong thư mục này (cot-song-day-du.glb, gan-day-du.glb)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: BodyParts3D, The Database Center for Life Science (DBCLS), Nhật Bản.
+  Trang giấy phép: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Mô tả bộ dữ liệu: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+  Trang chủ: https://lifesciencedb.jp/bp3d/
+  Dữ liệu gốc dùng: bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99" (bản gốc ở dbarchive.biosciencedbc.jp/data/bodyparts3d/)
+Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc một số bộ phận (cột sống, đĩa đệm, xương sườn, sụn sườn, xương ngực, cơ lưng, cơ hoành, vai, chậu, hàm dưới, da);
+  - đơn giản hóa lưới (giảm số mặt tam giác) cho xương sườn, cơ, da, vai, chậu;
+  - tách rời từng bộ phận thành các nút riêng;
+  - đổi hệ trục (đơn vị cm, trục y hướng lên, phía trước là +z) và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - tô màu lúc dựng hình (file không mang màu).
+
+Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
+tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+---------------------------------------------------------------------------
+gan-day-du.glb (video V024 "Gan nhiễm mỡ")
+
+Cùng nguồn và giấy phép như trên: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.
+Dữ liệu gốc dùng: bộ OBJ "isa_BP3D_4.0_obj_99". Các bộ phận chọn (mã FJ của BodyParts3D):
+  - gan: thùy đuôi và các phân thùy II đến IX theo tĩnh mạch gan (FJ2816, FJ2818, FJ2819, FJ2820, FJ2821, FJ2822, FJ2409, FJ2823, FJ2824, FJ1858);
+  - túi mật (FJ2817);
+  - tĩnh mạch cửa và các nhánh (FJ1853, FJ3102, FJ3122, FJ1913, FJ2405, FJ1893, FJ2404);
+  - động mạch gan (FJ3078, FJ3081);
+  - tĩnh mạch chủ dưới (FJ3441, FJ3659) và các tĩnh mạch gan (FJ2414, FJ2415, FJ2416);
+  - ống mật (FJ3079, FJ3080, FJ3096, FJ3123).
+Đã chỉnh sửa so với bản gốc (không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - gộp các phân thùy gan thành một khối, gộp từng nhóm mạch thành một nút;
+  - đổi hệ trục (đơn vị cm, gốc ở tâm khối gan) và chuyển OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization);
+  - bề mặt gan tô bằng vật liệu tự viết lúc dựng hình (mỡ, viêm, xơ hoá, xơ gan là hình minh họa, không theo tỉ lệ thật).
+Script chuyển: video/V024 - 2026-12-12 - gan-nhiem-mo/chuyen-doi-gan.mjs (báo cáo bao-cao-mo-hinh.json).
+Cận cảnh mô gan (tiểu thùy, tế bào gan, giọt mỡ, tế bào viêm, sợi xơ, hồng cầu) trong video không lấy từ BodyParts3D:
+tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.

@@ -40,5 +40,9 @@ Chép từ `videogeneralknowledge` (chỉ mã, không nhạc, SFX, ảnh): chart
 - Kiểm video xuất: `npm run check:video -- <mp4> --wide [--seconds N] [--size=RỘNGxCAO] [--partial]` (H.264, 1920x1080 mặc định, 30 fps, -14 LUFS ±1, đỉnh ≤ -1 dBTP, không khung đen cuối). Bản YouTube 1440p: `--size=2560x1440` (khổ ngang tự tính là `--wide`).
 - Chụp khung thử một cảnh: `npx remotion still <entry> <id> <ra.png> --frame=N --gl=angle`. Một tiến trình Remotion mỗi lúc (GPU 6 GB, concurrency 1).
 
+## Cảnh 3D (ba-chieu.tsx)
+
+`CanhBaChieu` là khung ThreeCanvas nền trong suốt (mặc định 1920x1080, nhận `rong`/`cao` để làm khung nhỏ hơn như vòng phóng to), đặt chồng lên nền 2D của chương. `useMoHinhGlb(tep)` nạp một .glb trong `public/` (vd mô hình BodyParts3D đã chuyển), trả hình học từng nút đã áp ma trận nút và giữ khung (delayRender) tới khi nạp xong; đặt `ThaKhiDaDung` trong cây R3F để thả khung sau lần dựng đầu. `MoiTruongMem` cho ánh sáng môi trường mềm, `MayQuay` đặt máy quay theo t. Entry nào có cảnh 3D phải `import '../src/common/mau-three'` ĐẦU TIÊN và dựng với `--gl=angle`. Dùng đầu tiên ở V024 (gan 3D bốn mức, cận cảnh mô gan).
+
 ## Chưa có (làm khi cần)
-Nhãn chữ ngang (`overlays.tsx` `BigLabel` tính theo bề rộng 1080, không dùng cho khung ngang), đồ thị vẽ SVG hoàn chỉnh (mới có hàm toán), cảnh 3D.
+Nhãn chữ ngang (`overlays.tsx` `BigLabel` tính theo bề rộng 1080, không dùng cho khung ngang), đồ thị vẽ SVG hoàn chỉnh (mới có hàm toán).

@@ -60,7 +60,7 @@ const RuyBangPho = ({t, tu, den, text}: {t: number; tu: number; den: number; tex
 
 /**
  * Ruy băng chương: dải nhỏ góc trên trái, trượt vào rồi ra, hiện 2,5 s từ 0,2 s sau `batDau` (khung chương bắt đầu).
- * `ten` là cả nhãn (vd nhanChuong(3)). `kieu`: 'pho' dải navy (thế giới Phố gan), 'giay' dải đỏ giấy (thế giới Bàn giấy).
+ * `ten` là cả nhãn (vd nhanChuong(3)). `kieu`: 'pho' dải navy, 'giay' dải đỏ giấy.
  * Chương 0 không dùng ruy băng.
  */
 export const RuyBangChuong = ({frame, ten, batDau, kieu = 'pho'}: {frame: number; ten: string; batDau: number; kieu?: 'pho' | 'giay'}) => {
