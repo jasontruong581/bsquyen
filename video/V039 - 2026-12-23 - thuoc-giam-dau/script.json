@@ -1,30 +1,30 @@
 {
   "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
   "gap": 0.25,
-  "phat_am": {"Follow": "phô lô", "paracetamol": "pa ra xê ta môn", "ibuprofen": "i bu rô phen", "prostaglandin": "prô ta glan đin"},
+  "phat_am": {"Follow": "phô lô", "paracetamol": "pa ra xê ta môn", "Paracetamol": "pa ra xê ta môn", "ibuprofen": "i bu rô phen", "prostaglandin": "prô ta glan đin"},
   "khuon": "ngan-ben-trong",
   "scenes": [
     {
       "id": "s1",
-      "text": "Bạn vừa nuốt một viên thuốc giảm đau. Ực! Rồi sao nữa? Viên thuốc đi đâu trong cơ thể?",
+      "text": "Bạn vừa nuốt một viên thuốc giảm đau. Ực! Rồi nó đi đâu trong cơ thể?",
       "tu_khoa": [{"at": "Ực", "text": "ỰC!"}, {"at": "đi", "text": "ĐI ĐÂU?"}],
       "labels": []
     },
     {
       "id": "s2",
-      "text": "Nào, thu nhỏ lại, mình đi theo viên thuốc nhé!",
+      "text": "Thu nhỏ lại, mình đi theo viên thuốc nhé!",
       "tu_khoa": [],
       "labels": []
     },
     {
       "id": "s3",
-      "text": "Xuống dạ dày, viên thuốc phải tan ra trước. Thuốc ở dạng rắn thì phải hòa tan mới hấp thu được.",
+      "text": "Xuống dạ dày, viên thuốc phải tan ra trước. Thuốc rắn phải hòa tan mới hấp thu được.",
       "tu_khoa": [{"at": "tan", "text": "PHẢI TAN RA"}],
       "labels": [{"at": "dày", "text": "Dạ dày"}]
     },
     {
       "id": "s4",
-      "text": "Rồi đến ruột non, nơi có diện tích hấp thu thuốc lớn nhất. Thuốc thấm dần vào máu.",
+      "text": "Rồi đến ruột non, nơi có diện tích hấp thu lớn nhất. Thuốc thấm dần vào máu.",
       "tu_khoa": [{"at": "ruột", "text": "RUỘT NON"}],
       "labels": [{"at": "diện", "text": "Diện tích hấp thu lớn nhất"}]
     },
@@ -42,55 +42,55 @@
     },
     {
       "id": "s7",
-      "text": "Theo máu, thuốc đến cả chỗ đang sưng đau. Ở đó, tế bào tạo ra prostaglandin, chất làm tăng viêm và đau.",
+      "text": "Theo máu, thuốc đến cả chỗ sưng đau. Ở đó có prostaglandin, chất làm tăng viêm và đau.",
       "tu_khoa": [{"at": "prostaglandin", "text": "PROSTAGLANDIN"}],
       "labels": [{"at": "chất", "text": "Chất làm tăng viêm và đau"}]
     },
     {
       "id": "s8",
-      "text": "Nhóm thuốc kháng viêm, như ibuprofen, làm cơ thể tạo ít prostaglandin hơn. Ít chất gây đau, cơn đau dịu đi.",
+      "text": "Thuốc kháng viêm, như ibuprofen, làm cơ thể tạo ít prostaglandin hơn. Cơn đau nhờ vậy dịu đi.",
       "tu_khoa": [{"at": "ít", "text": "TẠO ÍT HƠN"}],
       "labels": [{"at": "ibuprofen", "text": "Thuốc kháng viêm"}]
     },
     {
       "id": "s9",
-      "text": "Còn paracetamol thì lém lỉnh: khoa học vẫn chưa thống nhất nó hoạt động chính xác ra sao. Nhưng nó vẫn được dùng để giảm đau nhẹ đến vừa và hạ sốt.",
+      "text": "Còn paracetamol thì lém lỉnh hơn: khoa học vẫn chưa thống nhất nó hoạt động ra sao. Nhưng nó vẫn giúp giảm đau, hạ sốt.",
       "tu_khoa": [{"at": "chưa", "text": "CHƯA THỐNG NHẤT"}],
       "labels": []
     },
     {
       "id": "s10",
-      "text": "Làm xong việc, thuốc cần được dọn đi. Gan biến đổi thuốc, rồi thận lọc ra theo nước tiểu.",
+      "text": "Làm xong việc, thuốc được dọn đi. Gan biến đổi thuốc, thận lọc ra nước tiểu.",
       "tu_khoa": [{"at": "dọn", "text": "DỌN DẸP"}],
       "labels": [{"at": "gan", "text": "Gan xử lý"}, {"at": "thận", "text": "Thận thải ra"}]
     },
     {
       "id": "s11",
-      "text": "Gan chăm chỉ lắm, nhưng đừng bắt nó tăng ca. Với paracetamol, uống nhiều hơn hướng dẫn có thể làm tổn thương gan, kể cả khi vẫn còn đau.",
+      "text": "Gan chăm chỉ lắm, đừng bắt nó tăng ca. Paracetamol uống nhiều hơn hướng dẫn có thể tổn thương gan, kể cả khi vẫn còn đau.",
       "tu_khoa": [{"at": "tăng", "text": "ĐỪNG BẮT GAN TĂNG CA"}],
       "labels": []
     },
     {
       "id": "s12",
-      "text": "Mẹo nhỏ: paracetamol hay nằm ẩn trong thuốc cảm cúm. Dùng hai loại cùng lúc, bạn có thể vô tình uống trùng.",
-      "tu_khoa": [{"at": "ẩn", "text": "PARACETAMOL ẨN"}],
+      "text": "Mẹo nhỏ: paracetamol hay ẩn trong thuốc cảm cúm. Dùng hai loại cùng lúc, bạn có thể vô tình uống trùng.",
+      "tu_khoa": [{"at": "trùng", "text": "DỄ UỐNG TRÙNG"}],
       "labels": []
     },
     {
       "id": "s13",
-      "text": "Còn nhóm kháng viêm thì có thể gây loét hoặc chảy máu dạ dày, và ảnh hưởng thận ở một số người. Nguy cơ cao hơn khi dùng liều cao hay dùng lâu.",
+      "text": "Thuốc kháng viêm có thể gây loét hoặc chảy máu dạ dày, và ảnh hưởng thận ở một số người. Nguy cơ cao hơn khi dùng liều cao hay dùng lâu.",
       "tu_khoa": [{"at": "dùng", "text": "LIỀU CAO, DÙNG LÂU"}],
       "labels": [{"at": "dạ", "text": "Dạ dày"}, {"at": "thận", "text": "Thận"}]
     },
     {
       "id": "s14",
-      "text": "Vậy làm sao cho an toàn? Hãy dùng đúng liều ghi trên hộp hoặc theo hướng dẫn của bác sĩ, dược sĩ. Và đọc kỹ nhãn trước khi dùng thêm bất kỳ loại thuốc nào.",
+      "text": "Hãy dùng đúng liều ghi trên hộp hoặc theo hướng dẫn của bác sĩ, dược sĩ. Đọc kỹ nhãn trước khi dùng thêm thuốc khác.",
       "tu_khoa": [{"at": "đúng", "text": "ĐÚNG LIỀU GHI TRÊN HỘP"}],
       "labels": []
     },
     {
       "id": "s15",
-      "text": "Lần sau nuốt một viên thuốc, bạn đã biết hành trình của nó rồi. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "text": "Lần sau nuốt thuốc, bạn đã biết hành trình của nó rồi. Follow để hiểu rõ hơn về cơ thể mình nhé!",
       "tu_khoa": [],
       "labels": []
     }
