@@ -1,0 +1,86 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {
+    "Follow": "phô lô",
+    "hemoglobin": "he mô glô bin",
+    "oxy": "ô xi",
+    "protein": "prô tê in",
+    "20": "hai mươi",
+    "55%": "năm mươi lăm phần trăm",
+    "44%": "bốn mươi bốn phần trăm",
+    "1%": "một phần trăm",
+    "120": "một trăm hai mươi",
+    "600": "sáu trăm",
+    "700": "bảy trăm"
+  },
+  "khuon": "ngan-ben-trong",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Một giọt máu trông chỉ là chất lỏng đỏ. Nhưng bên trong là cả một thành phố, với bốn nhóm cư dân, mỗi nhóm một việc.",
+      "tu_khoa": [{"at": "bốn", "text": "4 THÀNH PHẦN"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Mình thu nhỏ lại, chui vào xem từng nhóm nhé.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Bản một: hồng cầu. Hình đĩa lõm hai mặt, chứa hemoglobin, loại protein làm máu có màu đỏ. Việc của chúng là chở oxy từ phổi đi nuôi cơ thể.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 1 · HỒNG CẦU"}],
+      "labels": [{"at": "đĩa", "text": "Hồng cầu"}, {"at": "hemoglobin", "text": "Hemoglobin"}, {"at": "oxy", "text": "Oxy"}]
+    },
+    {
+      "id": "s4",
+      "text": "Hồng cầu đông nhất, chiếm gần một nửa thể tích máu. Mỗi cái sống chừng 120 ngày, rồi tủy xương làm cái mới thay vào.",
+      "tu_khoa": [{"at": "120", "text": "~120 NGÀY"}],
+      "labels": [{"at": "tủy", "text": "Tủy xương"}]
+    },
+    {
+      "id": "s5",
+      "text": "Bản hai: bạch cầu, đội bảo vệ chống nhiễm trùng. Họ hiếm lắm: cứ khoảng 600 đến 700 hồng cầu mới có một bạch cầu, và có loại sống chưa đầy một ngày.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 2 · BẠCH CẦU"}, {"at": "600", "text": "1 : 600-700"}],
+      "labels": [{"at": "bạch", "text": "Bạch cầu"}]
+    },
+    {
+      "id": "s6",
+      "text": "Bản ba: tiểu cầu. Thật ra chúng không phải tế bào trọn vẹn, mà là những mảnh tế bào nhỏ. Khi bạn bị thương, chúng kéo đến, bám vào chỗ rách và tụ lại thành nút cầm máu.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 3 · TIỂU CẦU"}],
+      "labels": [{"at": "tiểu", "text": "Tiểu cầu"}, {"at": "nút", "text": "Nút cầm máu"}]
+    },
+    {
+      "id": "s7",
+      "text": "Cứ khoảng 20 hồng cầu mới có một tiểu cầu, và mỗi tiểu cầu chỉ sống chừng một tuần.",
+      "tu_khoa": [{"at": "tuần", "text": "~1 TUẦN"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Bản bốn: huyết tương, phần nước chở tất cả. Hơn một nửa máu là huyết tương. Đó là hỗn hợp nước, muối, đường, mỡ và protein, chở tế bào, chất dinh dưỡng, kháng thể, cả chất thải đi khắp cơ thể.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 4 · HUYẾT TƯƠNG"}],
+      "labels": [{"at": "huyết", "text": "Huyết tương"}]
+    },
+    {
+      "id": "s9",
+      "text": "Ghép lại: khoảng 55% là huyết tương, khoảng 44% là hồng cầu, còn bạch cầu cùng tiểu cầu cộng lại chỉ khoảng 1%.",
+      "tu_khoa": [{"at": "55%", "text": "55% · 44% · 1%"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Bác sĩ xem được từng nhóm này qua xét nghiệm công thức máu. Kết quả lệch chưa chắc là bệnh, nên hãy hỏi bác sĩ. Còn mệt kéo dài, da xanh xao, chóng mặt thì nên đi khám.",
+      "tu_khoa": [{"at": "công", "text": "CÔNG THỨC MÁU"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Một giọt máu nhỏ xíu, mà bốn nhóm làm việc không nghỉ. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
