@@ -25,6 +25,7 @@ export const CHU_B = {
   b_xeMat: 'Một bên mặt xệ xuống',
   b_khoCuoi: 'Khó mỉm cười',
   b_khongDeu: 'Hai bên không đều',
+  b_deuNhau: 'Hai bên đều nhau',
   // c2-5 · A
   b_tayYeu: 'Một tay yếu hoặc tê',
   b_gioHaiTay: 'Giơ cả hai tay, giữ nguyên',
