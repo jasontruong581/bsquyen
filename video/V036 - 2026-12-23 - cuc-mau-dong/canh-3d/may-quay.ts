@@ -1,4 +1,4 @@
-﻿/* Máy quay của V036: mỗi thế giới 3D (bàn tay, não, lòng mạch, ghế máy bay, cẳng chân, tim, sơ đồ cơ thể, lưới não, người đi bộ) có một đường quay Hermite riêng
+/* Máy quay của V036: mỗi thế giới 3D (bàn tay, não, lòng mạch, ghế máy bay, cẳng chân, tim, sơ đồ cơ thể, lưới não, người đi bộ) có một đường quay Hermite riêng
    theo mốc lời đọc; chuyển thế giới là cắt cảnh (có lớp lóe che chỗ nối). Khung đầu và khung cuối cùng một góc nhìn bàn tay để video lặp tròn.
    Mỗi mốc: [t, phương vị, góc nâng, khoảng cách, x, y, z điểm nhìn]. */
 import * as THREE from 'three';
@@ -10,7 +10,7 @@ import {clotPoint} from './te-bao';
 import {LUOI_X} from './nao';
 
 const TOTAL = timeline.total;
-const HOOK: CamKey = [0, 8, 4, 44, 1.6, 5, 0];
+const HOOK: CamKey = [0, 8, 4, 60, -1.0, 4.4, 0];
 
 /** Điểm giữa mảnh vỡ ở thời điểm t (máy quay đi theo mảnh trôi) */
 const piece = (t: number): [number, number, number] => {
@@ -25,13 +25,13 @@ const SEGS: {from: number; keys: CamKey[]}[] = [
   // lóe sang não
   {from: T.dotQuy - 0.04, keys: [[T.dotQuy - 0.04, 0, 8, 46, 0, 0, 0], [S(2) - 0.12, 0, 8, 40, 0, 0, 0]]},
   // s2: chui vào vết đứt
-  {from: S(2) - 0.12, keys: [[S(2) - 0.12, 0, 5, 17, C.x, C.y, C.z], [S(2) + 0.35, 0, 6, 9, C.x, C.y, C.z], [T.vet, 0, 7, 4.5, C.x, C.y, C.z], [10.2, 0, 8, 2.0, C.x, C.y, C.z], [11.2, 0, 9, 0.9, C.x, C.y, C.z], [S(3), 0, 10, 0.5, C.x, C.y, C.z]]},
+  {from: S(2) - 0.12, keys: [[S(2) - 0.12, 0, 5, 19, C.x, C.y, C.z], [S(2) + 0.5, 0, 6, 10.5, C.x, C.y, C.z], [T.vet, 0, 7, 6, C.x, C.y, C.z], [10.2, 0, 8, 3.6, C.x, C.y, C.z], [11.2, 0, 9, 2.0, C.x, C.y, C.z], [S(3), 0, 10, 1.0, C.x, C.y, C.z]]},
   // s3-s6: nhìn mặt trong thành mạch bị rách từ phía trước, quay nhẹ hai bên
   {from: S(3), keys: [[S(3), 0, 10, 19, 0, 0.2, -0.8], [T.mach3, 0, 12, 17, 0, 0.1, -1.0], [T.co + 0.3, 0, 12, 15.5, 0, 0, -1.0], [S(4), 0, 12, 16, 0, 0, -1.0], [T.dinh, -6, 11, 14.5, 0, 0, -1.1], [T.nut, 6, 11, 13.5, 0, 0, -1.1], [S(5), 8, 12, 13, 0, 0, -1.1], [T.hong, -4, 12, 12.5, 0, 0, -1.1], [T.the, 0, 10, 13, 0, 0, -1.0], [S(6), 0, 11, 15, 0, 0, -1.0], [T.tan, 0, 12, 16, 0, 0, -0.8], [S(7) - 0.1, 0, 10, 19, 0, 0, -0.5]]},
   // s7: cục máu giữa lòng mạch lành
   {from: S(7), keys: [[S(7), 0, 8, 17, 0.2, -0.9, 0], [T.trong7, 10, 9, 14, 0.2, -1.0, 0], [E(7) + 0.2, 0, 10, 15.5, 0.2, -1.0, 0], [S(8) - 0.1, 0, 10, 16, 0.2, -1.0, 0]]},
   // s8: mảng bám nứt
-  {from: S(8), keys: [[S(8), 0, 8, 18, 0, -1.2, 0], [T.nut8 - 0.4, 0, 6, 13.5, 0, -1.3, 0], [T.tieu8, -8, 8, 14, 0, -1.2, 0], [T.cuc8, 8, 9, 13, 0, -1.1, 0], [E(8) + 0.2, 0, 8, 14.5, 0, -1.0, 0], [S(9) - 0.1, 0, 8, 15, 0, -1.0, 0]]},
+  {from: S(8), keys: [[S(8), -28, 16, 20, 0, 0, -1.2], [T.nut8 - 0.4, -22, 14, 13.5, 0, 0, -1.3], [T.tieu8, -12, 12, 13, 0, 0, -1.3], [T.cuc8, 14, 12, 13, 0, 0, -1.3], [E(8) + 0.2, 22, 14, 15, 0, 0, -1.2], [S(9) - 0.1, 22, 14, 15.5, 0, 0, -1.2]]},
   // s9: ghế máy bay, rồi cẳng chân
   {from: S(9), keys: [[S(9), 0, 5, 60, 2.0, 7.5, 0], [T.mau9 - 0.1, 6, 5, 52, 2.2, 7.4, 0]]},
   {from: T.mau9 - 0.05, keys: [[T.mau9 - 0.05, 8, 0, 56, 0, 0, 0], [T.tinh, 6, 0, 52, 0, 0, 0], [T.cham, 0, 0, 40, 0, -0.8, 0], [T.cham + 0.8, 0, 0, 12, 0, -1.4, 0], [E(9) + 0.1, 0, 0, 9.5, 0, -1.5, 0], [S(10) - 0.1, 0, 0, 9, 0, -1.5, 0]]},

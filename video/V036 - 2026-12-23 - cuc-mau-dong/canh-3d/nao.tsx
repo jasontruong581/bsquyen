@@ -16,7 +16,7 @@ export type Geos = Record<string, THREE.BufferGeometry>;
 /** Tâm bộ não trong toạ độ mô hình (cm) */
 export const NAO_TAM = new THREE.Vector3(0, 43.8, 1.2);
 
-const bake = (gltf: {scene: THREE.Object3D}): Geos => {
+const bake = (gltf: {scene: THREE.Object3D}, origin: THREE.Vector3, prefix: string): Geos => {
   gltf.scene.updateMatrixWorld(true);
   const out: Geos = {};
   const v = new THREE.Vector3();
@@ -30,7 +30,7 @@ const bake = (gltf: {scene: THREE.Object3D}): Geos => {
     const p = new Float32Array(pos.count * 3);
     const n = new Float32Array(pos.count * 3);
     for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).sub(NAO_TAM);
+      v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld).sub(origin);
       p.set([v.x, v.y, v.z], i * 3);
       v.fromBufferAttribute(nor, i).applyMatrix3(nm).normalize();
       n.set([v.x, v.y, v.z], i * 3);
@@ -40,15 +40,22 @@ const bake = (gltf: {scene: THREE.Object3D}): Geos => {
     g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
     const idx = src.getIndex();
     if (idx) g.setIndex(Array.from(idx.array as ArrayLike<number>));
-    out[o.name] = g;
+    out[prefix + o.name] = g;
   });
   return out;
 };
 
+const loadGlb = (file: string, origin: THREE.Vector3, prefix: string) =>
+  new Promise<Geos>((resolve, reject) => new GLTFLoader().load(staticFile(file), (g) => resolve(bake(g, origin, prefix)), undefined, reject));
+
+/** Bộ não (gốc ở tâm não, khoá theo tên nút) và xương bàn tay (gốc ở giữa cổ tay, khoá "tay:" + tên nút) */
 let cache: Geos | null = null;
 let loading: Promise<Geos> | null = null;
 const load = () =>
-  (loading ??= new Promise<Geos>((resolve, reject) => new GLTFLoader().load(staticFile('mo-hinh/co-mach-nao-day-du.glb'), (g) => resolve((cache = bake(g))), undefined, reject)));
+  (loading ??= Promise.all([
+    loadGlb('mo-hinh/co-mach-nao-day-du.glb', NAO_TAM, ''),
+    loadGlb('mo-hinh/ban-tay-day-du.glb', new THREE.Vector3(), 'tay:'),
+  ]).then(([a, b]) => (cache = {...a, ...b})));
 let pending: number | null = null;
 
 /** Trả null cho tới khi nạp xong; trong lúc đó khung hình bị giữ lại */

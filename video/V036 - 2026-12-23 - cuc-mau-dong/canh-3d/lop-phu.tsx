@@ -59,20 +59,21 @@ const TuKhoas = ({t, frame}: {t: number; frame: number}) => (
 );
 
 /* ---------- lớp lóe che chỗ cắt cảnh, vòng xoáy lúc chui vào vết đứt ---------- */
-const FLASH_COLOR: Record<number, string> = {[S(3)]: '#FF4A3C'};
+/* Chỗ cắt cảnh chỉ nhấp nháy rất ngắn (±2 khung) và tối màu, để chữ phụ đề luôn đọc được; chỉ cú lóe sang bộ não là trắng */
+const FLASH_COLOR: Record<number, string> = {[S(3)]: '#FF4A3C', [T.dotQuy - 0.04]: '#FFFFFF'};
 const Flash = ({t}: {t: number}) => {
   let a = 0;
-  let color = '#FFFFFF';
+  let color = '#160A18';
   for (const [c] of CUTS) {
     if (c === 0) continue;
-    const k = Math.max(0, 1 - Math.abs(t - c) / (c === T.dotQuy - 0.04 ? 0.16 : 0.13));
+    const k = Math.max(0, 1 - Math.abs(t - c) / (c === T.dotQuy - 0.04 ? 0.1 : 0.07));
     if (k > a) {
       a = k;
-      color = FLASH_COLOR[c] ?? '#FFFFFF';
+      color = FLASH_COLOR[c] ?? '#160A18';
     }
   }
   if (a <= 0) return null;
-  return <div style={{position: 'absolute', inset: 0, background: color, opacity: a * 0.85}} />;
+  return <div style={{position: 'absolute', inset: 0, background: color, opacity: a * 0.9}} />;
 };
 const Chui = ({t}: {t: number}) => {
   const a = P(t, T.chui, 1.2) * (1 - P(t, S(3) - 0.05, 0.1));
@@ -98,11 +99,11 @@ const IcoHuyetAp = () => (
 );
 const IcoCamThuoc = () => (
   <Ico>
-    <rect x={14} y={58} width={50} height={12} rx={3} fill="none" stroke="#fff" strokeWidth={5} />
+    <rect x={12} y={56} width={52} height={16} rx={3} fill="none" stroke="#fff" strokeWidth={7} />
     <path d="M64 58 V70" stroke="#fff" strokeWidth={5} />
     <path d="M72 62 Q82 56 72 48 M80 62 Q92 54 82 42" stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />
-    <circle cx={50} cy={50} r={38} stroke={DO} strokeWidth={7} fill="none" />
-    <path d="M23 77 L77 23" stroke={DO} strokeWidth={7} strokeLinecap="round" />
+    <circle cx={50} cy={50} r={40} stroke={DO} strokeWidth={9} fill="none" />
+    <path d="M22 78 L78 22" stroke={DO} strokeWidth={9} strokeLinecap="round" />
   </Ico>
 );
 const IcoChanSung = () => (
@@ -248,7 +249,7 @@ const CanhBao = ({t, frame}: {t: number; frame: number}) => {
         })}
       </div>
       {t >= T.goi - 0.05 && (
-        <div style={{position: 'absolute', left: 55, right: SAFE.rightMargin - 35, top: 960, transform: `scale(${0.75 + 0.25 * call})`, transformOrigin: 'center top', opacity: clamp01(call * 2)}}>
+        <div style={{position: 'absolute', left: 55, right: SAFE.rightMargin - 35, top: 1005, transform: `scale(${0.75 + 0.25 * call})`, transformOrigin: 'center top', opacity: clamp01(call * 2)}}>
           <div style={{background: DO, borderRadius: 36, padding: '16px 28px 18px', boxShadow: `0 0 ${30 + 40 * pulse}px rgba(255,59,48,${0.45 + 0.3 * pulse})`, display: 'flex', alignItems: 'center', gap: 22, border: '4px solid #fff'}}>
             <IcoDienThoai />
             <div>
@@ -336,12 +337,12 @@ export const CucMauDongOverlay = ({t, frame}: {t: number; frame: number}) => (
   <AbsoluteFill>
     <Chui t={t} />
     <Labels t={t} />
-    <TuKhoas t={t} frame={frame} />
     <CanhBaoTamGiac t={t} frame={frame} />
     <ChuThichNao t={t} />
     <PhongNgua t={t} frame={frame} />
     <CanhBao t={t} frame={frame} />
-    <Minh />
+    <TuKhoas t={t} frame={frame} />
+    {(t < S(14) || t >= S(15)) && <Minh />}
     <MienTru t={t} />
     <PhuDeKaraoke t={t} tl={timeline} />
     <Dau />

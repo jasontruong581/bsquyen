@@ -62,7 +62,7 @@ const World = ({t, geos}: {t: number; geos: Geos}) => {
     <>
       <Env />
       <Lights t={t} />
-      {w === 'tay' && <TayWorld t={t} />}
+      {w === 'tay' && <TayWorld t={t} geos={geos} />}
       {w === 'nao-loe' && <NaoLoe t={t} geos={geos} />}
       {w === 'mach' && <MachWorld t={t} kind={machAt(t)} mats={mats} />}
       {w === 'nguoi-may-bay' && <MayBayWorld t={t} mats={mats} />}

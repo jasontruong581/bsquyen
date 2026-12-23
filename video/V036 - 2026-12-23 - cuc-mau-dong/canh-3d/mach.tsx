@@ -12,6 +12,7 @@ import {S, T, E, clamp01, keyed, sm, win, type Mach} from './moc';
 
 export const R = 2;
 export const L = 12;
+const PL_Z = -R + 0.3; // tâm các lớp của mảng bám (sát thành sau)
 const CUT = 1.15; // cung bị cắt bỏ quanh hướng nhìn (rad)
 const ROWS = 72;
 const COLS = 41;
@@ -40,7 +41,7 @@ export const TU_DO: ClotSpec = {
   speed: 1.6, lead: 1.6, seed: 13,
 };
 export const MANG_BAM: ClotSpec = {
-  anchor: [0, -R + 0.9, 0], tx: X, nrm: UP, bt: Z, rx: 1.1, ry: 0.9, rz: 0.9,
+  anchor: [0, 0, PL_Z + 0.77], tx: X, nrm: Z, bt: UP, rx: 0.85, ry: 0.65, rz: 0.5,
   nPlt: 36, nRbc: 12, nFib: 80, nDecoy: 10,
   appear: T.tieu8, spike: [T.tieu8 + 0.3, T.tieu8 + 1.0], stick: [T.tieu8 + 1.0, T.moc8 + 0.3], fib: [T.cuc8 + 0.1, T.cuc8 + 1.3], rbc: [T.cuc8 + 0.3, T.cuc8 + 1.4],
   speed: 1.8, lead: 1.6, seed: 21,
@@ -149,55 +150,72 @@ const Leak = ({t, mats}: {t: number; mats: Mats}) => {
   return <primitive object={mesh} />;
 };
 
-/* ---------- mảng bám trên sàn động mạch ---------- */
-const PLAQUE_GEO = buildBlob(1.75, 0.98, 1.4, 0.07, 2.6, 5, 40);
-const CORE_GEO = buildBlob(1.1, 0.5, 0.85, 0.05, 2, 8, 24);
-const CRACK_GEO = jag(9, 10, 1.0, 0.16, 0.9);
+/* ---------- mảng bám nằm trong thành động mạch (s8): dày lên theo từng lớp (thành dày, lớp mỡ vàng, lõi mỡ cam dưới nắp xơ mỏng), phồng vào lòng mạch;
+   nắp xơ nứt ra, mỡ tràn ra, tiểu cầu kéo đến đúng chỗ nứt ---------- */
+const PL_BASE = buildBlob(1.4, 0.95, 0.55, 0.3, 3.6, 5, 56);
+const PL_MID = buildBlob(1.08, 0.72, 0.5, 0.24, 4.2, 8, 48);
+const PL_CORE = buildBlob(0.7, 0.44, 0.38, 0.14, 3.2, 11, 36);
+const PL_CAP = buildBlob(0.9, 0.58, 0.46, 0.16, 3.4, 6, 44);
+const CRACK_GEO = jag(9, 12, 1.0, 0.2, 0.9);
 const SPILL = (() => {
   const rnd = mulberry(41);
-  return Array.from({length: 22}, () => ({x: (rnd() - 0.5) * 0.9, z: (rnd() - 0.5) * 0.3, ph: rnd(), sp: 0.6 + rnd() * 0.8, s: 0.05 + rnd() * 0.05}));
+  return Array.from({length: 24}, () => ({x: (rnd() - 0.5) * 0.9, y: (rnd() - 0.5) * 0.3, ph: rnd(), sp: 0.5 + rnd() * 0.8, s: 0.05 + rnd() * 0.05}));
 })();
-export const PLAQUE_TOP = new THREE.Vector3(0, -R + 0.97, 0);
+/** Chỗ nứt trên nắp xơ (mặt trước của mảng bám) */
+export const PLAQUE_TOP = new THREE.Vector3(0, 0, PL_Z + 0.77);
 const Plaque = ({t, mats}: {t: number; mats: Mats}) => {
   const open = sm(t, T.nut8 - 0.15, 0.7);
-  const crack = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({color: '#3B1500', transparent: true, side: THREE.DoubleSide, depthWrite: false});
-    return m;
-  }, []);
-  const rim = useMemo(() => new THREE.MeshBasicMaterial({color: '#FFAA44', transparent: true, side: THREE.DoubleSide, depthWrite: false}), []);
+  const m = useMemo(
+    () => ({
+      base: mats.plaque.clone(),
+      mid: mats.plaque.clone(),
+      core: mats.plaqueCore.clone(),
+      cap: mats.plaque.clone(),
+      crack: new THREE.MeshBasicMaterial({color: '#3B1500', transparent: true, side: THREE.DoubleSide, depthWrite: false}),
+      rim: new THREE.MeshBasicMaterial({color: '#FFAA44', transparent: true, side: THREE.DoubleSide, depthWrite: false}),
+    }),
+    [mats],
+  );
+  m.base.color.set('#F3E0A4');
+  m.mid.color.set('#E8C25E');
+  m.cap.color.set('#F7E7B4');
+  m.cap.transparent = true;
+  m.cap.opacity = 0.78;
+  m.cap.depthWrite = false;
   const spill = useMemo(() => {
-    const m = new THREE.InstancedMesh(GEO.sphere, mats.plaqueCore, SPILL.length);
-    m.frustumCulled = false;
-    m.renderOrder = 7;
-    return m;
+    const s = new THREE.InstancedMesh(GEO.sphere, mats.plaqueCore, SPILL.length);
+    s.frustumCulled = false;
+    s.renderOrder = 7;
+    return s;
   }, [mats]);
   const o = new THREE.Object3D();
   SPILL.forEach((s, i) => {
     const dt = t - (T.nut8 + 0.1 + s.ph * 1.6);
     if (dt < 0 || dt > 3.2) o.scale.setScalar(0);
     else {
-      o.position.set(PLAQUE_TOP.x + s.x + s.sp * dt * 0.9, PLAQUE_TOP.y + 0.05 + dt * 0.35 - dt * dt * 0.02, s.z);
+      o.position.set(PLAQUE_TOP.x + s.x + s.sp * dt * 0.9, PLAQUE_TOP.y + s.y + 0.08 * dt, PLAQUE_TOP.z + 0.06 + dt * 0.22 - dt * dt * 0.02);
       o.scale.setScalar(s.s * Math.sin(Math.PI * clamp01(dt / 3.2)) * 1.8);
     }
     o.updateMatrix();
     spill.setMatrixAt(i, o.matrix);
   });
   spill.instanceMatrix.needsUpdate = true;
-  crack.opacity = 0.95 * open;
-  rim.opacity = (0.6 + 0.3 * Math.sin(t * 7)) * open;
+  m.crack.opacity = 0.95 * open;
+  m.rim.opacity = (0.6 + 0.3 * Math.sin(t * 7)) * open;
   return (
     <>
-      <mesh geometry={PLAQUE_GEO} material={mats.plaque} position={[0, -R, 0]} renderOrder={3} />
-      <mesh geometry={CORE_GEO} material={mats.plaqueCore} position={[0, -R + 0.45, 0]} renderOrder={3} />
-      <group position={[PLAQUE_TOP.x, PLAQUE_TOP.y + 0.02, PLAQUE_TOP.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.55 + 0.45 * open, 0.2 + 0.8 * open, 1]}>
-        <mesh geometry={CRACK_GEO} material={rim} scale={1.22} renderOrder={6} />
-        <mesh geometry={CRACK_GEO} material={crack} position={[0, 0, 0.006]} renderOrder={7} />
+      <mesh geometry={PL_BASE} material={m.base} position={[0, 0, PL_Z]} renderOrder={3} />
+      <mesh geometry={PL_MID} material={m.mid} position={[0, 0.02, PL_Z + 0.17]} renderOrder={3} />
+      <mesh geometry={PL_CORE} material={m.core} position={[0, 0, PL_Z + 0.3]} renderOrder={4} />
+      <mesh geometry={PL_CAP} material={m.cap} position={[0, 0, PL_Z + 0.33]} renderOrder={5} />
+      <group position={[PLAQUE_TOP.x, PLAQUE_TOP.y, PLAQUE_TOP.z]} scale={[0.35 + 0.45 * open, 0.2 + 0.9 * open, 1]}>
+        <mesh geometry={CRACK_GEO} material={m.rim} scale={1.22} renderOrder={6} />
+        <mesh geometry={CRACK_GEO} material={m.crack} position={[0, 0, 0.006]} renderOrder={7} />
       </group>
       <primitive object={spill} />
     </>
   );
 };
-
 /** Vòng cảnh báo đỏ nhấp nháy quanh cục máu sai chỗ (s7) */
 const Canh = ({t}: {t: number}) => {
   const a = win(t, T.trong7 - 0.1, E(7) + 0.5, 0.35);

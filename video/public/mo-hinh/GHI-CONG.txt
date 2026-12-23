@@ -25,3 +25,6 @@ Tệp co-mach-nao-day-du.glb (video V035, cùng nguồn BodyParts3D, cùng giấ
   - đã chỉnh sửa: chọn lọc, gộp bộ phận, căn toạ độ khớp với cột sống (đặt đốt C3 trùng nhau), đổi hệ trục, chuyển OBJ sang glTF nhị phân (script chuyen-doi-co-mach-nao.mjs trong thư mục video V035);
   - đường tâm động mạch đốt sống/thân nền/nhánh sau được trích từ chính mô hình để dựng lại ống mịn.
 Phần vẽ bằng mã lệnh, chỉ là hình minh họa (BodyParts3D không có): tiểu não và cầu não, ba lớp thành động mạch (áo ngoài, áo giữa, lớp trong cùng) và đường rách, bao khớp, dịch khớp và bọt khí giữa hai đốt sống, cục máu đông (hồng cầu, sợi tơ huyết), vùng não thiếu máu, bán kính động mạch được phóng to để dễ nhìn.
+Tệp ban-tay-day-du.glb (video V036, lấy nguyên từ video V033 "Lắp bàn tay", cùng nguồn BodyParts3D, cùng giấy phép CC BY 4.0; mô tả chi tiết các bộ phận và chỉnh sửa ở đoạn V033 phía trên):
+  - V036 chỉ dùng các xương (8 xương cổ tay, 5 xương bàn tay, 14 xương ngón, xương quay, xương trụ) để dựng "vỏ da" bàn tay: vỏ da được tính bằng mã lệnh quanh các xương (bao lồi, làm tròn), duỗi thẳng các ngón và cong nhẹ lúc dựng hình;
+  - da, vết cắt ở đầu ngón trỏ, giọt máu và mọi thứ khác trong cảnh do tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa, không phải bản chính thức của DBCLS và DBCLS không bảo trợ hay chứng thực.
