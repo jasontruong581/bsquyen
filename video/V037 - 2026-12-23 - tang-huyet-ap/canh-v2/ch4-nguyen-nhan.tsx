@@ -21,9 +21,9 @@ const STRESS = 6150;
 const MOON = 6550;
 const PILL = 7030;
 const DOC = 7330;
-const FIN = 8050;
+const FIN = 8800;
 
-const cam4 = lamMay([
+const cam4Goc = lamMay([
   K('c4-1', 0, AX + 40, 230, 0.95),
   KT('c4-1', 'tuổi', AX + 40, 230, 0.95),
   KT('c4-1', 'trong nhà', GX, 230, 0.95),
@@ -36,8 +36,8 @@ const cam4 = lamMay([
   KT('c4-2', 'uống', MX[3], 230, 0.95),
   KT('c4-2', 'hút', MX[4], 230, 0.95),
   K('c4-2', 0.99, MX[4] + 250, 230, 0.95, 0.4),
-  K('c4-3', 0.04, SALT, 230, 0.95, 0.5),
-  KT('c4-3', 'ít kali', KALI - 100, 230, 0.95),
+  K('c4-3', 0.04, SALT + 100, 230, 0.95, 0.5),
+  KT('c4-3', 'ít kali', SALT + 190, 230, 0.95),
   KT('c4-3', 'một số', NG1 + 190, 230, 0.95),
   KT('c4-3', 'di truyền', NG1 + 200, 230, 1.0),
   K('c4-3', 0.99, STRESS - 100, 230, 0.95, 0.4),
@@ -49,6 +49,11 @@ const cam4 = lamMay([
   K('c4-5', 0.05, FIN, 220, 0.9, 0.5),
   K('c4-5', 0.99, FIN, 220, 0.98),
 ]);
+/** phóng thêm 1,25 lần: vật trên đường to hơn, nhãn dễ đọc */
+const cam4 = (t: number): Cam => {
+  const c = cam4Goc(t);
+  return {x: c.x, y: c.y, z: c.z * 1.25};
+};
 
 const Sofa = () => (
   <g>
@@ -140,7 +145,7 @@ export const Chuong4 = ({frame}: {frame: number}) => {
       </Layer>
 
       <Layer cam={cam} f={1} home={HOME}>
-        <MatDat x0={-500} x1={9000} y={DAT} mau="#e8c9a0" />
+        <MatDat x0={-500} x1={10000} y={DAT} mau="#e8c9a0" />
 
         {/* đoạn không đổi được */}
         <g transform="translate(180 400)">
@@ -240,8 +245,9 @@ export const Chuong4 = ({frame}: {frame: number}) => {
           <g transform="scale(1.1)">
             <Chuoi />
           </g>
-          <g transform="translate(0 -110)">
-            <rect x={-30} y={-8} width={60} height={16} rx={4} fill={CAM_DAT} stroke={NAVY} strokeWidth={3} />
+          <g transform="translate(78 -112)">
+            <circle r={24} fill={KEM} stroke={NAVY} strokeWidth={5} />
+            <rect x={-12} y={-3.5} width={24} height={7} fill={CAM_DAT} />
           </g>
           <ChuThe x={0} y={DAT - (DAT - 80) + 60} co={32}>{CH4.kali}</ChuThe>
         </g>

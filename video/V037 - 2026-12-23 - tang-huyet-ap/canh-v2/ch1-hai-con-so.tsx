@@ -22,16 +22,16 @@ const CX = 5625; // hai biển
 const DX = 7200; // một ngày
 
 const cam1 = lamMay([
-  K('c1-1', 0, 350, -300, 0.95),
-  K('c1-1', 0.9, 380, -310, 1.0),
-  K('c1-2', 0.18, 520, -430, 1.15),
-  KT('c1-2', 'trương', 520, -310, 1.15),
-  K('c1-2', 0.97, 420, -300, 1.0, 0.3),
-  K('c1-3', 0.1, BAC_X(0) + 260, 190, 0.95, 0.6),
-  KT('c1-3', 'bình', BAC_X(0) + 260, 190, 0.95),
-  KT('c1-3', 'từ 120', BAC_X(1) + 260, 80, 0.95),
-  KT('c1-4', 'từ 130', BAC_X(2) + 260, -30, 0.95),
-  KT('c1-4', 'từ 140', BAC_X(3) + 260, -140, 0.95),
+  K('c1-1', 0, 450, -270, 0.9),
+  K('c1-1', 0.9, 470, -280, 0.95),
+  K('c1-2', 0.18, 560, -430, 1.15),
+  KT('c1-2', 'trương', 560, -320, 1.15),
+  K('c1-2', 0.97, 460, -290, 0.95, 0.3),
+  K('c1-3', 0.1, BAC_X(0) + 520, 120, 0.78, 0.6),
+  KT('c1-3', 'bình', BAC_X(0) + 520, 120, 0.78),
+  KT('c1-3', 'từ 120', BAC_X(1) + 520, 40, 0.78),
+  KT('c1-4', 'từ 130', BAC_X(2) + 520, -60, 0.78),
+  KT('c1-4', 'từ 140', BAC_X(3) + 520, -140, 0.78),
   KT('c1-4', 'chỉ cần', JX, -150, 1.0),
   K('c1-4', 0.93, JX, -150, 1.02, 0.3),
   K('c1-5', 0.12, CX, 100, 0.9, 0.4),
@@ -60,14 +60,16 @@ const Cot = ({mm}: {mm: number}) => {
   );
 };
 
-const Bac = ({i, a}: {i: number; a: number}) => {
+const Bac = ({i, a, sang}: {i: number; a: number; sang: number}) => {
   const x = BAC_X(i);
   const top = BAC_TOP[i];
   return (
-    <g opacity={a} transform={`translate(0 ${(1 - a) * 70})`}>
-      <rect x={x} y={top} width={520} height={900} fill={MAU_BAC[i]} stroke={NAVY} strokeWidth={6} />
-      <rect x={x} y={top} width={520} height={24} fill="#ffffff" opacity={0.28} />
-      <g transform={`translate(${x + 260} ${top})`}>
+    <g>
+      <g opacity={sang} transform={`translate(0 ${(1 - sang) * 70})`}>
+        <rect x={x} y={top} width={520} height={900} fill={MAU_BAC[i]} stroke={NAVY} strokeWidth={6} />
+        <rect x={x} y={top} width={520} height={24} fill="#ffffff" opacity={0.28} />
+      </g>
+      <g opacity={a} transform={`translate(${x + 260} ${top + (1 - a) * 30})`}>
         <BienChiDan w={470} h={140} cao={130} chu={[CH1.bac[i].ten, CH1.bac[i].so]} co={i === 3 ? 31 : 34} />
       </g>
     </g>
@@ -138,8 +140,8 @@ export const Chuong1 = ({frame}: {frame: number}) => {
           ))}
         </g>
         <g opacity={hien(t, tVd, 0.5)}>
-          <ChuThe x={COT_X + 330} y={-560} co={58} anchor="start">{CH1.vd}</ChuThe>
-          <ChuThe x={COT_X + 330} y={-510} co={34} anchor="start" dam={600}>{CH1.donVi}</ChuThe>
+          <ChuThe x={COT_X + 120} y={-230} co={58} anchor="start">{CH1.vd}</ChuThe>
+          <ChuThe x={COT_X + 120} y={-180} co={34} anchor="start" dam={600}>{CH1.donVi}</ChuThe>
         </g>
         {/* làm sáng vạch theo lời */}
         {t > tTren && t < tTruong && <circle cx={COT_X} cy={mmToY(120)} r={48 + 6 * Math.sin(t * 6)} fill="none" stroke={CAM_DAT} strokeWidth={7} />}
@@ -147,7 +149,7 @@ export const Chuong1 = ({frame}: {frame: number}) => {
 
         {/* bốn bậc thang */}
         {[0, 1, 2, 3].map((i) => (
-          <Bac key={i} i={i} a={buoc[i]} />
+          <Bac key={i} i={i} a={buoc[i]} sang={hien(t, c('c1-3').batDau + 0.3 + i * 0.35, 0.6)} />
         ))}
         <rect x={BAC_X(3) + 520} y={BAC_TOP[3]} width={1100} height={900} fill="#e9c9a0" stroke={NAVY} strokeWidth={6} opacity={hien(t, tCan - 0.5, 0.7)} />
         <g opacity={hien(t, tCan - 0.3, 0.7)}>
@@ -171,11 +173,11 @@ export const Chuong1 = ({frame}: {frame: number}) => {
         {/* hai biển: Hoa Kỳ và WHO */}
         <MatDat x0={4650} x1={6500} y={330} mau="#ecd2a8" />
         <g transform={`translate(${CX - 300} 330)`} opacity={hien(t, tuKhoa('c1-5', 'tổ chức') - 0.2, 0.6)}>
-          <BienChiDan w={420} h={190} cao={170} chu={[CH1.whoTen.replace(' Thế giới', ''), CH1.whoSo, CH1.whoNgay]} co={30} />
-          <g transform="translate(-60 -210) scale(0.45)">
+          <BienChiDan w={480} h={190} cao={170} chu={[CH1.whoTen, CH1.whoSo, CH1.whoNgay]} co={30} />
+          <g transform="translate(-70 -430) scale(0.42)">
             <LichTo />
           </g>
-          <g transform="translate(60 -210) scale(0.45)">
+          <g transform="translate(70 -430) scale(0.42)">
             <LichTo khoanh={1} />
           </g>
         </g>
@@ -202,8 +204,8 @@ export const Chuong1 = ({frame}: {frame: number}) => {
           <g transform={`translate(${DX + 900} 120)`}>
             <LichTo s={1.1} khoanh={hien(t, tuKhoa('c1-6', 'lần khám'), 1.0)} />
           </g>
-          <g transform={`translate(${DX + 700} 190)`}>
-            <NguoiHat bacSi s={0.9} />
+          <g transform={`translate(${DX + 700} 160)`}>
+            <NguoiHat bacSi s={1.2} />
           </g>
           <g transform={`translate(${DX + 780} 220) rotate(-8)`}>
             <SoTay s={0.5} dong={3} />

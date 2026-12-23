@@ -90,9 +90,9 @@ export const Chuong3 = ({frame}: {frame: number}) => {
         {/* nhánh (vẽ trước ống chính để đầu dưới nằm sau thành ống chính) */}
         <Nhanh x={HX} cao={170} t={t} ap={ap} />
         <Nhanh x={BX - 10} cao={150} t={t} ap={ap} />
-        <Nhanh x={TX - 100} cao={140} t={t} ap={ap} />
-        <Nhanh x={TX + 110} cao={140} t={t} ap={ap} />
-        <Nhanh x={EX} cao={190} t={t} ap={ap} />
+        <Nhanh x={TX - 100} cao={200} t={t} ap={ap} />
+        <Nhanh x={TX + 110} cao={200} t={t} ap={ap} />
+        <Nhanh x={EX} cao={215} t={t} ap={ap} />
         <Nhanh x={RX} cao={110} r={16} t={t} ap={0} />
         <Ong pts={ARTERY} r={40} ap={ap} cung={cung} t={t} hat={46} toc={0.9} doDay={0} />
 

@@ -27,24 +27,24 @@ const ONG = OUT.map((p) => ({x: p.x + X0, y: p.y}));
 const tSw = () => tuKhoa('c0-1', 'đường'); // lúc chuyển từ ngoài nhà vào trong
 const BIEN_X = (i: number) => X2 + i * 560;
 
-const camNgoai = () => lamMay([[0, 0, 330, 1.0], [tSw() - 0.05, -57, 296, 7.5]], false);
+const camNgoai = () => lamMay([[0, 0, 330, 1.0], [0.9, 0, 330, 1.0], [tSw() - 0.05, -57, 296, 7.5]], false);
 const camTrong = () =>
   lamMay([
     [tSw() + 0.1, X0, -60, 1.6],
     K('c0-1', 0.97, X0 + 250, -130, 0.85),
     KT('c0-2', 'áp', X0 + 420, -100, 1.0),
     K('c0-2', 0.78, X0 + 470, -100, 1.25, 0.6),
-    K('c0-3', 0.06, X1 + 260, 200, 0.8, 0.4),
-    KT('c0-3', '600', X1 + 280, 200, 0.84),
-    K('c0-3', 0.96, X1 + 300, 200, 0.88, 0.5),
-    K('c0-4', 0.1, BIEN_X(0) + 120, 220, 0.9, 0.6),
-    KT('c0-4', 'là gì', BIEN_X(1) + 100, 230, 0.9),
-    KT('c0-4', 'máy bơm', BIEN_X(2) + 100, 230, 0.9),
-    KT('c0-4', 'làm hại', BIEN_X(3) + 100, 230, 0.9),
-    KT('c0-4', 'vì sao', BIEN_X(4) + 100, 230, 0.9),
-    KT('c0-4', 'cách đo', BIEN_X(5) + 100, 230, 0.9),
-    KT('c0-4', 'khi nào', BIEN_X(6) + 100, 230, 0.9, 0.0),
-    K('c0-4', 0.99, BIEN_X(6) + 340, 240, 0.95),
+    K('c0-3', 0.06, X1 + 500, 160, 0.82, 0.4),
+    KT('c0-3', '600', X1 + 510, 160, 0.82),
+    K('c0-3', 0.96, X1 + 520, 160, 0.84, 0.5),
+    K('c0-4', 0.1, BIEN_X(0) + 120, 170, 0.9, 0.6),
+    KT('c0-4', 'là gì', BIEN_X(1) + 100, 180, 0.9),
+    KT('c0-4', 'máy bơm', BIEN_X(2) + 100, 180, 0.9),
+    KT('c0-4', 'làm hại', BIEN_X(3) + 100, 180, 0.9),
+    KT('c0-4', 'vì sao', BIEN_X(4) + 100, 180, 0.9),
+    KT('c0-4', 'cách đo', BIEN_X(5) + 100, 180, 0.9),
+    KT('c0-4', 'khi nào', BIEN_X(6) + 100, 180, 0.9, 0.0),
+    K('c0-4', 0.99, BIEN_X(6) + 340, 190, 0.95),
   ]);
 
 const camNgoaiHam = camNgoai();
@@ -190,7 +190,7 @@ export const Chuong0 = ({frame}: {frame: number}) => {
             <ChuThe x={0} y={-36} co={56} mau={CAM_DAT}>{CH0.bang2}</ChuThe>
             <ChuThe x={0} y={18} co={32}>{CH0.bang2b}</ChuThe>
           </g>
-          <ChuThe x={X1 + 330 + 468} y={-330 + 10 * 104 + 40} co={24} dam={600}>{CH0.chuThichLuoi}</ChuThe>
+          <ChuThe x={X1 - 260} y={640} co={26} dam={600}>{CH0.chuThichLuoi}</ChuThe>
         </Layer>
       )}
 

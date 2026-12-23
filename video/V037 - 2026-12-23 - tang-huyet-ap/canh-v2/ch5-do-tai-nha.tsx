@@ -60,7 +60,7 @@ const MayDo = ({hien: h = 1, so = true}: {hien?: number; so?: boolean}) => (
     <rect x={-66} y={-92} width={132} height={92} rx={12} fill="#e9eef3" stroke={NAVY} strokeWidth={5} />
     <rect x={-50} y={-78} width={100} height={46} rx={6} fill="#cfe9d4" stroke={NAVY} strokeWidth={3} />
     {so && (
-      <text x={0} y={-45} textAnchor="middle" fontFamily="'Be Vietnam Pro', sans-serif" fontWeight={900} fontSize={30} fill={NAVY}>
+      <text x={0} y={-45} textAnchor="middle" fontFamily="'Be Vietnam Pro', sans-serif" fontWeight={900} fontSize={22} fill={NAVY}>
         120 / 80
       </text>
     )}
