@@ -1,5 +1,6 @@
 import {Composition} from 'remotion';
 import {FPS} from './timeline';
+import * as beCoDotQuy from '../V035 - 2026-12-23 - be-co-dot-quy/canh-3d';
 import * as hpVaDaDay from '../V001 - 2026-11-25 - hp-va-da-day/canh';
 import * as nuotNghen from '../V002 - 2026-11-26 - nuot-nghen/canh';
 import * as thuocLa from '../V003 - 2026-11-26 - thuoc-la/canh';
@@ -51,6 +52,8 @@ const videos = [
   {id: noGasSoCuu.id, component: noGasSoCuu.NoGasSoCuuVideo, durationInFrames: noGasSoCuu.durationInFrames},
   // V018: video 3D dài "lắp ráp cơ thể" (cột sống, vì sao ngồi lâu là lưng kêu), Đốt-đốt (một đốt sống nhỏ có mặt) dẫn truyện
   {id: lapCotSong.id, component: lapCotSong.LapCotSongVideo, durationInFrames: lapCotSong.durationInFrames},
+  // V035: video 3D dài, bẻ cổ có gây đột quỵ không (động mạch đốt sống, bóc tách, cục máu đông)
+  {id: beCoDotQuy.id, component: beCoDotQuy.BeCoDotQuyVideo, durationInFrames: beCoDotQuy.durationInFrames},
 ];
 
 export const Root = () => (

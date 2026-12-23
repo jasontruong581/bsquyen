@@ -18,3 +18,10 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+Tệp co-mach-nao-day-du.glb (video V035, cùng nguồn BodyParts3D, cùng giấy phép CC BY 4.0, cùng hệ trục cm với cot-song-day-du.glb):
+  - bộ phận lấy từ BodyParts3D: xương chẩm, xương trán, xương đỉnh, xương thái dương, xương bướm (sọ); các hồi của đại não (tách nửa phải/trái); não giữa và hành não (thân não);
+    động mạch đốt sống phải/trái, động mạch thân nền và các nhánh sau của chúng (động mạch não sau, động mạch tiểu não dưới sau...);
+  - đã chỉnh sửa: chọn lọc, gộp bộ phận, căn toạ độ khớp với cột sống (đặt đốt C3 trùng nhau), đổi hệ trục, chuyển OBJ sang glTF nhị phân (script chuyen-doi-co-mach-nao.mjs trong thư mục video V035);
+  - đường tâm động mạch đốt sống/thân nền/nhánh sau được trích từ chính mô hình để dựng lại ống mịn.
+Phần vẽ bằng mã lệnh, chỉ là hình minh họa (BodyParts3D không có): tiểu não và cầu não, ba lớp thành động mạch (áo ngoài, áo giữa, lớp trong cùng) và đường rách, bao khớp, dịch khớp và bọt khí giữa hai đốt sống, cục máu đông (hồng cầu, sợi tơ huyết), vùng não thiếu máu, bán kính động mạch được phóng to để dễ nhìn.

@@ -46,3 +46,9 @@ Nguồn tra ngày 23/12/2026; bảng nguồn đầy đủ, mọi câu trích và
 - s3 dùng "áp suất thay đổi, khí trong dịch khớp dịch chuyển", không dùng chữ "bóng khí vỡ" vì nguồn còn tranh luận về cơ chế.
 - Video không nêu con số tỷ lệ; nguồn chỉ có tỷ lệ bóc tách động mạch cổ nói chung, không có số riêng cho tự bẻ cổ.
 - Không nhắc khó nuốt (chỉ có trong bài tổng quan, không có trên trang cho người bệnh).
+
+## Hình và âm thanh
+
+- Mô hình 3D: BodyParts3D (DBCLS, CC BY 4.0) gồm cột sống cổ, da, hàm dưới (cot-song-day-du.glb) và xương sọ, đại não, thân não, động mạch đốt sống, thân nền, nhánh sau (co-mach-nao-day-du.glb, làm bằng chuyen-doi-co-mach-nao.mjs). Ghi công đầy đủ ở `video/public/mo-hinh/GHI-CONG.txt`.
+- Vẽ bằng mã lệnh, là hình minh họa: tiểu não, cầu não, ba lớp thành mạch và vết rách, bao khớp/dịch khớp/bọt khí, cục máu đông, vùng não thiếu máu; bán kính động mạch phóng to.
+- Nhạc: `hazy-after-hours` (Mixkit, không cần ghi công) rồi `down-the-river` (Mixkit) từ s12; Mixkit chỉ dùng cục bộ, theo `docs/video-nhac-sfx.md`. SFX: `crack-soft-01` (tự tổng hợp, không vướng giấy phép) và các SFX trong danh mục.

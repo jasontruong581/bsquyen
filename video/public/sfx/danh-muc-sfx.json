@@ -123,6 +123,26 @@
       "goiY": "Tick vào hộp đánh dấu hoàn thành \"Bản N\" (số liệu cảnh hộp tick)."
     },
     {
+      "id": "crack-soft-01",
+      "file": "sfx/crack-soft-01.wav",
+      "nhom": "nhan",
+      "nguon": "Tự tổng hợp bằng ffmpeg (video/scripts/tao-sfx-tong-hop.mjs)",
+      "urlNguon": null,
+      "license": "own-synth",
+      "licenseUrl": null,
+      "licenseVerified": true,
+      "licenseEvidence": "Sinh hoàn toàn từ sóng sin và nhiễu trong script của repo, không dùng mẫu âm của bên thứ ba.",
+      "attributionRequired": false,
+      "redistributable": true,
+      "local": false,
+      "durationSec": 0.34,
+      "sampleRate": 44100,
+      "meanDb": -23.6,
+      "peakDb": -3.4,
+      "v": 0.3,
+      "goiY": "Tiếng rắc khớp rất nhẹ (V035: lúc bẻ cổ và lúc rách lớp trong); dùng nhỏ, không dùng làm tiếng nhãn."
+    },
+    {
       "id": "tick-soft-01",
       "file": "sfx/tick-soft-01.wav",
       "nhom": "tick",
