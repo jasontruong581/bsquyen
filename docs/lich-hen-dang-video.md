@@ -37,7 +37,7 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V020 | lap-tai-trong | feat/video-v020 | 17/01/2027 17:30 | 20/12/2026 | CÓ |
 | V021 | lap-qua-than | feat/video-v021 | 19/01/2027 17:30 | 22/12/2026 | CÓ |
 | V022 | benh-tieu-duong | feat/video-dai-tieu-duong | 21/01/2027 17:30 (khung ngang) | 24/12/2026 | CHỜ: ngày mới đề xuất, chờ chủ kênh xác nhận |
-| V023 | viem-gan-b | feat/video-viem-gan-b | 23/01/2027 17:30 (khung ngang) | 26/12/2026 | CHỜ: ngày mới đề xuất, chờ chủ kênh xác nhận; đã duyệt bản, đã có Release và PR #103 (không merge) |
+| V023 | viem-gan-b | feat/video-viem-gan-b | 23/01/2027 17:30 (khung ngang) | 26/12/2026 | CÓ: chủ kênh xác nhận ngày 23/01/2027 ngày 24/12/2026; đã duyệt bản, đã có Release và PR #103 (không merge) |
 | V025 | hp-va-ung-thu-da-day | feat/video-v024-hp | 25/01/2027 17:30 (khung ngang) | 28/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #107 (không merge). Số V025 là số mới (trước là V024), tên nhánh giữ số cũ |
 | V026 | ung-thu-dai-truc-trang | feat/video-v025-dai-truc-trang | 27/01/2027 17:30 (khung ngang) | 30/12/2026 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #108 (không merge). Số V026 là số mới (trước là V025), tên nhánh giữ số cũ |
 | V027 | cham-soc-giam-nhe-va-kiem-soat-dau | feat/video-v026-cham-soc-giam-nhe | 29/01/2027 17:30 (khung ngang) | 01/01/2027 | CÓ: chủ kênh đã duyệt bản render 18/12/2026, đã có Release và PR #109 (không merge). Số V027 là số mới (trước là V026), tên nhánh giữ số cũ |
