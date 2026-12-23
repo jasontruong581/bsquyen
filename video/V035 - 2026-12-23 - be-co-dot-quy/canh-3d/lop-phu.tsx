@@ -274,16 +274,26 @@ export const sfxList = (): Sfx[] => [
   {t: T.lan, src: 'light-sweep-01', v: 0.2},
 ];
 
+/* Từ khoá "NGƯỜI TRẺ" thuộc s11: tắt ở ranh giới s12, không để tràn sang cảnh sau */
+const TRE = TU_KHOA.filter((k) => k.text === 'NGƯỜI TRẺ');
+const KHAC = TU_KHOA.filter((k) => k.text !== 'NGƯỜI TRẺ');
+
 export const BeCoDotQuyOverlay = ({t, frame}: {t: number; frame: number}) => (
   <AbsoluteFill>
     <Labels t={t} />
-    <TuKhoa t={t} frame={frame} items={TU_KHOA} hold={3.4} />
+    <TuKhoa t={t} frame={frame} items={KHAC} hold={3.4} />
+    {TRE.map((k) => (
+      <TuKhoa key={k.t} t={t} frame={frame} items={[k]} hold={E(11) + 0.1 - k.t} />
+    ))}
     <TheNguoiTre t={t} frame={frame} />
     <CanhBao t={t} frame={frame} />
     <LoiKhuyen t={t} frame={frame} />
     <Minh />
     <MienTru t={t} />
-    <PhuDeKaraoke t={t} tl={timeline} />
+    <div className="phu-de-dac">
+      <style>{'.phu-de-dac > div {opacity: 1 !important}'}</style>
+      <PhuDeKaraoke t={t} tl={timeline} />
+    </div>
     <Dau />
     <Mix tl={timeline} sfx={sfxList()} music="hazy-after-hours" musicEnd="down-the-river" musicEndAt={S(12) - 0.4} />
   </AbsoluteFill>

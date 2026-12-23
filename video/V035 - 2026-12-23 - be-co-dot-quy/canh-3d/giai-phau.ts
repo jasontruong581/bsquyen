@@ -17,8 +17,25 @@ const join = (...parts: THREE.Vector3[][]) => {
   return out;
 };
 
-export const DS_PHAI = pts('dsPhai');
-export const DS_TRAI = pts('dsTrai');
+/* Đường tâm lấy từ BodyParts3D lệch 0,1–0,5 cm so với tâm các lỗ ngang C3–C6 của xương trong cot-song-day-du.glb
+   (đo bằng tia thẳng đứng xuyên lưới từng đốt). Dịch nhẹ theo độ cao để ống đi đúng giữa lỗ; trên C3 dịch tắt dần về 0. */
+const SAU_LO: Record<'phai' | 'trai', [number, number, number][]> = {
+  phai: [[26.7, -0.51, -0.19], [27.62, -0.23, -0.05], [28.95, -0.08, -0.09], [29.77, -0.18, -0.29], [31.5, 0, 0]],
+  trai: [[26.7, 0.41, -0.19], [27.62, 0.12, -0.05], [28.95, -0.02, -0.09], [29.77, 0.09, -0.29], [31.5, 0, 0]],
+};
+const veLo = (line: THREE.Vector3[], k: [number, number, number][]) =>
+  line.map((p) => {
+    if (p.y <= k[0][0]) return p.clone().add(new THREE.Vector3(k[0][1], 0, k[0][2]));
+    let j = 0;
+    while (j < k.length - 2 && p.y > k[j + 1][0]) j++;
+    const a = k[j];
+    const b = k[j + 1];
+    const u = Math.min(1, Math.max(0, (p.y - a[0]) / (b[0] - a[0])));
+    const s = u * u * (3 - 2 * u);
+    return p.clone().add(new THREE.Vector3(a[1] + (b[1] - a[1]) * s, 0, a[2] + (b[2] - a[2]) * s));
+  });
+export const DS_PHAI = veLo(pts('dsPhai'), SAU_LO.phai);
+export const DS_TRAI = veLo(pts('dsTrai'), SAU_LO.trai);
 export const NEN = pts('nen');
 export const NHANH_PHAI = join(pts('FJ1675'), pts('FJ1687'));
 export const NHANH_TRAI = join(pts('FJ1675M'), pts('FJ1687M'));
