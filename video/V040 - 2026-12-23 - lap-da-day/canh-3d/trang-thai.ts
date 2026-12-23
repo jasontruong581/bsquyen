@@ -3,12 +3,12 @@
 import {T, S, E, sm, win, kf, clamp01} from './moc';
 
 /* ---------- sân khấu ---------- */
-/** Máy quay bay từ cơ quan vào lát cắt ở s2, ra cơ quan ở s12, vào lại ở s15, ra ở s16 (xem may-quay.ts) */
-export const organVisible = (t: number) => t < T.wall + 1.7 || (t > S(12) - 1.7 && t < S(15) + 0.8) || t > S(16) - 1.6;
-export const slabVisible = (t: number) => (t > T.wall - 0.4 && t < S(12) + 0.2) || (t > S(15) - 1.6 && t < S(16) + 0.6);
+/** Bản 1 diễn ra trên cơ quan thật; máy quay bay vào lát cắt ở cuối s2, ra cơ quan ở s12, vào lại ở s15, ra ở s16 (xem may-quay.ts) */
+export const organVisible = (t: number) => t < E(2) + 1.0 || (t > S(12) - 0.9 && t < S(15) + 0.8) || t > S(16) - 1.6;
+export const slabVisible = (t: number) => (t > E(2) - 0.6 && t < S(12) + 0.2) || (t > S(15) - 1.6 && t < S(16) + 0.6);
 
 /* ---------- lắp từng lớp (Bản 1: bốn lớp thành dạ dày) ---------- */
-const A_LAYER = T.wall + 0.1;
+const A_LAYER = E(2) - 0.5;
 export const layerK = (name: 'serosa' | 'lon' | 'circ' | 'obl' | 'sub' | 'muc', t: number) => {
   const i = ['serosa', 'lon', 'circ', 'obl', 'sub', 'muc'].indexOf(name);
   return sm(t, A_LAYER + 0.16 * i, 0.5);

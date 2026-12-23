@@ -7,9 +7,69 @@ const glass = (color: string, opacity: number, o: Partial<THREE.MeshPhysicalMate
   phys(color, {transparent: true, opacity, depthWrite: false, roughness: 0.3, clearcoat: 0.6, ...o});
 const glowDot = (color: string) => new THREE.MeshBasicMaterial({color, transparent: true, depthWrite: false});
 
-export const planeEsophagus = new THREE.Plane(new THREE.Vector3(0, -1, 0), 8.5);
+export const planeEsophagus = new THREE.Plane(new THREE.Vector3(0, -1, 0), 6.5);
+
+/* Lớp cơ vẽ lên chính mô hình dạ dày: ba vỏ mỏng ôm sát mặt dạ dày (đẩy ra theo pháp tuyến), mỗi vỏ có sợi theo một hướng.
+   Sợi tính theo toạ độ cực quanh tâm cong của dạ dày (hình chữ J): dọc = vòng cung quanh tâm, vòng = tia từ tâm, chéo = xoắn ốc.
+   Vỏ chỉ hiện ở phía y >= uCut nên "bóc" từng lớp theo chiều từ trên xuống, để lộ lớp bên dưới. */
+const SHELL_VERT = `
+uniform float uOff;
+varying vec3 vN;
+varying vec3 vP;
+varying vec3 vV;
+void main() {
+  vec3 p = position + normal * uOff;
+  vP = p;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  vN = normalize(normalMatrix * normal);
+  vV = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`;
+const SHELL_FRAG = `
+uniform int uKind;
+uniform float uCut;
+uniform float uGlow;
+uniform vec3 uCol;
+varying vec3 vN;
+varying vec3 vP;
+varying vec3 vV;
+const float PI = 3.14159265;
+void main() {
+  if (vP.y < uCut) discard;
+  vec2 d = vP.xy - vec2(-1.0, 1.2);
+  float r = length(d);
+  float a = atan(d.y, d.x);
+  float s;
+  if (uKind == 0) s = r * 1.5 + a * (56.0 / (2.0 * PI));
+  else if (uKind == 1) s = a * (84.0 / (2.0 * PI));
+  else s = r * 3.2;
+  float f = fract(s);
+  float ridge = smoothstep(0.0, 0.22, f) * (1.0 - smoothstep(0.78, 1.0, f));
+  ridge = mix(0.8, ridge, smoothstep(1.6, 3.2, r)); // gần tâm cong sợi dày đặc: làm dịu để khỏi nhiễu hình
+  vec3 N = normalize(vN);
+  vec3 V = normalize(vV);
+  float diff = 0.5 + 0.5 * max(dot(N, normalize(vec3(-0.35, 0.65, 0.75))), 0.0);
+  float rim = pow(1.0 - max(dot(N, V), 0.0), 2.5);
+  vec3 col = uCol * (0.5 + 0.5 * ridge) * diff;
+  col += vec3(1.0, 0.85, 0.8) * rim * 0.25;
+  float e = 1.0 - smoothstep(0.0, 0.25, vP.y - uCut);
+  col += vec3(1.0, 0.95, 0.8) * (e * 0.5 + uGlow * 0.3);
+  gl_FragColor = vec4(col, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+const shell = (kind: number, color: string, off: number) =>
+  new THREE.ShaderMaterial({
+    uniforms: {uKind: {value: kind}, uCut: {value: 99}, uGlow: {value: 0}, uOff: {value: off}, uCol: {value: new THREE.Color(color)}},
+    vertexShader: SHELL_VERT,
+    fragmentShader: SHELL_FRAG,
+  });
 
 export const makeMats = () => ({
+  // ba lớp cơ trên mô hình dạ dày thật (chéo ở trong, vòng ở giữa, dọc ở ngoài)
+  shellObl: shell(0, '#F59482', 0.1),
+  shellCirc: shell(1, '#E4635F', 0.21),
+  shellLon: shell(2, '#C94A66', 0.32),
   // cơ quan thật
   stomach: glass('#EE8F8F', 0.6, {roughness: 0.38, clearcoat: 0.8}),
   esophagus: phys('#F0AAA2', {transparent: true, roughness: 0.45, clippingPlanes: [planeEsophagus]}),

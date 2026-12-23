@@ -3,7 +3,7 @@
    - lát cắt thành dạ dày (hình minh hoạ vẽ bằng mã lệnh, to hơn thật): một khối dày 1,2 đơn vị ở phần niêm mạc, các lớp cơ nhô dần về phía máy quay thành bậc thang
      để thấy hướng sợi của từng lớp. Đặt lệch SLAB_X theo trục X để máy quay bay qua lại giữa hai sân khấu.
    Trục lát cắt: X sang phải, Y lên (phía lòng dạ dày), Z ra phía máy quay. */
-export const SLAB_X = 60;
+export const SLAB_X = 32;
 export type V3 = [number, number, number];
 
 /** Chuyển toạ độ cục bộ của lát cắt sang thế giới */
@@ -55,4 +55,4 @@ export const SEAMS = [-1.5, 1.5];
 export const LIPS = [-3.4, -2.6, -0.4, 0.4, 2.6, 3.4];
 
 /** Cơ quan (cm): dạ dày thật quanh gốc, thực quản vào từ trên, tá tràng ra phía trái màn hình */
-export const ORGAN_TARGET: V3 = [-2, -0.5, 0];
+export const ORGAN_TARGET: V3 = [-1.8, -1.5, 0];

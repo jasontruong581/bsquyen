@@ -113,16 +113,15 @@ const PILLS: Pill[] = [
   {lines: ['KHÔNG TỰ', 'TIÊU HÓA'], from: T.vay - 0.1, to: T.why - 0.1, at: OR(3, -2, 3), bg: TEAL},
   {lines: ['VÌ SAO?'], from: T.why - 0.1, to: T.engineer - 0.1, at: OR(3, -2, 3), bg: AMBER},
   {lines: ['LẮP QUA', '6 BẢN'], from: T.engineer - 0.1, to: T.wall - 0.4, at: OR(1, 0.5, 3), bg: GREEN},
-  // Bản 1
-  {lines: ['THÀNH', 'DẠ DÀY'], from: T.wall - 0.1, to: T.four - 0.1, at: SL(2.5, -1, 0), bg: ORANGE},
-  {lines: ['4 LỚP'], from: T.four - 0.1, to: T.muscle2 - 0.3, at: SL(2.5, -2.5, 0.4), bg: BLUE},
-  {lines: ['LỚP CƠ'], from: T.muscle2 - 0.2, to: T.obl - 0.2, at: SL(2.5, -4.0, 2.4), bg: MUS},
-  {lines: ['CƠ CHÉO'], from: T.obl - 0.2, to: T.circ - 0.15, at: SL(2.5, -3.15, 1.2), bg: MUS},
-  {lines: ['CƠ VÒNG'], from: T.circ - 0.2, to: T.lon - 0.15, at: SL(2.5, -4.05, 2.4), bg: '#C2368C'},
-  {lines: ['CƠ DỌC'], from: T.lon - 0.2, to: T.squeeze - 0.15, at: SL(2.5, -4.95, 3.6), bg: '#8E4DD8'},
-  {lines: ['ÉP RỒI THẢ'], from: T.squeeze - 0.15, to: T.mix - 0.15, at: SL(2.5, -3.5, 1.6), bg: ORANGE},
-  {lines: ['NHÀO TRỘN', 'THỨC ĂN'], from: T.mix - 0.15, to: E(2) + 0.3, at: SL(2.5, -3.5, 1.6), bg: GREEN},
-  // Bản 2
+  // Bản 1 (trên dạ dày thật): sợi cơ vẽ minh hoạ, ba lớp bóc dần từ trên xuống
+  {lines: ['THÀNH', 'DẠ DÀY'], from: T.wall - 0.1, to: T.four - 0.1, at: OR(4.2, 0.5, 3), bg: ORANGE},
+  {lines: ['4 LỚP'], from: T.four - 0.1, to: T.muscle2 - 0.3, at: OR(4.2, 0.5, 3), bg: BLUE},
+  {lines: ['LỚP CƠ'], from: T.muscle2 - 0.2, to: T.obl - 0.2, at: OR(4.2, 0.5, 3), bg: MUS},
+  {lines: ['CƠ CHÉO'], from: T.obl - 0.2, to: T.circ - 0.15, at: OR(1.5, -3.8, 3), bg: '#E8745F'},
+  {lines: ['CƠ VÒNG'], from: T.circ - 0.2, to: T.lon - 0.15, at: OR(5, -0.3, 3), bg: '#D8433C'},
+  {lines: ['CƠ DỌC'], from: T.lon - 0.2, to: T.squeeze - 0.15, at: OR(3.2, 3.8, 3), bg: '#B83A5E'},
+  {lines: ['ÉP RỒI THẢ'], from: T.squeeze - 0.15, to: T.mix - 0.15, at: OR(4.5, 0, 3), bg: ORANGE},
+  {lines: ['NHÀO TRỘN', 'THỨC ĂN'], from: T.mix - 0.15, to: E(2) - 0.1, at: OR(4.5, 0, 3), bg: GREEN},  // Bản 2
   {lines: ['TUYẾN AXIT'], from: T.gland - 0.1, to: T.parietal - 0.15, at: SL(0, 1.2, -0.2), bg: VIOLET},
   {lines: ['TẾ BÀO THÀNH'], from: T.parietal - 0.15, to: T.hcl - 0.15, at: SL(0.3, 0.3, -0.4), bg: VIOLET},
   {lines: ['AXIT', 'CLOHIĐRIC'], from: T.hcl - 0.15, to: T.ph3 - 0.15, at: SL(0, 1.5, -0.3), bg: RED},
@@ -181,20 +180,24 @@ const PillLabel = ({p, t, frame}: {p: Pill; t: number; frame: number}) => {
   const a = project(t, p.at);
   const w = Math.max(...p.lines.map((l) => l.length)) * FS * 0.68 + 44;
   const h = p.lines.length * LH + 24;
-  const right = 24;
-  const left = 1080 - right - w;
-  const cy = Math.max(770 + h / 2, Math.min(1090 - h / 2, a.y));
+  // cảnh lát cắt: nhãn ở dải trên bên trái (hộp tick ở góc phải trên); cảnh cơ quan: nhãn ở cột phải
+  const inSlab = p.at.x > 40;
+  const left = inSlab ? Math.max(24, Math.min(640 - w, a.x - w / 2)) : 1080 - 24 - w;
+  const cy = inSlab ? 395 + h / 2 - 34 : Math.max(770 + h / 2, Math.min(1090 - h / 2, a.y));
   const sc = s * (1 - out);
+  // đầu đường chỉ: mép trái của nhãn (cột phải) hoặc cạnh dưới nhãn (dải trên)
+  const lx = inSlab ? Math.max(left + 20, Math.min(left + w - 20, a.x)) : left;
+  const ly = inSlab ? cy + h / 2 : cy;
   return (
     <>
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, opacity: 1 - out}}>
         <g opacity={Math.min(1, s)}>
-          <line x1={a.x} y1={a.y} x2={left} y2={cy} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
-          <line x1={a.x} y1={a.y} x2={left} y2={cy} stroke={NAVY} strokeWidth={3.5} strokeLinecap="round" />
+          <line x1={a.x} y1={a.y} x2={lx} y2={ly} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
+          <line x1={a.x} y1={a.y} x2={lx} y2={ly} stroke={NAVY} strokeWidth={3.5} strokeLinecap="round" />
           <circle cx={a.x} cy={a.y} r={12} fill="#fff" stroke={NAVY} strokeWidth={4} />
         </g>
       </svg>
-      <div style={{position: 'absolute', left, top: cy - h / 2, width: w, height: h, transform: `scale(${sc})`, transformOrigin: 'right center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: p.bg, border: '4px solid #fff', borderRadius: 24, boxShadow: '0 6px 0 rgba(0,0,0,0.3)', fontFamily: FONT, fontWeight: 900, fontSize: FS, lineHeight: `${LH}px`, color: '#fff', whiteSpace: 'nowrap', letterSpacing: 0.5, textShadow: '0 2px 0 rgba(0,0,0,0.3)'}}>
+      <div style={{position: 'absolute', left, top: cy - h / 2, width: w, height: h, transform: `scale(${sc})`, transformOrigin: inSlab ? 'center center' : 'right center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: p.bg, border: '4px solid #fff', borderRadius: 24, boxShadow: '0 6px 0 rgba(0,0,0,0.3)', fontFamily: FONT, fontWeight: 900, fontSize: FS, lineHeight: `${LH}px`, color: '#fff', whiteSpace: 'nowrap', letterSpacing: 0.5, textShadow: '0 2px 0 rgba(0,0,0,0.3)'}}>
         {p.lines.map((l, i) => (
           <div key={i}>{l}</div>
         ))}
@@ -255,13 +258,13 @@ const Cards = ({t}: {t: number}) => (
 /* ---------- dòng cảnh báo hình minh hoạ ---------- */
 const Disclaimer = ({t}: {t: number}) => {
   const items: [number, number, string][] = [
-    [0.2, T.wall - 0.3, 'Mô hình 3D: BodyParts3D (CC BY 4.0)'],
-    [T.wall, S(9) - 0.1, 'hình minh hoạ · vẽ to hơn thật'],
+    [0.2, T.b1 - 0.3, 'Mô hình 3D: BodyParts3D (CC BY 4.0)'],
+    [T.b1 - 0.3, E(2) - 0.1, 'hình minh hoạ · sợi cơ vẽ'],
+    [E(2) + 0.2, S(9) - 0.1, 'hình minh hoạ · vẽ to hơn thật'],
     [S(9), S(12) - 0.4, 'hình minh hoạ · vi khuẩn, thuốc vẽ chung'],
     [S(12) + 0.8, S(15) - 1.4, 'Mô hình 3D: BodyParts3D (CC BY 4.0)'],
     [S(15), S(16) - 0.2, 'hình minh hoạ · vẽ to hơn thật'],
-  ];
-  const it = items.find(([a, b]) => t >= a && t < b);
+  ];  const it = items.find(([a, b]) => t >= a && t < b);
   if (!it) return null;
   const k = win(t, it[0], it[1], 0.3);
   return (
