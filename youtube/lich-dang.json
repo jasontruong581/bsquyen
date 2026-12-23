@@ -19,7 +19,7 @@
         "TRONG AXIT?"
       ],
       "bai": "vi-khuan-hp-va-ung-thu-da-day",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V002",
@@ -39,7 +39,7 @@
       ],
       "bia_khung": 3,
       "bai": "nuot-nghen-nuot-vuong",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V003",
@@ -59,7 +59,7 @@
       ],
       "bia_khung": 1,
       "bai": "thuoc-la-va-ung-thu",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V004",
@@ -80,7 +80,7 @@
       ],
       "bia_khung": 2,
       "bai": "tam-soat-ung-thu-gan",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V005",
@@ -99,7 +99,7 @@
         "CT PHỔI?"
       ],
       "bai": "tam-soat-ung-thu-phoi",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V006",
@@ -119,7 +119,7 @@
         "UNG THƯ CÓ THẬT"
       ],
       "bai": "vac-xin-phong-ung-thu",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V007",
@@ -139,7 +139,7 @@
         "PHÒNG UNG THƯ"
       ],
       "bai": "tam-soat-ung-thu-dai-truc-trang",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V008",
@@ -159,7 +159,7 @@
       ],
       "bia_khung": 6,
       "bai": "morphin-co-gay-nghien-khong",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V009",
@@ -178,7 +178,7 @@
         "CỤC Ở VÚ?"
       ],
       "bai": "tu-kham-vu-dung-cach",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V010",
@@ -197,7 +197,7 @@
         "HẾT CÁCH"
       ],
       "bai": "cham-soc-giam-nhe-la-gi",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V011",
@@ -216,7 +216,7 @@
         "LÀM LẠI?"
       ],
       "bai": "tam-soat-ung-thu-gan",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V012",
@@ -235,7 +235,7 @@
         "ĐI ĐÂU?"
       ],
       "bai": "tam-soat-ung-thu-da-day",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V013",
@@ -254,7 +254,7 @@
         "QUẢ TRỨNG"
       ],
       "bai": "tam-soat-ung-thu-co-tu-cung",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V014",
@@ -272,7 +272,7 @@
         "SÂU RĂNG",
         "CHƯA ĐAU ĐÃ CÓ"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V015",
@@ -290,7 +290,7 @@
         "NGỦ RỒI,",
         "NÃO CÓ TẮT?"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V016",
@@ -308,7 +308,7 @@
         "TIM ĐẬP",
         "100.000 LẦN/NGÀY"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V018",
@@ -326,7 +326,7 @@
         "NGỒI CẢ NGÀY",
         "LƯNG KÊU?"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V019",
@@ -344,7 +344,7 @@
         "VÌ SAO",
         "BỊ CẬN THỊ?"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V020",
@@ -362,7 +362,7 @@
         "TAI NGHE",
         "NHƯ THẾ NÀO?"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V021",
@@ -381,7 +381,7 @@
         "THƯỜNG IM LẶNG"
       ],
       "ghi_cong": "Nhạc: \"Soaring\" - Kevin MacLeod (CC BY 4.0)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V022",
@@ -442,7 +442,7 @@
       "bia_khung": 3,
       "bai": "vi-khuan-hp-va-ung-thu-da-day",
       "ghi_cong": "Nhạc: \"Late Night Radio\", \"Mystery Bazaar\", \"SCP-x6x (Hopes)\", \"Clear Air\", \"Sincerely\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V026",
@@ -463,7 +463,7 @@
       "bia_khung": 1,
       "bai": "tam-soat-ung-thu-dai-truc-trang",
       "ghi_cong": "Nhạc: \"Clear Air\", \"Soaring\", \"SCP-x6x (Hopes)\", \"Sincerely\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V027",
@@ -484,7 +484,7 @@
       "bia_khung": 1,
       "bai": "cham-soc-giam-nhe-la-gi",
       "ghi_cong": "Nhạc: \"Late Night Radio\", \"Soaring\", \"Sincerely\", \"SCP-x6x (Hopes)\", \"Clear Air\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V028",
@@ -505,7 +505,7 @@
       "bia_khung": 1,
       "bai": "tam-soat-ung-thu-vu",
       "ghi_cong": "Nhạc: \"Sincerely\", \"Soaring\", \"Clear Air\", \"SCP-x6x (Hopes)\", \"Late Night Radio\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V029",
@@ -525,7 +525,7 @@
         "LÀM VIỆC THẾ NÀO?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V030",
@@ -544,7 +544,7 @@
         "KHI NÀO CẦN LO?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V031",
@@ -563,7 +563,7 @@
         "UỐNG NƯỚC BỊ SẶC?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V024",
@@ -602,7 +602,7 @@
         "ĐƯỜNG HUYẾT?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V033",
@@ -621,7 +621,7 @@
         "CỨNG ĐẦU?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V034",
@@ -640,7 +640,7 @@
         "QUA ĐÂU?"
       ],
       "bai": "vi-khuan-hp-va-ung-thu-da-day",
-      "duoc_chay": false
+      "duoc_chay": true
     }
   ]
 }

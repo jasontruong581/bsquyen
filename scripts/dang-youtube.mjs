@@ -6,6 +6,7 @@
 //   node scripts/dang-youtube.mjs                         # upload video tới hạn (mặc định tối đa 1 mỗi lần chạy)
 //   node scripts/dang-youtube.mjs --slug=lap-gan          # chỉ video này (vẫn đòi duoc_chay = true)
 //   node scripts/dang-youtube.mjs --den-ngay=2027-01-05 --toi-da=2
+//   node scripts/dang-youtube.mjs --anh-bia               # đặt ảnh bìa cho video ĐÃ đăng (dùng sau khi kênh được bật ảnh bìa riêng); thêm --slug=... để chọn một video
 //
 // Mỗi video được upload ở chế độ riêng tư kèm publishAt (giờ cố định của "ngày YouTube"), nên YouTube tự công khai đúng giờ.
 // Không giữ sổ ghi nhớ: trước khi upload, đọc kênh và bỏ qua slug đã có (thẻ `bsq-<slug>` gắn trên mỗi video).
@@ -167,10 +168,49 @@ async function dangMot(token, m, gio) {
     console.log(`  ✓ Đã upload ${tep.chinh}, hẹn công khai ${publishAt}: https://studio.youtube.com/video/${id}/edit`);
     // Phần phụ của video dài: lỗi ở đây không làm mất video đã upload, chỉ báo để làm tay trong Studio.
     let phuLoi = false;
-    if (tep.anhBia) await datAnhBia(token, id, tai(tep.anhBia)).then(() => console.log("  ✓ Đã đặt ảnh bìa"), (e) => ((phuLoi = true), console.warn(`  ⚠ ${e.message}`)));
+    if (tep.anhBia) {
+      await datAnhBia(token, id, tai(tep.anhBia)).then(
+        () => console.log("  ✓ Đã đặt ảnh bìa"),
+        (e) => {
+          // 403: kênh chưa được bật ảnh bìa riêng. Dự kiến cho đến khi xác minh điện thoại, nên chỉ nhắc; đặt bù bằng --anh-bia.
+          if (/HTTP 403/.test(e.message)) return console.warn("  ⚠ Kênh chưa được bật ảnh bìa riêng: bỏ qua, đặt bù sau bằng `--anh-bia`.");
+          phuLoi = true;
+          console.warn(`  ⚠ ${e.message}`);
+        },
+      );
+    }
     if (tep.phuDe) await taiPhuDe(token, id, tai(tep.phuDe)).then(() => console.log("  ✓ Đã tải phụ đề"), (e) => ((phuLoi = true), console.warn(`  ⚠ ${e.message}`)));
     if (phuLoi) process.exitCode = 1;
     return id;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+// Đặt ảnh bìa cho các video đã có trên kênh (vd video đăng lúc kênh chưa được bật ảnh bìa riêng). Gặp 403 thì dừng ngay.
+async function boSungAnhBia(token, lich, daCo, slug) {
+  const ds = lich.filter((m) => m.duoc_chay && daCo.has(m.slug) && (!slug || m.slug === slug));
+  if (!ds.length) return console.log("Không có video nào đã đăng cần đặt ảnh bìa.");
+  const tmp = mkdtempSync(join(tmpdir(), "yt-bia-"));
+  try {
+    for (const m of ds) {
+      const ten = `${m.slug}-poster.jpg`;
+      if (!taiSanRelease(m.slug).has(ten)) {
+        console.warn(`⚠ ${m.id}: Release video-${m.slug} chưa có ${ten}`);
+        process.exitCode = 1;
+        continue;
+      }
+      const r = gh(["release", "download", `video-${m.slug}`, "-p", ten, "-D", tmp, "--clobber"]);
+      if (r.status !== 0) throw new Error(`Tải ${ten} lỗi: ${r.stderr?.trim()}`);
+      try {
+        await datAnhBia(token, daCo.get(m.slug), join(tmp, ten));
+        console.log(`✓ ${m.id} ${m.slug}: đã đặt ảnh bìa`);
+      } catch (e) {
+        console.error(`✖ ${m.id} ${m.slug}: ${e.message.split("\n")[0]}`);
+        process.exitCode = 1;
+        if (/HTTP 403/.test(e.message)) return console.error("Kênh chưa được bật ảnh bìa riêng: xác minh điện thoại trong YouTube Studio rồi chạy lại. Dừng.");
+      }
+    }
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -194,6 +234,8 @@ async function main() {
     for (const m of lich) console.log(`${m.ngay_yt}  FB ${m.ngay_fb}  ${m.id}  ${m.loai.padEnd(6)}  ${m.duoc_chay ? "duyệt " : "CHƯA  "}  ${daCo.has(m.slug) ? `đã có ${daCo.get(m.slug)}` : "chưa đăng"}  ${m.tieu_de}`);
     return;
   }
+
+  if (co("anh-bia")) return boSungAnhBia(token, lich, daCo, nhan("slug"));
 
   // Video đã duyệt, chưa đăng mà ngày YouTube đã qua: lịch bị lỡ nhịp. Vẫn đăng (công khai sau 10 phút) nhưng báo lỗi để chủ kênh biết.
   const treHan = lich.filter((m) => m.duoc_chay && !daCo.has(m.slug) && m.ngay_yt < homNay);
