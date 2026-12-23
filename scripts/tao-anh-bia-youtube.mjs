@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Tạo ảnh bìa YouTube (1280x720, JPG) cho các video trong youtube/lich-dang.json.
+// Tạo ảnh bìa YouTube (JPG) cho các video trong youtube/lich-dang.json: Shorts/Reels 1080x1920 (9:16), video dài 1280x720 (16:9).
 //
 //   node scripts/tao-anh-bia-youtube.mjs                     # mọi video có `bia`
 //   node scripts/tao-anh-bia-youtube.mjs --slug=lap-gan,tu-kham-vu
 //   node scripts/tao-anh-bia-youtube.mjs --len-release       # sau khi tạo, đẩy <slug>-poster.jpg lên Release video-<slug>
 //
 // Ảnh nền là một khung hình của chính video (tải từ Release `video-<slug>`, lấy 8 khung rồi xoá mp4), chữ lấy từ trường
-// `bia` của bảng lịch: 1–3 dòng, in hoa, chữ to có viền, dòng cuối màu vàng. `bia_khung` (1–8) chọn khung hình khác nếu
+// `bia` của bảng lịch: 1–3 dòng, in hoa, chữ to có viền, dòng cuối màu vàng. Shorts: chữ căn giữa ở trên, khung hình dọc
+// nguyên vẹn trong thẻ 9:16 bên dưới; video dài: chữ ở trên, khung ngang trong thẻ nhỏ, nhãn "VIDEO ĐẦY ĐỦ". `bia_khung` (1–8) chọn khung hình khác nếu
 // khung mặc định (số 3) bị mờ hoặc chuyển cảnh. Khung hình đã lấy được giữ ở youtube/anh-bia/khung/ để chỉnh nhanh.
 // Ảnh ra ở youtube/anh-bia/<slug>-poster.jpg (git-ignore, tên trùng tên tài sản mà dang-youtube.mjs tìm trên Release).
 // Font: Be Vietnam Pro nhúng trong .claude/skills/bai-kien-thuc/fonts, không dùng font hệ thống nên ảnh giống nhau trên mọi máy.
@@ -19,8 +20,8 @@ import { pathToFileURL } from "node:url";
 import { fontOptions, loadResvg } from "../.claude/skills/bai-kien-thuc/scripts/svg-fonts.mjs";
 import { docLich } from "./youtube-lich.mjs";
 
-export const W = 1280;
-export const H = 720;
+// Shorts/Reels là khung dọc 9:16 nên ảnh bìa cũng dọc; video dài là khung ngang 16:9.
+export const KICH_THUOC = { shorts: { w: 1080, h: 1920 }, dai: { w: 1280, h: 720 } };
 const NAVY = "#123b63";
 const ORANGE = "#f26e21";
 const VANG = "#FFC93C";
@@ -46,14 +47,15 @@ export function chonCoChu(beRong100, hop, soDong, lineHeight = 1.14) {
   return Math.floor(Math.min(150, theoRong, theoCao));
 }
 
-// Vùng đặt chữ: Shorts (dọc) chữ bên trái, khung hình trong thẻ dọc bên phải; video dài chữ rộng ở trên, thẻ ngang ở dưới bên phải.
-export const HOP_CHU = { shorts: { top: 150, h: 520, w: 740 }, dai: { top: 142, h: 246, w: 1152 } };
+// Vùng đặt chữ: Shorts (dọc) chữ căn giữa ở phần trên, khung hình trong thẻ lớn bên dưới; video dài chữ rộng ở trên, thẻ ngang ở dưới bên phải.
+export const HOP_CHU = { shorts: { top: 140, h: 440, w: 952 }, dai: { top: 142, h: 246, w: 1152 } };
 // Khoảng cách dòng đủ rộng để dấu nặng dưới chữ dòng trên không bị dòng dưới che.
 export const GIAN_DONG = 1.22;
 
 function dungSvg({ dong, coChu, khung, dai }) {
   const lh = GIAN_DONG;
-  const chuY = dai ? 24 : 52; // nhãn thương hiệu ở video dài nhỏ và cao hơn để nhường chỗ cho chữ
+  const { w: W, h: H } = dai ? KICH_THUOC.dai : KICH_THUOC.shorts;
+  const chuY = dai ? 24 : 56; // nhãn thương hiệu ở video dài nhỏ và cao hơn để nhường chỗ cho chữ
   const hop = dai ? HOP_CHU.dai : HOP_CHU.shorts;
   const khoiCao = coChu * lh * dong.length;
   const y0 = hop.top + (hop.h - khoiCao) / 2 + coChu * 0.92; // căn giữa theo chiều dọc trong vùng chữ
@@ -61,7 +63,8 @@ function dungSvg({ dong, coChu, khung, dai }) {
   const chu = dong
     .map((d, i) => {
       const cuoi = i === dong.length - 1 && dong.length > 1;
-      return `<text x="64" y="${(y0 + i * coChu * lh).toFixed(1)}" font-family="Be Vietnam Pro" font-weight="800" font-size="${coChu}" fill="${cuoi ? VANG : "#ffffff"}" stroke="${NAVY}" stroke-width="${stroke}" stroke-linejoin="round" paint-order="stroke">${esc(d)}</text>`;
+      const vitri = dai ? `x="64"` : `x="${W / 2}" text-anchor="middle"`;
+      return `<text ${vitri} y="${(y0 + i * coChu * lh).toFixed(1)}" font-family="Be Vietnam Pro" font-weight="800" font-size="${coChu}" fill="${cuoi ? VANG : "#ffffff"}" stroke="${NAVY}" stroke-width="${stroke}" stroke-linejoin="round" paint-order="stroke">${esc(d)}</text>`;
     })
     .join("");
   const anh = (duongDan) => `data:image/jpeg;base64,${readFileSync(duongDan).toString("base64")}`;
@@ -75,17 +78,17 @@ function dungSvg({ dong, coChu, khung, dai }) {
        <polygon points="104,628 104,664 134,646" fill="${NAVY}"/>
        <text x="354" y="660" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="800" font-size="38" fill="${NAVY}" letter-spacing="1">VIDEO ĐẦY ĐỦ</text>`
     : `<rect width="${W}" height="${H}" fill="url(#nenNavy)"/>
-       <circle cx="1010" cy="360" r="430" fill="${ORANGE}" opacity="0.16"/>
-       <clipPath id="the"><rect x="860" y="40" width="360" height="640" rx="26"/></clipPath>
-       <rect x="848" y="28" width="384" height="664" rx="34" fill="${ORANGE}"/>
-       <image href="${anh(khung)}" x="860" y="40" width="360" height="640" preserveAspectRatio="xMidYMid slice" clip-path="url(#the)"/>`;
+       <circle cx="900" cy="1500" r="720" fill="${ORANGE}" opacity="0.14"/>
+       <clipPath id="the"><rect x="200" y="620" width="680" height="1209" rx="36"/></clipPath>
+       <rect x="186" y="606" width="708" height="1237" rx="48" fill="${ORANGE}"/>
+       <image href="${anh(khung)}" x="200" y="620" width="680" height="1209" preserveAspectRatio="xMidYMid slice" clip-path="url(#the)"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <linearGradient id="nenNavy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a4f82"/><stop offset="1" stop-color="#0b2540"/></linearGradient>
   </defs>
   ${nen}
-  <rect x="64" y="${chuY}" width="316" height="52" rx="26" fill="${ORANGE}"/>
-  <text x="222" y="${chuY + 36}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="800" font-size="25" fill="#ffffff" letter-spacing="1">HIỂU ĐÚNG Y KHOA</text>
+  <rect x="${dai ? 64 : (W - 400) / 2}" y="${chuY}" width="${dai ? 316 : 400}" height="${dai ? 52 : 66}" rx="${dai ? 26 : 33}" fill="${ORANGE}"/>
+  <text x="${dai ? 222 : W / 2}" y="${chuY + (dai ? 36 : 46)}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="800" font-size="${dai ? 25 : 32}" fill="#ffffff" letter-spacing="1">HIỂU ĐÚNG Y KHOA</text>
   ${chu}
 </svg>`;
 }

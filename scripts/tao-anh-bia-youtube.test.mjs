@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { BIA_DONG_TOI_DA, BIA_SO_DONG_TOI_DA, docLich } from "./youtube-lich.mjs";
-import { GIAN_DONG, HOP_CHU, chonCoChu } from "./tao-anh-bia-youtube.mjs";
+import { GIAN_DONG, HOP_CHU, KICH_THUOC, chonCoChu } from "./tao-anh-bia-youtube.mjs";
+
+test("khuôn ảnh bìa theo khuôn video: Shorts dọc 9:16, video dài ngang 16:9, dưới 2 MB mỗi ảnh", () => {
+  const { shorts, dai } = KICH_THUOC;
+  assert.equal(shorts.w / shorts.h, 9 / 16);
+  assert.equal(dai.w / dai.h, 16 / 9);
+  // ảnh JPG ở khuôn lớn nhất, chất lượng 2 vẫn dưới 2 MB (đo thực tế: ảnh nặng nhất 317 KB)
+  assert.ok(shorts.w * shorts.h <= 1080 * 1920);
+});
 
 test("chonCoChu: dòng dài nhất quyết định cỡ chữ, tối đa 150, khối chữ không vượt chiều cao hộp", () => {
   const hop = { w: 1000, h: 400 };

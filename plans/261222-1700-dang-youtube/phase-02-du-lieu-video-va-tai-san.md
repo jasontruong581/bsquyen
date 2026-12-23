@@ -23,7 +23,7 @@ Video dài thêm mốc chương lấy từ `timeline.json` (mốc đầu 00:00).
 
 - Tiêu đề kiểu gây tò mò (câu hỏi, con số) nhưng **câu trả lời có thật trong video**, không hù doạ, không hứa hẹn kết quả; tối đa 70 ký tự để không bị cắt trên điện thoại.
 - Mô tả ngắn gọn, dưới 3.000 ký tự (hiện dài nhất khoảng 1.200); test chặn.
-- Ảnh bìa: chữ to, tương phản mạnh, dòng cuối màu vàng. Dựng bằng `scripts/tao-anh-bia-youtube.mjs` (nền navy, khung hình video trong thẻ cam; video dài thêm nhãn "VIDEO ĐẦY ĐỦ"), ra `youtube/anh-bia/<slug>-poster.jpg` (git-ignore), rồi đẩy lên Release bằng `--len-release`.
+- Ảnh bìa theo khuôn video: **Shorts/Reels dọc 1080x1920 (9:16)**, video dài ngang 1280x720 (16:9). Chữ to, tương phản mạnh, dòng cuối màu vàng. Dựng bằng `scripts/tao-anh-bia-youtube.mjs` (nền navy, khung hình video nguyên vẹn trong thẻ cam; video dài thêm nhãn "VIDEO ĐẦY ĐỦ"), ra `youtube/anh-bia/<slug>-poster.jpg` (git-ignore), rồi đẩy lên Release bằng `--len-release`.
 
 ## Tài sản
 
