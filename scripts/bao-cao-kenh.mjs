@@ -280,9 +280,12 @@ export function dungBaoCao({ tuan, yt, fb, lich, homNay }) {
   const fbv = fb.video ?? {};
   const cungHang = dong.filter((d) => d.slug && fbv[d.slug]);
   if (cungHang.length) {
-    o.push(...bang(["Video", "YT xem", "YT % xem", "FB loại", "FB tiếp cận", "FB lượt xem", "FB TG xem TB", "FB phản ứng", "FB bình luận"], cungHang.sort((a, b) => b.views - a.views).slice(0, 15).map((d) => {
+    const co = (v, dinhDang) => (v === undefined || v === null ? "—" : dinhDang(v));
+    // Facebook tính thời gian xem bằng mili giây.
+    const giay = (ms) => `${sn(ms / 1000, 1)}s`;
+    o.push(...bang(["Video", "YT xem", "YT % xem", "FB loại", "FB lượt xem", "FB tổng phát", "FB phát lại", "FB TG xem TB", "FB giờ xem", "FB phản ứng", "FB bình luận"], cungHang.sort((a, b) => b.views - a.views).slice(0, 15).map((d) => {
       const f = fbv[d.slug];
-      return [mdEsc(d.tieuDe).slice(0, 45), sn(d.views), pt(d.phanTramXem), f.loai, f.tiepCan === undefined ? "—" : sn(f.tiepCan), f.luotXem === undefined ? "—" : sn(f.luotXem), f.thoiGianTB === undefined ? "—" : `${sn(f.thoiGianTB > 1000 ? f.thoiGianTB / 1000 : f.thoiGianTB, 1)}s`, f.phanUng ?? "—", f.binhLuan ?? "—"];
+      return [mdEsc(d.tieuDe).slice(0, 45), sn(d.views), pt(d.phanTramXem), f.loai, co(f.luotXem, sn), co(f.tongPhat, sn), co(f.phatLai, sn), co(f.thoiGianTB, giay), co(f.tongThoiGian, (ms) => sn(ms / 3.6e6, 1)), f.phanUng ?? "—", f.binhLuan ?? "—"];
     })), "");
   } else o.push("Chưa ghép được video nào giữa hai nền tảng.", "");
   o.push(`Facebook: ${Object.keys(fbv).length} video ghép được với bảng lịch.`, "");
