@@ -4,10 +4,10 @@
 import * as THREE from 'three';
 import {makeCamera, type CamKey} from '../../src/common/camera-hermite';
 import {S, E, T, timeline} from './moc';
-import {PT_TISSUE, ROUTE_A, sA} from './giai-phau';
+import {HERO, ROUTE_A, sA, tissueToWorld} from './giai-phau';
 
 const HOOK: CamKey = [0, 14, 5, 96, 0, 79, 6];
-const tp = PT_TISSUE;
+const tp = tissueToWorld(HERO.p);
 
 /* Điểm nhìn bám theo viên thuốc ở vài mốc: lấy đúng vị trí trên đường A lúc t */
 const pill = new THREE.Vector3();
@@ -50,20 +50,19 @@ const KEYS: CamKey[] = [
   // s7: bay theo mạch tới vai, vào mô sưng đau
   [T.theoMau + 0.85, 18, 9, 24, 14, 62, 1.0],
   [T.sung - 0.05, 20, 12, 8, 21.5, 59.5, 3.0],
-  [T.sung + 0.5, 21, 14, 7.2, tp.x, tp.y, tp.z],
-  [T.pg + 0.6, 17, 13, 6.3, tp.x, tp.y, tp.z],
-  [T.chat + 0.8, 24, 15, 6, tp.x, tp.y + 0.1, tp.z],
-  // s8: thuốc kháng viêm tới, ít prostaglandin hơn, dịu đi
-  [S(8) + 0.4, 20, 13, 6.1, tp.x, tp.y, tp.z],
-  [T.ibu + 0.8, 14, 12, 5.6, tp.x, tp.y + 0.15, tp.z],
-  [T.it, 18, 12, 6, tp.x, tp.y, tp.z],
-  [T.diu + 0.4, 24, 14, 7.2, tp.x, tp.y, tp.z],
-  // s9: paracetamol, dấu hỏi
-  [T.para + 0.2, 20, 14, 6.9, tp.x, tp.y, tp.z],
-  [T.chua9, 14, 12, 6.1, tp.x, tp.y + 0.1, tp.z],
-  [T.nhung, 26, 15, 6.6, tp.x, tp.y, tp.z],
-  [E(9) + 0.1, 24, 15, 8.1, tp.x, tp.y, tp.z],
-  // s10: lùi ra, gan biến đổi, thận lọc ra nước tiểu
+  [T.sung + 0.5, 22, 14, 8.5, tp.x, tp.y, tp.z],
+  [T.pg - 0.2, 28, 14, 6.0, tp.x, tp.y, tp.z],
+  [T.chat + 0.3, 36, 12, 5.0, tp.x, tp.y + 0.1, tp.z],
+  // s8: thuốc kháng viêm bay tới các chốt, tín hiệu dừng, cận cảnh rồi quay quanh sang phía bên kia
+  [S(8) + 0.5, 30, 12, 4.8, tp.x, tp.y, tp.z],
+  [T.ibu + 0.9, 8, 10, 5.0, tp.x, tp.y, tp.z],
+  [T.it, 0, 10, 6.2, tp.x, tp.y - 0.2, tp.z],
+  [T.diu + 0.2, 18, 12, 7.0, tp.x, tp.y - 0.3, tp.z],
+  // s9: paracetamol, màn sương và dấu hỏi, lùi chậm
+  [T.para + 0.3, 30, 14, 7.5, tp.x, tp.y, tp.z],
+  [T.chua9, 12, 18, 6.5, tp.x, tp.y, tp.z],
+  [T.nhung, -4, 16, 6.8, tp.x, tp.y, tp.z],
+  [E(9) + 0.1, 4, 15, 8.2, tp.x, tp.y, tp.z],  // s10: lùi ra, gan biến đổi, thận lọc ra nước tiểu
   [T.don - 0.2, 16, 10, 36, 8, 55, 2],
   [T.gan10 - 0.2, -2, 12, 30, -4, 44, 1],
   [T.than10 - 0.3, 6, 10, 28, 2, 42, 0],

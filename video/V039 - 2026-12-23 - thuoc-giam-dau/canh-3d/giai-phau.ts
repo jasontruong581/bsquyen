@@ -196,6 +196,8 @@ export const coilPoints = () => {
 /* ---------- các mạch (điểm đường tâm) ---------- */
 export const PT_TISSUE = V(22.7, 58.6, 3.3);
 export const PT_NORMAL = V(0.34, 0.2, 0.92).normalize();
+/** Tế bào chính ở mô sưng đau (toạ độ riêng của mô): nơi quay cận cảnh, phía dưới đầu mạch để mạch không xuyên qua tế bào */
+export const HERO = {p: V(0.2, -0.95, 0), r: 0.62};
 
 export const AORTA = [V(3.2, 57, 0.2), V(3.4, 61.5, -0.2), V(2.4, 65, -1.0), V(1.2, 64.2, -2.0), V(1.0, 59, -2.8), V(1.2, 50, -3.4), V(1.2, 36, -3.7), V(1.0, 22, -3.5), V(0.6, 8, -3.0)];
 export const IVC = [V(-2.4, 7, -3.6), V(-2.5, 24, -3.7), V(-2.5, 40, -3.4), V(-2.5, 51, -3.2), V(-1.0, 54, -1.2), V(0.4, 54.8, 0.2)];

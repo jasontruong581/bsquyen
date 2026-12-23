@@ -9,7 +9,7 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import {configureCamera, distAt, cameraAt} from './may-quay';
 import {S, E, T, sm, win, keyed, clamp01} from './moc';
 import {
-  AORTA, ARM_ARTERY, BRANCHES, ESO, IVC, PORTAL, PT_NORMAL, PT_TISSUE, RENAL_A_L, RENAL_A_R, ROUTE_A, ROUTE_B, SMV, STOMACH, STOMACH_R, TISSUE_QUAT,
+  AORTA, ARM_ARTERY, BRANCHES, ESO, IVC, HERO, PORTAL, PT_NORMAL, PT_TISSUE, RENAL_A_L, RENAL_A_R, ROUTE_A, ROUTE_B, SMV, STOMACH, STOMACH_R, TISSUE_QUAT,
   URETER_L, URETER_R, V, coilPoints, quaTaiAt, sA, sB, viemAt,
 } from './giai-phau';
 import {Luoi, buildBody, buildKidney, buildLiver, buildTube, lerpTable, makeFrames, mulberry, ringPoint, sampleLine} from './hinh';
@@ -39,8 +39,9 @@ const useMats = () =>
       drug2: new THREE.MeshPhysicalMaterial({color: '#FFD9A0', roughness: 0.2, clearcoat: 1, emissive: new THREE.Color('#FF9E2C'), emissiveIntensity: 0.9}),
       meta: new THREE.MeshPhysicalMaterial({color: '#C9B6FF', roughness: 0.25, clearcoat: 1, emissive: new THREE.Color('#8E6BFF'), emissiveIntensity: 0.7}),
       para: new THREE.MeshPhysicalMaterial({color: '#FFF3C4', roughness: 0.2, clearcoat: 1, emissive: new THREE.Color('#FFD86B'), emissiveIntensity: 0.8}),
-      cell: wet('#F4A9A0', {roughness: 0.4, opacity: 0.96, emissive: new THREE.Color('#8E2A22'), emissiveIntensity: 0.3}),
-      enzyme: new THREE.MeshPhysicalMaterial({color: '#FFFFFF', vertexColors: false, roughness: 0.3, clearcoat: 1, emissive: new THREE.Color('#2E8A5A'), emissiveIntensity: 0.7}),
+      cell: wet('#F4A9A0', {roughness: 0.8, clearcoat: 0.12, opacity: 0.96, emissive: new THREE.Color('#8E2A22'), emissiveIntensity: 0.3}),
+      enzyme: new THREE.MeshPhysicalMaterial({color: '#FFFFFF', vertexColors: false, roughness: 0.3, clearcoat: 1, emissive: new THREE.Color('#6A8A3A'), emissiveIntensity: 0.45}),
+      paraDim: new THREE.MeshBasicMaterial({color: '#FFF1C0', transparent: true, opacity: 0.6}),
       pg: new THREE.MeshBasicMaterial({color: '#FFA23C', transparent: true}),
       urine: new THREE.MeshPhysicalMaterial({color: '#FFE98A', roughness: 0.2, clearcoat: 1, transparent: true, emissive: new THREE.Color('#C9A21A'), emissiveIntensity: 0.6}),
       ulcer: new THREE.MeshStandardMaterial({color: '#7A1020', roughness: 0.6, emissive: new THREE.Color('#3A0610'), emissiveIntensity: 0.5}),
@@ -99,7 +100,7 @@ const Lights = ({t}: {t: number}) => {
 const GEO = {
   sphere: new THREE.SphereGeometry(1, 18, 12),
   small: new THREE.SphereGeometry(1, 10, 8),
-  spike: new THREE.IcosahedronGeometry(1, 0),
+  spike: new THREE.OctahedronGeometry(1, 0),
   pill: new THREE.SphereGeometry(1, 36, 20).scale(1, 0.42, 1),
   villus: (() => {
     const g = new THREE.ConeGeometry(0.042, 1, 6, 1, true).translate(0, 0.5, 0);
@@ -116,6 +117,7 @@ const GEO = {
   kidney: buildKidney(),
   heart: new THREE.SphereGeometry(1, 36, 24),
   halo: new THREE.PlaneGeometry(1, 1),
+  stud: new THREE.CapsuleGeometry(0.045, 0.06, 3, 10).translate(0, 0.055, 0),
 };
 const dummy = new THREE.Object3D();
 const col = new THREE.Color();
@@ -390,22 +392,46 @@ const LiverStream = ({t, mats}: {t: number; mats: Mats}) => {
   );
 };
 
-/* ---------- mô sưng đau: tế bào, enzyme, hạt prostaglandin, thuốc kháng viêm, paracetamol ---------- */
-const COLS = 12;
-const ROWS = 18;
-const CELL_R = 0.085;
+/* ---------- mô sưng đau: một tế bào chính (cận cảnh) và nhiều tế bào ở nhiều độ sâu quanh nó ---------- */
+type CellDef = {p: THREE.Vector3; r: number; studs: number};
+const CELL_DEFS: CellDef[] = [
+  {p: HERO.p, r: HERO.r, studs: 14},
+  {p: V(-1.55, -0.1, -0.45), r: 0.5, studs: 6},
+  {p: V(1.45, -0.2, -0.5), r: 0.46, studs: 6},
+  {p: V(-0.7, -2.15, -0.55), r: 0.52, studs: 6},
+  {p: V(1.35, -2.0, -0.35), r: 0.48, studs: 6},
+  {p: V(-1.15, 0.55, -0.95), r: 0.45, studs: 6},
+  {p: V(-2.45, -1.4, -1.2), r: 0.6, studs: 0},
+  {p: V(2.5, -1.3, -1.3), r: 0.58, studs: 0},
+  {p: V(-2.2, 1.2, -1.5), r: 0.6, studs: 0},
+  {p: V(1.9, 1.3, -1.6), r: 0.55, studs: 0},
+  {p: V(0.4, -3.2, -1.4), r: 0.6, studs: 0},
+  {p: V(-1.0, 2.2, -2.2), r: 0.7, studs: 0},
+  {p: V(1.2, 2.6, -2.4), r: 0.7, studs: 0},
+  {p: V(0.1, -0.6, -2.7), r: 1.0, studs: 0},
+  {p: V(-2.9, -0.1, -2.2), r: 0.8, studs: 0},
+  {p: V(3.0, -0.2, -2.3), r: 0.8, studs: 0},
+  {p: V(-1.8, -2.9, -2.0), r: 0.65, studs: 0},
+  {p: V(2.2, -3.0, -2.1), r: 0.65, studs: 0},
+  {p: V(-1.75, 0.6, 1.0), r: 0.3, studs: 0},
+  {p: V(2.05, -1.0, 0.9), r: 0.28, studs: 0},
+];
+type Stud = {cell: number; n: THREE.Vector3; d: number; ph: number};
 const useTissue = () =>
   useMemo(() => {
     const r = mulberry(41);
-    const cells: {p: THREE.Vector3; emit: boolean; d: number; ph: number; k: number}[] = [];
-    for (let rr = 0; rr < ROWS; rr++)
-      for (let cc = 0; cc < COLS; cc++) {
-        const x = (cc - (COLS - 1) / 2) * 0.2 + (rr % 2) * 0.1 + (r() - 0.5) * 0.03;
-        const y = (rr - (ROWS - 1) / 2) * 0.172 + (r() - 0.5) * 0.03;
-        const z = -0.05 * (x * x + y * y) * 0.6 + (r() - 0.5) * 0.015;
-        cells.push({p: V(x, y, z), emit: r() < 0.55, d: T.ibu + 0.5 + r() * 2.3, ph: r() * 3, k: r()});
+    const cells = CELL_DEFS.map((c) => ({...c, ph: r() * 6, k: r(), sq: new THREE.Vector3(1, 0.84 + 0.12 * r(), 0.9 + 0.1 * r())}));
+    const studs: Stud[] = [];
+    cells.forEach((c, ci) => {
+      for (let i = 0; i < c.studs; i++) {
+        const zc = 0.3 + 0.7 * ((i + 0.5) / c.studs);
+        const phi = i * 2.39996 + c.ph;
+        const rxy = Math.sqrt(1 - zc * zc);
+        const d = ci === 0 ? T.ibu + 0.5 + i * 0.1 : T.ibu + 0.9 + r() * 1.7;
+        studs.push({cell: ci, n: V(rxy * Math.cos(phi), rxy * Math.sin(phi), zc), d, ph: r() * 2.2});
       }
-    return cells;
+    });
+    return {cells, studs};
   }, []);
 const haloTex = (() => {
   if (typeof document === 'undefined') return null;
@@ -422,62 +448,102 @@ const haloTex = (() => {
 })();
 const RED = new THREE.Color('#E84B3C');
 const CALM = new THREE.Color('#F6B4AE');
-const GREEN = new THREE.Color('#58E08E');
+const LILAC = new THREE.Color('#B9A3D6');
+const STUD = new THREE.Color('#B6E26B');
 const CYAN = new THREE.Color('#79EDFF');
+const stq = new THREE.Quaternion();
+const UP = new THREE.Vector3(0, 1, 0);
+const tmpP = new THREE.Vector3();
 
 const Tissue = ({t, mats}: {t: number; mats: Mats}) => {
-  const cells = useTissue();
-  const n = cells.length;
-  const body = useMemo(() => inst(GEO.sphere, mats.cell, n), [mats, n]);
-  const enz = useMemo(() => inst(GEO.sphere, mats.enzyme, n), [mats, n]);
-  const emitters = useMemo(() => cells.map((c, i) => ({c, i})).filter((x) => x.c.emit), [cells]);
-  const K = 2;
-  const pg = useMemo(() => inst(GEO.spike, mats.pg, emitters.length * K), [mats, emitters.length]);
-  const dock = useMemo(() => inst(GEO.sphere, mats.drug, emitters.length), [mats, emitters.length]);
-  const para = useMemo(() => inst(GEO.sphere, mats.para, 30), [mats]);
+  const {cells, studs} = useTissue();
+  const d = distAt(t);
+  const body = useMemo(() => inst(GEO.sphere, mats.cell, cells.length), [mats, cells.length]);
+  const pins = useMemo(() => inst(GEO.stud, mats.enzyme, studs.length), [mats, studs.length]);
+  const caps = useMemo(() => inst(GEO.sphere, mats.drug, studs.length), [mats, studs.length]);
+  const pg = useMemo(() => inst(GEO.spike, mats.pg, studs.length * 2), [mats, studs.length]);
+  const para = useMemo(() => inst(GEO.sphere, mats.paraDim, 26), [mats]);
   const haloMat = useMemo(() => new THREE.MeshBasicMaterial({map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: '#FF3B30', opacity: 0}), []);
-  const vis = win(t, T.theoMau + 0.4, T.don + 0.5, 0.5);
+  const hazeMat = useMemo(() => new THREE.MeshBasicMaterial({map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: '#B79CFF', opacity: 0}), []);
+  const vis = win(t, T.theoMau + 1.0, T.don + 0.5, 0.6);
   const infl = viemAt(t);
-  const throb = 1 + 0.07 * infl * Math.sin(t * 7);
-  const pa = sm(t, T.para, 0.01); // sau mốc này là "ví dụ paracetamol": các điểm bám của thuốc kháng viêm đã tháo
-  const docked = (d: number) => (pa > 0.5 ? false : t >= d);
+  const throb = 1 + 0.05 * infl * Math.sin(t * 7);
+  const pa = sm(t, T.para - 0.2, 0.01); // từ mốc này là "ví dụ paracetamol": thuốc kháng viêm đã rời các chốt
+  const pOn = win(t, T.para + 0.2, T.ha + 1.8, 0.8);
+  const fog = pOn * 0.55; // paracetamol: màu nhạt, mờ, báo hiệu chưa rõ
+  const sz = Math.min(0.07, Math.max(0.03, d * 0.0075));
+  const drift = (ci: number, out: THREE.Vector3) => {
+    const c = cells[ci];
+    out.set(c.p.x + 0.05 * Math.sin(t * 0.8 + c.ph), c.p.y + 0.05 * Math.sin(t * 0.65 + c.ph * 2), c.p.z + 0.04 * Math.sin(t * 0.9 + c.ph * 3));
+  };
   cells.forEach((c, i) => {
-    dummy.position.copy(c.p);
-    dummy.scale.set(CELL_R * throb, CELL_R * throb, CELL_R * 0.75 * throb);
+    drift(i, tmpP);
+    dummy.position.copy(tmpP);
+    dummy.quaternion.identity();
+    const s = c.r * throb * vis;
+    dummy.scale.set(s * c.sq.x, s * c.sq.y, s * c.sq.z);
     dummy.updateMatrix();
     body.setMatrixAt(i, dummy.matrix);
-    col.copy(CALM).lerp(RED, clamp01(infl * (0.85 + 0.3 * c.k)));
+    col.copy(CALM).lerp(RED, clamp01(infl * (0.85 + 0.3 * c.k))).lerp(LILAC, fog * 0.7);
+    col.multiplyScalar(clamp01(1 + 0.16 * c.p.z));
     body.setColorAt(i, col);
-    // enzyme: xanh lá; khi thuốc kháng viêm bám vào thì chuyển xanh lơ và to hơn
-    const on = c.emit && docked(c.d) ? sm(t, c.d, 0.25) : 0;
-    dummy.position.set(c.p.x + 0.058 * Math.cos(c.ph * 2.1), c.p.y + 0.052 * Math.sin(c.ph * 2.1), c.p.z + CELL_R * 0.78);
-    dummy.scale.setScalar(0.03 + 0.016 * on);
-    dummy.updateMatrix();
-    enz.setMatrixAt(i, dummy.matrix);
-    col.copy(GREEN).lerp(CYAN, on);
-    enz.setColorAt(i, col);
   });
   body.instanceMatrix.needsUpdate = true;
-  enz.instanceMatrix.needsUpdate = true;
   if (body.instanceColor) body.instanceColor.needsUpdate = true;
-  if (enz.instanceColor) enz.instanceColor.needsUpdate = true;
-  // hạt prostaglandin bay lên khỏi bề mặt tế bào; bám vòng đời 2,4 s, chỉ phát khi enzyme chưa bị thuốc bám
-  const period = 2.4;
-  emitters.forEach(({c}, j) => {
-    for (let kk = 0; kk < K; kk++) {
-      const idx = j * K + kk;
-      const off = c.ph + kk * (period / K);
+  // chốt (thụ thể) nhô ra khỏi tế bào; chuyển xanh lơ khi thuốc kháng viêm bám vào
+  studs.forEach((st, i) => {
+    const c = cells[st.cell];
+    drift(st.cell, tmpP);
+    const s = (c.r / 0.6) * vis;
+    tmpP.addScaledVector(st.n, c.r * 0.93);
+    dummy.position.copy(tmpP);
+    stq.setFromUnitVectors(UP, st.n);
+    dummy.quaternion.copy(stq);
+    dummy.scale.setScalar(s);
+    dummy.updateMatrix();
+    pins.setMatrixAt(i, dummy.matrix);
+    dummy.quaternion.identity();
+    const on = pa > 0.5 ? 0 : sm(t, st.d, 0.3);
+    col.copy(STUD).lerp(CYAN, on);
+    pins.setColorAt(i, col);
+    // thuốc kháng viêm bay từ đầu mạch tới chốt rồi đậu lại làm nắp
+    const q = (t - (st.d - 0.85)) / 0.85;
+    const tip = tmpP.clone().addScaledVector(st.n, 0.12 * s);
+    if (q <= 0) {
+      hide(caps, i);
+    } else {
+      const e = sm(q, 0, 1);
+      const lift = Math.sin(Math.PI * Math.min(1, e)) * 0.5;
+      dummy.position.set(tip.x * e, tip.y * e + lift * 0.4, tip.z * e + lift);
+      const gone = 1 - sm(t, T.para - 0.3, 0.5);
+      dummy.scale.setScalar((0.05 + 0.02 * (1 - e)) * s * gone * vis);
+      dummy.updateMatrix();
+      caps.setMatrixAt(i, dummy.matrix);
+    }
+  });
+  pins.instanceMatrix.needsUpdate = true;
+  if (pins.instanceColor) pins.instanceColor.needsUpdate = true;
+  caps.instanceMatrix.needsUpdate = true;
+  // hạt prostaglandin (tín hiệu đau) bay ra từ chốt chưa bị chặn; ở ví dụ paracetamol vẫn bay ra, thưa hơn
+  const period = 2.2;
+  studs.forEach((st, j) => {
+    const c = cells[st.cell];
+    for (let kk = 0; kk < 2; kk++) {
+      const idx = j * 2 + kk;
+      const off = st.ph + kk * (period / 2);
       const cyc = Math.floor((t - off) / period);
       const start = off + cyc * period;
       const life = (t - start) / period;
-      const alive = vis > 0.01 && t > T.sung - 0.2 && (start < c.d || pa > 0.5) && !(pa > 0.5 && start < T.para);
-      if (!alive) {
+      const before = pa < 0.5 && start < st.d;
+      const during = pa > 0.5 && start >= T.para + 0.2 && j % 2 === 0 && kk === 0;
+      if (!(vis > 0.01 && t > T.sung - 0.2 && (before || during))) {
         hide(pg, idx);
         continue;
       }
-      const lift = 0.15 + 1.1 * life;
-      dummy.position.set(c.p.x + 0.05 + 0.08 * Math.sin(start * 3 + life * 4), c.p.y + 0.035 + 0.08 * Math.cos(start * 2 + life * 3), c.p.z + CELL_R * 0.78 + lift);
-      dummy.scale.setScalar(0.03 * Math.sin(Math.PI * Math.min(1, life * 1.15)) * (0.5 + infl));
+      drift(st.cell, tmpP);
+      const out = c.r * 0.97 + 0.12 + 1.05 * life;
+      dummy.position.set(tmpP.x + st.n.x * out + 0.1 * Math.sin(start * 3 + life * 5), tmpP.y + st.n.y * out + 0.1 * Math.cos(start * 2 + life * 4), tmpP.z + st.n.z * out);
+      dummy.scale.setScalar(sz * (c.r / 0.6) * Math.sin(Math.PI * Math.min(1, life * 1.1)) * (0.5 + infl) * vis * (during ? 0.8 : 1));
       dummy.rotation.set(life * 5, life * 4, 0);
       dummy.updateMatrix();
       pg.setMatrixAt(idx, dummy.matrix);
@@ -485,56 +551,47 @@ const Tissue = ({t, mats}: {t: number; mats: Mats}) => {
     }
   });
   pg.instanceMatrix.needsUpdate = true;
-  // thuốc kháng viêm bay tới từng enzyme và bám vào
-  emitters.forEach(({c}, j) => {
-    const q = (t - (c.d - 0.85)) / 0.85;
-    if (q <= 0 || q >= 1 || pa > 0.5) {
-      hide(dock, j);
-      return;
-    }
-    const e = sm(q, 0, 1);
-    dummy.position.set(c.p.x * e + 0.05 * e, c.p.y * e + 0.035 * e + 0.15 * Math.sin(Math.PI * e), (c.p.z + CELL_R * 0.78) * e + (1 - e) * -0.2 + 0.5 * Math.sin(Math.PI * e));
-    dummy.scale.setScalar(0.034);
-    dummy.updateMatrix();
-    dock.setMatrixAt(j, dummy.matrix);
-  });
-  dock.instanceMatrix.needsUpdate = true;
-  // hạt paracetamol: lượn quanh tế bào, không bám đâu cả (cơ chế chưa thống nhất)
-  const pOn = win(t, T.para + 0.2, T.ha + 1.8, 0.8);
-  for (let i = 0; i < 30; i++) {
+  // paracetamol: hạt nhạt, chập chờn, đi lòng vòng không đích (cơ chế chưa thống nhất)
+  drift(0, tmpP);
+  const hc = tmpP.clone();
+  for (let i = 0; i < 26; i++) {
     if (pOn < 0.01) {
       hide(para, i);
       continue;
     }
-    const c = cells[(i * 7 + 20) % n];
-    const a = t * (0.8 + 0.03 * (i % 5)) + i * 1.7;
-    dummy.position.set(c.p.x + 0.2 * Math.cos(a), c.p.y + 0.2 * Math.sin(a * 1.2), c.p.z + 0.22 + 0.1 * Math.sin(a * 0.7 + i));
-    dummy.scale.setScalar(0.034 * pOn);
+    const a = i * 2.17;
+    dummy.position.set(hc.x + 1.1 * Math.sin(t * 0.9 + a * 1.7) + 0.5 * Math.sin(t * 2.3 + a * 5.1), hc.y + 1.2 * Math.sin(t * 0.7 + a * 2.9) + 0.5 * Math.cos(t * 2 + a), hc.z + 0.5 + 0.4 * Math.sin(t * 1.3 + a * 0.7));
+    const blink = Math.sin(t * 3 + a * 4) > 0.82 ? 0.25 : 1;
+    dummy.scale.setScalar(sz * 0.9 * pOn * blink * (0.65 + 0.35 * Math.sin(t * 8 + a * 2.1)));
     dummy.updateMatrix();
     para.setMatrixAt(i, dummy.matrix);
   }
   para.instanceMatrix.needsUpdate = true;
-  // quầng "đau": đỏ khi viêm, dịu xanh khi đỡ
-  haloMat.color.set('#7FD6FF').lerp(RED, infl);
+  // quầng "đau": đỏ khi viêm, dịu xanh khi đỡ; ở ví dụ paracetamol có thêm màn sương tím lững lờ
+  haloMat.color.set('#7FD6FF').lerp(RED, infl).lerp(LILAC, fog);
   haloMat.opacity = (0.1 + 0.5 * infl * (0.85 + 0.15 * Math.sin(t * 7))) * vis;
+  hazeMat.opacity = 0.32 * pOn * vis;
   if (vis < 0.01) return null;
   return (
     <group position={PT_TISSUE} quaternion={TISSUE_QUAT} scale={1}>
-      <mesh geometry={GEO.halo} material={haloMat} position={[0, 0, -0.35]} scale={[5.2, 6.4, 1]} renderOrder={1} />
+      <mesh geometry={GEO.halo} material={haloMat} position={[0, 0, -2.9]} scale={[11, 13, 1]} renderOrder={1} />
+      <mesh geometry={GEO.halo} material={haloMat} position={[HERO.p.x, HERO.p.y, -0.5]} scale={[2.8, 2.8, 1]} renderOrder={1} />
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} geometry={GEO.halo} material={hazeMat} position={[HERO.p.x + 0.9 * Math.sin(t * 0.5 + i * 2.1), HERO.p.y + 0.8 * Math.cos(t * 0.4 + i * 1.7), 0.7 + 0.3 * i]} scale={[2.2, 2.2, 1]} renderOrder={12} />
+      ))}
       <primitive object={body} />
-      <primitive object={enz} />
+      <primitive object={pins} />
+      <primitive object={caps} />
       <primitive object={pg} />
-      <primitive object={dock} />
       <primitive object={para} />
     </group>
   );
 };
-
 /* ---------- vết loét nhỏ trên thành dạ dày (s13) và vài giọt máu ---------- */
 const Ulcer = ({t, mats}: {t: number; mats: Mats}) => {
-  const v = win(t, T.loet - 0.4, S(14) + 0.2, 0.5);
+  const v = win(t, T.loet - 0.4, T.than13 - 0.1, 0.4);
   const drops = useMemo(() => inst(GEO.sphere, mats.blood, 6), [mats]);
-  const dv = win(t, T.chay - 0.1, T.chay + 3.6, 0.4);
+  const dv = win(t, T.chay - 0.1, Math.min(T.chay + 3.6, T.than13 - 0.1), 0.4);
   for (let i = 0; i < 6; i++) {
     const k = (((t - T.chay) * 0.35 + i / 6) % 1 + 1) % 1;
     if (dv < 0.01) {
@@ -568,7 +625,7 @@ const World = ({t}: {t: number}) => {
   // độ mờ từng nhóm theo cảnh
   const skinOp = keyed(t, [[0, 0.22], [T.uc + 0.5, 0.22], [T.thu + 1.2, 0.04], [S(14) - 0.2, 0.04], [T.lan - 0.5, 0.1], [T.follow - 0.8, 0.22], [E(15) + 3, 0.22]]);
   const esoOp = keyed(t, [[0, 0.45], [T.uc, 0.6], [T.daday + 0.8, 0.35], [T.ruot, 0.12], [T.lan - 1, 0.12], [T.follow - 0.8, 0.3]]);
-  const stomachOp = keyed(t, [[0, 0.25], [T.thu, 0.3], [S(3) + 0.2, 0.52], [E(3) + 0.3, 0.45], [T.ruot + 0.4, 0.14], [S(10), 0.1], [S(11), 0.14], [E(12), 0.14], [S(13) - 0.2, 0.5], [T.nguy, 0.5], [T.nguy + 1.5, 0.22], [T.follow, 0.2]]);
+  const stomachOp = keyed(t, [[0, 0.25], [T.thu, 0.3], [S(3) + 0.2, 0.52], [E(3) + 0.3, 0.45], [T.ruot + 0.4, 0.14], [S(10), 0.1], [S(11), 0.14], [E(12), 0.14], [S(13) - 0.2, 0.5], [T.than13 - 0.5, 0.5], [T.than13 - 0.1, 0.08], [T.nguy + 0.8, 0.08], [T.nguy + 1.8, 0.22], [T.follow, 0.2]]);
   const gutOp = keyed(t, [[0, 0.1], [T.ruot - 0.6, 0.12], [T.ruot + 0.4, 0.5], [E(4) + 0.3, 0.5], [S(5) + 1, 0.2], [S(10), 0.1], [S(14), 0.16], [T.follow, 0.12]]);
   const liverOp = keyed(t, [[0, 0.14], [S(5), 0.16], [T.ghe - 0.4, 0.5], [T.gan6 + 0.6, 0.42], [T.con + 0.5, 0.36], [S(7), 0.2], [S(10), 0.3], [T.gan10 - 0.4, 0.5], [T.than10 + 0.6, 0.22], [S(11) - 0.2, 0.55], [E(12) + 0.2, 0.55], [S(13), 0.18], [S(14), 0.3], [T.follow, 0.14]]);
   const kidneyOp = keyed(t, [[0, 0.12], [T.don, 0.14], [T.than10 - 0.6, 0.7], [E(10) + 1.0, 0.65], [S(11), 0.2], [T.than13 - 0.4, 0.2], [T.than13 + 0.2, 0.75], [T.nguy + 0.8, 0.5], [S(14) + 0.4, 0.3], [T.follow, 0.12]]);

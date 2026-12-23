@@ -10,7 +10,7 @@ import {Mix, type Sfx} from '../../src/common/mix';
 import {NhanKe, PhuDeKaraoke, TuKhoa, DO, VANG} from '../../src/common/khuon-ngan';
 import {project} from './may-quay';
 import {S, E, T, TU_KHOA, clamp01, timeline} from './moc';
-import {tissueToWorld, V} from './giai-phau';
+import {HERO, tissueToWorld, V} from './giai-phau';
 
 const XANH = '#2FC46B';
 
@@ -21,8 +21,8 @@ const ANCHOR: Record<string, {p: () => THREE.Vector3; box: {x: number; y: number
   'Tĩnh mạch cửa': {p: () => V(-3.5, 33.5, -1.2), box: {x: 90, y: 560}},
   Gan: {p: () => V(-10, 42.5, 3.4), box: {x: 90, y: 560}},
   'Dòng máu': {p: () => V(-2.5, 51, -3.2), box: {x: 900, y: 540}},
-  'Chất làm tăng viêm và đau': {p: () => tissueToWorld(V(0.25, 0.35, 0.55)), box: {x: 90, y: 560}},
-  'Thuốc kháng viêm': {p: () => tissueToWorld(V(-0.22, 0.12, 0.25)), box: {x: 90, y: 560}},
+  'Chất làm tăng viêm và đau': {p: () => tissueToWorld(V(HERO.p.x + 0.4, HERO.p.y + 0.5, 0.9)), box: {x: 90, y: 560}},
+  'Thuốc kháng viêm': {p: () => tissueToWorld(V(HERO.p.x - 0.3, HERO.p.y + 0.15, 0.62)), box: {x: 90, y: 560}},
   'Gan xử lý': {p: () => V(-9.5, 41.8, 3.2), box: {x: 90, y: 560}},
   'Thận thải ra': {p: () => V(7.2, 34, -4.0), box: {x: 900, y: 560}},
   Thận: {p: () => V(7.2, 33, -3.8), box: {x: 900, y: 560}},
@@ -33,7 +33,8 @@ const Labels = ({t}: {t: number}) => (
       s.labels.map((l, i) => {
         const a = ANCHOR[l.text];
         if (!a) throw new Error(`Nhãn "${l.text}" chưa có điểm neo trong lop-phu.tsx`);
-        const to = Math.min(l.t + 2.6, s.start + s.dur + 0.2);
+        const next = s.labels[i + 1];
+        const to = Math.min(l.t + 2.6, s.start + s.dur + 0.2, next ? next.t - 0.15 : Infinity);
         if (t < l.t - 0.05 || t > to) return null;
         const raw = project(t, a.p());
         // điểm neo luôn nằm trong vùng hình (không để đường kẻ chạy ra ngoài khung)
@@ -45,7 +46,7 @@ const Labels = ({t}: {t: number}) => (
 );
 
 /* ---------- s9: dấu hỏi nổi quanh mô, vì khoa học chưa thống nhất cơ chế ---------- */
-const QUESTION_AT = [V(-0.45, 0.5, 0.5), V(0.5, -0.1, 0.6), V(-0.1, -0.75, 0.55)];
+const QUESTION_AT = [V(-0.8, -0.3, 0.7), V(1.1, -0.8, 0.7), V(0.1, -1.9, 0.6)];
 const DauHoi = ({t}: {t: number}) => {
   const from = T.chua9 - 0.15;
   const to = T.nhung + 0.1;
@@ -58,7 +59,7 @@ const DauHoi = ({t}: {t: number}) => {
         const bob = Math.sin(t * 3 + i * 2) * 10;
         const pop = clamp01((t - from - i * 0.18) / 0.3);
         const x = Math.max(110, Math.min(1080 - SAFE.rightMargin - 70, w.x));
-        const y = Math.max(SAFE.figureTop + 110, Math.min(SAFE.figureBottom - 60, w.y));
+        const y = Math.max(SAFE.figureTop + 320, Math.min(SAFE.figureBottom - 60, w.y));
         return (
           <div key={i} style={{position: 'absolute', left: x - 50, top: y - 70 + bob, width: 100, textAlign: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 110 - i * 14, color: VANG, WebkitTextStroke: '8px #0B0B0F', paintOrder: 'stroke fill', transform: `scale(${0.4 + 0.6 * pop}) rotate(${(i - 1) * 12}deg)`, opacity: pop}}>
             ?
