@@ -2,7 +2,7 @@
 Worktree D:\Project\bsquyen\.worktrees\v038, nhánh feat/video-v038-dot-quy. Dùng PowerShell. Không merge main.
 - [x] Bước 1 nguồn: NGUON.md
 - [x] Bước 2 kịch bản: script.json, post.json (nhạc đã nhận trong nhac-v035-v040.txt)
-- [ ] Bước 3 giọng: npm run voice -- V038; kiểm giọng; sửa phat_am
-- [ ] Bước 4 dựng: canh-v2/ (4 khe: A ch0,1,7 · B ch2 · C ch3,4 · D ch5,6), đăng ký Root.tsx
+- [x] Bước 3 giọng: xong (463,7 s), Whisper đạt, chỉ còn số/chữ tiếng Anh nghe sai
+- [~] Bước 4 dựng: khung ghép + Root.tsx + nhạc xong (commit); khe A–D còn là chỗ giữ
 - [ ] Kiểm tra: typecheck, npm test, ~20 ảnh tĩnh
 - [ ] Báo cáo D:\Project\bsquyen\plans\reports\v038-dot-quy-261223.md, push

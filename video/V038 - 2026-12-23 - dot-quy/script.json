@@ -45,7 +45,7 @@
     {"id": "c2-6", "text": "S là lời nói. Nói ngọng, nói líu, hoặc nói những lời khó hiểu, như đang lú lẫn.", "labels": []},
     {"id": "c2-7", "text": "T là thời gian. Đây không phải triệu chứng, mà là lời nhắc: thấy một trong các dấu hiệu trên thì gọi cấp cứu ngay, đừng chờ xem có tự hết không.", "labels": []},
     {"id": "c2-8", "text": "Ở Anh, quy tắc ngắn hơn là FAST, chỉ gồm mặt, tay và lời nói. BE-FAST thêm thăng bằng và mắt, vì một nghiên cứu năm 2017 trên tạp chí Stroke thấy 14,1% bệnh nhân nhồi máu não không có dấu hiệu FAST nào lúc nhập viện.", "labels": []},
-    {"id": "c2-9", "text": "Một dấu hiệu nữa cần đi cấp cứu ngay: đau đầu dữ dội, đột ngột, không rõ nguyên nhân.", "labels": [], "nghiSau": 2.4},
+    {"id": "c2-9", "text": "Còn một dấu hiệu nữa cần đi cấp cứu ngay: đau đầu rất dữ dội, xuất hiện đột ngột, mà không có lý do rõ ràng.", "labels": [], "nghiSau": 2.4},
     {"id": "c3-1", "chuong": "Thời gian là não", "text": "Khi một mạch máu lên não bị tắc, các tế bào thần kinh ở vùng đó thiếu oxy, và bắt đầu chết dần.", "labels": []},
     {"id": "c3-2", "text": "Năm 2006, nhà thần kinh học Saver công bố trên tạp chí Stroke một ước tính cho ca nhồi máu não lớn không được điều trị: mỗi phút mất khoảng 1,9 triệu tế bào thần kinh.", "labels": []},
     {"id": "c3-3", "text": "Cũng theo ước tính đó, não bị thiếu máu già đi khoảng 3,6 năm sau mỗi giờ, so với sự lão hoá bình thường. Đây là con số cho một ca điển hình, không phải cho mọi người.", "labels": []},
