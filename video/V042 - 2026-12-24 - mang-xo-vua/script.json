@@ -1,0 +1,92 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {
+    "Follow": "phô lô",
+    "LDL": "eo đê eo",
+    "cholesterol": "cô lét tê rôn",
+    "oxy": "ô xi",
+    "115": "một một năm"
+  },
+  "khuon": "ngan-ben-trong",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Mỡ máu cao thường không đau, nên nhiều người chẳng thấy gì. Nhưng trong thành mạch có thể đang có một câu chuyện rất chậm.",
+      "tu_khoa": [{"at": "không", "text": "KHÔNG TRIỆU CHỨNG"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Mình chui vào lòng động mạch xem thử.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Bản một: hạt LDL, chiếc xe chở cholesterol đi khắp cơ thể. LDL quá nhiều thì được gọi là cholesterol xấu.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 1 · HẠT LDL"}],
+      "labels": [{"at": "LDL", "text": "Hạt LDL"}]
+    },
+    {
+      "id": "s4",
+      "text": "Bản hai: thành mạch bị tổn thương, chẳng hạn do huyết áp cao hay đường huyết cao. Chỗ đó dễ bị bám hơn.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 2 · THÀNH MẠCH TỔN THƯƠNG"}],
+      "labels": [{"at": "thành", "text": "Chỗ thành mạch tổn thương"}]
+    },
+    {
+      "id": "s5",
+      "text": "Bản ba: hạt LDL lọt qua lớp lót, bị giữ lại trong thành mạch. Tại đó chúng bị biến đổi và kéo bạch cầu đến.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 3 · LDL VÀO THÀNH MẠCH"}],
+      "labels": [{"at": "lớp", "text": "Lớp lót thành mạch"}, {"at": "bạch", "text": "Bạch cầu"}]
+    },
+    {
+      "id": "s6",
+      "text": "Bạch cầu nuốt cholesterol, phình to ra như một viên bọt, gọi là tế bào bọt.",
+      "tu_khoa": [{"at": "tế", "text": "TẾ BÀO BỌT"}],
+      "labels": [{"at": "tế", "text": "Tế bào bọt"}]
+    },
+    {
+      "id": "s7",
+      "text": "Bản bốn: cholesterol, tế bào bọt và các chất khác chất đống lại thành mảng xơ vữa, bên ngoài có một lớp vỏ xơ bao lấy.",
+      "tu_khoa": [{"at": "Bản", "text": "BẢN 4 · MẢNG XƠ VỮA"}],
+      "labels": [{"at": "mảng", "text": "Mảng xơ vữa"}, {"at": "vỏ", "text": "Lớp vỏ xơ"}]
+    },
+    {
+      "id": "s8",
+      "text": "Mảng càng to, lòng mạch càng hẹp, máu giàu oxy tới nuôi cơ quan càng ít. Quá trình này rất chậm, thường bắt đầu từ nhỏ và nặng dần theo tuổi.",
+      "tu_khoa": [{"at": "hẹp", "text": "LÒNG MẠCH HẸP DẦN"}],
+      "labels": [{"at": "hẹp", "text": "Lòng mạch hẹp"}]
+    },
+    {
+      "id": "s9",
+      "text": "Có khi mảng nứt ra, tiểu cầu kéo đến vá, và cục máu đông mọc trên mảng. Cục máu đủ lớn có thể chặn dòng máu, gây nhồi máu cơ tim hoặc đột quỵ.",
+      "tu_khoa": [{"at": "nứt", "text": "MẢNG NỨT"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Tin vui: nhiều người có thể ngăn hoặc làm chậm quá trình này bằng lối sống tốt cho tim mạch. Ăn rau, trái cây, ngũ cốc nguyên hạt, vận động đều, giữ cân nặng hợp lý, bỏ thuốc lá.",
+      "tu_khoa": [{"at": "ngăn", "text": "NGĂN HOẶC LÀM CHẬM"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Mỡ máu cao thường không có triệu chứng, nên cần xét nghiệm máu khi khám định kỳ. Nếu cao, bác sĩ sẽ bàn cùng bạn lối sống và, khi cần, cả thuốc.",
+      "tu_khoa": [{"at": "xét", "text": "XÉT NGHIỆM MÁU ĐỊNH KỲ"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Đau tức ngực, khó thở, hoặc méo miệng, yếu tay, nói khó, hãy gọi 115 ngay.",
+      "tu_khoa": [{"at": "115", "text": "GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s13",
+      "text": "Mạch máu lặng lẽ làm việc cho bạn mỗi ngày. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
