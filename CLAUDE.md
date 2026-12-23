@@ -20,6 +20,8 @@ Domain đã chốt: **bsquyen.com** (chưa mua — khi trỏ xong, chạy checkl
 - `sitemap.njk` — sitemap tự sinh khi build (bài mới tự vào, kèm lastmod); trang lọc chủ đề chưa đưa vào (còn mỏng)
 - `llms.njk` — sinh `llms.txt` khi build (bản đồ nội dung cho LLM, bài mới tự vào); đừng sửa `llms.txt` trong `_site/`
 - `bsquyen/` — ảnh chân dung bác sĩ
+- Kênh YouTube @hieudungykhoa: lịch, tiêu đề, mô tả, thẻ, chữ ảnh bìa của từng video ở `youtube/lich-dang.json`; job `dang-youtube.yml` mỗi ngày đăng sẵn video trong 17 ngày tới, hẹn công khai 17:30 — cách thêm video, sự cố ở `docs/tu-dong-dang-youtube.md`. Lệnh: `npm run yt-dang -- --list|--dry-run`, ảnh bìa `node scripts/tao-anh-bia-youtube.mjs`. `.env` và `secrets/` chứa OAuth client/token, đã git-ignore, **không bao giờ commit**.
+- Báo cáo kênh: sáng thứ Hai `bao-cao-kenh.yml` mở issue "Báo cáo kênh tuần …" (YouTube Analytics + Facebook cùng một video, tiến độ kiếm tiền) — `docs/bao-cao-kenh.md`.
 - Đo lường: Umami (`_includes/partials/do-luong.njk` + bản sao trong `index.html`, listener `js/do-luong.js`) — sự kiện và quy tắc ở `docs/do-luong.md`. Không gửi dữ liệu cá nhân lên analytics.
 - Trang bài tự sinh (lúc build, trong `eleventy.config.js`): id cho mọi `##`, mục lục (≥4 mục), thời gian đọc, 3 bài liên quan cùng chủ đề. Nút chia sẻ ở `js/chia-se.js`
 - Tìm kiếm `/kien-thuc/`: `js/tim-kiem.js` + chỉ mục `kien-thuc/tim-kiem.json.njk`, **tự hiện khi vượt 15 bài** (`_data/timKiem.js`); thử sớm bằng `$env:NGUONG_TIM_KIEM=0; npm run build` (PowerShell)

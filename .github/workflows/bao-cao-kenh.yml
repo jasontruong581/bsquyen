@@ -1,0 +1,81 @@
+name: Báo cáo kênh tuần
+
+# Sáng thứ Hai (08:30 giờ VN) mở một GitHub issue "Báo cáo kênh tuần dd/mm – dd/mm/yyyy" cho tuần vừa xong:
+# YouTube (Analytics + Data API) đặt cạnh Facebook cùng một video, kèm điểm cần để ý và tiến độ kiếm tiền.
+# Chi tiết: docs/bao-cao-kenh.md. Issue là bản lưu lâu dài, như báo cáo tháng.
+on:
+  schedule:
+    - cron: "30 1 * * 1" # 01:30 UTC thứ Hai = 08:30 giờ VN
+  workflow_dispatch:
+    inputs:
+      den_ngay:
+        description: "Tuần kết thúc ngày này (YYYY-MM-DD, nên là Chủ nhật); bỏ trống = tuần vừa xong"
+        required: false
+        type: string
+      tao_issue:
+        description: "Tạo issue thật. Tắt = chỉ hiện báo cáo trong tóm tắt của lần chạy (để thử)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  bao-cao-kenh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Dựng báo cáo
+        env:
+          INPUT_DEN_NGAY: ${{ inputs.den_ngay }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+          FB_API_VERSION: v26.0
+        run: |
+          args=()
+          if [ -n "$INPUT_DEN_NGAY" ]; then args+=("--den-ngay=$INPUT_DEN_NGAY"); fi
+          node scripts/bao-cao-kenh.mjs "${args[@]}" > bao-cao.md
+          cat bao-cao.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Mở issue báo cáo
+        if: github.event_name == 'schedule' || inputs.tao_issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tieu_de=$(head -n 1 bao-cao.md | sed 's/^# //')
+          # Chạy lại cùng một tuần thì không mở issue thứ hai.
+          co=$(gh issue list --state all --search "\"$tieu_de\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$co" ]; then echo "Đã có issue #$co cho \"$tieu_de\", không tạo thêm."; exit 0; fi
+          tail -n +2 bao-cao.md > noi-dung.md
+          gh issue create --title "$tieu_de" --body-file noi-dung.md
+
+      # Lỗi im lặng là sự cố đã xảy ra ở repo videobds, nên job tự chạy lỗi phải mở issue.
+      - name: Báo lỗi bằng issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tieu_de="[job-loi] bao-cao-kenh"
+          so=$(gh issue list --state open --search "\"$tieu_de\" in:title" --json number --jq '.[0].number // empty')
+          nd="Job báo cáo kênh lỗi ngày $(date -u +%F): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$so" ]; then gh issue comment "$so" --body "$nd"; else gh issue create --title "$tieu_de" --label bug --body "$nd"; fi
+
+      - name: Đóng issue lỗi cũ khi chạy lại không lỗi
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tieu_de="[job-loi] bao-cao-kenh"
+          so=$(gh issue list --state open --search "\"$tieu_de\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$so" ]; then gh issue close "$so" --comment "Job báo cáo kênh chạy lại không lỗi ngày $(date -u +%F)."; fi
