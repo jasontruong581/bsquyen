@@ -10,21 +10,28 @@ import {Mix, type Sfx} from '../../src/common/mix';
 import {NhanKe, PhuDeKaraoke, TuKhoa, DO, VANG} from '../../src/common/khuon-ngan';
 import {project} from './may-quay';
 import {S, E, T, TU_KHOA, clamp01, timeline} from './moc';
-import {CUC, DS_PHAI, S_MAC, TEAR, atLen, poseAt, warp} from './giai-phau';
+import {CUC, DS_PHAI, DS_TRAI, S_MAC, TEAR, atLen, poseAt, warp} from './giai-phau';
 import {JOINT} from './may-quay';
 
 /* ---------- nhãn kẻ: chữ lấy từ script.json (labels), điểm neo 3D đặt ở đây (toạ độ gốc, được uốn theo dáng cổ) ---------- */
 const OPEN_DIR = new THREE.Vector3(Math.sin((40 * Math.PI) / 180), 0, Math.cos((40 * Math.PI) / 180));
-const onArtery = (y: number) => {
-  let best = DS_PHAI[0];
-  for (const p of DS_PHAI) if (Math.abs(p.y - y) < Math.abs(best.y - y)) best = p;
+const atY = (line: THREE.Vector3[], y: number) => {
+  let best = line[0];
+  for (const p of line) if (Math.abs(p.y - y) < Math.abs(best.y - y)) best = p;
   return best.clone();
 };
+/** Điểm trên động mạch ở độ cao y: lấy bên nào đang nằm gần giữa khung hình hơn */
+const onArtery = (y: number, t: number) => {
+  const pose = poseAt(t);
+  const a = atY(DS_PHAI, y);
+  const b = atY(DS_TRAI, y);
+  return Math.abs(project(t, warp(a, pose)).x - 540) <= Math.abs(project(t, warp(b, pose)).x - 540) ? a : b;
+};
 const LODGE = atLen(CUC, S_MAC, new THREE.Vector3());
-const ANCHOR: Record<string, {p: () => THREE.Vector3; box: {x: number; y: number}}> = {
+const ANCHOR: Record<string, {p: (t: number) => THREE.Vector3; box: {x: number; y: number}}> = {
   'Dịch khớp': {p: () => JOINT.clone(), box: {x: 90, y: 560}},
-  'Động mạch đốt sống': {p: () => onArtery(30.6), box: {x: 90, y: 520}},
-  'Lỗ trên đốt sống cổ': {p: () => onArtery(28.6), box: {x: 90, y: 1000}},
+  'Động mạch đốt sống': {p: (t) => onArtery(30.6, t), box: {x: 90, y: 520}},
+  'Lỗ trên đốt sống cổ': {p: (t) => onArtery(28.6, t), box: {x: 90, y: 1000}},
   'Phía sau não': {p: () => new THREE.Vector3(0, 40.6, -5.6), box: {x: 900, y: 540}},
   'Lớp trong cùng': {p: () => TEAR.clone().addScaledVector(OPEN_DIR, -0.17), box: {x: 90, y: 560}},
   'Máu trong thành mạch': {p: () => TEAR.clone().addScaledVector(OPEN_DIR, -0.16).add(new THREE.Vector3(0, 0.04, 0)), box: {x: 90, y: 560}},
@@ -41,7 +48,7 @@ const Labels = ({t}: {t: number}) => {
           if (!a) throw new Error(`Nhãn "${l.text}" chưa có điểm neo trong lop-phu.tsx`);
           const to = Math.min(l.t + 2.6, s.start + s.dur + 0.2);
           if (t < l.t - 0.05 || t > to) return null;
-          const raw = project(t, warp(a.p(), pose));
+          const raw = project(t, warp(a.p(t), pose));
           // điểm neo luôn nằm trong vùng hình (không để đường kẻ chạy ra ngoài khung)
           const at = {x: Math.max(90, Math.min(1080 - SAFE.rightMargin, raw.x)), y: Math.max(SAFE.figureTop + 120, Math.min(SAFE.figureBottom, raw.y))};
           return <NhanKe key={`${s.id}-${i}`} t={t} from={l.t} to={to} text={l.text} at={at} box={a.box} />;
@@ -192,14 +199,14 @@ const LoiKhuyen = ({t, frame}: {t: number; frame: number}) => {
   if (t < from || t > to) return null;
   const a = P(t, from, 0.3) * (1 - P(t, to - 0.35, 0.3));
   return (
-    <div style={{position: 'absolute', left: 55, right: SAFE.rightMargin - 35, top: 760, opacity: a}}>
+    <div style={{position: 'absolute', left: 55, right: SAFE.rightMargin - 35, top: 690, opacity: a}}>
       <div style={{background: 'rgba(12,14,22,0.78)', border: '3px solid rgba(255,255,255,0.16)', borderRadius: 34, padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 10}}>
         {LOI_KHUYEN.map((x, i) => {
           const k = spring({frame: frame - Math.round(x.at * FPS), fps: FPS, config: {damping: 14, stiffness: 180}});
           return (
             <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, opacity: t >= x.at - 0.05 ? 1 : 0.0, transform: `translateX(${(1 - k) * 40}px)`}}>
               <div style={{flex: 'none', width: 54, height: 54, borderRadius: 27, background: x.color, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: FONT, fontWeight: 900, fontSize: 36, color: x.color === '#FFD43B' ? '#14141A' : '#fff'}}>{x.mark}</div>
-              <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 38, lineHeight: 1.2, color: '#fff'}}>{x.text}</div>
+              <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 35, lineHeight: 1.2, color: '#fff'}}>{x.text}</div>
             </div>
           );
         })}
