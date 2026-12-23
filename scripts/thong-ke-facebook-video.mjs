@@ -8,10 +8,15 @@ const DO_DAI_KHOP = 80; // ký tự đầu của mô tả dùng để nhận di�
 
 // Meta đổi tên chỉ số khá thường xuyên (đã thay toàn bộ "impressions" bằng "views" từ 15/11/2025): thử lần lượt các tên,
 // lấy tên đầu tiên Facebook còn nhận. Tên nào không có tên nào nhận thì cột để trống và báo trong ghi chú.
+// Đo ngày 23/12/2026: Facebook trả cho video các chỉ số post_video_avg_time_watched, post_video_view_time, blue_reels_play_count,
+// fb_reels_total_plays, fb_reels_replay_count, post_video_retention_graph, post_video_social_actions...; KHÔNG có chỉ số tiếp cận
+// (người xem duy nhất) ở cấp từng Reel, nên báo cáo không có cột đó.
 export const CHI_SO_FB = [
-  { ten: "tiepCan", nhan: "Tiếp cận", ungVien: ["post_total_media_view_unique", "post_impressions_unique"] },
   { ten: "luotXem", nhan: "Lượt xem", ungVien: ["post_media_view", "blue_reels_play_count", "post_video_views"] },
+  { ten: "tongPhat", nhan: "Tổng lượt phát (kể cả phát lại)", ungVien: ["fb_reels_total_plays"] },
+  { ten: "phatLai", nhan: "Lượt phát lại", ungVien: ["fb_reels_replay_count"] },
   { ten: "thoiGianTB", nhan: "Thời gian xem TB", ungVien: ["post_video_avg_time_watched", "blue_reels_avg_watch_time"] },
+  { ten: "tongThoiGian", nhan: "Tổng thời gian xem", ungVien: ["post_video_view_time"] },
 ];
 const laLoiQuyen = (ma) => ma === 10 || ma === 190 || (ma >= 200 && ma < 300);
 

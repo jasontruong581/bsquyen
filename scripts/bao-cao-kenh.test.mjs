@@ -123,14 +123,15 @@ test("dauHieu: mẫu nhỏ thì cảnh báo trước hết; đủ dữ liệu th
 });
 
 test("dungBaoCao: đủ các phần, số đúng, không văng lỗi khi không có số liệu", () => {
-  const fb = { video: { a1: { fbId: "1", loai: "Reel", tiepCan: 5000, luotXem: 9000, thoiGianTB: 7000, phanUng: 40, binhLuan: 3 } }, ghiChu: ["ví dụ ghi chú Facebook"] };
+  const fb = { video: { a1: { fbId: "1", loai: "Reel", luotXem: 9000, tongPhat: 11000, phatLai: 2000, thoiGianTB: 7000, tongThoiGian: 36_000_000, phanUng: 40, binhLuan: 3 } }, ghiChu: ["ví dụ ghi chú Facebook"] };
   const md = dungBaoCao({ tuan, yt: ytMau(), fb, lich, homNay: "2027-01-11" });
   for (const phan of ["# Báo cáo kênh tuần 04/01 – 10/01/2027", "## Điểm cần để ý", "## 1. Tổng quan kênh", "## 2. Từng video", "## 3. Shorts hay video dài", "## 4. Khán giả tìm đến từ đâu", "## 5. Khán giả là ai", "## 6. Giữ chân người xem", "## 7. YouTube và Facebook", "## 8. Nhịp đăng", "## 9. Tiến độ tới điều kiện kiếm tiền", "## Phần không lấy được"]) assert.ok(md.includes(phan), `thiếu phần: ${phan}`);
   assert.match(md, /\| Lượt xem \| 400 \| 100 \| \+300% \|/); // tuần 04–10/01: 300+100; tuần trước 28/12 chỉ 100
   assert.match(md, /Tiêu đề a1/);
   assert.match(md, /Khung Shorts/);
   assert.match(md, /polyp đại tràng/);
-  assert.match(md, /7,0s|7,0 ?s/); // thời gian xem TB Facebook 7000ms → 7,0s
+  assert.match(md, /7,0s/); // thời gian xem TB Facebook 7000ms → 7,0s
+  assert.match(md, /\| 9\.000 \| 11\.000 \| 2\.000 \| 7,0s \| 10,0 \|/); // lượt xem, tổng phát, phát lại, TG xem TB, giờ xem (36 triệu ms = 10 giờ)
   assert.match(md, /ví dụ ghi chú Facebook/);
   assert.match(md, /Mốc sớm \(500 đăng ký\)/);
   assert.ok(!md.includes("NaN") && !md.includes("undefined"), "báo cáo không được có NaN hay undefined");
@@ -185,7 +186,7 @@ test("layFacebookVideo: ghép video bằng phần đầu mô tả, thử tên ch
   const env = { FB_PAGE_ID: "P", FB_PAGE_ACCESS_TOKEN: "tok" };
   const lichFb = [M("V001", "a1", "shorts"), M("V002", "a2", "shorts")];
   const moTaFb = `${chuDauMoTa(lichFb[0])} Bài đầy đủ ở phần bình luận.`;
-  const dung = (extraTiepCan) => async (url) => {
+  const dung = (traVeChoTongPhat) => async (url) => {
     const u = new URL(url);
     const p = u.pathname;
     if (p.endsWith("/video_reels")) return json({ data: [{ id: "R1", created_time: "2027-01-02T10:00:00+0000", description: moTaFb, published: true, length: 40 }, { id: "R2", created_time: "2027-01-03T10:00:00+0000", description: "Reel khác không có trong lịch", published: true }] });
@@ -193,10 +194,12 @@ test("layFacebookVideo: ghép video bằng phần đầu mô tả, thử tên ch
     if (p.endsWith("/R1/video_insights")) {
       const m = u.searchParams.get("metric");
       if (!m) return json({ data: [{ name: "post_video_avg_time_watched" }, { name: "post_video_total_view_time" }] });
-      if (m === "post_total_media_view_unique") return extraTiepCan ?? json({ data: [{ values: [{ value: 1200 }] }] });
+      if (m === "fb_reels_total_plays") return traVeChoTongPhat ?? json({ data: [{ values: [{ value: 4100 }] }] });
+      if (m === "fb_reels_replay_count") return json({ data: [{ values: [{ value: 700 }] }] });
       if (m === "post_media_view") return json({ error: { code: 100, message: "invalid metric" } });
       if (m === "blue_reels_play_count") return json({ data: [{ values: [{ value: 3400 }] }] });
       if (m === "post_video_avg_time_watched") return json({ data: [{ values: [{ value: 8500 }] }] });
+      if (m === "post_video_view_time") return json({ data: [{ values: [{ value: 36_000_000 }] }] });
       return json({ error: { code: 100, message: "invalid metric" } });
     }
     if (p.endsWith("/R1")) return json({ reactions: { summary: { total_count: 25 } }, comments: { summary: { total_count: 4 } } });
@@ -204,16 +207,16 @@ test("layFacebookVideo: ghép video bằng phần đầu mô tả, thử tên ch
   };
   const r = await layFacebookVideo(lichFb, { env, fetchFn: dung() });
   assert.deepEqual(Object.keys(r.video), ["a1"]); // R2 không khớp video nào
-  assert.deepEqual(r.video.a1, { fbId: "R1", ngay: "2027-01-02", loai: "Reel", doDai: 40, tiepCan: 1200, luotXem: 3400, thoiGianTB: 8500, phanUng: 25, binhLuan: 4 });
+  assert.deepEqual(r.video.a1, { fbId: "R1", ngay: "2027-01-02", loai: "Reel", doDai: 40, luotXem: 3400, tongPhat: 4100, phatLai: 700, thoiGianTB: 8500, tongThoiGian: 36_000_000, phanUng: 25, binhLuan: 4 });
   assert.equal(r.chiSoDung.luotXem, "blue_reels_play_count"); // tên đầu tiên bị từ chối, dùng tên dự phòng
 
   // Cột nào Facebook từ chối mọi tên dự phòng thì ghi chú nêu luôn các chỉ số Facebook đang trả để chọn tên đúng.
   const tenMoi = await layFacebookVideo(lichFb, { env, fetchFn: dung(json({ error: { code: 100, message: "invalid metric" } })) });
-  assert.match(tenMoi.ghiChu.join("|"), /Thiếu cột "Tiếp cận".*Facebook đang trả cho video các chỉ số: post_video_avg_time_watched, post_video_total_view_time/);
+  assert.match(tenMoi.ghiChu.join("|"), /Thiếu cột "Tổng lượt phát.*Facebook đang trả cho video các chỉ số: post_video_avg_time_watched, post_video_total_view_time/);
 
   const thieuQuyen = await layFacebookVideo(lichFb, { env, fetchFn: dung(json({ error: { code: 10, message: "permission" } })) });
-  assert.match(thieuQuyen.ghiChu.join("|"), /Thiếu cột "Tiếp cận": token chưa có quyền read_insights/);
-  assert.equal(thieuQuyen.video.a1.tiepCan, undefined);
+  assert.match(thieuQuyen.ghiChu.join("|"), /Thiếu cột "Tổng lượt phát.*": token chưa có quyền read_insights/);
+  assert.equal(thieuQuyen.video.a1.tongPhat, undefined);
 
   const khongSecret = await layFacebookVideo(lichFb, { env: {}, fetchFn: dung() });
   assert.deepEqual(khongSecret.video, {});
