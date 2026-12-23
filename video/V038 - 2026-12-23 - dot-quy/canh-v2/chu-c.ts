@@ -49,4 +49,16 @@ export const CHU_C = {
   c_noiLong: 'Nới lỏng quần áo',
   c_namNghieng: 'Buồn nôn: nằm nghiêng',
   c_oCanh: 'Ở bên cạnh, nói chuyện nhẹ nhàng',
+  // ----- bổ sung nhãn cho hình giàu chi tiết -----
+  c_saverStroke: 'Saver, tạp chí Stroke, 2006',
+  c_uocTinh: 'Ước tính cho ca nhồi máu não lớn, không được điều trị',
+  c_naoThieuMau: 'Não thiếu máu',
+  c_motGio: 'Mỗi giờ trôi qua',
+  c_laoHoa: 'Già đi so với bình thường',
+  c_gioDiNgu: 'Giờ đi ngủ',
+  c_thayDauHieu: 'Lúc thấy dấu hiệu',
+  c_giamVan: 'Dấu hiệu giảm vẫn cần được khám',
+  c_nguonCdc: 'CDC; hướng dẫn AHA/ASA, tháng Một 2026',
+  c_cuocGoi: 'Cuộc gọi cấp cứu',
+  c_hoiTho: 'Để ý hơi thở và độ tỉnh táo',
 };
