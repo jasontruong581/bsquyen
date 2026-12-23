@@ -1,0 +1,646 @@
+{
+  "bat_dau": "2026-12-26",
+  "gio": "17:30",
+  "video": [
+    {
+      "id": "V001",
+      "slug": "hp-va-da-day",
+      "ngay_fb": "2026-11-26",
+      "loai": "shorts",
+      "tieu_de": "Dạ dày toàn axit, vì sao vi khuẩn HP vẫn sống nổi?",
+      "mo_ta": "Dạ dày ngâm axit cả ngày mà không tự tiêu hoá chính mình. Vậy vi khuẩn HP sống nổi ở đó bằng cách nào, và vì sao thổi vào một túi nhỏ là bắt được nó?",
+      "the": [
+        "vi khuẩn HP",
+        "dạ dày",
+        "ung thư dạ dày"
+      ],
+      "bia": [
+        "HP SỐNG NỔI",
+        "TRONG AXIT?"
+      ],
+      "bai": "vi-khuan-hp-va-ung-thu-da-day",
+      "duoc_chay": true
+    },
+    {
+      "id": "V002",
+      "slug": "nuot-nghen",
+      "ngay_fb": "2026-11-29",
+      "loai": "shorts",
+      "tieu_de": "Ăn cơm bị nghẹn: khi nào bình thường, khi nào phải đi khám?",
+      "mo_ta": "Mỗi miếng cơm bạn nuốt phải vượt qua cả một chặng đường. Vậy khi nào cảm giác nghẹn là bình thường, và khi nào nên đi khám?",
+      "the": [
+        "nuốt nghẹn",
+        "thực quản",
+        "ung thư thực quản"
+      ],
+      "bia": [
+        "NGHẸN KHI ĂN",
+        "ĐI KHÁM KHI NÀO?"
+      ],
+      "bia_khung": 3,
+      "bai": "nuot-nghen-nuot-vuong",
+      "duoc_chay": true
+    },
+    {
+      "id": "V003",
+      "slug": "thuoc-la",
+      "ngay_fb": "2026-12-02",
+      "loai": "shorts",
+      "tieu_de": "Một hơi thuốc lá đi đâu trong cơ thể bạn?",
+      "mo_ta": "Một hơi thuốc không dừng lại ở phổi. Nó đi đâu trong cơ thể, và vì sao bỏ thuốc ở tuổi nào cũng đáng?",
+      "the": [
+        "thuốc lá",
+        "bỏ thuốc lá",
+        "ung thư phổi"
+      ],
+      "bia": [
+        "MỘT HƠI THUỐC",
+        "ĐI ĐÂU?"
+      ],
+      "bia_khung": 1,
+      "bai": "thuoc-la-va-ung-thu",
+      "duoc_chay": true
+    },
+    {
+      "id": "V004",
+      "slug": "gan-tham-lang",
+      "ngay_fb": "2026-12-05",
+      "loai": "shorts",
+      "tieu_de": "Gan ốm nhiều năm không đau: ai cần siêu âm gan ngay?",
+      "mo_ta": "Gan có thể ốm nhiều năm mà không báo một tiếng đau. Vậy ai nên siêu âm gan định kỳ, và vì sao một lần xét nghiệm viêm gan B, C lại đáng làm nhất?",
+      "the": [
+        "gan",
+        "siêu âm gan",
+        "viêm gan B",
+        "viêm gan C"
+      ],
+      "bia": [
+        "GAN ỐM",
+        "KHÔNG BÁO ĐAU"
+      ],
+      "bia_khung": 2,
+      "bai": "tam-soat-ung-thu-gan",
+      "duoc_chay": true
+    },
+    {
+      "id": "V005",
+      "slug": "phoi-tam-soat",
+      "ngay_fb": "2026-12-08",
+      "loai": "shorts",
+      "tieu_de": "Ai cần chụp CT phổi mỗi năm? X-quang có thay được không?",
+      "mo_ta": "Phổi gần như không báo đau ở giai đoạn sớm. Vậy ai nên chụp CT ngực liều thấp mỗi năm, tính 'gói-năm' thế nào, và vì sao X-quang thường không thay được CT?",
+      "the": [
+        "ung thư phổi",
+        "tầm soát ung thư",
+        "CT liều thấp"
+      ],
+      "bia": [
+        "AI NÊN CHỤP",
+        "CT PHỔI?"
+      ],
+      "bai": "tam-soat-ung-thu-phoi",
+      "duoc_chay": true
+    },
+    {
+      "id": "V006",
+      "slug": "vac-xin-phong-ung-thu",
+      "ngay_fb": "2026-12-11",
+      "loai": "shorts",
+      "tieu_de": "Vắc-xin phòng ung thư có thật! Bạn đã tiêm chưa?",
+      "mo_ta": "Có vắc-xin phòng ung thư thật không? Có, và đó là vắc-xin viêm gan B và HPV: chúng không chữa bệnh, mà chặn vi-rút gây bệnh từ đầu. Nên tiêm ở tuổi nào, và tiêm rồi có cần tầm soát?",
+      "the": [
+        "vắc-xin",
+        "viêm gan B",
+        "HPV",
+        "phòng ung thư"
+      ],
+      "bia": [
+        "VẮC-XIN PHÒNG",
+        "UNG THƯ CÓ THẬT"
+      ],
+      "bai": "vac-xin-phong-ung-thu",
+      "duoc_chay": true
+    },
+    {
+      "id": "V007",
+      "slug": "polyp-dai-trang",
+      "ngay_fb": "2026-12-14",
+      "loai": "shorts",
+      "tieu_de": "Cắt polyp lúc nội soi: cách phòng ung thư thật sự",
+      "mo_ta": "Phần lớn ung thư đại trực tràng bắt đầu từ polyp, và polyp thường lớn rất chậm. Cắt polyp lúc nội soi là cách phòng bệnh thật sự. Từ mấy tuổi nên tầm soát, FIT khác nội soi thế nào?",
+      "the": [
+        "polyp đại tràng",
+        "ung thư đại trực tràng",
+        "nội soi",
+        "tầm soát ung thư"
+      ],
+      "bia": [
+        "CẮT POLYP",
+        "PHÒNG UNG THƯ"
+      ],
+      "bai": "tam-soat-ung-thu-dai-truc-trang",
+      "duoc_chay": true
+    },
+    {
+      "id": "V008",
+      "slug": "morphin-nghien",
+      "ngay_fb": "2026-12-17",
+      "loai": "shorts",
+      "tieu_de": "Dùng morphin giảm đau có bị nghiện không?",
+      "mo_ta": "Nhiều gia đình từ chối thuốc giảm đau vì sợ nghiện morphin. Nhưng quen thuốc, lệ thuộc thể chất và nghiện là ba chuyện khác nhau. Đừng tự dùng hay tự đổi liều, hãy trao đổi với bác sĩ điều trị.",
+      "the": [
+        "morphin",
+        "giảm đau",
+        "chăm sóc giảm nhẹ"
+      ],
+      "bia": [
+        "MORPHIN",
+        "CÓ GÂY NGHIỆN?"
+      ],
+      "bia_khung": 6,
+      "bai": "morphin-co-gay-nghien-khong",
+      "duoc_chay": true
+    },
+    {
+      "id": "V009",
+      "slug": "tu-kham-vu",
+      "ngay_fb": "2026-12-20",
+      "loai": "shorts",
+      "tieu_de": "Sờ thấy cục ở vú? Đừng hoảng, cũng đừng bỏ qua",
+      "mo_ta": "Tình cờ sờ thấy một cục ở vú, đừng hoảng và cũng đừng bỏ qua. Phần lớn khối ở vú là lành tính, nhưng chỉ bằng tay thì không ai phân biệt chắc được. Tự khám vú đúng cách thế nào, và sờ thấy khối thì làm gì tiếp?",
+      "the": [
+        "ung thư vú",
+        "tự khám vú",
+        "tầm soát ung thư"
+      ],
+      "bia": [
+        "SỜ THẤY",
+        "CỤC Ở VÚ?"
+      ],
+      "bai": "tu-kham-vu-dung-cach",
+      "duoc_chay": true
+    },
+    {
+      "id": "V010",
+      "slug": "cham-soc-giam-nhe",
+      "ngay_fb": "2026-12-23",
+      "loai": "shorts",
+      "tieu_de": "Chăm sóc giảm nhẹ KHÔNG phải là hết cách",
+      "mo_ta": "Nghe đến \"chăm sóc giảm nhẹ\", nhiều gia đình nghĩ ngay là hết cách. Thực ra đây là một lớp chăm sóc đi song song với điều trị, giúp người bệnh bớt đau, ăn ngủ được và bớt lo. Nên bắt đầu khi nào, và có làm tại nhà được không?",
+      "the": [
+        "chăm sóc giảm nhẹ",
+        "ung thư",
+        "chăm sóc tại nhà"
+      ],
+      "bia": [
+        "KHÔNG PHẢI",
+        "HẾT CÁCH"
+      ],
+      "bai": "cham-soc-giam-nhe-la-gi",
+      "duoc_chay": true
+    },
+    {
+      "id": "V011",
+      "slug": "lap-gan",
+      "ngay_fb": "2026-12-26",
+      "loai": "shorts",
+      "tieu_de": "Lắp một lá gan từ đầu: gan tự làm lại bằng cách nào?",
+      "mo_ta": "Một cơ quan làm hàng trăm việc cùng lúc mà bạn không hề thấy. Hôm nay mình lắp nó từ đầu, từng mạch máu, từng ống mật. Bạn đoán được lá gan tự làm lại một phần như thế nào không?",
+      "the": [
+        "lá gan",
+        "giải phẫu",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "GAN TỰ",
+        "LÀM LẠI?"
+      ],
+      "bai": "tam-soat-ung-thu-gan",
+      "duoc_chay": true
+    },
+    {
+      "id": "V012",
+      "slug": "lap-tieu-hoa",
+      "ngay_fb": "2026-12-29",
+      "loai": "shorts",
+      "tieu_de": "Bữa cơm của bạn đi đâu? Lắp cả đường tiêu hoá từ đầu",
+      "mo_ta": "Bữa cơm vừa rồi của bạn đang đi một hành trình dài, qua cả đường ống dài vài mét mà bạn hầu như không để ý. Hôm nay mình lắp từng đoạn: miệng, thực quản, dạ dày, ruột non, ruột già. Bạn đoán được những nếp li ti trong ruột non làm gì không?",
+      "the": [
+        "hệ tiêu hoá",
+        "ruột",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "BỮA CƠM",
+        "ĐI ĐÂU?"
+      ],
+      "bai": "tam-soat-ung-thu-da-day",
+      "duoc_chay": true
+    },
+    {
+      "id": "V013",
+      "slug": "lap-tu-cung",
+      "ngay_fb": "2027-01-01",
+      "loai": "shorts",
+      "tieu_de": "Hành trình của một quả trứng: lắp tử cung từ đầu",
+      "mo_ta": "Một cơ quan nhỏ bằng quả lê, làm việc không nghỉ. Hôm nay mình lắp từng phần: tử cung, buồng trứng, vòi trứng và cả hành trình của một quả trứng nhỏ xíu. Bạn đoán được vì sao vòi trứng không cần dính liền với buồng trứng không?",
+      "the": [
+        "tử cung",
+        "buồng trứng",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "HÀNH TRÌNH",
+        "QUẢ TRỨNG"
+      ],
+      "bai": "tam-soat-ung-thu-co-tu-cung",
+      "duoc_chay": true
+    },
+    {
+      "id": "V014",
+      "slug": "lap-chiec-rang",
+      "ngay_fb": "2027-01-04",
+      "loai": "shorts",
+      "tieu_de": "Sâu răng nhiều khi chưa đau đã có: lắp chiếc răng từng lớp",
+      "mo_ta": "Lớp cứng nhất cơ thể bạn nằm ngay trong miệng. Hôm nay mình lắp từng lớp của một chiếc răng, rồi xem vì sao đồ ngọt, vi khuẩn và axit có thể làm men răng mất khoáng, và vì sao sâu răng nhiều khi chưa đau đã có. Nhà bạn có bé nào hay đòi ăn vặt ngọt không? Kể mình nghe mẹo đánh răng của cả nhà nhé!",
+      "the": [
+        "sâu răng",
+        "men răng",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "SÂU RĂNG",
+        "CHƯA ĐAU ĐÃ CÓ"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V015",
+      "slug": "lap-bo-nao",
+      "ngay_fb": "2027-01-07",
+      "loai": "shorts",
+      "tieu_de": "Khi bạn ngủ, bộ não có tắt đi không? Lắp não từ đầu",
+      "mo_ta": "Khi bạn ngủ, bộ não có tắt đi không? Hôm nay mình lắp một bộ não từ hộp sọ, đại não, tiểu não đến thân não, rồi xem nó làm gì ban đêm: các giai đoạn ngủ, trí nhớ, và vì sao ngủ không phải là lãng phí. Bạn hay đi ngủ lúc mấy giờ, và có mẹo nào giúp mình ngủ ngon hơn không? Kể mình nghe nhé!",
+      "the": [
+        "bộ não",
+        "giấc ngủ",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "NGỦ RỒI,",
+        "NÃO CÓ TẮT?"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V016",
+      "slug": "lap-trai-tim",
+      "ngay_fb": "2027-01-10",
+      "loai": "shorts",
+      "tieu_de": "Tim đập 100.000 lần mỗi ngày: lắp một trái tim từ đầu",
+      "mo_ta": "Tim bạn đập khoảng 100.000 lần mỗi ngày. Hôm nay mình lắp một trái tim từ đầu: từ khối cơ rỗng cỡ nắm tay, bức vách ở giữa, bốn ngăn, bốn van, các ống lớn, mạch vành, cho đến tín hiệu điện làm tim đập, rồi xem dòng máu chạy qua từng van. Bạn thấy bước nào bất ngờ nhất? Kể mình nghe nhé!",
+      "the": [
+        "trái tim",
+        "tim mạch",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "TIM ĐẬP",
+        "100.000 LẦN/NGÀY"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V018",
+      "slug": "lap-cot-song",
+      "ngay_fb": "2027-01-13",
+      "loai": "shorts",
+      "tieu_de": "Ngồi cả ngày là lưng kêu? Lắp cột sống qua 7 bản",
+      "mo_ta": "Ngồi cả ngày là lưng kêu? Mình thiết kế một cột sống qua 7 bản: từ một thanh xương dài, cắt thành 24 khúc, thêm đĩa đệm, thêm nền đỡ, uốn thành chữ S, thêm dây chằng và cơ, rồi bảo vệ tủy sống cùng các dây thần kinh. Nếu đau lưng kéo dài, hoặc kèm tê, yếu chân, hãy đi khám bác sĩ. Bạn thấy bản nào bất ngờ nhất? Kể mình nghe nhé!",
+      "the": [
+        "cột sống",
+        "đau lưng",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "NGỒI CẢ NGÀY",
+        "LƯNG KÊU?"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V019",
+      "slug": "lap-con-mat",
+      "ngay_fb": "2027-01-15",
+      "loai": "shorts",
+      "tieu_de": "Vì sao mắt bị cận thị? Lắp một con mắt qua 7 bản",
+      "mo_ta": "Vì sao mắt bị cận thị? Mình lắp một con mắt qua 7 bản: từ quả cầu kín, thêm giác mạc, mống mắt và đồng tử, thủy tinh thể, dịch trong, võng mạc, rồi dây thần kinh thị giác. Ở mắt cận, nhãn cầu dài ra theo chiều trước sau nên ánh sáng hội tụ trước võng mạc. Nếu thấy trẻ nheo mắt, ngồi sát tivi hoặc than nhìn xa không rõ, hãy đưa trẻ đi khám mắt, và nên khám mắt định kỳ. Nhà bạn có bé nào đang đi học không, bạn đã đưa bé đi khám mắt chưa? Kể mình nghe nhé!",
+      "the": [
+        "mắt",
+        "cận thị",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "VÌ SAO",
+        "BỊ CẬN THỊ?"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V020",
+      "slug": "lap-tai-trong",
+      "ngay_fb": "2027-01-17",
+      "loai": "shorts",
+      "tieu_de": "Tai nghe được như thế nào? Lắp một chiếc tai qua 7 bản",
+      "mo_ta": "Tai nghe được như thế nào? Mình lắp một chiếc tai qua 7 bản: ống tai, màng nhĩ, ba xương nhỏ (búa, đe, bàn đạp), ốc tai, tế bào lông biến rung động thành tín hiệu điện, ba ống bán khuyên giữ thăng bằng, rồi dây thần kinh thính giác đưa tín hiệu về não. Âm thanh quá lớn, nghe lâu hoặc lặp lại có thể làm tế bào lông tổn thương, nên tránh âm thanh quá lớn, quá gần hoặc quá lâu. Nếu bạn ù tai, nghe kém hoặc chóng mặt, nên đi khám tai mũi họng hoặc đo thính lực; nghe kém đột ngột thì nên đi khám ngay. Bạn hay nghe nhạc bằng tai nghe hay loa ngoài? Kể mình nghe nhé!",
+      "the": [
+        "tai",
+        "thính lực",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "TAI NGHE",
+        "NHƯ THẾ NÀO?"
+      ],
+      "duoc_chay": true
+    },
+    {
+      "id": "V021",
+      "slug": "lap-qua-than",
+      "ngay_fb": "2027-01-19",
+      "loai": "shorts",
+      "tieu_de": "Bệnh thận thường im lặng: lắp một quả thận qua 7 bản",
+      "mo_ta": "Quả thận làm việc như thế nào? Mình lắp một quả thận qua 7 bản: thân thận hình hạt đậu, động mạch thận đưa máu chưa lọc vào, vỏ thận, tủy thận và bể thận bên trong, các nephron với cầu thận và ống thận lọc máu, tĩnh mạch thận đưa máu đã lọc đi, niệu quản dẫn nước tiểu xuống bàng quang. Thận còn giúp giữ cân bằng nước và muối khoáng trong máu. Bệnh thận ở giai đoạn sớm thường không có triệu chứng, nên chỉ xét nghiệm máu và nước tiểu mới biết thận làm việc ra sao. Nếu bạn bị đái tháo đường, tăng huyết áp, bệnh tim hoặc người nhà từng suy thận, hãy hỏi bác sĩ về xét nghiệm kiểm tra thận. Bạn đã bao giờ kiểm tra thận chưa? Kể mình nghe nhé!",
+      "the": [
+        "thận",
+        "bệnh thận",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "BỆNH THẬN",
+        "THƯỜNG IM LẶNG"
+      ],
+      "ghi_cong": "Nhạc: \"Soaring\" - Kevin MacLeod (CC BY 4.0)",
+      "duoc_chay": true
+    },
+    {
+      "id": "V022",
+      "slug": "benh-tieu-duong",
+      "ngay_fb": "2027-01-21",
+      "loai": "dai",
+      "tieu_de": "Tiểu đường: vì sao cơ thể cần insulin? Dấu hiệu cần cấp cứu",
+      "mo_ta": "Bệnh tiểu đường là gì, vì sao đường trong máu tăng và cơ thể cần insulin như thế nào? Video 8 phút đi từ cơ chế (glucose, insulin như chiếc chìa khoá), câu chuyện tìm ra insulin năm 1922, các xét nghiệm chẩn đoán, đến những dấu hiệu cần đi cấp cứu ngay.\n\nNếu bạn hoặc người thân nghi ngờ mình bị tiểu đường, hãy đi khám để được xét nghiệm và tư vấn phù hợp.",
+      "the": [
+        "tiểu đường",
+        "insulin",
+        "đường huyết"
+      ],
+      "bia": [
+        "TIỂU ĐƯỜNG",
+        "CHÌA KHÓA INSULIN"
+      ],
+      "bia_khung": 1,
+      "ghi_cong": "Nhạc: \"Sincerely\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nẢnh Banting và Best: Thomas Fisher Rare Book Library, Wikimedia Commons, CC BY 2.0, đã chỉnh màu.",
+      "duoc_chay": false
+    },
+    {
+      "id": "V023",
+      "slug": "viem-gan-b",
+      "ngay_fb": "2027-01-23",
+      "loai": "dai",
+      "tieu_de": "Viêm gan B: nhiều người mang virus mà không hề biết",
+      "mo_ta": "Viêm gan B là gì, lây qua đường nào và không lây qua đường nào, vì sao nhiều người mang virus mà không hề biết? Video 8 phút đi từ câu chuyện tìm ra kháng nguyên viêm gan B, diễn tiến theo tuổi, các xét nghiệm (HBsAg, anti-HBs, anti-HBc), vắc-xin phòng ngừa, theo dõi định kỳ và tầm soát ung thư gan, đến những tình huống cần đi khám hoặc cấp cứu ngay.\n\nNếu bạn hoặc người thân chưa từng xét nghiệm hay tiêm vắc-xin viêm gan B, hãy hỏi bác sĩ để được tư vấn phù hợp.",
+      "the": [
+        "viêm gan B",
+        "vắc-xin",
+        "ung thư gan"
+      ],
+      "bia": [
+        "MANG VIRUS",
+        "MÀ KHÔNG BIẾT"
+      ],
+      "bia_khung": 1,
+      "ghi_cong": "Nhạc: \"Sincerely\", \"Clear Air\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": false
+    },
+    {
+      "id": "V025",
+      "slug": "hp-va-ung-thu-da-day",
+      "ngay_fb": "2027-01-25",
+      "loai": "dai",
+      "tieu_de": "Nhiễm HP có phải sắp ung thư dạ dày? Hơn nửa thế giới đang mang",
+      "mo_ta": "Vi khuẩn HP là gì, vì sao hơn một nửa thế giới mang nó mà phần lớn không hề biết, và nhiễm HP có phải là sắp bị ung thư dạ dày? Video đi từ câu chuyện hai nhà nghiên cứu người Úc tìm ra HP và giải Nobel 2005, cách HP sống được giữa axit dạ dày, chặng đường từ viêm đến các thay đổi tiền ung thư, cách xét nghiệm (test hơi thở, xét nghiệm phân, nội soi), điều trị đủ đợt và kiểm tra lại, đến những dấu hiệu cần đi khám hoặc cấp cứu ngay.\n\nNếu bạn nhiễm HP hoặc có người thân từng bị ung thư dạ dày, hãy hỏi bác sĩ để được tư vấn phù hợp.",
+      "the": [
+        "vi khuẩn HP",
+        "ung thư dạ dày",
+        "nội soi"
+      ],
+      "bia": [
+        "NHIỄM HP",
+        "CÓ SẮP UNG THƯ?"
+      ],
+      "bia_khung": 3,
+      "bai": "vi-khuan-hp-va-ung-thu-da-day",
+      "ghi_cong": "Nhạc: \"Late Night Radio\", \"Mystery Bazaar\", \"SCP-x6x (Hopes)\", \"Clear Air\", \"Sincerely\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": true
+    },
+    {
+      "id": "V026",
+      "slug": "ung-thu-dai-truc-trang",
+      "ngay_fb": "2027-01-27",
+      "loai": "dai",
+      "tieu_de": "Ung thư đại trực tràng bắt đầu từ polyp: tầm soát từ 45 tuổi",
+      "mo_ta": "Ung thư đại trực tràng thường bắt đầu từ polyp, một khối nhỏ lớn chậm qua nhiều năm và hầu như không gây triệu chứng. Video đi từ polyp là gì, câu chuyện những ca nội soi cắt polyp đầu tiên năm 1969, ai có nguy cơ cao hơn, các dấu hiệu cần để ý, tầm soát từ 45 tuổi bằng xét nghiệm phân (FIT) hay nội soi, nội soi diễn ra thế nào, đến những tình huống cần đi khám hoặc cấp cứu ngay.\n\nNếu bạn từ 45 tuổi hoặc có người thân từng bị ung thư đại trực tràng, hãy hỏi bác sĩ về tầm soát.",
+      "the": [
+        "ung thư đại trực tràng",
+        "polyp",
+        "tầm soát ung thư"
+      ],
+      "bia": [
+        "TẦM SOÁT",
+        "TỪ 45 TUỔI"
+      ],
+      "bia_khung": 1,
+      "bai": "tam-soat-ung-thu-dai-truc-trang",
+      "ghi_cong": "Nhạc: \"Clear Air\", \"Soaring\", \"SCP-x6x (Hopes)\", \"Sincerely\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": true
+    },
+    {
+      "id": "V027",
+      "slug": "cham-soc-giam-nhe-va-kiem-soat-dau",
+      "ngay_fb": "2027-01-29",
+      "loai": "dai",
+      "tieu_de": "Chăm sóc giảm nhẹ không phải \"hết cách\": nên bắt đầu khi nào?",
+      "mo_ta": "Nghe nhắc đến chăm sóc giảm nhẹ, nhiều gia đình nghĩ ngay \"vậy là hết cách rồi\". Thật ra chăm sóc giảm nhẹ có thể bắt đầu từ lúc chẩn đoán và đi cùng điều trị. Video đi từ chăm sóc giảm nhẹ là gì, câu chuyện nhà St Christopher năm 1967 và thang giảm đau ba bậc, nên bắt đầu khi nào, cách kiểm soát đau, nỗi lo nghiện morphin, chăm sóc tại nhà, đến những dấu hiệu cần gọi bác sĩ ngay.\n\nNếu người thân của bạn đang điều trị ung thư, hãy hỏi bác sĩ: người nhà tôi có cần thêm chăm sóc giảm nhẹ không?",
+      "the": [
+        "chăm sóc giảm nhẹ",
+        "kiểm soát đau",
+        "morphin"
+      ],
+      "bia": [
+        "BẮT ĐẦU TỪ",
+        "LÚC CHẨN ĐOÁN"
+      ],
+      "bia_khung": 1,
+      "bai": "cham-soc-giam-nhe-la-gi",
+      "ghi_cong": "Nhạc: \"Late Night Radio\", \"Soaring\", \"Sincerely\", \"SCP-x6x (Hopes)\", \"Clear Air\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": true
+    },
+    {
+      "id": "V028",
+      "slug": "ung-thu-vu",
+      "ngay_fb": "2027-01-31",
+      "loai": "dai",
+      "tieu_de": "Sờ thấy chỗ cộm ở vú: có phải ung thư không?",
+      "mo_ta": "Đang tắm, tình cờ sờ thấy một chỗ cộm ở vú: có phải ung thư không? Tin đáng mừng là phần lớn khối sờ thấy ở vú là lành tính, nhưng chỉ bằng bàn tay thì không ai phân biệt chắc được. Video đi từ ung thư vú là gì, câu chuyện từ cuộc mổ thật rộng năm 1894 đến phẫu thuật bảo tồn, ai có nguy cơ cao hơn, các dấu hiệu cần để ý, cách tự khám, tầm soát bằng nhũ ảnh và siêu âm, đến khi nào cần đi khám sớm.\n\nTừ khoảng 40 tuổi, hãy hỏi bác sĩ về lịch tầm soát phù hợp với bạn.",
+      "the": [
+        "ung thư vú",
+        "tự khám vú",
+        "nhũ ảnh"
+      ],
+      "bia": [
+        "CỘM Ở VÚ",
+        "CÓ PHẢI UNG THƯ?"
+      ],
+      "bia_khung": 1,
+      "bai": "tam-soat-ung-thu-vu",
+      "ghi_cong": "Nhạc: \"Sincerely\", \"Soaring\", \"Clear Air\", \"SCP-x6x (Hopes)\", \"Late Night Radio\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": true
+    },
+    {
+      "id": "V029",
+      "slug": "lap-la-phoi",
+      "ngay_fb": "2027-02-02",
+      "loai": "shorts",
+      "tieu_de": "Lá phổi làm việc thế nào? Bỏ thuốc, lông chuyển có thể mọc lại",
+      "mo_ta": "Lá phổi làm việc như thế nào? Mình lắp một lá phổi qua 7 bản: khí quản dẫn không khí xuống, hai phế quản gốc đưa vào hai bên phổi, cây phế quản chia nhánh đến tiểu phế quản, phế nang với mạng mao mạch trao đổi ôxy và khí cacbonic, màng phổi hai lớp giúp phổi trượt êm, cơ hoành kéo không khí vào, và chất nhầy cùng lông chuyển quét bụi, vi trùng ra ngoài. Khói thuốc làm tê liệt lông chuyển, nhưng sau khi bỏ thuốc lông chuyển có thể mọc lại sau vài tháng. Nếu bạn ho hơn 3 tuần, ho ra máu hoặc sụt cân không rõ lý do, hãy đi khám. Nếu bạn từ 50 đến 80 tuổi, hút thuốc nhiều năm và đang hút hoặc mới bỏ trong 15 năm qua, hãy hỏi bác sĩ về tầm soát ung thư phổi. Bạn thấy phần nào của lá phổi bất ngờ nhất? Kể mình nghe nhé!",
+      "the": [
+        "lá phổi",
+        "phổi",
+        "ung thư phổi",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "LÁ PHỔI",
+        "LÀM VIỆC THẾ NÀO?"
+      ],
+      "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "duoc_chay": true
+    },
+    {
+      "id": "V030",
+      "slug": "lap-khop-goi",
+      "ngay_fb": "2027-02-04",
+      "loai": "shorts",
+      "tieu_de": "Gối kêu lục cục: khi nào cần lo? Lắp khớp gối qua 7 bản",
+      "mo_ta": "Khớp gối chịu được mỗi bước chân nhờ những gì? Mình lắp một khớp gối qua 7 bản: xương đùi và xương chày, sụn khớp trơn phủ đầu xương, sụn chêm làm đệm giảm xóc, hai dây chằng chéo, dây chằng bên giữ gối khỏi lắc sang hai bên, xương bánh chè cùng gân, và màng hoạt dịch bôi trơn khớp. Tiếng lục cục không kèm đau, không sưng thường không đáng lo; nhưng nếu gối kêu kèm đau, sưng, kẹt hoặc khuỵu, hoặc đau vài tuần không đỡ, hãy đi khám hoặc hỏi bác sĩ. Bạn có nghe gối mình kêu khi đứng dậy không? Kể mình nghe nhé!",
+      "the": [
+        "khớp gối",
+        "xương khớp",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "GỐI KÊU",
+        "KHI NÀO CẦN LO?"
+      ],
+      "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "duoc_chay": true
+    },
+    {
+      "id": "V031",
+      "slug": "lap-co-hong",
+      "ngay_fb": "2027-02-08",
+      "loai": "shorts",
+      "tieu_de": "Vì sao uống nước cũng bị sặc? Lắp một cổ họng qua 7 bản",
+      "mo_ta": "Vì sao uống nước đôi khi bị sặc? Mình lắp một cổ họng qua 7 bản: miệng và lưỡi đẩy miếng ăn ra sau, họng là ngã tư của thức ăn và không khí, nắp thanh quản lật xuống che đường thở, dây thanh khép lại thêm một lớp, khí quản dẫn khí vào phổi, thực quản đưa thức ăn xuống dạ dày bằng những sóng co cơ, và phản xạ ho là người lính gác cuối cùng. Mỗi ngày bạn nuốt khoảng 500 đến 700 lần. Cười, nói chuyện hoặc ăn quá nhanh thì dễ nghẹn hơn, nên hãy cắt nhỏ thức ăn, ăn chậm, nhai kỹ và ngồi thẳng khi ăn. Nếu bạn thấy khó nuốt, ho hoặc sặc mỗi lần ăn uống, nuốt đau hay sụt cân, hãy đi khám để tìm nguyên nhân. Bạn hay bị sặc vào lúc nào nhất? Kể mình nghe nhé!",
+      "the": [
+        "cổ họng",
+        "nuốt",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "VÌ SAO",
+        "UỐNG NƯỚC BỊ SẶC?"
+      ],
+      "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "duoc_chay": true
+    },
+    {
+      "id": "V024",
+      "slug": "gan-nhiem-mo",
+      "ngay_fb": "2027-02-10",
+      "loai": "dai",
+      "tieu_de": "Gan nhiễm mỡ: vì sao tên gọi đổi thành MASLD?",
+      "mo_ta": "Gan nhiễm mỡ là gì, vì sao tên gọi được đổi năm 2023 (từ NAFLD sang MASLD), và vì sao nhiều người có gan nhiễm mỡ mà không hề biết? Video 8 phút đi từ câu chuyện đặt tên căn bệnh này, các mức độ từ gan có mỡ đến viêm, xơ hoá và xơ gan, nguyên nhân và yếu tố nguy cơ (không chỉ ở người béo, không phải lỗi của ai), cách chẩn đoán qua xét nghiệm máu, siêu âm và đo độ xơ cứng gan, đến thay đổi lối sống giúp chăm sóc gan và những tình huống cần đi khám hoặc cấp cứu ngay.\n\nNếu bạn hoặc người thân có gan nhiễm mỡ, tiểu đường, béo bụng, mỡ máu hoặc huyết áp cao, hãy hỏi bác sĩ để được đánh giá gan phù hợp.",
+      "the": [
+        "gan nhiễm mỡ",
+        "MASLD",
+        "gan"
+      ],
+      "bia": [
+        "GAN NHIỄM MỠ",
+        "ĐỔI TÊN?"
+      ],
+      "ghi_cong": "Nhạc: \"Mystery Bazaar\", \"Clear Air\", \"Soaring\", \"SCP-x6x (Hopes)\", \"Sincerely\", \"Reawakening\", \"Late Night Radio\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
+      "duoc_chay": false
+    },
+    {
+      "id": "V032",
+      "slug": "lap-tuyen-tuy",
+      "ngay_fb": "2027-02-12",
+      "loai": "shorts",
+      "tieu_de": "Ăn xong, ai giữ đường huyết cho bạn? Lắp tuyến tuỵ qua 7 bản",
+      "mo_ta": "Ăn xong, đường trong máu tăng lên, ai giúp cơ thể xử lý? Mình lắp một tuyến tuỵ qua 7 bản: thân tuỵ hình con cá nằm sau dạ dày, ống tuỵ đổ vào tá tràng cùng ống mật, men tiêu hoá cắt nhỏ thức ăn, các tiểu đảo tuỵ nhỏ xíu, tế bào beta làm insulin như chiếc chìa khoá mở cửa tế bào, tế bào an-pha làm glucagon nhắn gan lấy đường dự trữ ra dùng, rồi hai hoóc môn này cân bằng nhau để giữ đường huyết ổn định. Đường huyết đôi khi không có triệu chứng rõ ràng, nên chỉ xét nghiệm máu mới biết. Nếu bạn hay đi tiểu nhiều, khát nhiều, đói nhiều, nhìn mờ, mệt, vết loét lâu lành hoặc hay bị nhiễm trùng, hoặc từ 35 tuổi trở lên, thừa cân kèm yếu tố nguy cơ khác, hãy hỏi bác sĩ về xét nghiệm đường huyết. Bạn đã bao giờ kiểm tra đường huyết chưa? Kể mình nghe nhé!",
+      "the": [
+        "tuyến tuỵ",
+        "insulin",
+        "đường huyết",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "AI GIỮ",
+        "ĐƯỜNG HUYẾT?"
+      ],
+      "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "duoc_chay": true
+    },
+    {
+      "id": "V033",
+      "slug": "lap-ban-tay",
+      "ngay_fb": "2027-02-14",
+      "loai": "shorts",
+      "tieu_de": "Vì sao ngón áp út khó duỗi một mình? Thử ngay!",
+      "mo_ta": "Vì sao ngón áp út khó duỗi một mình? Mình lắp một bàn tay qua 7 bản: tám xương cổ tay xếp hai hàng, năm xương lòng bàn tay, mười bốn xương ngón, khớp ngón cái giúp cầm nắm tinh tế, gân gấp làm ngón co lại, gân duỗi giúp ngón thẳng ra cùng các dải nối nhỏ giữa chúng, và ống cổ tay nơi dây thần kinh giữa đi qua. Ngón áp út không có cơ duỗi riêng, lại bị nối với gân bên cạnh, nên khó nhấc lên một mình khi ngón giữa gập xuống. Bạn có biết, mỗi bàn tay có 27 xương, và phần lớn cơ điều khiển ngón tay nằm ở cẳng tay. Nếu tay hay tê, ngứa ran nhất là về đêm, hoặc yếu, khó cầm nắm, nặng dần hoặc không hết, hãy đi khám để bác sĩ kiểm tra. Bạn đã thử trò nhấc ngón áp út chưa, ngón nào của bạn cứng đầu nhất? Kể mình nghe nhé!",
+      "the": [
+        "bàn tay",
+        "gân",
+        "mô hình 3D"
+      ],
+      "bia": [
+        "NGÓN ÁP ÚT",
+        "CỨNG ĐẦU?"
+      ],
+      "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "duoc_chay": true
+    },
+    {
+      "id": "V034",
+      "slug": "hp-ben-trong",
+      "ngay_fb": "2027-02-16",
+      "loai": "shorts",
+      "tieu_de": "Vi khuẩn HP lây qua đâu? Hơn nửa thế giới mang mà không biết",
+      "mo_ta": "Đây là vi khuẩn HP, và hơn một nửa thế giới đang mang nó mà không biết 🦠\n\n✅ HP lây qua đường miệng: nước bọt, dùng chung muỗng đũa, thức ăn nước uống không sạch.\n✅ Đa số người nhiễm không bị ung thư dạ dày. HP xét nghiệm được (test hơi thở, xét nghiệm phân, nội soi) và điều trị được.\n⚠️ Đau bụng trên kéo dài hơn 3 tuần, nuốt nghẹn, sụt cân không rõ lý do: đi khám. Nôn ra máu, phân đen: đi cấp cứu ngay.\n\nGửi video này cho người hay ăn chung mâm với bạn. Bạn đã từng xét nghiệm HP chưa?\n\nNguồn: NCI (Mỹ), Cleveland Clinic, Cochrane 2020, NHS (Anh).",
+      "the": [
+        "vi khuẩn HP",
+        "dạ dày",
+        "ung thư dạ dày"
+      ],
+      "bia": [
+        "HP LÂY",
+        "QUA ĐÂU?"
+      ],
+      "bai": "vi-khuan-hp-va-ung-thu-da-day",
+      "duoc_chay": true
+    }
+  ]
+}

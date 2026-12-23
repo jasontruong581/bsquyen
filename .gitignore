@@ -8,3 +8,4 @@ _site/
 # Local secrets (OAuth client, YouTube token)
 .env
 secrets/
+youtube/anh-bia/
