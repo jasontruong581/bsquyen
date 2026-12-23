@@ -1,0 +1,93 @@
+# Video dùng ảnh AI (khuôn lai)
+
+Khuôn lai: 8–12 cảnh ảnh y khoa tả thực do AI vẽ, chuyển động làm trong Remotion (đẩy máy chậm, lia, xoay nhẹ, lớp phát sáng đỏ, nhãn có gạch nối). Phần còn lại (sơ đồ 2D, thẻ chữ, phụ đề, giọng, nhạc) dựng như các video khác. **Không** dùng AI biến ảnh thành video: vượt ngân sách.
+
+Ảnh vẽ bằng OpenAI. Mỗi video có trần chi phí 2 USD cho phần ảnh.
+
+## Chạy
+
+Trong thư mục `video/`. Khoá `OPENAI_API_KEY` nằm trong file `.env` ở gốc repo (file này đã bị git bỏ qua, không bao giờ commit, không dán vào chat).
+
+```
+npm run anh -- V035 --dry-run          # xem yêu cầu và chi phí ước tính, không gọi mạng
+npm run anh -- V035 --live --limit 2   # vẽ thử 2 ảnh rủi ro ngay (giá đủ)
+npm run anh -- V035                    # gửi một batch cho các ảnh còn thiếu (rẻ nửa giá, xong trong vài phút đến 24 giờ)
+npm run anh -- V035                    # chạy lại: in tiến độ, hoặc lưu ảnh khi batch xong
+```
+
+`npm run anh` tự nạp `../.env`. Chạy tay: `node --env-file=../.env scripts/tao-anh.mjs V035`. Tham số nhận id hoặc slug video.
+
+Các cờ khác: `--poll-only` (chỉ xem hoặc lưu batch đang chờ, không gửi mới), `--limit N` (chỉ lấy N ảnh còn thiếu đầu tiên), `--dir <thư mục>` (dùng thư mục có `anh.json` thay vì tìm theo id, để thử).
+
+Ảnh lưu ở `video/public/<slug>/anh/<file>.png` (thư mục này git bỏ qua, như mọi file sinh ra). Ảnh đã có thì bỏ qua; muốn vẽ lại một ảnh, xoá file đó rồi chạy lại, chỉ ảnh đó được vẽ.
+
+Batch đang chờ được ghi ở `<thư mục video>/anh-batch.json` (mã batch, không có bí mật; commit được hoặc bỏ đi đều không sao).
+
+## Viết `anh.json`
+
+Đặt trong thư mục video, cạnh `script.json`:
+
+```json
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, no text, no letters, no labels, no watermark.",
+  "items": [
+    {"file": "01-mach-mau.png", "prompt": "..."},
+    {"file": "02-cuc-mau-dong.png", "from": "01-mach-mau.png", "prompt": "Add a pale clot partly blocking the lumen."}
+  ]
+}
+```
+
+- `size`: video dọc `1024x1536`, video ngang `1536x1024` (hai cỡ này có trong bảng giá; cỡ khác vẫn chạy nhưng ước tính lấy cỡ lớn nhất cùng chất lượng).
+- `quality`: `low`, `medium`, `high`. Bắt đầu bằng `medium`; `xhigh`, `max` đắt gấp nhiều lần.
+- `style`: chuỗi tông chung, tự dán trước mọi prompt. Nền đỏ rượu tối, ánh sáng viền, tả thực y khoa, **không chữ trên ảnh**.
+- `items`: `file` (tên `.png`), `prompt`, và tuỳ chọn `from` = ảnh có sẵn để sửa tiếp (thêm cục máu đông vào ảnh mạch máu, giữ nguyên bố cục). Ảnh có `from` chờ ảnh gốc có file rồi mới được vẽ (lượt chạy sau), nên "vẽ cảnh gốc rồi sửa" cần chạy lệnh hai lần.
+
+Ảnh không có `from` đi endpoint `/v1/images/generations`, ảnh có `from` đi `/v1/images/edits` (một batch chỉ dùng một endpoint nên script tự tách thành hai batch khi cần).
+
+## Quy tắc prompt để bớt sai giải phẫu
+
+Lỗi hay gặp của ảnh AI y khoa là cấu trúc sai, thừa, lệch quan hệ. Cách giảm:
+
+- **Gọi tên từng cấu trúc và quan hệ của chúng**, không để máy tự đoán: "động mạch cảnh chung chia đôi thành cảnh trong (sau, ra sau) và cảnh ngoài (trước)", "thành mạch ba lớp: nội mạc, trung mạc, ngoại mạc", "hồng cầu hình đĩa lõm hai mặt, màu đỏ, trôi trong lòng mạch".
+- Mỗi ảnh chỉ một ý chính, ít vật thể. Ý nào phức tạp thì tách thành hai ảnh, hoặc vẽ ảnh gốc rồi dùng `from` để thêm từng chi tiết.
+- Nêu rõ góc nhìn và khung: "mặt cắt dọc", "nhìn từ phía sau người, chỉ thấy lưng và gáy", "cận cảnh".
+- Luôn dặn không chữ: có trong `style`, và lặp lại trong prompt nếu ảnh hay bị chen chữ. Nhãn chữ do Remotion vẽ sau (nhãn có gạch nối trong `canh-anh.tsx`), không nhờ AI vẽ.
+- Nền đỏ rượu tối cho mọi ảnh để các cảnh liền mạch và để chừa chỗ cho phụ đề và nhãn.
+- Không vẽ người bệnh có mặt rõ, không vẽ cảnh máu me gây sốc; tông trấn an như `docs/video-giong-dieu.md`.
+
+## Thử ảnh rủi ro trước
+
+Trước khi gửi cả lô, chọn 2–3 ảnh dễ sai nhất (cấu trúc phức tạp, ảnh dùng `from`) và vẽ trực tiếp:
+
+```
+npm run anh -- V035 --live --limit 3
+```
+
+Xem ảnh, sửa `style` hoặc prompt nếu sai, xoá file hỏng rồi chạy lại. Khi hài lòng, chạy không cờ để gửi batch cho phần còn lại. Cách này tốn giá đủ cho vài ảnh nhưng tránh trả tiền cho cả lô sai.
+
+## Bác sĩ duyệt mọi ảnh
+
+Mỗi ảnh phải được bác sĩ xem trước khi video đăng: giải phẫu có đúng không, có gây hiểu nhầm không. Ảnh nào sai thì xoá file, sửa prompt, chạy lại. Mọi cảnh ảnh AI phải có thẻ **"Ảnh minh họa"** (component `CanhAnh` tự hiện; chỉ tắt bằng `hideTag` khi ảnh không do AI vẽ).
+
+## Dùng trong Remotion
+
+`video/src/common/canh-anh.tsx`, component `CanhAnh`: ảnh phủ kín khung với chuyển động máy theo mốc giây, lớp phát sáng, nhãn có gạch nối nét đứt trỏ vào một điểm trên ảnh, thẻ "Ảnh minh họa". Chạy cho khung dọc 1080×1920 và ngang 1920×1080. Ví dụ và ý nghĩa tham số ở comment đầu file. Điểm trên ảnh là phân số khung (0..1), gạch nối và chấm bám theo máy khi ảnh đẩy hoặc lia.
+
+## Sổ chi phí và trần ngân sách
+
+- `video/gia-anh.json`: giá mỗi triệu token theo model (vào ảnh, vào chữ, ra), hệ số batch 0,5, bảng số token ra ước tính cho mỗi ảnh theo chất lượng và cỡ, và trần `capUsd` (mặc định 2). Hiện `verified: false`: số lấy từ trang giá và hướng dẫn của OpenAI ngày 23/12/2026, chưa đối chiếu với usage thật.
+- `<thư mục video>/chi-phi.json`: mỗi lần lưu một batch hoặc chạy `--live` thêm một dòng `{at, step, detail, mode, images, tokensIn, tokensOut, usd}` (commit được, không bí mật). Dòng ghi theo `usage` thật của API.
+- Chặn ngân sách: trước mọi lần gửi batch hay gọi live, script cộng **đã chi trong `chi-phi.json`** + **ước tính các batch đang chờ** + **ước tính lần này**. Vượt trần thì dừng và báo, không gọi API. `--dry-run` in kết quả kiểm tra này.
+- Sau lần chạy thật đầu tiên, so `tokensIn`/`tokensOut` trong `chi-phi.json` với bảng trong `gia-anh.json`, sửa số nào lệch, rồi đổi `verified` thành `true`.
+
+## Đã kiểm tra với tài liệu OpenAI (23/12/2026)
+
+- Batch API nhận `/v1/images/generations` và `/v1/images/edits`, giảm 50% so với gọi trực tiếp; mỗi batch tối đa 50.000 yêu cầu, file đầu vào tối đa 200 MB (https://developers.openai.com/api/docs/guides/batch).
+- Model `gpt-image-2.6-sunburst` (dùng cho sửa ảnh chính xác) và `gpt-image-2.6-flare`; cỡ `1024x1024`, `1536x1024`, `1024x1536` hoặc cỡ tuỳ ý bội số của 16; chất lượng `low`, `medium`, `high`, `xhigh`, `max`; số token ra ước tính theo bảng ở trang hướng dẫn tạo ảnh (https://developers.openai.com/api/docs/guides/image-generation).
+- `/v1/images/edits` nhận JSON với `images: [{file_id}]` hoặc `[{image_url}]` (1–16 ảnh); phản hồi có `usage.input_tokens`, `input_tokens_details.{text_tokens,image_tokens}`, `output_tokens` (https://developers.openai.com/api/reference/resources/images/methods/edit).
+- Giá ảnh gpt-image-2.6: gọi trực tiếp 8 USD/triệu token vào ảnh, 5 USD vào chữ, 30 USD ra; batch 4, 2,5 và 15 (https://developers.openai.com/api/docs/pricing).
+
+Chưa kiểm tra được vì chưa có khoá: dòng batch có chạy đúng với `/v1/images/generations` không (theo tài liệu thì có), số token vào thực tế của ảnh gốc khi sửa (đang ước 1600/ảnh), và số token ra thực tế so với bảng. Cả ba sẽ rõ sau lần chạy thật đầu.
