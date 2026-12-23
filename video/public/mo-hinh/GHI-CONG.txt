@@ -18,3 +18,20 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+
+----------------------------------------------------------------------
+Mô hình giải phẫu 3D trong thư mục này (da-day-day-du.glb, video V040)
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+Nguồn gốc: như trên (DBCLS, bộ OBJ giảm 99% mặt "isa_BP3D_4.0_obj_99"). Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Bộ phận dùng: thực quản (FJ2563), dạ dày (FJ2564), tá tràng (FJ2573).
+
+Đã chỉnh sửa so với bản gốc (đây không phải bản chính thức của DBCLS; DBCLS không bảo trợ hay chứng thực file này):
+  - chọn lọc ba bộ phận trên, mỗi bộ phận một nút riêng;
+  - đổi hệ trục (đơn vị cm, trục y hướng lên, phía trước là +z), dời gốc về gần tâm dạ dày, và chuyển định dạng từ OBJ sang glTF nhị phân (.glb, nén số KHR_mesh_quantization); script chuyển đổi: video/V040 - 2026-12-23 - lap-da-day/chuyen-doi-da-day.mjs;
+  - tô màu, độ trong và vết cắt thực quản lúc dựng hình (file không mang màu).
+
+Lát cắt thành dạ dày, tuyến, tế bào, lớp nhầy, hạt axit, prostaglandin, mạch máu, vi khuẩn HP và viên thuốc trong video không nằm trong file này:
+tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa (vẽ to hơn thật, không theo tỉ lệ).
