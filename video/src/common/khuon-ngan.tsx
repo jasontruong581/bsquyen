@@ -55,7 +55,7 @@ export const PhuDeKaraoke = ({t, tl, top = SAFE.captionTop + 10}: {t: number; tl
   if (!c) return null;
   const inP = clamp01((t - c.from) / 0.1);
   return (
-    <div style={{position: 'absolute', left: 40, right: SAFE.rightMargin - 40, top, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 24px', transform: `translateY(${(1 - inP) * 14}px)`, opacity: inP}}>
+    <div style={{position: 'absolute', left: 40, right: SAFE.rightMargin - 40, top, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 30px', transform: `translateY(${(1 - inP) * 14}px)`}}>
       {c.words.map((w, i) => {
         const on = t >= w.t0 - 0.02 && t < w.t1 + 0.06;
         const said = t >= w.t0;
@@ -71,7 +71,7 @@ export const PhuDeKaraoke = ({t, tl, top = SAFE.captionTop + 10}: {t: number; tl
               WebkitTextStroke: '12px #0B0B0F',
               paintOrder: 'stroke fill',
               display: 'inline-block',
-              transform: `scale(${on ? 1.08 : 1})`,
+              transform: `scale(${on ? 1.04 : 1})`,
               textShadow: '0 6px 18px rgba(0,0,0,0.45)',
               whiteSpace: 'nowrap',
             }}
