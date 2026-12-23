@@ -1,0 +1,92 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"115": "một một năm", "Follow": "phô lô"},
+  "khuon": "ngan-ben-trong",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Rắc! Bẻ cổ một cái, nghe đã ghê. Nhưng có người bảo: bẻ cổ có thể gây đột quỵ.",
+      "tu_khoa": [{"at": "Rắc", "text": "RẮC!"}, {"at": "đột", "text": "ĐỘT QUỴ?"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Thật hay đùa? Mình chui vào trong cổ xem thử.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Tiếng rắc thường là do áp suất trong khớp thay đổi, khí trong dịch khớp dịch chuyển. Thỉnh thoảng nghe một hai tiếng là chuyện bình thường.",
+      "tu_khoa": [{"at": "khí", "text": "KHÍ TRONG KHỚP"}],
+      "labels": [{"at": "dịch", "text": "Dịch khớp"}]
+    },
+    {
+      "id": "s4",
+      "text": "Nhưng sát bên các khớp ấy là hai đường ống rất quan trọng: hai động mạch đốt sống.",
+      "tu_khoa": [{"at": "hai", "text": "2 ĐƯỜNG ỐNG"}],
+      "labels": [{"at": "động", "text": "Động mạch đốt sống"}]
+    },
+    {
+      "id": "s5",
+      "text": "Chúng luồn qua những lỗ nhỏ trên xương cổ, chạy thẳng lên nuôi phía sau não.",
+      "tu_khoa": [],
+      "labels": [{"at": "lỗ", "text": "Lỗ trên đốt sống cổ"}, {"at": "phía", "text": "Phía sau não"}]
+    },
+    {
+      "id": "s6",
+      "text": "Thành động mạch có nhiều lớp. Lớp trong cùng mỏng và trơn.",
+      "tu_khoa": [],
+      "labels": [{"at": "trong", "text": "Lớp trong cùng"}]
+    },
+    {
+      "id": "s7",
+      "text": "Một cú xoay cổ đột ngột và quá mạnh, trong trường hợp rất hiếm, có thể làm rách lớp này.",
+      "tu_khoa": [{"at": "hiếm", "text": "RẤT HIẾM"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Máu lách vào giữa các lớp. Thành mạch phồng vào trong, lòng mạch hẹp lại. Bác sĩ gọi là bóc tách động mạch.",
+      "tu_khoa": [{"at": "bóc", "text": "BÓC TÁCH ĐỘNG MẠCH"}],
+      "labels": [{"at": "lách", "text": "Máu trong thành mạch"}, {"at": "hẹp", "text": "Lòng mạch hẹp"}]
+    },
+    {
+      "id": "s9",
+      "text": "Chỗ rách có thể sinh cục máu đông. Cục máu đông trôi lên, chặn mạch máu não. Đó là đột quỵ.",
+      "tu_khoa": [{"at": "đông", "text": "CỤC MÁU ĐÔNG"}],
+      "labels": [{"at": "chặn", "text": "Mạch máu não bị chặn"}]
+    },
+    {
+      "id": "s10",
+      "text": "Vậy cứ bẻ cổ là đột quỵ? Không phải. Chuyện này rất hiếm. Và mối liên quan với việc nắn cổ vẫn chưa được chứng minh là nguyên nhân.",
+      "tu_khoa": [{"at": "Không", "text": "KHÔNG PHẢI"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Nhiều chỗ bóc tách tự lành. Không phải ai bị cũng đột quỵ. Nhưng đây lại là một trong những nguyên nhân thường gặp của đột quỵ ở người trẻ và trung niên.",
+      "tu_khoa": [{"at": "trẻ", "text": "NGƯỜI TRẺ"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Nên nhớ: sau khi xoay hay nắn cổ mà đau dữ dội sau gáy, chóng mặt, nhìn đôi, đi loạng choạng, nói ngọng, hãy gọi 115 ngay. Dấu hiệu có thể đến muộn, cả tuần sau.",
+      "tu_khoa": [{"at": "115", "text": "GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s13",
+      "text": "Đừng bẻ cổ thường xuyên hay thật mạnh. Mỏi cổ thì giãn cơ nhẹ nhàng. Cứ phải bẻ hoài, hoặc bẻ thấy đau, thì đi khám, và kể cho bác sĩ nếu vừa nắn cổ.",
+      "tu_khoa": [{"at": "nhẹ", "text": "GIÃN CƠ NHẸ"}],
+      "labels": []
+    },
+    {
+      "id": "s14",
+      "text": "Lần sau nghe tiếng rắc, bạn đã biết bên trong có gì. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
