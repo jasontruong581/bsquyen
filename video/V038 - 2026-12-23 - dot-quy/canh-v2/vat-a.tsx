@@ -63,6 +63,99 @@ export const BanAn = ({t = 0}: {t?: number}) => (
   </g>
 );
 
+/** Bát cơm có cơm vun và đôi đũa gác (gốc ở đáy bát) */
+export const BatCom = ({dua = true, s = 1}: {dua?: boolean; s?: number}) => (
+  <g transform={`scale(${s})`}>
+    <ellipse cx={0} cy={4} rx={62} ry={10} fill="url(#vg-bong)" />
+    <path d="M -20 0 L 20 0 L 16 -10 L -16 -10 Z" fill="#e7dcc9" />
+    <path d="M -56 -46 C -52 -14, -28 -8, 0 -8 C 28 -8, 52 -14, 56 -46 Z" fill="#fffaf2" stroke="#d9c9ad" strokeWidth={3} />
+    <path d="M -54 -36 C -40 -26, 40 -26, 54 -36" stroke="#5b8fd1" strokeWidth={4} fill="none" opacity={0.75} />
+    <ellipse cx={0} cy={-46} rx={56} ry={10} fill="#f3ece0" />
+    <path d="M -46 -48 C -40 -78, 40 -78, 46 -48 Z" fill="#fffdf8" />
+    <g fill="#efe6d6">
+      {[-24, -8, 10, 26, -14, 4, 18].map((x, i) => (
+        <ellipse key={i} cx={x} cy={-54 - (i > 3 ? 12 : 0)} rx={4} ry={2.5} />
+      ))}
+    </g>
+    {dua && (
+      <g>
+        <rect x={-70} y={-58} width={150} height={6} rx={3} fill="#b97a4a" transform="rotate(-8)" />
+        <rect x={-66} y={-50} width={150} height={6} rx={3} fill="#c98c5a" transform="rotate(-5)" />
+      </g>
+    )}
+  </g>
+);
+
+/** Đĩa thức ăn (gốc ở đáy đĩa): 'ca' cá kho, 'rau' rau xanh, 'canh' nồi canh bốc hơi */
+export const DiaMon = ({loai, t = 0}: {loai: 'ca' | 'rau' | 'canh'; t?: number}) => (
+  <g>
+    <ellipse cx={0} cy={4} rx={110} ry={14} fill="url(#vg-bong)" />
+    {loai === 'canh' ? (
+      <g>
+        <path d="M -84 -70 C -84 -10, -60 0, 0 0 C 60 0, 84 -10, 84 -70 Z" fill="#c9733f" />
+        <path d="M 84 -70 C 84 -10, 60 0, 0 0 C 40 -6, 66 -20, 70 -70 Z" fill="#000" opacity={0.12} />
+        <ellipse cx={0} cy={-70} rx={84} ry={16} fill="#e9b45a" />
+        <ellipse cx={0} cy={-70} rx={72} ry={11} fill="#f2c977" />
+        {[-34, 0, 30].map((x, i) => (
+          <ellipse key={i} cx={x} cy={-71} rx={12} ry={4} fill="#6aa35f" />
+        ))}
+        <rect x={-104} y={-66} width={22} height={10} rx={5} fill="#a85e30" />
+        <rect x={82} y={-66} width={22} height={10} rx={5} fill="#a85e30" />
+        <g fill="none" stroke="#fff" strokeOpacity={0.6} strokeWidth={6} strokeLinecap="round">
+          {[-30, 4, 36].map((x, i) => (
+            <path key={i} d={`M ${x} -92 C ${x - 18} ${-120 - 6 * Math.sin(t * 1.4 + i)}, ${x + 16} ${-146 - 6 * Math.sin(t * 1.2 + i)}, ${x - 4} ${-176 - 4 * Math.sin(t + i)}`} opacity={0.5 + 0.3 * Math.sin(t * 1.5 + i * 2)} />
+          ))}
+        </g>
+      </g>
+    ) : (
+      <g>
+        <ellipse cx={0} cy={-6} rx={100} ry={22} fill="#fffaf2" stroke="#d9c9ad" strokeWidth={3} />
+        <ellipse cx={0} cy={-10} rx={80} ry={15} fill="#f3ece0" />
+        {loai === 'ca' ? (
+          <g>
+            <path d="M -60 -16 C -40 -40, 30 -40, 50 -18 L 74 -34 L 70 -6 L 50 -12 C 30 6, -40 6, -60 -16 Z" fill="#c9733f" stroke="#a85e30" strokeWidth={3} />
+            <path d="M -20 -30 L -14 -6 M 0 -32 L 6 -4 M 20 -30 L 26 -8" stroke="#a85e30" strokeWidth={3} />
+            <ellipse cx={-30} cy={-26} rx={16} ry={4} fill="#fff" opacity={0.3} />
+          </g>
+        ) : (
+          <g>
+            {[-50, -26, 0, 24, 48, -36, -10, 14, 38].map((x, i) => (
+              <ellipse key={i} cx={x} cy={-18 - (i > 4 ? 12 : 0)} rx={20} ry={9} fill={i % 2 ? '#6aa35f' : '#7fb36f'} transform={`rotate(${(i * 37) % 60 - 30} ${x} ${-18 - (i > 4 ? 12 : 0)})`} />
+            ))}
+            <circle cx={-14} cy={-34} r={5} fill="#e06a4a" />
+            <circle cx={20} cy={-30} r={5} fill="#e06a4a" />
+          </g>
+        )}
+      </g>
+    )}
+  </g>
+);
+
+/** Bàn ăn gỗ nhìn hơi từ trên: mặt bàn hình thang (mép sau y=-80, mép trước y=0), mép dày, chân bàn. Gốc ở giữa mép trước. Rộng mép trước 2*nua. */
+export const BanAnPhoiCanh = ({nua = 640}: {nua?: number}) => {
+  const sau = nua * 0.88;
+  return (
+    <g>
+      <ellipse cx={0} cy={250} rx={nua + 60} ry={40} fill="url(#vg-bong)" />
+      {[-nua + 60, nua - 60, -sau + 50, sau - 50].map((x, i) => (
+        <g key={i}>
+          <rect x={x - 18} y={i < 2 ? 36 : -30} width={36} height={i < 2 ? 220 : 210} rx={10} fill={i < 2 ? '#a8733f' : '#94643a'} />
+          {i < 2 && <rect x={x - 12} y={40} width={8} height={210} rx={4} fill="#fff" opacity={0.15} />}
+        </g>
+      ))}
+      <path d={`M ${-sau} -80 L ${sau} -80 L ${nua} 0 L ${-nua} 0 Z`} fill="url(#vg-go)" />
+      <g stroke="#b17a45" strokeWidth={2.5} opacity={0.5} fill="none">
+        <path d={`M ${-sau + 40} -60 C -200 -64, 200 -54, ${sau - 30} -62`} />
+        <path d={`M ${-nua + 60} -26 C -300 -30, 260 -20, ${nua - 60} -28`} />
+        <path d={`M ${-sau + 120} -44 C -100 -46, 100 -40, ${sau - 120} -44`} />
+      </g>
+      <path d={`M ${-sau} -80 L ${sau} -80`} stroke="#e8c18c" strokeWidth={5} />
+      <rect x={-nua} y={0} width={nua * 2} height={40} rx={8} fill="#a8733f" />
+      <rect x={-nua} y={0} width={nua * 2} height={8} rx={4} fill="#d6a26b" />
+    </g>
+  );
+};
+
 /** Đồng hồ treo tường lớn (bán kính r): kim phút quay theo `t`, kim giờ chậm. `qua` 0..1 tô cung "thời gian đã qua" màu cam. */
 export const DongHoLon = ({r = 200, t = 0, qua = 0}: {r?: number; t?: number; qua?: number}) => {
   const phut = (t * 40) % 360;

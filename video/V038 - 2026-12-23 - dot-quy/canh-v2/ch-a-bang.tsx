@@ -3,7 +3,9 @@
 import type {ReactNode} from 'react';
 import {ManKetNgang} from '../../src/dai';
 import {CHU_A as C} from './chu-a';
-import {BanAn, BongLoi, DA, DienThoaiLon, DongHoLon, Dua, HuyHieu, MAU_BEFAST, MayChup, NguoiMat, NguoiTap, TamGiacCanhBao, TOC} from './vat-a';
+import {clamp01, smooth} from '../../src/dai/the-gioi';
+import {BanAnPhoiCanh, BatCom, BongLoi, DA, DiaMon, DienThoaiLon, DongHoLon, Dua, HuyHieu, MAU_BEFAST, MayChup, NguoiMat, NguoiTap, TamGiacCanhBao, TOC} from './vat-a';
+import {Bui, NguoiDung, Phong, viTriTay} from './ve-giau';
 import {CucMau, MachNao, MachVo, MAU_MAU, Nao, NAO_DAM, NAO_HONG, NHANH_MACH, diemTrenDuong} from './vat-nao';
 import {CAM, CHU_PHU, DauTich, DO, FONT, KEM, MuiTen, NAVY, Nguoi, Nguon, NhomNay, Svg, XANH_LA, an, hien, nay, ve, type Bang} from './ve-chung';
 
@@ -31,45 +33,85 @@ const Pill = ({t, at, x, y, text, nen = NAVY, co = 38, anLuc}: {t: number; at: n
 };
 
 /* ===================== Chương 0 ===================== */
+/** Ghế gỗ tựa lưng sau người ngồi (gốc ở chân ghế, giữa) */
+const GheTua = ({s = 1}: {s?: number}) => (
+  <g transform={`scale(${s})`}>
+    <rect x={-78} y={-430} width={20} height={430} rx={8} fill="#94643a" />
+    <rect x={58} y={-430} width={20} height={430} rx={8} fill="#94643a" />
+    <rect x={-84} y={-440} width={168} height={34} rx={14} fill="#a8733f" />
+    <rect x={-80} y={-436} width={160} height={8} rx={4} fill="#fff" opacity={0.2} />
+    <rect x={-70} y={-330} width={140} height={16} rx={6} fill="#a8733f" />
+    <rect x={-90} y={-190} width={180} height={26} rx={10} fill="#b17a45" />
+  </g>
+);
+
 const c01: Bang = ({t, b, k}) => {
+  const tThoi = k('thôi');
   const tXe = k('xệ');
   const tDua = k('đũa');
   const tTuong = k('tưởng');
   const xe = hien(t, tXe, 0.9);
+  const SAN = 960;
+  const S = 1.1;
   const nguoiKhac = [
-    {x: 430, ao: '#e9a48e', tuoi: 'tre' as const},
-    {x: 760, ao: '#a9cfa4', tuoi: 'gia' as const},
-    {x: 1010, ao: '#8fb3d9', tuoi: 'tre' as const},
+    {x: 520, ao: '#c98fb0', toc: 'ba' as const, s: S},
+    {x: 820, ao: '#e9a48e', toc: 'nu' as const, s: S},
+    {x: 1090, ao: '#8fb3d9', toc: 'tre' as const, s: 0.92},
   ];
+  // tay ông: đang gắp -> buông yếu sau khi đũa rơi
+  const yeu = hien(t, tDua, 0.8);
+  const tayOng: [number, number] = [20 - 10 * yeu, 120 - 85 * yeu];
+  const tay = viTriTay(1, tayOng);
+  const hx = 1380 + S * tay.hx;
+  const hy = SAN + S * (tay.hy + 70);
+  // đũa: trong tay -> rơi xuống mặt bàn, nảy nhẹ
+  const u = clamp01((t - tDua) / 0.7);
+  const roi = t < tDua ? 0 : u;
+  const dx = hx - 40 - 60 * roi;
+  const dy = hy + (742 - hy) * (roi * roi) - (u >= 1 ? 10 * Math.max(0, Math.sin(Math.min(Math.PI, (t - tDua - 0.7) * 9))) * Math.exp(-(t - tDua - 0.7) * 4) : 0);
+  const gocDua = 35 + 62 * smooth(roi);
+  const nhinNhau = hien(t, tTuong - 0.3, 0.5);
   return (
     <>
-      <Svg op={hien(t, b, 0.8)}>
-        <g>
-          {nguoiKhac.map((n, i) => (
-            <g key={i} transform={`translate(${n.x} ${470 + (i === 1 ? 20 : 0)})`}>
-              <NguoiMat s={1.0} ao={n.ao} tuoi={n.tuoi} />
-            </g>
-          ))}
-          <g transform={`translate(1380 440)`}>
-            <NguoiMat s={1.2} xe={xe} ao="#f0c777" />
+      <Svg op={hien(t, b, 0.6)}>
+        <Phong t={t} buoi="toi" san={800} cuaSo={{x: 1470, y: 150, w: 330, h: 290}} den={960} tranh cay={false} dongHo />
+        {nguoiKhac.map((n, i) => (
+          <g key={i} transform={`translate(${n.x} ${SAN})`}>
+            <GheTua s={n.s} />
+            <NguoiDung s={n.s} ngoi ao={n.ao} quan="#5b6478" toc={n.toc} mat={t < tTuong ? 'vui' : 'binh'} tayT={[14, 10]} tayP={[14, 10]} dauNghieng={i === 2 ? 6 * nhinNhau : 4 * nhinNhau} tho={Math.sin(t * 1.3 + i)} />
           </g>
-          <g transform="translate(960 745)">
-            <BanAn t={t} />
-          </g>
-          <g transform="translate(1262 690)">
-            <Dua p={t < tDua ? 0 : clamp(t - tDua, 1.2) / 1.2} />
-          </g>
+        ))}
+        <g transform={`translate(1380 ${SAN})`}>
+          <GheTua s={S} />
+          <NguoiDung s={S} ngoi ao="#f0c777" quan="#6b5a4a" toc="ong" kinh mat={t < tThoi ? 'vui' : xe > 0.5 ? 'met' : 'binh'} xe={xe} tayT={[14, 10]} tayP={tayOng} dauNghieng={-4 * xe} tho={Math.sin(t * 1.1)} />
         </g>
+        <g transform="translate(960 790)">
+          <BanAnPhoiCanh nua={680} />
+        </g>
+        <g transform="translate(670 718)"><DiaMon loai="ca" t={t} /></g>
+        <g transform="translate(955 712)"><DiaMon loai="rau" t={t} /></g>
+        <g transform="translate(1235 714)"><DiaMon loai="canh" t={t} /></g>
+        {[520, 820, 1090, 1380].map((x, i) => (
+          <g key={x} transform={`translate(${x} 776)`}>
+            <BatCom dua={i !== 3} s={i === 2 ? 0.9 : 1} />
+          </g>
+        ))}
+        {/* đôi đũa của ông */}
+        <g transform={`translate(${dx} ${dy}) rotate(${gocDua})`}>
+          <rect x={-6} y={-82} width={9} height={164} rx={4.5} fill="#b97a4a" transform="rotate(-4)" />
+          <rect x={6} y={-82} width={9} height={164} rx={4.5} fill="#c98c5a" transform="rotate(3)" />
+        </g>
+        <Bui t={t} so={16} x0={600} x1={1320} y0={220} y1={700} mau="#ffe9b8" r={3.5} op={0.7} seed={5} toc={8} />
       </Svg>
-      <NhomNay t={t} at={tXe + 0.2} cx={1380} cy={440} d={0.5}>
-        <circle cx={1380} cy={455} r={150} fill="none" stroke={DO} strokeWidth={7} strokeDasharray="22 14" opacity={0.85} />
+      <NhomNay t={t} at={tXe + 0.2} cx={1380} cy={SAN - S * 400} d={0.5}>
+        <circle cx={1380} cy={SAN - S * 400} r={112} fill="none" stroke={DO} strokeWidth={7} strokeDasharray="20 12" opacity={0.85} />
       </NhomNay>
       <Svg op={hien(t, tTuong, 0.5)}>
-        <g transform="translate(720 290)">
-          <BongLoi w={420} h={112} />
+        <g transform="translate(820 236)">
+          <BongLoi w={430} h={104} duoi="trai" />
         </g>
       </Svg>
-      <Vb t={t} at={tTuong + 0.15} x={720} y={300} text={C.a_chacMet} co={40} w={400} />
+      <Vb t={t} at={tTuong + 0.15} x={820} y={246} text={C.a_chacMet} co={40} w={410} />
     </>
   );
 };

@@ -9,6 +9,7 @@ import {clamp01, smooth} from '../../src/dai/the-gioi';
 import {FPS} from '../../src/timeline';
 import {RuyBangChuong, chuongTaiKhung, khungBatDauChuong, nhanChuong} from './day-du-chung';
 import {canh, canhTai, tuKhoa} from './moc-day-du';
+import {Bui, DefsGiau} from './ve-giau';
 
 export {FONT, MAU};
 export const KEM = '#fbf1e1';
@@ -91,15 +92,26 @@ export const ChuongBang = ({frame, chuong, cac, nen, ruyBang = 'pho'}: {frame: n
 };
 
 /* ---------- nền ---------- */
-/** Nền giấy: màu chính, vài đốm màu lớn trôi chậm, viền tối nhẹ ở góc */
+/** Nền giấy: màu chính chuyển sắc nhẹ, vài đốm màu lớn trôi chậm, tia sáng chéo từ góc trên trái (thở chậm), lưới chấm giấy, bụi sáng bay lên, viền tối nhẹ ở góc.
+ *  Khai luôn gradient dùng chung của ve-giau.tsx (DefsGiau) để mọi lớp SVG khác dùng được. */
 export const NenGiay = ({t, mau = KEM, dom = ['#f6dcc0', '#e9e4cf'], seed = 0}: {t: number; mau?: string; dom?: string[]; seed?: number}) => (
   <AbsoluteFill style={{background: mau}}>
     <svg width={1920} height={1080} viewBox="0 0 1920 1080" style={{position: 'absolute', inset: 0}}>
+      <DefsGiau />
       <defs>
         <radialGradient id={`toi-goc-${seed}`} cx="50%" cy="45%" r="75%">
-          <stop offset="70%" stopColor="#000" stopOpacity={0} />
-          <stop offset="100%" stopColor="#5a3d22" stopOpacity={0.12} />
+          <stop offset="65%" stopColor="#000" stopOpacity={0} />
+          <stop offset="100%" stopColor="#5a3d22" stopOpacity={0.16} />
         </radialGradient>
+        <linearGradient id={`nen-doc-${seed}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity={0.28} />
+          <stop offset="55%" stopColor="#fff" stopOpacity={0} />
+          <stop offset="100%" stopColor="#8a5a2e" stopOpacity={0.07} />
+        </linearGradient>
+        <pattern id={`cham-giay-${seed}`} width={26} height={26} patternUnits="userSpaceOnUse">
+          <circle cx={4} cy={5} r={1.3} fill="#8a6a4a" opacity={0.09} />
+          <circle cx={17} cy={18} r={1.1} fill="#8a6a4a" opacity={0.07} />
+        </pattern>
       </defs>
       {dom.map((c, i) => {
         const a = seed * 1.7 + i * 2.3;
@@ -107,6 +119,14 @@ export const NenGiay = ({t, mau = KEM, dom = ['#f6dcc0', '#e9e4cf'], seed = 0}: 
         const y = 540 + 380 * Math.sin(a) + 30 * Math.cos(t * 0.09 + i);
         return <circle key={i} cx={x} cy={y} r={420 + 60 * i} fill={c} opacity={0.55} />;
       })}
+      <rect width={1920} height={1080} fill={`url(#nen-doc-${seed})`} />
+      <g opacity={0.5 + 0.12 * Math.sin(t * 0.35 + seed)}>
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={`M ${-200 + i * 260} -40 L ${60 + i * 260} -40 L ${980 + i * 420} 1120 L ${640 + i * 420} 1120 Z`} fill="#fff" opacity={0.09 - i * 0.02} />
+        ))}
+      </g>
+      <rect width={1920} height={1080} fill={`url(#cham-giay-${seed})`} />
+      <Bui t={t} so={22} seed={seed} mau="#fffaf0" r={4.5} op={0.6} toc={11} />
       <rect width={1920} height={1080} fill={`url(#toi-goc-${seed})`} />
     </svg>
   </AbsoluteFill>
