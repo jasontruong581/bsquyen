@@ -49,6 +49,12 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V032 | lap-tuyen-tuy | feat/video-v032-lap-tuyen-tuy | 12/02/2027 17:30 | 15/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V033 | lap-ban-tay | feat/video-v033-lap-ban-tay | 14/02/2027 17:30 | 17/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release; chưa có PR (không cần) |
 | V034 | hp-ben-trong | feat/video-v034-hp-ngan | 16/02/2027 17:30 | 19/01/2027 | CÓ: chủ kênh đã duyệt bản render 22/12/2026, đã có Release và PR #113 (không merge); video ngắn dọc khuôn mới |
+| V035 | be-co-dot-quy | feat/video-v035-be-co | 18/02/2027 17:30 | 21/01/2027 | KHÔNG: đang sửa khung giật theo góp ý 23/12/2026; chưa có Release |
+| V036 | cuc-mau-dong | feat/video-v036-cuc-mau-dong | 20/02/2027 17:30 | 23/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần); 94,7 giây nên đăng qua /videos |
+| V037 | tang-huyet-ap | feat/video-v037-tang-huyet-ap | 22/02/2027 17:30 (khung ngang) | 25/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần) |
+| V038 | dot-quy | feat/video-v038-dot-quy | 24/02/2027 17:30 (khung ngang) | 27/01/2027 | KHÔNG: đang làm lại hình chi tiết hơn theo góp ý 23/12/2026; chưa có Release |
+| V039 | thuoc-giam-dau | feat/video-v039-thuoc-giam-dau | 26/02/2027 17:30 | 29/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần) |
+| V040 | lap-da-day | feat/video-v040-lap-da-day | 28/02/2027 17:30 | 31/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần); 141,9 giây nên đăng qua /videos |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
