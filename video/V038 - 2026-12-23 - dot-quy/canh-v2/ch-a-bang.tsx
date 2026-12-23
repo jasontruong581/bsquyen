@@ -116,12 +116,12 @@ const c01: Bang = ({t, b, k}) => {
         {nguoiKhac.map((n, i) => (
           <g key={i} transform={`translate(${n.x} ${SAN})`}>
             <GheTua s={n.s} />
-            <NguoiDung s={n.s} ngoi ao={n.ao} quan="#5b6478" toc={n.toc} mat={t < tTuong ? 'vui' : 'binh'} tayT={[14, 10]} tayP={[14, 10]} dauNghieng={i === 2 ? 6 * nhinNhau : 4 * nhinNhau} tho={Math.sin(t * 1.3 + i)} />
+            <NguoiDung s={n.s} ngoi ao={n.ao} quan="#5b6478" toc={n.toc} mat={t < tTuong ? 'vui' : 'binh'} tayT={[10, 48]} tayP={[10, 48]} dauNghieng={i === 2 ? 6 * nhinNhau : 4 * nhinNhau} tho={Math.sin(t * 1.3 + i)} />
           </g>
         ))}
         <g transform={`translate(1380 ${SAN})`}>
           <GheTua s={S} />
-          <NguoiDung s={S} ngoi ao="#f0c777" quan="#6b5a4a" toc="ong" kinh mat={t < tThoi ? 'vui' : xe > 0.5 ? 'met' : 'binh'} xe={xe} tayT={[14, 10]} tayP={tayOng} dauNghieng={-4 * xe} tho={Math.sin(t * 1.1)} />
+          <NguoiDung s={S} ngoi ao="#f0c777" quan="#6b5a4a" toc="ong" kinh mat={t < tThoi ? 'vui' : xe > 0.5 ? 'met' : 'binh'} xe={xe} tayT={[10, 48]} tayP={tayOng} dauNghieng={-4 * xe} tho={Math.sin(t * 1.1)} />
         </g>
         <g transform="translate(960 790)">
           <BanAnPhoiCanh nua={680} />
