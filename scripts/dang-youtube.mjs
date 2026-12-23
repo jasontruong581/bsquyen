@@ -6,7 +6,8 @@
 //   node scripts/dang-youtube.mjs                         # upload video tới hạn (mặc định tối đa 1 mỗi lần chạy)
 //   node scripts/dang-youtube.mjs --slug=lap-gan          # chỉ video này (vẫn đòi duoc_chay = true)
 //   node scripts/dang-youtube.mjs --den-ngay=2027-01-05 --toi-da=2
-//   node scripts/dang-youtube.mjs --anh-bia               # đặt ảnh bìa cho video ĐÃ đăng (dùng sau khi kênh được bật ảnh bìa riêng); thêm --slug=... để chọn một video
+//   node scripts/dang-youtube.mjs --dong-bo [--dry-run]   # cập nhật tiêu đề/mô tả/thẻ của video ĐÃ đăng cho khớp bảng lịch
+//   node scripts/dang-youtube.mjs --anh-bia              # đặt ảnh bìa cho video ĐÃ đăng (dùng sau khi kênh được bật ảnh bìa riêng); thêm --slug=... để chọn một video
 //
 // Mỗi video được upload ở chế độ riêng tư kèm publishAt (giờ cố định của "ngày YouTube"), nên YouTube tự công khai đúng giờ.
 // Không giữ sổ ghi nhớ: trước khi upload, đọc kênh và bỏ qua slug đã có (thẻ `bsq-<slug>` gắn trên mỗi video).
@@ -27,7 +28,9 @@ import {
   dungThe,
   docLich,
   gioCongKhai,
+  hetLuotLaLoi,
   homNayVN,
+  khacBiet,
   kiemTraLich,
   kiemTraVideo,
   nhanDien,
@@ -187,6 +190,32 @@ async function dangMot(token, m, gio) {
   }
 }
 
+// Cập nhật tiêu đề, mô tả, thẻ của video ĐÃ có trên kênh cho khớp bảng lịch (vd sau khi sửa bảng hoặc đổi mã theo dõi).
+// Chỉ đụng trường `snippet`: giờ hẹn công khai và quyền riêng tư giữ nguyên. Sửa tay trong Studio sẽ bị ghi đè.
+async function dongBo(token, lich, daCo, slug, dryRun) {
+  const ds = lich.filter((m) => m.duoc_chay && daCo.has(m.slug) && (!slug || m.slug === slug));
+  if (!ds.length) return console.log("Không có video nào đã đăng cần đồng bộ.");
+  let doi = 0;
+  for (let i = 0; i < ds.length; i += 50) {
+    const phan = ds.slice(i, i + 50);
+    const j = await goi(token, `videos?part=snippet&id=${phan.map((m) => daCo.get(m.slug)).join(",")}`);
+    for (const v of j.items ?? []) {
+      const m = phan.find((x) => daCo.get(x.slug) === v.id);
+      const kb = khacBiet(v.snippet, m, SITE_URL);
+      if (!kb.length) continue;
+      console.log(`${m.id} ${m.slug}: khác ở ${kb.join(", ")}${dryRun ? " (dry-run: không cập nhật)" : ""}`);
+      if (dryRun) continue;
+      const s = v.snippet;
+      const snippet = { title: m.tieu_de, description: dungMoTa(m, SITE_URL), tags: dungThe(m), categoryId: s.categoryId, defaultLanguage: s.defaultLanguage, defaultAudioLanguage: s.defaultAudioLanguage };
+      const r = await fetch(`${API}/videos?part=snippet`, { method: "PUT", headers: { authorization: `Bearer ${token}`, "content-type": "application/json" }, body: JSON.stringify({ id: v.id, snippet }) });
+      if (!r.ok) throw new Error(`Cập nhật ${m.slug} lỗi (HTTP ${r.status}): ${(await r.text()).slice(0, 300)}`);
+      console.log(`  ✓ đã cập nhật ${m.slug}`);
+      doi++;
+    }
+  }
+  console.log(`Đồng bộ xong: ${doi} video đã cập nhật${dryRun ? " (dry-run nên chưa đổi gì)" : ""}.`);
+}
+
 // Đặt ảnh bìa cho các video đã có trên kênh (vd video đăng lúc kênh chưa được bật ảnh bìa riêng). Gặp 403 thì dừng ngay.
 async function boSungAnhBia(token, lich, daCo, slug) {
   const ds = lich.filter((m) => m.duoc_chay && daCo.has(m.slug) && (!slug || m.slug === slug));
@@ -236,6 +265,7 @@ async function main() {
   }
 
   if (co("anh-bia")) return boSungAnhBia(token, lich, daCo, nhan("slug"));
+  if (co("dong-bo")) return dongBo(token, lich, daCo, nhan("slug"), dryRun);
 
   // Video đã duyệt, chưa đăng mà ngày YouTube đã qua: lịch bị lỡ nhịp. Vẫn đăng (công khai sau 10 phút) nhưng báo lỗi để chủ kênh biết.
   const treHan = lich.filter((m) => m.duoc_chay && !daCo.has(m.slug) && m.ngay_yt < homNay);
@@ -260,7 +290,16 @@ async function main() {
       console.log(`  Tệp: ${t.chinh}${t.anhBia ? ` + ${t.anhBia}` : ""}${t.phuDe ? ` + ${t.phuDe}` : ""} (dry-run: không tải, không upload)`);
       continue;
     }
-    await dangMot(token, m, gio);
+    try {
+      await dangMot(token, m, gio);
+    } catch (e) {
+      // Hết lượt upload 24 giờ của YouTube (kênh mới ~6 video): dừng, các video còn lại để lần chạy sau.
+      // Chỉ là lỗi khi chính video này đã tới hạn mà chưa lên; đăng sẵn trước ngày thì không cần báo lỗi.
+      if (!/uploadLimitExceeded/.test(e.message)) throw e;
+      console.warn(`⏸ ${m.id}: hết lượt upload 24 giờ của YouTube, dừng và thử lại lần chạy sau.`);
+      if (hetLuotLaLoi(m, homNay)) throw new Error(`${m.id} đã tới hạn (${m.ngay_yt}) mà chưa upload được vì hết lượt upload.`);
+      return;
+    }
   }
 }
 

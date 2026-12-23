@@ -9,7 +9,9 @@ import {
   dungMoTa,
   dungThe,
   gioCongKhai,
+  hetLuotLaLoi,
   homNayVN,
+  khacBiet,
   kiemTraLich,
   kiemTraMuc,
   kiemTraVideo,
@@ -85,6 +87,12 @@ test("chonCanUpload: chỉ video đã duyệt, chưa đăng, tới ngày; quá h
   assert.deepEqual(slugs(chonCanUpload(l, new Set(), { slug: "video-v002" })), []); // chưa duyệt thì không ép được
 });
 
+test("hetLuotLaLoi: hết lượt upload chỉ là lỗi khi video đã tới hạn", () => {
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-05" }, "2027-01-05"), true); // hôm nay là ngày của nó
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-04" }, "2027-01-05"), true); // quá hạn
+  assert.equal(hetLuotLaLoi({ ngay_yt: "2027-01-06" }, "2027-01-05"), false); // đăng sẵn cho ngày mai: chờ lần sau
+});
+
 test("gioCongKhai: giờ cố định của ngày YouTube; quá hạn thì sau 10 phút", () => {
   const m = { ngay_yt: "2027-01-10" };
   assert.equal(gioCongKhai(m, "17:30", new Date("2027-01-10T01:00:00Z")), "2027-01-10T10:30:00.000Z");
@@ -95,18 +103,32 @@ test("dungMoTa: có link bài, câu miễn trừ, ghi công và hashtag Shorts; 
   const m = muc("V001", "2026-11-26", { bai: "vi-khuan-hp-va-ung-thu-da-day", ghi_cong: 'Nhạc: "Soaring" - Kevin MacLeod (CC BY 4.0)' });
   const s = dungMoTa(m, SITE);
   assert.match(s, /^Mô tả ngắn\./);
-  assert.ok(s.includes(`${SITE}/kien-thuc/vi-khuan-hp-va-ung-thu-da-day/`));
+  assert.ok(s.includes(`${SITE}/kien-thuc/vi-khuan-hp-va-ung-thu-da-day/?utm_source=youtube&utm_medium=video&utm_campaign=video-v001`));
   assert.ok(s.includes(MIEN_TRU));
   assert.ok(s.includes("Kevin MacLeod (CC BY 4.0)"));
   assert.ok(s.trimEnd().endsWith("#Shorts #HieuDungYKhoa"));
   assert.ok(!s.includes("phần bình luận"));
   assert.ok(dungMoTa(muc("V022", "2027-01-21", { loai: "dai" }), SITE).trimEnd().endsWith("#HieuDungYKhoa"));
-  assert.ok(dungMoTa(muc("V002", "2026-11-29"), SITE).includes(`${SITE}/kien-thuc/`));
+  assert.ok(dungMoTa(muc("V002", "2026-11-29"), SITE).includes(`${SITE}/kien-thuc/?utm_source=youtube&utm_medium=video&utm_campaign=video-v002`));
+  // mọi link về website trong mô tả đều có mã theo dõi (kể cả khi mô tả có thêm link nguồn khác thì chỉ link của site được gắn)
+  const moTa = dungMoTa(muc("V003", "2026-12-02", { bai: "thuoc-la-va-ung-thu" }), SITE);
+  assert.ok((moTa.match(new RegExp(`${SITE.replaceAll(".", "\\.")}\\S*`, "g")) ?? []).every((u) => u.includes("utm_source=youtube")));
 });
 
 test("dungMoTa: mốc chương nằm sau phần mô tả", () => {
   const m = muc("V022", "2027-01-21", { loai: "dai", chuong: [["00:00", "Mở đầu"], ["01:10", "Insulin"], ["03:00", "Xét nghiệm"]] });
   assert.ok(dungMoTa(m, SITE).includes("Mô tả ngắn.\n\n00:00 Mở đầu\n01:10 Insulin\n03:00 Xét nghiệm"));
+});
+
+test("khacBiet: so tiêu đề, mô tả, thẻ trên kênh với bảng lịch (bỏ qua khác biệt xuống dòng kiểu Windows)", () => {
+  const m = muc("V001", "2026-11-26", { the: ["dạ dày"] });
+  const giong = { title: m.tieu_de, description: dungMoTa(m, SITE), tags: dungThe(m) };
+  assert.deepEqual(khacBiet(giong, m, SITE), []);
+  assert.deepEqual(khacBiet({ ...giong, description: dungMoTa(m, SITE).replace(/\n/g, "\r\n") + "\n" }, m, SITE), []);
+  assert.deepEqual(khacBiet({ ...giong, tags: [...dungThe(m)].sort().reverse() }, m, SITE), []); // YouTube trả thẻ theo chữ cái, không phải thứ tự đã gửi
+  assert.deepEqual(khacBiet({ ...giong, description: "Mô tả cũ không có mã theo dõi" }, m, SITE), ["mo_ta"]);
+  assert.deepEqual(khacBiet({ ...giong, title: "Tiêu đề cũ", tags: ["khác"] }, m, SITE), ["tieu_de", "the"]);
+  assert.deepEqual(khacBiet({ title: m.tieu_de, description: dungMoTa(m, SITE) }, m, SITE), ["the"]); // video chưa có thẻ nào
 });
 
 test("dungThe: có thẻ cơ bản, không trùng (không phân biệt hoa thường) và có nhãn nhận diện slug", () => {

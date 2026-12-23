@@ -70,6 +70,15 @@ Referrers sẽ thấp hơn thực tế — tin số UTM.
 Link chia sẻ từ nút cuối bài có `?utm_source=chia-se`, nên lượt đọc nhờ người đọc chuyển
 bài cho nhau (nhóm Zalo gia đình…) cũng tách riêng được trong mục **UTM**.
 
+## Nguồn YouTube
+
+Link về website trong mô tả video YouTube có `?utm_source=youtube&utm_medium=video&utm_campaign=<slug video>` (thêm tự động bởi
+`scripts/youtube-lich.mjs`, hàm `maTheoDoi`). Ở dashboard → **UTM** lọc `utm_source = youtube`, rồi xem `utm_campaign` để biết **video nào**
+đưa khách tới bài Kiến thức, và đối chiếu với các sự kiện bấm Gọi/Zalo, dùng công cụ tầm soát ở mục Sự kiện. Đây là số liệu duy nhất cho
+biết video có tạo ra hành động thật hay chỉ lượt xem. Chỉ link của chính website được gắn mã; không thu thập dữ liệu cá nhân.
+
+Video đã đăng trước khi có mã: sửa bảng `youtube/lich-dang.json` rồi chạy `npm run yt-dang -- --dong-bo` (thêm `--dry-run` để xem trước).
+
 ## Đổi domain
 
 1. Sửa `data-domains` ở hai chỗ trên — đã nằm trong lệnh `sed` của checklist đổi domain.
