@@ -1,0 +1,101 @@
+name: Đăng video lên YouTube
+
+# Mỗi ngày 09:00 giờ VN đăng video có ngày YouTube đã tới theo youtube/lich-dang.json: upload riêng tư kèm hẹn
+# công khai 17:30 cùng ngày. mp4 nằm ở GitHub Release video-<slug>. Chi tiết: docs/tu-dong-dang-youtube.md
+# Chạy tay: Actions → Đăng video lên YouTube → Run workflow (mặc định dry_run bật, không upload).
+on:
+  schedule:
+    - cron: "7 2 * * *" # 02:07 UTC = 09:07 giờ VN
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "Chỉ đăng video này (vd hp-va-da-day); bỏ trống = video tới hạn"
+        required: false
+        type: string
+      den_ngay:
+        description: "Đăng mọi video có ngày YouTube đến hết ngày này (YYYY-MM-DD); bỏ trống = hôm nay giờ VN"
+        required: false
+        type: string
+      toi_da:
+        description: "Số video tối đa mỗi lần chạy (1–6)"
+        required: false
+        type: string
+        default: "1"
+      anh_bia:
+        description: "Chỉ đặt ảnh bìa cho video ĐÃ đăng (dùng sau khi kênh được bật ảnh bìa riêng)"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Chỉ in video sẽ đăng, không upload"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read # tải mp4 từ GitHub Release của chính repo
+  issues: write # mở và đóng issue báo lỗi
+
+# Hai lần chạy cùng lúc có thể upload trùng một video (danh sách kênh cập nhật chậm), nên xếp hàng.
+concurrency:
+  group: dang-youtube
+  cancel-in-progress: false
+
+jobs:
+  dang-youtube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Cài ffmpeg (cần ffprobe để kiểm khuôn hình video)
+        run: command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Đăng video
+        env:
+          # Input đi qua env, không nội suy vào dòng lệnh shell.
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_DEN_NGAY: ${{ inputs.den_ngay }}
+          INPUT_TOI_DA: ${{ inputs.toi_da }}
+          INPUT_ANH_BIA: ${{ inputs.anh_bia }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          IS_DISPATCH: ${{ github.event_name == 'workflow_dispatch' }}
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+          # Đổi domain thì sửa đúng một dòng này (cùng giá trị với dang-facebook.yml và dang-reel.yml).
+          SITE_URL: https://bsquyen.vercel.app
+        run: |
+          args=()
+          # Lịch tự chạy (schedule) luôn đăng thật; chạy tay chỉ đăng thật khi tắt dry_run.
+          if [ "$IS_DISPATCH" = "true" ] && [ "$INPUT_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ -n "$INPUT_SLUG" ]; then args+=("--slug=$INPUT_SLUG"); fi
+          if [ -n "$INPUT_DEN_NGAY" ]; then args+=("--den-ngay=$INPUT_DEN_NGAY"); fi
+          if [ -n "$INPUT_TOI_DA" ]; then args+=("--toi-da=$INPUT_TOI_DA"); fi
+          if [ "$INPUT_ANH_BIA" = "true" ]; then args+=(--anh-bia); fi
+          node scripts/dang-youtube.mjs "${args[@]}"
+
+      # Lỗi im lặng là sự cố đã xảy ra ở repo videobds (gần ba tuần không ai biết), nên job lỗi phải mở issue.
+      - name: Báo lỗi bằng issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tieu_de="[job-loi] dang-youtube"
+          so=$(gh issue list --state open --search "\"$tieu_de\" in:title" --json number --jq '.[0].number // empty')
+          nd="Job đăng YouTube lỗi ngày $(date -u +%F): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$so" ]; then gh issue comment "$so" --body "$nd"; else gh issue create --title "$tieu_de" --label bug --body "$nd"; fi
+
+      - name: Đóng issue lỗi cũ khi chạy lại không lỗi
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tieu_de="[job-loi] dang-youtube"
+          so=$(gh issue list --state open --search "\"$tieu_de\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$so" ]; then gh issue close "$so" --comment "Job đăng YouTube chạy lại không lỗi ngày $(date -u +%F)."; fi
