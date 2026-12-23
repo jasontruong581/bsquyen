@@ -192,6 +192,7 @@ test("layFacebookVideo: ghép video bằng phần đầu mô tả, thử tên ch
     if (p.endsWith("/videos")) return json({ data: [] });
     if (p.endsWith("/R1/video_insights")) {
       const m = u.searchParams.get("metric");
+      if (!m) return json({ data: [{ name: "post_video_avg_time_watched" }, { name: "post_video_total_view_time" }] });
       if (m === "post_total_media_view_unique") return extraTiepCan ?? json({ data: [{ values: [{ value: 1200 }] }] });
       if (m === "post_media_view") return json({ error: { code: 100, message: "invalid metric" } });
       if (m === "blue_reels_play_count") return json({ data: [{ values: [{ value: 3400 }] }] });
@@ -205,6 +206,10 @@ test("layFacebookVideo: ghép video bằng phần đầu mô tả, thử tên ch
   assert.deepEqual(Object.keys(r.video), ["a1"]); // R2 không khớp video nào
   assert.deepEqual(r.video.a1, { fbId: "R1", ngay: "2027-01-02", loai: "Reel", doDai: 40, tiepCan: 1200, luotXem: 3400, thoiGianTB: 8500, phanUng: 25, binhLuan: 4 });
   assert.equal(r.chiSoDung.luotXem, "blue_reels_play_count"); // tên đầu tiên bị từ chối, dùng tên dự phòng
+
+  // Cột nào Facebook từ chối mọi tên dự phòng thì ghi chú nêu luôn các chỉ số Facebook đang trả để chọn tên đúng.
+  const tenMoi = await layFacebookVideo(lichFb, { env, fetchFn: dung(json({ error: { code: 100, message: "invalid metric" } })) });
+  assert.match(tenMoi.ghiChu.join("|"), /Thiếu cột "Tiếp cận".*Facebook đang trả cho video các chỉ số: post_video_avg_time_watched, post_video_total_view_time/);
 
   const thieuQuyen = await layFacebookVideo(lichFb, { env, fetchFn: dung(json({ error: { code: 10, message: "permission" } })) });
   assert.match(thieuQuyen.ghiChu.join("|"), /Thiếu cột "Tiếp cận": token chưa có quyền read_insights/);

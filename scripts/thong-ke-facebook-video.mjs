@@ -101,9 +101,17 @@ export async function layFacebookVideo(lich, { env = process.env, fetchFn = fetc
     video[p.slug] = ra;
   }
 
+  // Khi có cột thiếu vì tên chỉ số không còn hợp lệ, hỏi Facebook xem video này đang trả những chỉ số nào để chọn tên đúng.
+  const idMau = Object.values(video)[0]?.fbId;
+  let dangTra = "";
+  if (idMau && trangThai.some((c) => !c.chon && !c.thieuQuyen)) {
+    const j = await goi(`${idMau}/video_insights`);
+    const ten = (j.data ?? []).map((x) => x.name).filter(Boolean);
+    dangTra = ten.length ? ` Facebook đang trả cho video các chỉ số: ${ten.join(", ")}.` : "";
+  }
   for (const c of trangThai) {
     if (c.thieuQuyen) ghiChu.push(`Thiếu cột "${c.nhan}": token chưa có quyền read_insights (chạy lại scripts/lay-token-facebook.mjs với quyền này).`);
-    else if (!c.chon && Object.keys(video).length) ghiChu.push(`Thiếu cột "${c.nhan}": Facebook không nhận các tên chỉ số ${c.ungVien.join(", ")}. Meta có thể đã đổi tên: cập nhật CHI_SO_FB trong scripts/thong-ke-facebook-video.mjs.`);
+    else if (!c.chon && Object.keys(video).length) ghiChu.push(`Thiếu cột "${c.nhan}": Facebook không nhận các tên chỉ số ${c.ungVien.join(", ")}. Meta có thể đã đổi tên: cập nhật CHI_SO_FB trong scripts/thong-ke-facebook-video.mjs.${dangTra}`);
   }
   if (!Object.keys(video).length) ghiChu.push(`Không ghép được Reel/video Facebook nào với bảng lịch (quét ${moi.size} video công khai trên Page).`);
   return { video, ghiChu, chiSoDung: Object.fromEntries(trangThai.map((c) => [c.ten, c.chon])) };
