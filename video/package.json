@@ -4,13 +4,14 @@
   "type": "module",
   "scripts": {
     "voice": "tsx scripts/tao-giong.ts",
+    "voice:uoc": "tsx scripts/timeline-uoc-luong.ts",
     "sample": "tsx scripts/mau-giong.ts",
     "studio": "remotion studio src/index.ts",
     "render": "node scripts/render.mjs",
     "render:seek": "node scripts/render-seek.mjs",
     "check:tre": "node scripts/kiem-tre-khung.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/phat-am.test.mjs scripts/danh-muc-nhac.test.mjs scripts/kiem-tre-khung.test.mjs"
+    "test": "node --test scripts/phat-am.test.mjs scripts/danh-muc-nhac.test.mjs scripts/kiem-tre-khung.test.mjs scripts/uoc-luong.test.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.0",
@@ -30,3 +31,4 @@
     "typescript": "5.7.2"
   }
 }
+

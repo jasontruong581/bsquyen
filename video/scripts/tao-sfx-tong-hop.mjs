@@ -1,5 +1,5 @@
 // Tạo các SFX tổng hợp (sin + nhiễu) bằng ffmpeg: không dùng mẫu âm của ai nên không vướng giấy phép.
-// Chạy: node scripts/tao-sfx-tong-hop.mjs   (cần ffmpeg trong PATH). Kết quả ghi vào public/sfx/.
+// Chạy: node scripts/tao-sfx-tong-hop.mjs [tên ...]   (cần ffmpeg trong PATH). Kết quả ghi vào public/sfx/. Có tên thì chỉ tạo các file đó (các file cũ đã chỉnh gain, không ghi đè).
 // Script cho ra bản thô; các file đã commit được chỉnh thêm gain (vài dB) để trung bình về khoảng -22 dB như mọi SFX khác,
 // số đo và mức gợi ý `v` nằm ở public/sfx/danh-muc-sfx.json. Chạy lại script thì phải chỉnh gain lại.
 import {execFileSync} from 'node:child_process';
@@ -22,10 +22,14 @@ const SFX = {
   // Riser nhẹ: hai sin tăng tần số chậm, to dần rồi tắt trước khi hết 2 giây.
   'riser-soft-01': {d: 1.95, expr: '0.4*(t/1.95)*(t/1.95)*(sin(2*PI*(220*t+110*t*t))+0.5*sin(2*PI*(330*t+165*t*t)))*(1-exp(-(1.95-t)*40))'},
   // Nhịp tim lub-dub ấm, không giật mình.
+  // Tiếng rắc khớp rất nhẹ: một xung nhiễu ngắn đã lọc, thêm cú nhấn trầm và tiếng 	ách cao, tắt nhanh; dùng thật nhỏ.
+  'crack-soft-01': {d: 0.34, expr: '0.5*(random(0)*2-1)*exp(-t*75)*(1-exp(-t*2500))+0.55*sin(2*PI*125*t)*exp(-t*34)*(1-exp(-t*900))+0.2*sin(2*PI*2100*t)*exp(-t*140)+0.18*(random(1)*2-1)*exp(-(t-0.09)*90)*gte(t,0.09)'},
   'heartbeat-soft-01': {d: 1.5, expr: '0.8*sin(2*PI*58*t)*exp(-t*16)*(1-exp(-t*500))+0.6*sin(2*PI*52*(t-0.3))*exp(-(t-0.3)*18)*(1-exp(-(t-0.3)*500))*gte(t,0.3)'},
 };
 
+const ONLY = process.argv.slice(2);
 for (const [name, {d, expr}] of Object.entries(SFX)) {
+  if (ONLY.length && !ONLY.includes(name)) continue;
   const out = path.join(OUT, `${name}.wav`);
   execFileSync(
     'ffmpeg',
