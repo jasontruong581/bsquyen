@@ -659,7 +659,7 @@
         "GÂY ĐỘT QUỴ?"
       ],
       "ghi_cong": "Mô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V036",
@@ -678,7 +678,7 @@
         "KHI NÀO NGUY HIỂM?"
       ],
       "ghi_cong": "Nhạc: \"Late Night Radio\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V037",
@@ -731,7 +731,7 @@
         ]
       ],
       "ghi_cong": "Nhạc: \"Soaring\", \"Sincerely\", \"Reawakening\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V038",
@@ -784,7 +784,7 @@
         ]
       ],
       "ghi_cong": "Nhạc: \"SCP-x6x (Hopes)\", \"Clear Air\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V039",
@@ -802,7 +802,7 @@
         "THUỐC GIẢM ĐAU",
         "ĐI ĐÂU TRONG NGƯỜI?"
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V040",
@@ -821,7 +821,7 @@
         "SAO KHÔNG TỰ TIÊU?"
       ],
       "ghi_cong": "Nhạc: \"Mystery Bazaar\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
-      "duoc_chay": false
+      "duoc_chay": true
     }
   ]
 }
