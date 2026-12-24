@@ -1,0 +1,49 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm reassuring mood, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no watermark, no gore.",
+  "items": [
+    {
+      "file": "01-ong-kinh-may-anh.png",
+      "prompt": "Extreme close-up of a professional camera lens seen from the front at a slight angle. The front glass element is perfectly clear on the left half and covered with a milky white fog on the right half, so the reflections and the aperture blades behind it are blurred on that side. Dark wine-red studio surface, no camera body text or engraved markings."
+    },
+    {
+      "file": "02-mat-cat-doc.png",
+      "prompt": "Anatomically accurate sagittal cross-section of a human eyeball, side view, in cutaway. From front to back: the transparent dome-shaped cornea, a small chamber of clear fluid, the colored iris with the round pupil opening in its centre, directly behind the pupil a clear biconvex crystalline lens held by thin suspensory fibers, then the large vitreous body filling the globe, and the retina lining the back wall with the optic nerve leaving at the rear. The lens is transparent and sits right behind the iris, not in front of it. Single eye only, no face, no eyelids."
+    },
+    {
+      "file": "03-the-thuy-tinh-trong.png",
+      "prompt": "Close-up of a single transparent human crystalline lens, a smooth clear biconvex disc like a glass lentil, floating in dark space. Soft golden light rays enter from the left, pass through the lens and converge to one bright sharp point on the right. The lens is completely clear and glass-like. No eye around it, only the lens and the light rays."
+    },
+    {
+      "file": "04-protein-von-cuc.png",
+      "prompt": "Microscopic macro view inside a lens, split in a smooth gradient. On the left side long thin transparent protein fibers lie neatly parallel and glow softly, perfectly clear. Moving to the right the same fibers break apart and bunch into irregular grey-white clumps and clusters that scatter the light and look cloudy and opaque. One continuous scene, translucent biological look, no cells with faces, no text."
+    },
+    {
+      "file": "05-the-thuy-tinh-duc.png",
+      "from": "03-the-thuy-tinh-trong.png",
+      "prompt": "Keep the same lens, camera angle and composition. Add a cloudy milky grey-white opaque patch in the centre of the lens that fades into the clear edges, so the light rays entering from the left become scattered and dim inside the lens and only a weak blurry glow leaves on the right. No text."
+    },
+    {
+      "file": "06-nhin-qua-kinh-mo.png",
+      "prompt": "A city street at dusk seen through frosted, foggy glass: everything is blurred and washed out, colors look faded and pale, and each streetlight and car headlight is surrounded by a large soft halo of glare. No people in focus, no signs, no readable text, warm dim wine-red color grade."
+    },
+    {
+      "file": "07-nguoi-lon-tuoi-duoi-nang.png",
+      "prompt": "An elderly person seen from behind walking slowly on a sunlit garden path, wearing a wide-brimmed sun hat and a light long-sleeved shirt, strong warm sunlight from above left, long soft shadow on the ground, face not visible. Background fades into dark wine-red tones."
+    },
+    {
+      "file": "08-the-thuy-tinh-nhan-tao.png",
+      "prompt": "Macro photograph of an artificial intraocular lens resting on a dark wine-red glossy surface: a small perfectly clear round optic disc with two thin curved supporting arms (haptics) extending from opposite sides of the disc. Sterile medical look, soft reflections, nothing else in the frame."
+    },
+    {
+      "file": "09-kinh-ram-non-rong-vanh.png",
+      "prompt": "Still life on a dark wooden table: a pair of dark sunglasses folded next to a wide-brimmed straw hat, lit by warm soft light from the side. Clean uncluttered composition, no brand logos, no text."
+    },
+    {
+      "file": "10-kham-mat.png",
+      "prompt": "An ophthalmic slit-lamp microscope on an examination desk in a dim, calm clinic room, seen from the side with the chin rest and forehead bar in view, soft rim light outlining the instrument. No people in the room, no screens with text, no logos."
+    }
+  ]
+}

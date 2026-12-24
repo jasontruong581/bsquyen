@@ -1,0 +1,80 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"Follow": "phô lô", "protein": "prô tê in"},
+  "khuon": "ngan-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Trong mắt bạn có một thấu kính trong suốt, y như ống kính máy ảnh. Và từ khoảng bốn mươi tuổi, nó có thể bắt đầu đục dần, lặng lẽ, lúc nào không hay.",
+      "tu_khoa": [{"at": "đục", "text": "ĐỤC DẦN"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Thấu kính ấy gọi là thể thủy tinh, nằm ngay sau con ngươi. Việc của nó là hội tụ ánh sáng, để bạn nhìn rõ nét.",
+      "tu_khoa": [{"at": "thủy", "text": "THỂ THỦY TINH"}],
+      "labels": [{"at": "thủy", "text": "Thể thủy tinh"}, {"at": "ngươi.", "text": "Con ngươi"}]
+    },
+    {
+      "id": "s3",
+      "text": "Theo năm tháng, các protein trong thể thủy tinh bắt đầu hỏng và vón cục lại.",
+      "tu_khoa": [],
+      "labels": [{"at": "protein", "text": "Protein vón cục"}]
+    },
+    {
+      "id": "s4",
+      "text": "Chỗ vón cục ấy tạo thành một vùng mờ đục, và vùng đục này lớn dần theo thời gian. Đó chính là đục thủy tinh thể.",
+      "tu_khoa": [{"at": "đục", "text": "ĐỤC THỦY TINH THỂ"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Thế giới bắt đầu như nhìn qua cửa kính mờ: hình nhòe đi, màu nhạt bớt, đèn chói hơn, và quanh đèn có quầng sáng.",
+      "tu_khoa": [{"at": "quầng", "text": "QUẦNG SÁNG"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Điều đáng nói là lúc đầu thường chẳng có triệu chứng gì. Bệnh tiến triển chậm nên dễ bị bỏ qua.",
+      "tu_khoa": [{"at": "chậm", "text": "TIẾN TRIỂN CHẬM"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Nguyên nhân phổ biến nhất là tuổi tác. Ngoài ra còn có bệnh tiểu đường, hút thuốc lá, và phơi nắng nhiều năm.",
+      "tu_khoa": [{"at": "tuổi", "text": "TUỔI TÁC"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Đến tám mươi tuổi, đa số mọi người đã bị đục thủy tinh thể, hoặc đã phẫu thuật rồi.",
+      "tu_khoa": [{"at": "tám", "text": "80 TUỔI"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Cách duy nhất để loại bỏ vùng đục là phẫu thuật: thay thể thủy tinh đục bằng một thấu kính nhân tạo. Nhưng không phải lúc nào cũng cần mổ ngay, bác sĩ nhãn khoa sẽ cùng bạn quyết định.",
+      "tu_khoa": [{"at": "phẫu", "text": "PHẪU THUẬT"}],
+      "labels": [{"at": "nhân", "text": "Thấu kính nhân tạo"}]
+    },
+    {
+      "id": "s10",
+      "text": "Ra nắng thì đội nón rộng vành, đeo kính râm. Nói không với thuốc lá. Từ sáu mươi tuổi, nên khám mắt có nhỏ giãn đồng tử mỗi một đến hai năm.",
+      "tu_khoa": [{"at": "kính", "text": "KÍNH RÂM + NÓN"}, {"at": "sáu", "text": "60+: KHÁM MẮT"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Nhìn mờ, chói, thấy quầng sáng quanh đèn, hãy đi khám mắt. Vì đó cũng có thể là dấu hiệu của bệnh mắt khác.",
+      "tu_khoa": [{"at": "khám", "text": "ĐI KHÁM MẮT"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Ống kính máy ảnh đục thì lau được, còn thể thủy tinh thì không. Nên đừng chờ mờ hẳn mới đi khám. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
