@@ -34,7 +34,7 @@ Mọi bài đã chuẩn hoá cùng mức (-16,2 LUFS, bằng `hope-piano`), nên
 
 | Đoạn video | Vai trò | Gợi ý (không ghi công trước) |
 |---|---|---|
-| Mở đầu tò mò, "Bản N" | `mo-dau`, `ban-n` | `pop-06`, `vastness`; ghi công: `soaring`, `clear-air` |
+| Mở đầu tò mò, kể từng phần ("Bước N", "Thành phần N") | `mo-dau`, `ban-n` | `pop-06`, `vastness`; ghi công: `soaring`, `clear-air` |
 | Giải thích cơ chế | `giai-thich` | `pop-06`, `hazy-after-hours`; ghi công: `sincerely` |
 | "Vì sao", hơi bí ẩn | `vi-sao` | `sci-fi-game`, `vastness`; ghi công: `mystery-bazaar`, `scp-x6x-hopes` |
 | Số liệu | `so-lieu` | `hazy-after-hours`, `digital-clouds`; ghi công: `scp-x6x-hopes` |
@@ -70,7 +70,7 @@ Không dùng nhạc nhịp nhanh, nhạc có lời, hay bài có giai điệu n�
 | Cảnh | Nhạc | SFX (nhóm trong catalog) |
 |---|---|---|
 | Mở đầu, hook | bài chính (`pop-06`, `vastness`) vào dần | `swoosh-core-01` khi camera vào; `riser-soft-01` trước câu hỏi |
-| Mỗi "Bản N" xuất hiện | giữ bài chính, không đổi | `light-sweep-01` hoặc `window-open-01` (thẻ hiện); `snap-fit-01` hoặc `glass-metal-01` mỗi bộ phận khớp; `pop-01` cho nhãn |
+| Mỗi phần mới ("Bước N", "Thành phần N") xuất hiện | giữ bài chính, không đổi | `light-sweep-01` hoặc `window-open-01` (thẻ hiện); `snap-fit-01` hoặc `glass-metal-01` mỗi bộ phận khớp; `pop-01` cho nhãn |
 | Tick hoàn thành Bản | giữ | `tick-core-01` (hộp tick), cuối Bản `chime-soft-01` |
 | Đoạn số liệu | hạ xuống bài tối, ít nhịp (`hazy-after-hours`, `sci-fi-game`) hoặc giữ bài chính | `thump-soft-01` một lần cho con số chính; `drum-subtle-01` chỉ khi con số rất lớn |
 | Lắp xong cả mô hình | giữ | `chime-02` + `sparkle-02` |
