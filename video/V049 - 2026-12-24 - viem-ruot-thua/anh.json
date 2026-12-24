@@ -4,15 +4,46 @@
   "quality": "medium",
   "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, no text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
   "items": [
-    {"file": "01-than-nguoi-dau-bung.png", "prompt": "Translucent anatomical figure of a human torso seen from the front, from chest to pelvis, head and limbs cropped out of the frame, the digestive organs faintly visible inside. A soft warm glow sits at the lower right side of the abdomen and a fainter glow at the navel. Glass-like ghost body, dark background."},
-    {"file": "02-ruot-thua-vi-tri.png", "prompt": "Anatomical view of the lower digestive tract from the front: the large intestine framing the small intestine; at the lower right of the abdomen the cecum, the first part of the large intestine, a rounded pouch; hanging from the bottom of the cecum a single thin worm-like finger-sized tube, the appendix, about the length of a finger, with the end of the small intestine joining the cecum nearby. The ascending colon rises from the cecum on the right side. One appendix only, clearly visible, centered and large in frame."},
-    {"file": "03-tac-ruot-thua.png", "prompt": "Longitudinal cutaway of a normal thin appendix tube attached to the cecum, its opening at the base blocked by a small hard dark-brown stone-like plug of hardened stool (fecalith) sitting in the lumen. The wall of the appendix is pink and still slender. Medical illustration, close view, one appendix only."},
-    {"file": "04-ruot-thua-sung-viem.png", "prompt": "The appendix, now swollen and enlarged to roughly twice its normal thickness, deep red and inflamed with visible small blood vessels, attached to the cecum. A cutaway shows tiny rod-shaped bacteria multiplying inside the blocked lumen and fluid filling it. Dramatic but clean and non-gory medical illustration, one appendix only."},
-    {"file": "05-dau-quanh-ron.png", "prompt": "Translucent torso of a human body seen from the front, head and limbs cropped out of frame, with fine thin nerve lines running from the intestines in the middle of the abdomen back toward the spine, and a soft, wide, diffuse glow spreading around the navel region. Vague not pinpoint glow. Dark background."},
-    {"file": "06-dau-lan-phuc-mac.png", "prompt": "Cutaway side view of the right lower abdominal wall: layers of the abdominal wall with the thin glistening lining membrane (peritoneum) on its inner surface, and just behind it an inflamed red swollen appendix pressing against that lining. A sharp bright red glow marks the exact contact point on the lining. Clear anatomical layers, close-up, no faces."},
-    {"file": "07-dau-bung-phai-duoi.png", "from": "05-dau-quanh-ron.png", "prompt": "Keep the translucent torso exactly as is. Remove the wide diffuse glow around the navel and instead place one small, sharp, bright red pulsing spot of light at the lower right side of the abdomen, with a faint trail of light travelling from the navel down toward it."},
-    {"file": "08-cap-cuu-dem.png", "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a glowing red cross light above them, wet pavement reflecting the lights. No signs with writing, no people, calm and reassuring."},
-    {"file": "09-khong-chuom-khong-thuoc.png", "prompt": "Still-life on a dark wine-red surface seen from above: an electric heating pad with its cord, and a blister strip of plain white pills next to it, arranged side by side with space around them. Plain unbranded objects, no text, no logos."},
-    {"file": "10-dung-cu-phau-thuat.png", "prompt": "Sterile surgical instruments neatly arranged on a green surgical cloth under cool operating-room lights: forceps, scissors, a retractor and a small camera instrument, shallow depth of field, a blurred operating room behind. No people, no text."}
+    {
+      "file": "01-than-nguoi-dau-bung.png",
+      "prompt": "Translucent anatomical figure of a human torso seen from the front, facing the viewer, from chest to pelvis, head and limbs cropped out of the frame, the digestive organs faintly visible inside. IMPORTANT orientation: the torso faces the viewer, so the person's own right side appears on the LEFT half of the image. A soft warm glow sits in the lower abdomen on the person's right side, which is the LEFT side of the image, just inside the hip bone; a fainter glow at the navel. Nothing glows on the right half of the image. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "02-ruot-thua-vi-tri.png",
+      "prompt": "Anatomical view of the lower digestive tract from the front: the large intestine framing the small intestine; at the lower right of the abdomen the cecum, the first part of the large intestine, a rounded pouch; hanging from the bottom of the cecum a single thin worm-like finger-sized tube, the appendix, about the length of a finger, with the end of the small intestine joining the cecum nearby. The ascending colon rises from the cecum on the right side. One appendix only, clearly visible, centered and large in frame."
+    },
+    {
+      "file": "03-tac-ruot-thua.png",
+      "prompt": "Longitudinal cutaway of a normal thin appendix tube attached to the cecum, its opening at the base blocked by a small hard dark-brown stone-like plug of hardened stool (fecalith) sitting in the lumen. The wall of the appendix is pink and still slender. Medical illustration, close view, one appendix only."
+    },
+    {
+      "file": "04-ruot-thua-sung-viem.png",
+      "prompt": "The appendix, now swollen and enlarged to roughly twice its normal thickness, deep red and inflamed with visible small blood vessels, attached to the cecum. A cutaway shows tiny rod-shaped bacteria multiplying inside the blocked lumen and fluid filling it. Dramatic but clean and non-gory medical illustration, one appendix only."
+    },
+    {
+      "file": "05-dau-quanh-ron.png",
+      "prompt": "Translucent torso of a human body seen from the front, head and limbs cropped out of frame, with fine thin nerve lines running from the intestines in the middle of the abdomen back toward the spine, and a soft, wide, diffuse glow spreading around the navel region. Vague not pinpoint glow. Dark background."
+    },
+    {
+      "file": "06-dau-lan-phuc-mac.png",
+      "prompt": "Cutaway side view of the right lower abdominal wall: layers of the abdominal wall with the thin glistening lining membrane (peritoneum) on its inner surface, and just behind it an inflamed red swollen appendix pressing against that lining. A sharp bright red glow marks the exact contact point on the lining. Clear anatomical layers, close-up, no faces."
+    },
+    {
+      "file": "07-dau-bung-phai-duoi.png",
+      "from": "05-dau-quanh-ron.png",
+      "prompt": "Keep the translucent torso exactly as is. IMPORTANT orientation: the torso faces the viewer, so the person's own right side appears on the LEFT half of the image. Remove the wide diffuse glow around the navel and instead place one small, sharp, bright red pulsing spot of light in the lower abdomen on the person's right side, which is the LEFT side of the image, just inside the hip bone, with a faint trail of light travelling from the navel down and toward the LEFT edge of the image. Nothing glows on the right half of the image."
+    },
+    {
+      "file": "08-cap-cuu-dem.png",
+      "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a plain glowing white light strip above the doors, wet pavement reflecting the lights. No cross symbol of any kind, no emblems, no signs with writing, no people, calm and reassuring."
+    },
+    {
+      "file": "09-khong-chuom-khong-thuoc.png",
+      "prompt": "Still-life on a dark wine-red surface seen from above: an electric heating pad with its cord, and a blister strip of plain white pills next to it, arranged side by side with space around them. Plain unbranded objects, no text, no logos."
+    },
+    {
+      "file": "10-dung-cu-phau-thuat.png",
+      "prompt": "Sterile surgical instruments neatly arranged on a green surgical cloth under cool operating-room lights: forceps, scissors, a retractor and a small camera instrument, shallow depth of field, a blurred operating room behind. No people, no text."
+    }
   ]
 }
