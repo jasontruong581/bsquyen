@@ -124,7 +124,7 @@ export const OngTrongSuot = ({
 
 /** Thêm vân màu (nhiễu giá trị hai tầng theo toạ độ trong vật thể) lên vật liệu có sẵn: mặt tế bào lớn không còn phẳng một màu.
     Gọi sau khi tạo vật liệu (kể cả vatLieuTrongSuot, vì nối tiếp onBeforeCompile). `tanSo` = số vân trên một đơn vị vật thể. */
-export const themHoaVan = <M extends THREE.Material>(m: M, {tanSo = 5, bienDo = 0.28, tanSo2 = 17, bienDo2 = 0.14}: {tanSo?: number; bienDo?: number; tanSo2?: number; bienDo2?: number} = {}): M => {
+export const themHoaVan = <M extends THREE.Material>(m: M, {tanSo = 5, bienDo = 0.28, tanSo2 = 17, bienDo2 = 0.14, gomGhe = 0}: {tanSo?: number; bienDo?: number; tanSo2?: number; bienDo2?: number; gomGhe?: number} = {}): M => {
   const truoc = m.onBeforeCompile;
   m.onBeforeCompile = (shader, renderer) => {
     truoc?.call(m, shader, renderer);
@@ -138,7 +138,13 @@ export const themHoaVan = <M extends THREE.Material>(m: M, {tanSo = 5, bienDo = 
                     mix(mix(hvH(i + vec3(0,0,1)), hvH(i + vec3(1,0,1)), f.x), mix(hvH(i + vec3(0,1,1)), hvH(i + vec3(1,1,1)), f.x), f.y), f.z);
        }
       ` +
-      shader.fragmentShader.replace(
+      shader.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+         if (${gomGhe.toFixed(3)} > 0.0) {
+           vec3 pb = vHV * ${tanSo2.toFixed(2)};
+           float b0 = hvN(pb);
+           vec3 gb = vec3(hvN(pb + vec3(0.25, 0.0, 0.0)) - b0, hvN(pb + vec3(0.0, 0.25, 0.0)) - b0, hvN(pb + vec3(0.0, 0.0, 0.25)) - b0);
+           normal = normalize(normal + ${gomGhe.toFixed(3)} * 4.0 * gb);
+         }`).replace(
         '#include <color_fragment>',
         `#include <color_fragment>
          { float hv = (hvN(vHV * ${tanSo.toFixed(2)}) - 0.5) * ${bienDo.toFixed(3)} + (hvN(vHV * ${tanSo2.toFixed(2)} + 7.3) - 0.5) * ${bienDo2.toFixed(3)};
@@ -146,6 +152,6 @@ export const themHoaVan = <M extends THREE.Material>(m: M, {tanSo = 5, bienDo = 
       );
   };
   const key = m.customProgramCacheKey?.bind(m);
-  m.customProgramCacheKey = () => `${key ? key() : ''}|hv${tanSo}|${bienDo}|${tanSo2}|${bienDo2}`;
+  m.customProgramCacheKey = () => `${key ? key() : ''}|hv${tanSo}|${bienDo}|${tanSo2}|${bienDo2}|${gomGhe}`;
   return m;
 };
