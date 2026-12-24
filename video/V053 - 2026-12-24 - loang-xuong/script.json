@@ -1,0 +1,80 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"Follow": "phô lô", "vitamin": "vi ta min", "D": "đê"},
+  "khuon": "ngan-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Bạn nghĩ xương là cây cột đứng yên cả đời? Thật ra xương là mô sống, liên tục được phá cũ xây mới.",
+      "tu_khoa": [{"at": "sống,", "text": "MÔ SỐNG"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Nhìn dưới kính hiển vi, xương khỏe trông như một tổ ong, các vách đan chắc vào nhau.",
+      "tu_khoa": [],
+      "labels": [{"at": "ong,", "text": "Cấu trúc tổ ong"}]
+    },
+    {
+      "id": "s3",
+      "text": "Khoảng ba mươi tuổi, xương đạt độ chắc cao nhất. Sau đó, lượng mất đi bắt đầu nhỉnh hơn lượng xây thêm.",
+      "tu_khoa": [{"at": "ba", "text": "~30 TUỔI"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Loãng xương là khi cơ thể mất quá nhiều xương, làm ra quá ít xương, hoặc cả hai. Những chiếc tổ ong thủng dần thành các lỗ to.",
+      "tu_khoa": [{"at": "loãng", "text": "LOÃNG XƯƠNG"}],
+      "labels": [{"at": "lỗ", "text": "Xương xốp, rỗng"}]
+    },
+    {
+      "id": "s5",
+      "text": "Rắc rối là bạn không thể cảm thấy xương đang yếu đi. Nên loãng xương được gọi là căn bệnh âm thầm.",
+      "tu_khoa": [{"at": "âm", "text": "ÂM THẦM"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Nhiều người chỉ biết khi bị gãy xương, đôi khi chỉ vì một cú ngã nhẹ. Chỗ hay gãy là xương hông, đốt sống và cổ tay.",
+      "tu_khoa": [],
+      "labels": [{"at": "hông,", "text": "Xương hông"}, {"at": "sống", "text": "Đốt sống"}]
+    },
+    {
+      "id": "s7",
+      "text": "Trên thế giới, ước tính cứ ba phụ nữ thì một người, và năm đàn ông thì một người, từ năm mươi tuổi trở lên sẽ bị gãy xương do loãng xương trong phần đời còn lại.",
+      "tu_khoa": [{"at": "ba", "text": "1/3 PHỤ NỮ"}, {"at": "năm", "text": "1/5 ĐÀN ÔNG"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Nhưng có tin tốt: nhiều việc nằm trong tay bạn. Ăn đủ thực phẩm giàu canxi và vitamin D. Tập thể dục chịu lực và tăng sức cơ, như đi bộ. Không hút thuốc, hạn chế rượu bia.",
+      "tu_khoa": [{"at": "tin", "text": "VIỆC LÀM ĐƯỢC"}, {"at": "tập", "text": "TẬP CHỊU LỰC"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Nguy cơ cao hơn ở người lớn tuổi, phụ nữ sau mãn kinh, người gầy, hút thuốc, uống nhiều rượu bia hay ít vận động. Hỏi bác sĩ nếu bạn thuộc nhóm này.",
+      "tu_khoa": [{"at": "nguy", "text": "NHÓM NGUY CƠ"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Muốn biết xương mình chắc đến đâu, bác sĩ có thể cho làm xét nghiệm đo mật độ xương, một lần quét để kiểm tra độ chắc của xương.",
+      "tu_khoa": [{"at": "mật", "text": "ĐO MẬT ĐỘ XƯƠNG"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Đau lưng không đỡ sau vài tuần, lưng còng dần, thấy mình thấp đi, hãy đi khám.",
+      "tu_khoa": [{"at": "đau", "text": "ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Xương là mô sống, nên chăm xương không bao giờ là quá sớm. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

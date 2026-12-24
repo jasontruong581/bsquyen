@@ -1,0 +1,50 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm reassuring mood, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no watermark, no gore.",
+  "items": [
+    {
+      "file": "01-xuong-dui-cat-doc.png",
+      "prompt": "Anatomically accurate lengthwise cutaway of the upper end of a human femur (thigh bone): the rounded femoral head, the narrower femoral neck, the greater trochanter and the beginning of the shaft. The cut reveals a thin dense hard outer shell (cortical bone) and, inside, a fine dense lattice of spongy bone (trabecular bone) that fills the head and neck like a honeycomb, with the narrow marrow canal running down the shaft. Healthy, strong, ivory-colored bone, single bone only, no skin or muscle."
+    },
+    {
+      "file": "02-to-ong-xuong-khoe.png",
+      "prompt": "Microscopic macro view of healthy spongy (trabecular) bone: a dense, regular three-dimensional lattice of thick interconnected bony plates and rods, small neat gaps between them, like a strong honeycomb, ivory colored with soft rim light, filling the frame."
+    },
+    {
+      "file": "03-to-ong-xuong-thung-lo.png",
+      "from": "02-to-ong-xuong-khoe.png",
+      "prompt": "Keep the same camera angle, lighting and framing. Make the same bone lattice osteoporotic: the plates and rods become thin and fragile, many connections are missing, and the gaps between them are much larger, so the structure looks sparse, porous and full of big holes. Same ivory color."
+    },
+    {
+      "file": "04-te-bao-pha-cu-xay-moi.png",
+      "prompt": "Microscopic scientific illustration of living bone remodeling on a bone surface. On the left, a large irregular multi-nucleated cell (osteoclast) sits on the bone and dissolves a small pit in its surface. On the right, a row of small cuboidal cells (osteoblasts) lay down new smooth pale bone matrix to fill a pit. Bone is the pale surface across the bottom half, dark wine-red tissue fluid above. Cells have no faces, no text."
+    },
+    {
+      "file": "05-cot-song-khoe.png",
+      "prompt": "Side view of a segment of a healthy human lumbar spine: five vertebral bodies stacked with normal intervertebral discs between them, the spine forming a gentle natural curve, all vertebrae of equal healthy height and ivory color, slight transparency showing the spongy bone inside. Bones only, no skin, no nerves."
+    },
+    {
+      "file": "06-cot-song-xep-lun.png",
+      "from": "05-cot-song-khoe.png",
+      "prompt": "Keep the same camera angle and lighting. Change the middle vertebra so it is compressed into a wedge shape, visibly shorter at the front than at the back, and the bone looks thinner and more translucent and porous; the spine now leans slightly forward at that level. Other vertebrae stay the same. No cracks with blood, no gore."
+    },
+    {
+      "file": "07-khop-hong.png",
+      "prompt": "Anatomically accurate view of a human hip joint, front view, bones only: the pelvis with the acetabulum socket, the rounded femoral head sitting in it, the narrow femoral neck and the upper femur shaft. A soft warm red glow highlights the femoral neck area, as a point of weakness, without any break drawn. Ivory bones on dark wine-red background."
+    },
+    {
+      "file": "08-may-do-mat-do-xuong.png",
+      "prompt": "A bone density scanning machine in a calm dim examination room: a long flat padded examination table with a slim arm arching over it, seen from the side, soft rim light, nobody in the room, no screens with text, no logos."
+    },
+    {
+      "file": "09-di-bo-buoi-sang.png",
+      "prompt": "A middle-aged woman seen from behind, walking briskly along a tree-lined park path at golden morning light, wearing comfortable sports clothes and sneakers, arms swinging, face not visible. Soft glow, background fades into dark wine-red tones."
+    },
+    {
+      "file": "10-thuc-pham-giau-canxi.png",
+      "prompt": "Still life of calcium-rich foods on a dark wooden table, warm side light: blocks of white tofu, a bowl of bright green leafy greens (bok choy), a small plate of small whole fried fish, a glass of milk and a small bowl of sesame seeds. Clean arrangement, no packaging, no brand logos, no text."
+    }
+  ]
+}
