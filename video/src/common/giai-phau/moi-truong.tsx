@@ -19,7 +19,7 @@ export const useMoiTruong = (cuong = 0.45) => {
 };
 
 /** Đèn chính ấm từ trên trái, đèn phụ lạnh từ dưới phải, đèn điểm sát máy quay; cường độ theo khoảng cách `d` tới tiêu điểm */
-export const DenTheoCamera = ({cam, d, anhSangNen = 0.85, mauTren = '#FFC9D2', mauDuoi = '#241030', chinh = 2.0, dauMay = 1}: {cam: Cam; d: number; anhSangNen?: number; mauTren?: string; mauDuoi?: string; chinh?: number; dauMay?: number}) => {
+export const DenTheoCamera = ({cam, d, anhSangNen = 0.5, mauTren = '#FFC9D2', mauDuoi = '#241030', chinh = 1.5, dauMay = 0.5}: {cam: Cam; d: number; anhSangNen?: number; mauTren?: string; mauDuoi?: string; chinh?: number; dauMay?: number}) => {
   const right = new THREE.Vector3(1, 0, 0).applyQuaternion(cam.quat);
   const up = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quat);
   const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quat);
