@@ -593,7 +593,7 @@
         ["06:25", "Khi nào cần đi khám hoặc cấp cứu"],
         ["07:11", "Kết"]
       ],
-      "duoc_chay": false
+      "duoc_chay": true
     },
     {
       "id": "V032",
