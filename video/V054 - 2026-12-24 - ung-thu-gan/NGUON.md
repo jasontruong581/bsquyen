@@ -141,4 +141,4 @@ Ngày truy cập tất cả nguồn: **24/12/2026**. Khuôn theo `NGUON.md` củ
 
 ## Âm thanh
 
-Nhạc theo chương: "SCP-x6x (Hopes)" và "Clear Air" của Kevin MacLeod (CC BY 4.0, phải ghi công trong caption, đã ghi trong `post.json`); các bài Mixkit (`vastness`, `hazy-after-hours`, `pop-06`, `down-the-river`, `mountains`) thuộc nhóm không ghi công, chỉ lưu cục bộ (`docs/video-nhac-sfx.md`). Chi tiết ở `canh-ke-hoach.md`.
+Bản dựng khuôn lai dùng bốn bài của Kevin MacLeod, cùng giấy phép CC BY 4.0, đã ghi công đủ bốn bài trong caption `post.json`: `immersed` (chương 0-1), `almost-new` (chương 2), `fresh-air` (chương 3-6), `enchanted-journey` (chương 7). Chưa nghe thử bản trộn. Đoạn nói thẳng về ung thư và cấp cứu hạ nhạc, không SFX vui. Chi tiết nhạc trong `canh-ke-hoach.md` là kế hoạch cũ (đã đổi theo danh sách trên).

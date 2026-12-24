@@ -177,4 +177,27 @@ export const ICONS_THEM: Record<string, ReactNode> = {
       <circle cx="16" cy="46" r="4" />
     </>
   ),
+  bung: (
+    <>
+      <path d="M18 8 H46 L50 30 C50 44 44 56 32 58 C20 56 14 44 14 30 Z" />
+      <path d="M38 26 C45 26 46 34 42 40 C38 44 32 40 34 34 C35 30 36 27 38 26 Z" />
+    </>
+  ),
+  virus: (
+    <>
+      <circle cx="32" cy="32" r="11" />
+      <path d="M32 21 V9 M32 43 V55 M21 32 H9 M43 32 H55 M24 24 L16 16 M40 40 L48 48 M40 24 L48 16 M24 40 L16 48" />
+      <circle cx="32" cy="8" r="2" fill="currentColor" />
+      <circle cx="32" cy="56" r="2" fill="currentColor" />
+      <circle cx="8" cy="32" r="2" fill="currentColor" />
+      <circle cx="56" cy="32" r="2" fill="currentColor" />
+    </>
+  ),
+  mayCT: (
+    <>
+      <circle cx="32" cy="26" r="18" />
+      <circle cx="32" cy="26" r="9" />
+      <path d="M8 54 H56 M14 46 H50" />
+    </>
+  ),
 };
