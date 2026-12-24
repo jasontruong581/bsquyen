@@ -121,3 +121,31 @@ export const OngTrongSuot = ({
     </>
   );
 };
+
+/** Thêm vân màu (nhiễu giá trị hai tầng theo toạ độ trong vật thể) lên vật liệu có sẵn: mặt tế bào lớn không còn phẳng một màu.
+    Gọi sau khi tạo vật liệu (kể cả vatLieuTrongSuot, vì nối tiếp onBeforeCompile). `tanSo` = số vân trên một đơn vị vật thể. */
+export const themHoaVan = <M extends THREE.Material>(m: M, {tanSo = 5, bienDo = 0.28, tanSo2 = 17, bienDo2 = 0.14}: {tanSo?: number; bienDo?: number; tanSo2?: number; bienDo2?: number} = {}): M => {
+  const truoc = m.onBeforeCompile;
+  m.onBeforeCompile = (shader, renderer) => {
+    truoc?.call(m, shader, renderer);
+    shader.vertexShader = 'varying vec3 vHV;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHV = position;');
+    shader.fragmentShader =
+      `varying vec3 vHV;
+       float hvH(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+       float hvN(vec3 p){
+         vec3 i = floor(p); vec3 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+         return mix(mix(mix(hvH(i), hvH(i + vec3(1,0,0)), f.x), mix(hvH(i + vec3(0,1,0)), hvH(i + vec3(1,1,0)), f.x), f.y),
+                    mix(mix(hvH(i + vec3(0,0,1)), hvH(i + vec3(1,0,1)), f.x), mix(hvH(i + vec3(0,1,1)), hvH(i + vec3(1,1,1)), f.x), f.y), f.z);
+       }
+      ` +
+      shader.fragmentShader.replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+         { float hv = (hvN(vHV * ${tanSo.toFixed(2)}) - 0.5) * ${bienDo.toFixed(3)} + (hvN(vHV * ${tanSo2.toFixed(2)} + 7.3) - 0.5) * ${bienDo2.toFixed(3)};
+           diffuseColor.rgb *= 1.0 + 2.0 * hv; }`,
+      );
+  };
+  const key = m.customProgramCacheKey?.bind(m);
+  m.customProgramCacheKey = () => `${key ? key() : ''}|hv${tanSo}|${bienDo}|${tanSo2}|${bienDo2}`;
+  return m;
+};
