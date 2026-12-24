@@ -371,3 +371,32 @@ export const DongHatChay = ({dong, t, geometry, vatLieu, mau = '#ffffff', tuDat}
   useFrame(apply);
   return <instancedMesh ref={ref} args={[geometry, vatLieu, dong.hat.length]} frustumCulled={false} />;
 };
+
+/** Một InstancedMesh bất kỳ do hàm `tinh(i, t, matran, mau)` đặt vị trí từng cá thể (hàm thuần của t). Dùng cho đám xoáy, lắng, ghép hình.
+    `tinh` trả false thì cá thể bị ẩn (thu về 0). `mau` là một màu hoặc bảng màu chọn theo chỉ số */
+export const DamTheoT = ({so, geometry, vatLieu, t, tinh, mau = '#ffffff'}: {so: number; geometry: THREE.BufferGeometry; vatLieu: THREE.Material; t: number; tinh: (i: number, t: number, m: THREE.Matrix4, mau: THREE.Color) => boolean | void; mau?: string | string[]}) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const tRef = useRef(t);
+  tRef.current = t;
+  const tinhRef = useRef(tinh);
+  tinhRef.current = tinh;
+  const bang = useMemo(() => (Array.isArray(mau) ? mau : [mau]).map((c) => new THREE.Color(c)), [Array.isArray(mau) ? mau.join() : mau]); // eslint-disable-line react-hooks/exhaustive-deps
+  const apply = () => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const m = new THREE.Matrix4();
+    const col = new THREE.Color();
+    const zero = new THREE.Matrix4().makeScale(1e-5, 1e-5, 1e-5);
+    for (let i = 0; i < so; i++) {
+      col.copy(bang[i % bang.length]);
+      const ok = tinhRef.current(i, tRef.current, m, col);
+      mesh.setMatrixAt(i, ok === false ? zero : m);
+      mesh.setColorAt(i, col);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  };
+  useLayoutEffect(apply);
+  useFrame(apply);
+  return <instancedMesh ref={ref} args={[geometry, vatLieu, so]} frustumCulled={false} />;
+};
