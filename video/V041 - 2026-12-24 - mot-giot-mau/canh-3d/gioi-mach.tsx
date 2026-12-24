@@ -19,7 +19,7 @@ export const heroArc = (t: number) => ARC0 + V_H * (t - T0);
 export const hero = (t: number) => {
   const f = fr(heroArc(t));
   const p = f.p.clone().addScaledVector(f.b, 1.5).addScaledVector(f.n, 0.4);
-  const phi = (Math.PI / 2) * smoothstep(10.7, 12.1, t) + 0.22 * Math.sin(0.8 * t);
+  const phi = (Math.PI / 2) * smoothstep(T.dia - 0.4, T.dia + 1.0, t) + 0.22 * Math.sin(0.8 * t);
   const axis = f.n.clone().multiplyScalar(Math.cos(phi)).addScaledVector(f.b, Math.sin(phi)).normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(Y, axis);
   const spin = new THREE.Quaternion().setFromAxisAngle(axis, 0.55 * (t - T0));

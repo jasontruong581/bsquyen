@@ -1,6 +1,6 @@
 /* V041 "Một giọt máu có gì?" (video ngắn dọc, khuôn "bên trong cơ thể"): giọt máu rơi rồi lao vào trong, chui vào lòng mạch, xem lần lượt
-   Bản 1 hồng cầu (hình đĩa lõm, hemoglobin, chở oxy, 120 ngày, tủy xương), Bản 2 bạch cầu (hiếm, bao lấy vi khuẩn), Bản 3 tiểu cầu
-   (nút cầm máu ở chỗ rách, so cỡ, ~1 tuần), Bản 4 huyết tương, ghép lại 55 · 44 · 1 trên ống nghiệm ly tâm, phiếu công thức máu, rồi bốn nhóm
+   Thành phần 1 hồng cầu (hình đĩa lõm, hemoglobin, chở oxy, 120 ngày, tủy xương), Thành phần 2 bạch cầu (hiếm, bao lấy vi khuẩn), Thành phần 3 tiểu cầu
+   (nút cầm máu ở chỗ rách, so cỡ, ~1 tuần), Thành phần 4 huyết tương, ghép lại 55 · 44 · 1 trên ống nghiệm ly tâm, phiếu công thức máu, rồi bốn nhóm
    xếp lại thành giọt máu và màn kết thương hiệu. Toàn bộ hình 3D vẽ bằng code (bộ dựng common/giai-phau), là hình minh hoạ.
    Lớp chữ của khuôn ở src/common/khuon-ngan.tsx. */
 import {AbsoluteFill, useCurrentFrame} from 'remotion';

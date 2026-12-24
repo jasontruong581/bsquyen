@@ -30,8 +30,8 @@
     },
     {
       "id": "s3",
-      "text": "Bản một: hồng cầu. Hình đĩa lõm hai mặt, chứa hemoglobin, loại protein làm máu có màu đỏ. Việc của chúng là chở oxy từ phổi đi nuôi cơ thể.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 1 · HỒNG CẦU"}],
+      "text": "Thành phần thứ nhất: hồng cầu. Hình đĩa lõm hai mặt, chứa hemoglobin, loại protein làm máu có màu đỏ. Việc của chúng là chở oxy từ phổi đi nuôi cơ thể.",
+      "tu_khoa": [{"at": "Thành", "text": "THÀNH PHẦN 1 · HỒNG CẦU"}],
       "labels": [{"at": "đĩa", "text": "Hồng cầu"}, {"at": "hemoglobin", "text": "Hemoglobin"}, {"at": "oxy", "text": "Oxy"}]
     },
     {
@@ -42,14 +42,14 @@
     },
     {
       "id": "s5",
-      "text": "Bản hai: bạch cầu, đội bảo vệ chống nhiễm trùng. Họ hiếm lắm: cứ khoảng 600 đến 700 hồng cầu mới có một bạch cầu, và có loại sống chưa đầy một ngày.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 2 · BẠCH CẦU"}, {"at": "600", "text": "1 : 600-700"}],
+      "text": "Thành phần thứ hai: bạch cầu, đội bảo vệ chống nhiễm trùng. Họ hiếm lắm: cứ khoảng 600 đến 700 hồng cầu mới có một bạch cầu, và có loại sống chưa đầy một ngày.",
+      "tu_khoa": [{"at": "Thành", "text": "THÀNH PHẦN 2 · BẠCH CẦU"}, {"at": "600", "text": "1 : 600-700"}],
       "labels": [{"at": "bạch", "text": "Bạch cầu"}]
     },
     {
       "id": "s6",
-      "text": "Bản ba: tiểu cầu. Thật ra chúng không phải tế bào trọn vẹn, mà là những mảnh tế bào nhỏ. Khi bạn bị thương, chúng kéo đến, bám vào chỗ rách và tụ lại thành nút cầm máu.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 3 · TIỂU CẦU"}],
+      "text": "Thành phần thứ ba: tiểu cầu. Thật ra chúng không phải tế bào trọn vẹn, mà là những mảnh tế bào nhỏ. Khi bạn bị thương, chúng kéo đến, bám vào chỗ rách và tụ lại thành nút cầm máu.",
+      "tu_khoa": [{"at": "Thành", "text": "THÀNH PHẦN 3 · TIỂU CẦU"}],
       "labels": [{"at": "tiểu", "text": "Tiểu cầu"}, {"at": "nút", "text": "Nút cầm máu"}]
     },
     {
@@ -60,8 +60,8 @@
     },
     {
       "id": "s8",
-      "text": "Bản bốn: huyết tương, phần nước chở tất cả. Hơn một nửa máu là huyết tương. Đó là hỗn hợp nước, muối, đường, mỡ và protein, chở tế bào, chất dinh dưỡng, kháng thể, cả chất thải đi khắp cơ thể.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 4 · HUYẾT TƯƠNG"}],
+      "text": "Thành phần thứ tư: huyết tương, phần nước chở tất cả. Hơn một nửa máu là huyết tương. Đó là hỗn hợp nước, muối, đường, mỡ và protein, chở tế bào, chất dinh dưỡng, kháng thể, cả chất thải đi khắp cơ thể.",
+      "tu_khoa": [{"at": "Thành", "text": "THÀNH PHẦN 4 · HUYẾT TƯƠNG"}],
       "labels": [{"at": "huyết", "text": "Huyết tương"}]
     },
     {

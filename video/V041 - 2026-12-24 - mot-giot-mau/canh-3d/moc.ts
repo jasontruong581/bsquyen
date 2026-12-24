@@ -27,7 +27,7 @@ export const T = {
   thu: W(2, 'thu'),
   chui: W(2, 'chui'),
   // s3
-  ban1: W(3, 'Bản'),
+  tp1: W(3, 'Thành'),
   hong: W(3, 'hồng'),
   dia: W(3, 'đĩa'),
   lom: W(3, 'lõm'),
@@ -46,7 +46,7 @@ export const T = {
   tuy: W(4, 'tủy'),
   mm: W(4, 'mới'),
   // s5
-  ban2: W(5, 'Bản'),
+  tp2: W(5, 'Thành'),
   bach: W(5, 'bạch'),
   doi: W(5, 'đội'),
   ho: W(5, 'Họ'),
@@ -54,7 +54,7 @@ export const T = {
   bach2: W(5, 'bạch', 1),
   loai5: W(5, 'loại'),
   // s6
-  ban3: W(6, 'Bản'),
+  tp3: W(6, 'Thành'),
   tieu: W(6, 'tiểu'),
   that: W(6, 'Thật'),
   manh: W(6, 'mảnh'),
@@ -67,7 +67,7 @@ export const T = {
   tieu7: W(7, 'tiểu'),
   tuan: W(7, 'tuần'),
   // s8
-  ban4: W(8, 'Bản'),
+  tp4: W(8, 'Thành'),
   huyet: W(8, 'huyết'),
   nuoc: W(8, 'nước'),
   hon: W(8, 'Hơn'),
