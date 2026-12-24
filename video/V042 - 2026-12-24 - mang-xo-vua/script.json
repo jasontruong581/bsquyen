@@ -24,20 +24,20 @@
     },
     {
       "id": "s3",
-      "text": "Bản một: hạt LDL, chiếc xe chở cholesterol đi khắp cơ thể. LDL quá nhiều thì được gọi là cholesterol xấu.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 1 · HẠT LDL"}],
+      "text": "Bước một: hạt LDL, chiếc xe chở cholesterol đi khắp cơ thể. LDL quá nhiều thì được gọi là cholesterol xấu.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 1 · HẠT LDL"}],
       "labels": [{"at": "LDL", "text": "Hạt LDL"}]
     },
     {
       "id": "s4",
-      "text": "Bản hai: thành mạch bị tổn thương, chẳng hạn do huyết áp cao hay đường huyết cao. Chỗ đó dễ bị bám hơn.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 2 · THÀNH MẠCH TỔN THƯƠNG"}],
+      "text": "Bước hai: thành mạch bị tổn thương, chẳng hạn do huyết áp cao hay đường huyết cao. Chỗ đó dễ bị bám hơn.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 2 · THÀNH MẠCH TỔN THƯƠNG"}],
       "labels": [{"at": "thành", "text": "Chỗ thành mạch tổn thương"}]
     },
     {
       "id": "s5",
-      "text": "Bản ba: hạt LDL lọt qua lớp lót, bị giữ lại trong thành mạch. Tại đó chúng bị biến đổi và kéo bạch cầu đến.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 3 · LDL VÀO THÀNH MẠCH"}],
+      "text": "Bước ba: hạt LDL lọt qua lớp lót, bị giữ lại trong thành mạch. Tại đó chúng bị biến đổi và kéo bạch cầu đến.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 3 · LDL VÀO THÀNH MẠCH"}],
       "labels": [{"at": "lớp", "text": "Lớp lót thành mạch"}, {"at": "bạch", "text": "Bạch cầu"}]
     },
     {
@@ -48,8 +48,8 @@
     },
     {
       "id": "s7",
-      "text": "Bản bốn: cholesterol, tế bào bọt và các chất khác chất đống lại thành mảng xơ vữa, bên ngoài có một lớp vỏ xơ bao lấy.",
-      "tu_khoa": [{"at": "Bản", "text": "BẢN 4 · MẢNG XƠ VỮA"}],
+      "text": "Bước bốn: cholesterol, tế bào bọt và các chất khác chất đống lại thành mảng xơ vữa, bên ngoài có một lớp vỏ xơ bao lấy.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 4 · MẢNG XƠ VỮA"}],
       "labels": [{"at": "mảng", "text": "Mảng xơ vữa"}, {"at": "vỏ", "text": "Lớp vỏ xơ"}]
     },
     {

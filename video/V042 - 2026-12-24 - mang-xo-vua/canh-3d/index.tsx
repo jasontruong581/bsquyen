@@ -1,5 +1,5 @@
-/* V042 "Mỡ máu đóng mảng trong mạch như thế nào?" (video ngắn dọc, khuôn "bên trong cơ thể"): lát cắt dọc một động mạch, xem lần lượt Bản 1 hạt LDL,
-   Bản 2 thành mạch tổn thương, Bản 3 LDL lọt vào thành mạch và bạch cầu nuốt thành tế bào bọt, Bản 4 mảng xơ vữa có vỏ xơ, lòng mạch hẹp dần, mảng nứt
+/* V042 "Mỡ máu đóng mảng trong mạch như thế nào?" (video ngắn dọc, khuôn "bên trong cơ thể"): lát cắt dọc một động mạch, xem lần lượt Bước 1 hạt LDL,
+   Bước 2 thành mạch tổn thương, Bước 3 LDL lọt vào thành mạch và bạch cầu nuốt thành tế bào bọt, Bước 4 mảng xơ vữa có vỏ xơ, lòng mạch hẹp dần, mảng nứt
    và cục máu đông, rồi lối sống, xét nghiệm mỡ máu, dấu hiệu gọi 115 và màn kết thương hiệu. Toàn bộ hình 3D vẽ bằng code (bộ dựng common/giai-phau),
    là hình minh hoạ. Lớp chữ của khuôn ở src/common/khuon-ngan.tsx. */
 import {AbsoluteFill, useCurrentFrame} from 'remotion';

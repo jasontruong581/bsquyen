@@ -18,21 +18,21 @@ export const T = {
   thanh1: W(1, 'thành'),
   chuyen: W(1, 'chuyện'),
   chui: W(2, 'chui'),
-  // s3 Bản 1
+  // s3 Bước 1
   ldl: W(3, 'LDL'),
   xe: W(3, 'xe'),
   chol: W(3, 'cholesterol'),
   ldl2: W(3, 'LDL', 1),
   nhieu: W(3, 'nhiều'),
   xau: W(3, 'xấu'),
-  // s4 Bản 2
+  // s4 Bước 2
   thanh4: W(4, 'thành'),
   ton: W(4, 'tổn'),
   huyet: W(4, 'huyết'),
   duong: W(4, 'đường'),
   cho: W(4, 'Chỗ'),
   bam: W(4, 'bám'),
-  // s5 Bản 3
+  // s5 Bước 3
   ldl5: W(5, 'LDL'),
   lot: W(5, 'lọt'),
   lop: W(5, 'lớp'),
@@ -45,7 +45,7 @@ export const T = {
   phinh: W(6, 'phình'),
   vien: W(6, 'viên'),
   te: W(6, 'tế'),
-  // s7 Bản 4
+  // s7 Bước 4
   chol7: W(7, 'cholesterol'),
   te7: W(7, 'tế'),
   dong7: W(7, 'đống'),
@@ -134,7 +134,7 @@ export const trangThai = (t: number): TrangThai => {
   if (t >= S(13) - 0.1) return {gL: 0.08, gR: 0, clot: 0, ton: 0, vo: 1, lo: 0, dong: 1};
   if (t >= S(12) - 0.1) return {gL: 0.95, gR: 0.8, clot: 1, ton: 0, vo: 1, lo: 1.6, dong: 0.18};
   if (t >= S(10) - 0.1) return {gL: 0.12, gR: 0.04, clot: 0, ton: 0, vo: 1, lo: 0, dong: 1};
-  const gL = 0.42 * Math.pow(sm(t, 34.2, 4.2), 0.65) + 0.58 * sm(t, T.long8 - 0.4, 5.6);
+  const gL = 0.42 * Math.pow(sm(t, S(7) + 0.2, 4.2), 0.65) + 0.58 * sm(t, T.long8 - 0.4, 5.6);
   const gR = 0.8 * sm(t, T.hep - 0.2, 5.6);
   const clot = sm(t, T.cuc - 0.1, 3.2);
   return {
