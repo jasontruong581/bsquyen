@@ -19,6 +19,7 @@ import * as lapBoNao from '../V015 - 2026-11-27 - lap-bo-nao/canh-3d';
 import * as lapTraiTim from '../V016 - 2026-12-04 - lap-trai-tim/canh-3d';
 import * as noGasSoCuu from '../V017 - 2026-12-05 - no-gas-so-cuu/canh';
 import * as lapCotSong from '../V018 - 2026-12-09 - lap-cot-song/canh-3d';
+import * as mangXoVua from '../V042 - 2026-12-24 - mang-xo-vua/canh-3d';
 import * as giaiPhauThu from './giai-phau-thu';
 
 /* Mỗi video là một Composition, id = slug (trùng "slug" trong post.json của thư mục video/V<số> - <ngày> - <slug>/).
@@ -52,6 +53,8 @@ const videos = [
   {id: noGasSoCuu.id, component: noGasSoCuu.NoGasSoCuuVideo, durationInFrames: noGasSoCuu.durationInFrames},
   // V018: video 3D dài "lắp ráp cơ thể" (cột sống, vì sao ngồi lâu là lưng kêu), Đốt-đốt (một đốt sống nhỏ có mặt) dẫn truyện
   {id: lapCotSong.id, component: lapCotSong.LapCotSongVideo, durationInFrames: lapCotSong.durationInFrames},
+  // V042: video 3D "Mỡ máu đóng mảng trong mạch như thế nào?" (lát cắt động mạch: LDL, tế bào bọt, mảng xơ vữa, cục máu đông), dựng bằng bộ giải phẫu common/giai-phau
+  {id: mangXoVua.id, component: mangXoVua.MangXoVuaVideo, durationInFrames: mangXoVua.durationInFrames},
   // Cảnh thử kỹ thuật cho common/giai-phau (không phải video, không đăng): có và không có lớp ống kính
   {id: 'GiaiPhauThu', component: giaiPhauThu.GiaiPhauThu, durationInFrames: giaiPhauThu.durationInFrames},
   {id: 'GiaiPhauThuKinh', component: giaiPhauThu.GiaiPhauThuKinh, durationInFrames: giaiPhauThu.durationInFrames},
