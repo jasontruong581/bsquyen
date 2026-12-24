@@ -1,7 +1,7 @@
 {
   "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
   "gap": 0.25,
-  "phat_am": {"oxalate": "ốc xa lát", "phosphorus": "phốt pho", "golf": "gôn", "11%": "mười một phần trăm", "6%": "sáu phần trăm", "Follow": "phô lô"},
+  "phat_am": {"oxalate": "ốc xa lát", "phosphorus": "phốt pho", "golf": "gôn", "struvite": "xờ tru vai", "cystine": "xít tin","11%": "mười một phần trăm", "6%": "sáu phần trăm", "Follow": "phô lô"},
   "khuon": "lai-anh-ai",
   "scenes": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "s5",
-      "text": "Loại phổ biến nhất là sỏi canxi. Nghe tên dễ tưởng ăn canxi là thủ phạm, nhưng không phải. Canxi trong thức ăn, ở mức vừa đủ, còn giúp chặn các chất gây sỏi.",
+      "text": "Sỏi có bốn loại chính: canxi, axit uric, struvite và cystine. Phổ biến nhất là sỏi canxi. Nghe tên dễ tưởng ăn canxi là thủ phạm, nhưng không phải. Canxi trong thức ăn, ở mức vừa đủ, còn giúp chặn các chất gây sỏi.",
       "tu_khoa": [{"at": "không", "text": "CANXI KHÔNG PHẢI THỦ PHẠM"}],
       "labels": []
     },
@@ -48,7 +48,7 @@
     },
     {
       "id": "s8",
-      "text": "Còn phòng sỏi? Uống đủ nước, chủ yếu là nước lọc, là việc quan trọng nhất bạn có thể làm. Ăn bớt mặn cũng giúp. Muốn biết mình nên uống bao nhiêu, hãy hỏi bác sĩ.",
+      "text": "Còn phòng sỏi? Uống đủ nước, chủ yếu là nước lọc, là việc quan trọng nhất bạn có thể làm. Ăn bớt mặn cũng giúp, và ăn nhiều đạm động vật có thể làm tăng nguy cơ. Muốn biết mình nên uống bao nhiêu, hãy hỏi bác sĩ.",
       "tu_khoa": [{"at": "nước", "text": "UỐNG ĐỦ NƯỚC"}],
       "labels": []
     },
