@@ -1,0 +1,45 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm reassuring mood, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no watermark, no gore.",
+  "items": [
+    {
+      "file": "01-phong-ngu-ban-dem.png",
+      "prompt": "A quiet bedroom at night lit only by dim moonlight through a curtain. A person lies asleep in bed under a blanket, seen from behind and above the shoulder, face buried in the pillow and not visible. A bedside lamp is off. Dark wine-red color grade, peaceful mood."
+    },
+    {
+      "file": "02-duong-tho-khi-thuc.png",
+      "prompt": "Anatomically accurate sagittal cross-section of a human head and neck, side view, in a stylized cutaway showing only the airway: the nasal cavity at the front, the soft palate and uvula hanging at the back of the mouth, the tongue lying forward in the mouth floor, the pharynx (throat) behind the tongue as a wide open air channel, the epiglottis, the larynx and the trachea going down. The air channel is wide open, drawn with a faint blue-white glow of airflow. No face details, no skin, no eyes."
+    },
+    {
+      "file": "03-duong-tho-khi-ngu.png",
+      "from": "02-duong-tho-khi-thuc.png",
+      "prompt": "Keep exactly the same cutaway view, camera angle and lighting. Now show the sleeping state: the tongue has slipped backward and the soft palate sags back, so the throat (pharynx) air channel behind the tongue is squeezed almost completely shut, only a very thin slit remains. The airflow glow is faint and stops at the blockage. No text."
+    },
+    {
+      "file": "04-nhin-doc-duong-tho-bi-hep.png",
+      "prompt": "Endoscopic point of view looking down a soft pink-red throat tunnel (pharynx): the tunnel walls are smooth moist tissue, the opening in the centre has narrowed to a small slit-shaped gap with the walls pressing in from the sides and from below. Cool white light from the endoscope. No instruments visible, no text."
+    },
+    {
+      "file": "05-sang-day-met-moi.png",
+      "prompt": "A bedroom early in the morning with soft grey light: an unmade bed with crumpled blanket, a steaming cup of coffee on the bedside table, an alarm clock without visible numbers, the room slightly dim. No people in the frame. Dark wine-red color grade, tired heavy mood."
+    },
+    {
+      "file": "06-lai-xe-ban-dem.png",
+      "prompt": "Driver's seat point of view of a dark highway at night: two hands holding the steering wheel, the road ahead and oncoming headlights slightly blurred and streaky as if the eyes are heavy, the dashboard dimly lit with no readable gauges or text. Face not visible."
+    },
+    {
+      "file": "07-do-giac-ngu-tai-nha.png",
+      "prompt": "Close-up of a bedside table at night with a small finger pulse-oximeter clip and a slim chest sensor strap lying next to a folded blanket, soft warm lamp light, a glass of water. No people, no screens with text, no brand logos."
+    },
+    {
+      "file": "08-tim-va-nao.png",
+      "prompt": "Anatomically accurate semi-transparent view of a human heart and brain in their relative positions, connected by the carotid arteries running up the neck from the aortic arch, arteries glowing softly red. Heart with its aorta and coronary arteries on the surface, brain with its normal folds. Torso outline barely visible. No text."
+    },
+    {
+      "file": "09-ngu-yen-binh-buoi-sang.png",
+      "prompt": "A calm bedroom at dawn with warm golden light streaming through thin curtains onto a neatly made bed with soft pillows, a small plant on the window sill. Peaceful, reassuring, hopeful mood. No people, no text."
+    }
+  ]
+}

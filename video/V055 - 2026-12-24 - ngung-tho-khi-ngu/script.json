@@ -1,0 +1,86 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"Follow": "phô lô", "oxy": "ô xi"},
+  "khuon": "ngan-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Có người ngủ trọn đêm, mà sáng dậy vẫn mệt như chưa ngủ. Đôi khi thủ phạm là một chuyện xảy ra mỗi đêm: hơi thở dừng lại, nhiều lần.",
+      "tu_khoa": [{"at": "dừng", "text": "HƠI THỞ DỪNG"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Tình trạng này gọi là ngưng thở khi ngủ. Loại hay gặp nhất là tắc nghẽn: đường thở phía trên bị chặn nhiều lần trong lúc ngủ.",
+      "tu_khoa": [{"at": "ngưng", "text": "NGƯNG THỞ KHI NGỦ"}],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Ví dụ, lưỡi có thể tụt ra sau và chặn đường thở. Hay đường thở bị hẹp lại ở vùng họng.",
+      "tu_khoa": [],
+      "labels": [{"at": "lưỡi", "text": "Lưỡi tụt ra sau"}, {"at": "họng.", "text": "Họng bị hẹp"}]
+    },
+    {
+      "id": "s4",
+      "text": "Khi không khí không qua được, cơ thể có thể thiếu oxy. Giấc ngủ cũng kém chất lượng.",
+      "tu_khoa": [{"at": "thiếu", "text": "THIẾU OXY"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Dấu hiệu người nhà dễ thấy nhất: ngáy to, hơi thở ngừng rồi hổn hển, hay phát ra tiếng khịt, tiếng sặc.",
+      "tu_khoa": [{"at": "ngáy", "text": "NGÁY TO + NGỪNG THỞ"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Ban ngày thì buồn ngủ, mệt mỏi, khó tập trung, có người đau đầu mỗi sáng.",
+      "tu_khoa": [{"at": "buồn", "text": "BUỒN NGỦ BAN NGÀY"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Gặp nhiều hơn ở người thừa cân, cổ to, lớn tuổi, uống rượu bia, hút thuốc, hay có người nhà bị. Người không thừa cân vẫn có thể bị.",
+      "tu_khoa": [{"at": "thừa", "text": "YẾU TỐ NGUY CƠ"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Một nghiên cứu năm hai nghìn không trăm mười chín ước tính hơn chín trăm triệu người từ ba mươi đến sáu mươi chín tuổi trên thế giới mắc bệnh này, từ nhẹ đến nặng.",
+      "tu_khoa": [{"at": "triệu", "text": "> 900 TRIỆU NGƯỜI"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Nếu không điều trị, ngưng thở khi ngủ làm tăng nguy cơ đột quỵ, nhồi máu cơ tim, huyết áp cao, tiểu đường, và tai nạn vì buồn ngủ.",
+      "tu_khoa": [{"at": "đột", "text": "ĐỘT QUỴ · TIM · HUYẾT ÁP"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Tin tốt là bệnh chẩn đoán được. Bác sĩ có thể cho làm nghiên cứu giấc ngủ, đôi khi làm được ngay tại nhà.",
+      "tu_khoa": [{"at": "chẩn", "text": "CHẨN ĐOÁN ĐƯỢC"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Cách điều trị tùy mức độ, hãy để bác sĩ chọn cùng bạn. Giữ cân nặng hợp lý, bỏ thuốc lá, bớt rượu bia cũng giúp ích. Đừng tự dùng thuốc ngủ.",
+      "tu_khoa": [{"at": "bác", "text": "HỎI BÁC SĨ"}],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Ngáy to kèm ngừng thở, hay buồn ngủ ban ngày, hãy đi khám. Buồn ngủ khi đang lái xe càng không nên chủ quan.",
+      "tu_khoa": [{"at": "khám.", "text": "ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s13",
+      "text": "Ngủ đủ không chỉ là đủ giờ, mà còn là thở đều suốt đêm. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
