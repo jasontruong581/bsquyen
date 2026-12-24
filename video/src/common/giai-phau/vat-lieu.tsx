@@ -20,10 +20,10 @@ export type TuyChonTrongSuot = {
   emissiveIntensity?: number;
 };
 
-type Uni = {uDuc: THREE.IUniform<number>; uVien: THREE.IUniform<number>; uMu: THREE.IUniform<number>};
+type Uni = {uDuc: THREE.IUniform<number>; uVien: THREE.IUniform<number>; uMu: THREE.IUniform<number>; uLo: THREE.IUniform<THREE.Vector4>};
 
 export const vatLieuTrongSuot = (opt: TuyChonTrongSuot = {}) => {
-  const u: Uni = {uDuc: {value: opt.duc ?? 0.25}, uVien: {value: opt.vien ?? 0.8}, uMu: {value: opt.mu ?? 1.6}};
+  const u: Uni = {uDuc: {value: opt.duc ?? 0.25}, uVien: {value: opt.vien ?? 0.8}, uMu: {value: opt.mu ?? 1.6}, uLo: {value: new THREE.Vector4(0, 0, 0, 0)}};
   const m = new THREE.MeshStandardMaterial({
     color: opt.mau ?? '#ffffff',
     vertexColors: opt.vertexColors ?? false,
@@ -40,9 +40,23 @@ export const vatLieuTrongSuot = (opt: TuyChonTrongSuot = {}) => {
     shader.uniforms.uDuc = u.uDuc;
     shader.uniforms.uVien = u.uVien;
     shader.uniforms.uMu = u.uMu;
+    shader.uniforms.uLo = u.uLo;
+    shader.vertexShader = 'varying vec3 vWP;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     shader.fragmentShader =
-      'uniform float uDuc;\nuniform float uVien;\nuniform float uMu;\n' +
-      shader.fragmentShader.replace(
+      'uniform float uDuc;\nuniform float uVien;\nuniform float uMu;\nuniform vec4 uLo;\nvarying vec3 vWP;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+         if (uLo.w > 0.0) {
+           float dd = length(vWP - uLo.xyz);
+           float rag = 1.0 + 0.3 * sin(vWP.x * 5.0 + vWP.y * 3.0) * sin(vWP.z * 4.0 + 1.0) + 0.12 * sin(vWP.x * 13.0 + vWP.z * 11.0);
+           if (dd < uLo.w * rag) discard;
+           float rim = 1.0 - smoothstep(uLo.w * rag, uLo.w * rag * 1.4, dd);
+           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.78, 0.14, 0.18), rim * 0.7);
+         }`,
+        )
+        .replace(
         '#include <opaque_fragment>',
         `float ndv = abs(dot(normalize(normal), normalize(vViewPosition)));
          diffuseColor.a *= mix(uDuc, uVien, pow(1.0 - ndv, uMu));
@@ -52,6 +66,12 @@ export const vatLieuTrongSuot = (opt: TuyChonTrongSuot = {}) => {
   m.customProgramCacheKey = () => 'giai-phau-trong-suot';
   m.userData.uni = u;
   return m;
+};
+
+/** Khoét một lỗ rách (bờ lởm chởm, viền đỏ) trên thành tại điểm thế giới (x, y, z), bán kính bk; bk = 0 là không có lỗ */
+export const datLo = (m: THREE.Material, x: number, y: number, z: number, bk: number) => {
+  const u = m.userData.uni as Uni | undefined;
+  u?.uLo.value.set(x, y, z, bk);
 };
 
 /** Đổi độ mờ của vật liệu tạo bằng vatLieuTrongSuot (không biên dịch lại) */
@@ -71,6 +91,7 @@ export const OngTrongSuot = ({
   vertexColors = false,
   roughness = 0.7,
   order = 1,
+  lo,
 }: {
   geometry: THREE.BufferGeometry;
   mau?: THREE.ColorRepresentation;
@@ -79,6 +100,8 @@ export const OngTrongSuot = ({
   vertexColors?: boolean;
   roughness?: number;
   order?: number;
+  /** Lỗ rách trên thành: toạ độ thế giới và bán kính */
+  lo?: [number, number, number, number];
 }) => {
   const mats = useMemo(
     () => ({
@@ -89,6 +112,8 @@ export const OngTrongSuot = ({
   );
   datDoDuc(mats.sau, duc, vien);
   datDoDuc(mats.truoc, duc, vien);
+  datLo(mats.sau, ...(lo ?? [0, 0, 0, 0]));
+  datLo(mats.truoc, ...(lo ?? [0, 0, 0, 0]));
   return (
     <>
       <mesh geometry={geometry} material={mats.sau} renderOrder={order} />
