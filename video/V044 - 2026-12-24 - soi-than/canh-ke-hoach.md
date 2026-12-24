@@ -5,7 +5,8 @@ Chưa dựng code cảnh. Ảnh vẽ ở `video/public/soi-than/anh/<file>` (xem
 
 ## Nhạc, SFX
 
-- Nhạc chính `sincerely` (CC BY, Kevin MacLeod) cả video, vào dần từ 0 s; bài kết `reawakening` (CC BY) bằng `musicEnd="reawakening" musicEndAt={58.6}` (đúng lúc cảnh phòng sỏi s8 bắt đầu, sau đoạn cảnh báo). Caption đã có dòng ghi công cho cả hai bài.
+- (Cập nhật 24/12) Nhạc chính `lifewave-2k`, bài kết `icy-realm` từ cảnh phòng sỏi s8 (cả hai CC0, caption không cần ghi công); đoạn s7 hạ nhạc 2,5 dB. Code cảnh ở `canh-lai/`.
+- (Bản cũ, không dùng nữa) `sincerely` + `reawakening` CC BY.
 - Đoạn cảnh báo s7 (53,35 đến 58,80 s): giọng trấn an, không có chữ ung thư; chỉ `thump-soft-01` một lần ở 53,4 s, không pop vui.
 - SFX khác theo `docs/video-nhac-sfx.md`: `swoosh-core-01` + `riser-soft-01` cho hook; `window-open-01` cho thẻ "Bước"; `pop-01` và `hard-pop-01` đổi phiên cho nhãn; `tick-core-01` khi hết mỗi bước; `chime-soft-01` ở "Còn phòng sỏi" (59,05 s).
 
