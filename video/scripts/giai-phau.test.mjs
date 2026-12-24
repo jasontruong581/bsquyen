@@ -82,6 +82,19 @@ test('mạch bám mặt: mọi điểm của nhánh nằm gần mặt cơ quan, 
   }
 });
 
+test('mạch bám mặt: chỗ rẽ không có bậc bán kính (nhánh con bắt đầu đúng bằng đầu nhánh cha)', () => {
+  const be = taoOng({duong: [[0, 0, 0], [0, 0, 20], [10, 0, 40]], banKinh: () => [8, 6], canh: 48, huongLen: [0, 1, 0]});
+  const c = taoCayMach({be, hatGiong: 3, doSau: 2, goc: [{u: 0.5, a: 0.4, huong: Math.PI, banKinh: 0.5, dai: 8, nang: 0.8}]});
+  const con = c.nhanh.filter((n) => n.cha >= 0);
+  assert.ok(con.length >= 2);
+  for (const n of con) {
+    const cha = c.nhanh[n.cha];
+    const rDauCon = n.ong.matCat(0).rx;
+    const rCuoiCha = cha.ong.matCat(1).rx;
+    assert.ok(Math.abs(rDauCon - rCuoiCha) < 1e-6, `bậc bán kính ${rDauCon} so với ${rCuoiCha}`);
+  }
+});
+
 test('hồng cầu: hình lõm hai mặt, mặt hướng ra ngoài, và vị trí chỉ phụ thuộc t', () => {
   const g = taoHinhHongCau(1);
   g.computeBoundingBox();

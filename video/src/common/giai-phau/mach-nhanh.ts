@@ -99,7 +99,7 @@ export const taoCayMach = (opt: TuyChonCay): {nhanh: Nhanh[]; geometry: THREE.Bu
   const rMin = opt.banKinhNhoNhat ?? 0.05;
   const nhanh: Nhanh[] = [];
 
-  type Viec = {u: number; a: number; theta: number; r0: number; dai: number; doSau: number; cha: number; nang: number; dauTruoc?: THREE.Vector3};
+  type Viec = {u: number; a: number; theta: number; r0: number; dai: number; doSau: number; cha: number; nang: number; dauTruoc?: THREE.Vector3; rDau?: number};
   const hang: Viec[] = opt.goc.map((g) => ({u: g.u, a: g.a, theta: g.huong, r0: g.banKinh, dai: g.dai, doSau: 0, cha: -1, nang: g.nang ?? nang}));
   const phap = new THREE.Vector3();
   const vt = new THREE.Vector3();
@@ -111,7 +111,18 @@ export const taoCayMach = (opt: TuyChonCay): {nhanh: Nhanh[]; geometry: THREE.Bu
     const walk = diBoTrenMat(opt.be, v.u, v.a, v.theta, buoc, v.dai, uon, rng);
     if (walk.length < 2) continue;
     const n = walk.length - 1;
-    const bk = (k: number) => v.r0 + (r1 - v.r0) * (k / n);
+    // Bán kính dọc nhánh: nhánh con bắt đầu đúng bằng bán kính đầu nhánh cha rồi thu dần về r0 (không để bậc ở chỗ rẽ),
+    // phần còn lại thon đều về r1.
+    const rDau = v.rDau ?? v.r0;
+    const BLEND = 0.3;
+    const rAt = (x: number) => {
+      if (x < BLEND) {
+        const f = x / BLEND;
+        return rDau + (v.r0 - rDau) * (f * f * (3 - 2 * f));
+      }
+      return v.r0 + (r1 - v.r0) * ((x - BLEND) / (1 - BLEND));
+    };
+    const bk = (k: number) => rAt(k / n);
     const duong = walk.map((w, k) => {
       opt.be.viTri(w.u, w.a, vt);
       opt.be.phap(w.u, w.a, phap);
@@ -123,7 +134,7 @@ export const taoCayMach = (opt: TuyChonCay): {nhanh: Nhanh[]; geometry: THREE.Bu
     const dieuKhien = v.dauTruoc ? [v.dauTruoc, ...duong] : duong;
     const ong = taoOng({
       duong: dieuKhien,
-      banKinh: (x) => v.r0 + (r1 - v.r0) * x,
+      banKinh: rAt,
       canh: v.doSau === 0 ? opt.canhGoc ?? 20 : opt.canh ?? 8,
       khoangCach: Math.max(buoc * 0.5, 0.1),
       huongLen: phap.clone(),
@@ -144,7 +155,7 @@ export const taoCayMach = (opt: TuyChonCay): {nhanh: Nhanh[]; geometry: THREE.Bu
       const thetaEnd = Math.atan2((last.a - prev.a) * la, (last.u - prev.u) * lu);
       const dauTruoc = duong[Math.max(0, duong.length - 2)];
       for (const s of [-1, 1]) {
-        hang.push({u: last.u, a: last.a, theta: thetaEnd + s * gocRe * (0.7 + 0.6 * rng()), r0: r1 * tiLe, dai: v.dai * tiLeDai * (0.85 + 0.3 * rng()), doSau: v.doSau + 1, cha: idx, nang: v.nang, dauTruoc});
+        hang.push({u: last.u, a: last.a, theta: thetaEnd + s * gocRe * (0.7 + 0.6 * rng()), r0: r1 * tiLe, dai: v.dai * tiLeDai * (0.85 + 0.3 * rng()), doSau: v.doSau + 1, cha: idx, nang: v.nang, dauTruoc, rDau: r1});
       }
     }
   }
