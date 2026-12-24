@@ -581,8 +581,19 @@
         "GAN NHIỄM MỠ",
         "ĐỔI TÊN?"
       ],
-      "ghi_cong": "Nhạc: \"Mystery Bazaar\", \"Clear Air\", \"Soaring\", \"SCP-x6x (Hopes)\", \"Sincerely\", \"Reawakening\", \"Late Night Radio\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)",
-      "duoc_chay": false
+      "ghi_cong": "Nhạc: \"Mystery Bazaar\", \"Clear Air\", \"Soaring\", \"SCP-x6x (Hopes)\", \"Sincerely\", \"Reawakening\", \"Late Night Radio\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
+      "chuong": [
+        ["00:00", "Mở đầu"],
+        ["00:28", "Gan nhiễm mỡ là gì"],
+        ["01:05", "Lịch sử tên gọi"],
+        ["02:10", "Cơ chế"],
+        ["03:07", "Nguyên nhân và yếu tố nguy cơ"],
+        ["04:07", "Chẩn đoán"],
+        ["05:05", "Xử lý và phòng ngừa"],
+        ["06:25", "Khi nào cần đi khám hoặc cấp cứu"],
+        ["07:11", "Kết"]
+      ],
+      "duoc_chay": true
     },
     {
       "id": "V032",
