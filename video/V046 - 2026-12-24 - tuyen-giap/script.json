@@ -14,11 +14,11 @@
       "id": "s2",
       "text": "Nó nằm ngay phía trước khí quản, ở cổ. Nó tạo ra hoóc môn giáp, loại hoóc môn ảnh hưởng đến nhịp tim, nhiệt độ cơ thể và cách cơ thể dùng năng lượng.",
       "tu_khoa": [],
-      "labels": [{"at": "tuyến,", "text": "Tuyến giáp"}, {"at": "khí", "text": "Khí quản"}]
+      "labels": [{"at": "nằm", "text": "Tuyến giáp"}, {"at": "khí", "text": "Khí quản"}]
     },
     {
       "id": "s3",
-      "text": "Cứ tưởng tượng tuyến giáp là nút chỉnh ga của cơ thể. Hoóc môn vừa đủ thì mọi thứ chạy êm.",
+      "text": "Cứ tưởng tượng tuyến giáp là nút chỉnh ga của cơ thể. Hoóc môn vừa đủ thì mọi thứ chạy êm. Quá nhiều hay quá ít, cơ thể đều chạy lệch nhịp.",
       "tu_khoa": [{"at": "nút", "text": "NÚT CHỈNH GA"}],
       "labels": []
     },
@@ -42,7 +42,7 @@
     },
     {
       "id": "s7",
-      "text": "Cổ sưng to, hoặc những dấu hiệu trên kéo dài, thì nên đi khám. Bác sĩ sẽ tìm nguyên nhân và điều trị cho đúng.",
+      "text": "Cổ sưng to, hoặc những dấu hiệu trên kéo dài, thì nên đi khám. Bác sĩ sẽ tìm nguyên nhân và điều trị cho đúng. Cách điều trị tùy từng người và do bác sĩ quyết định.",
       "tu_khoa": [{"at": "khám.", "text": "ĐI KHÁM"}],
       "labels": [{"at": "sưng", "text": "Cổ sưng"}]
     },
