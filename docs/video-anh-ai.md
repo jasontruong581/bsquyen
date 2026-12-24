@@ -76,6 +76,18 @@ Mỗi ảnh phải được bác sĩ xem trước khi video đăng: giải phẫ
 
 `video/src/common/canh-anh.tsx`, component `CanhAnh`: ảnh phủ kín khung với chuyển động máy theo mốc giây, lớp phát sáng, nhãn có gạch nối nét đứt trỏ vào một điểm trên ảnh, thẻ "Ảnh minh họa". Chạy cho khung dọc 1080×1920 và ngang 1920×1080. Ví dụ và ý nghĩa tham số ở comment đầu file. Điểm trên ảnh là phân số khung (0..1), gạch nối và chấm bám theo máy khi ảnh đẩy hoặc lia.
 
+## Khuôn lai: thư mục cảnh riêng và bộ đồ dùng chung
+
+Video dùng ảnh AI dựng trong `<thư mục video>/canh-lai/` với entry riêng (`entry.tsx`), nên `npm run render:seek -- V043 --entry "<thư mục video>/canh-lai/entry.tsx"` chạy được mà không cần timeline của V001–V018. Mốc thời gian lấy từ `timeline.json` bằng `makeTimeline` (`src/timeline.ts`): `S(cảnh)`, `E(cảnh)`, `W(cảnh, "chữ", lần)`, `WE(...)` nhận số thứ tự hoặc id cảnh, không đặt giây tay. Phần dùng chung:
+
+- `src/common/canh-anh.tsx`: thêm `coords="anh"` (toạ độ theo ảnh gốc, bám đúng chỗ giải phẫu dù khung cắt), `aspect`, `dim` và `blur` (làm tối/mờ ảnh nền khi có thẻ chữ), `at` trong điểm máy (đặt một điểm vào giữa khung).
+- `src/common/khuon-lai.tsx`: thẻ chữ, lưới thẻ biểu tượng (`LuoiThe`), danh sách tick, thẻ số lớn, hàng người, ruy băng chương, màn kết ngang.
+- `src/common/bieu-tuong.tsx`: bộ biểu tượng vẽ sẵn (`BieuTuong`).
+- `src/common/mix.tsx`: `MixChuong` đổi nhạc theo chương (chéo dần 1,5 giây) và `dips` hạ nhạc ở đoạn nghiêm.
+- `Captions` có `wide` cho khung ngang (một dòng, đáy khung).
+
+Cách làm từng bước, lệnh kiểm và lỗi hay gặp: `plans/reports/khuon-lai-cach-dung-261224.md`. Ví dụ: `video/V043 - 2026-12-24 - ruou-bia-di-dau/canh-lai/` (dọc) và `video/V045 - 2026-12-24 - benh-phoi-tac-nghen-man-tinh/canh-lai/` (ngang).
+
 ## Sổ chi phí và trần ngân sách
 
 - `video/gia-anh.json`: giá mỗi triệu token theo model (vào ảnh, vào chữ, ra), hệ số batch 0,5, bảng số token ra ước tính cho mỗi ảnh theo chất lượng và cỡ, và trần `capUsd` (mặc định 2). Hiện `verified: false`: số lấy từ trang giá và hướng dẫn của OpenAI ngày 23/12/2026, chưa đối chiếu với usage thật.

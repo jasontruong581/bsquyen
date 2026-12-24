@@ -46,6 +46,73 @@ Licensed under Creative Commons: By Attribution 4.0
 https://creativecommons.org/licenses/by/4.0/
   Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1900016   File: sincerely.mp3 (cắt 240 giây đầu)
 
+"Airship Serenity" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1600046   File: airship-serenity.mp3
+
+"Odyssey" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1500012   File: odyssey.mp3 (cắt 240 giây đầu (gốc 306 giây), tắt dần 4 giây)
+
+"Evening" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN2300002   File: evening.mp3
+
+"Windswept" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1100757   File: windswept.mp3
+
+"Almost New" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1800008   File: almost-new.mp3
+
+"Immersed" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1600010   File: immersed.mp3 (cắt 240 giây đầu (gốc 249 giây), tắt dần 4 giây)
+
+"Fresh Air" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1500084   File: fresh-air.mp3 (cắt 240 giây đầu (gốc 294 giây), tắt dần 4 giây)
+
+"Lost Time" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1500032   File: lost-time.mp3
+
+"Morning" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN2300003   File: morning.mp3
+
+"Enchanted Journey" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1100799   File: enchanted-journey.mp3 (cắt 240 giây đầu (gốc 270 giây), tắt dần 4 giây)
+
+"Northern Glade" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1800017   File: northern-glade.mp3 (cắt 240 giây đầu (gốc 315 giây), tắt dần 4 giây)
+
+"Silver Blue Light" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1100718   File: silver-blue-light.mp3 (cắt 240 giây đầu (gốc 350 giây), tắt dần 4 giây)
+
+"Numinous Shine" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+  Gốc: https://incompetech.com/music/royalty-free/music.html?isrc=USUAN1100129   File: numinous-shine.mp3 (cắt 240 giây đầu (gốc 258 giây), tắt dần 4 giây)
+
+(Các bài thêm 24/12/2026 trên đây lấy từ incompetech.com; bằng chứng: pieces.json và trang FAQ của incompetech, đọc 24/12/2026.)
+
 Bằng chứng giấy phép: music-catalog.json của dự án videogeneralknowledge ghi license CC-BY-4.0 cho từng bài.
 Các bài này được chuẩn hoá âm lượng và cắt ngắn (có ghi ở trên), thuộc "chỉnh sửa" mà CC BY cho phép nếu có ghi công.
 
@@ -57,6 +124,20 @@ B1. Có file trong repo
   (St Matthew Concert Choir). Giấy phép CC0 1.0 (phạm vi công cộng):
   https://commons.wikimedia.org/wiki/File:Paul_Ayres_-_Handel%27s_Music_for_the_Royal_Fireworks,_HWV_351_-_III._La_Paix.ogg
   Không bắt buộc ghi công; nếu muốn cảm ơn: "La Paix (Handel), organ: Paul Ayres, CC0".
+
+  Thêm 24/12/2026, tất cả từ OpenGameArt, tác giả tự đăng và đặt CC0 (đọc trang bài ngày 24/12/2026); không bắt buộc ghi công:
+  another-august.mp3 — cynicmusic, "Another August". CC0 1.0: https://opengameart.org/content/another-august
+  lifewave-2k.mp3 — cynicmusic, "Lifewave 2k". CC0 1.0: https://opengameart.org/content/calm-ambient-3-lifewave-2k
+  vaporware.mp3 — cynicmusic, "Vaporware". CC0 1.0: https://opengameart.org/content/calm-piano-1-vaporware
+  synthwave-421k.mp3 — cynicmusic, "Synthwave 421k" (cắt 240 giây đầu (gốc 474 giây), tắt dần 4 giây). CC0 1.0: https://opengameart.org/content/calm-relax-1-synthwave-421k
+  november-snow.mp3 — cynicmusic, "November Snow" (cắt 240 giây đầu (gốc 349,5 giây), tắt dần 4 giây). CC0 1.0: https://opengameart.org/content/november-snow
+  sirens-in-darkness.mp3 — cynicmusic, "Sirens in Darkness". CC0 1.0: https://opengameart.org/content/sirens-in-darkness
+  a-new-town.mp3 — cynicmusic, "A New Town". CC0 1.0: https://opengameart.org/content/a-new-town-rpg-theme
+  budding-of-consciousness.mp3 — Yoiyami, "The Budding of Consciousness". CC0 1.0: https://opengameart.org/content/the-budding-of-consciousness-%E2%80%93-cc0-ambient-minimalist-theme-yoiyami-blue-series-%E2%80%93-no4
+  deep-blue-ambient-piano.mp3 — Yoiyami, "Yoiyami Core Theme - Deep Blue Ambient Piano". CC0 1.0: https://opengameart.org/content/yoiyami-core-theme-%E2%80%93-deep-blue-ambient-piano
+  contemplation.mp3 — Joth, "Contemplation". CC0 1.0: https://opengameart.org/content/contemplation-0
+  serenade-guitar.mp3 — Pro Sensory, "Serenade (Guitar)". CC0 1.0: https://opengameart.org/content/serenade-guitar
+  icy-realm.mp3 — cynicmusic, "Icy Realm (Seven and Eight)". CC0 1.0: https://opengameart.org/content/icy-realm-seven-and-eight
 
 B2. Chỉ lưu cục bộ (video/public/audio-local/music/, bị gitignore, KHÔNG nằm trong repo)
   Mixkit Stock Music Free License (https://mixkit.co/license/modal/musicFree): dùng được cho video YouTube/mạng xã hội,
