@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {canhTu, chonMocKhung, chuanHoa, chuanHoaWhisper, docSo, ganCoCheGiong, gomLech, loiDoc, tiLeGiongNen, timGai, tinhWer, tomTatChuyenDong} from './tu-danh-gia.mjs';
+import {canhTu, chonMocKhung, chuanHoa, chuanHoaWhisper, docSo, ganCoCheGiong, gomLech, gopDiem, loiDoc, tiLeGiongNen, timGai, tinhWer, tomTatChuyenDong} from './tu-danh-gia.mjs';
 
 test('chuẩn hoá: chữ thường, bỏ dấu câu, giữ dấu tiếng Việt', () => {
   assert.deepEqual(chuanHoa('Ôi, BỆNH phổi — tắc nghẽn!'), ['ôi', 'bệnh', 'phổi', 'tắc', 'nghẽn']);
@@ -110,12 +110,21 @@ test('chuyển động: % giây đứng yên và đoạn đứng yên dài nhấ
   assert.equal(Math.round(r.phanTramDungYen), 57);
 });
 
-test('chọn mốc khung: giữa mỗi cảnh, lấy mẫu khi quá nhiều, lấy đều khi quá ít cảnh', () => {
+test('chọn mốc khung: giữa mỗi cảnh, thử ngưỡng nhẹ, lấy mẫu khi quá nhiều, lấy đều khi quá ít cảnh', () => {
   const cuts = Array.from({length: 20}, (_, i) => (i + 1) * 4);
-  const r = chonMocKhung(cuts, 84, 40);
+  const r = chonMocKhung(cuts, cuts, 84, 40);
   assert.equal(r.cheDo, 'canh');
   assert.equal(r.mocs.length, 21);
   assert.equal(r.mocs[0], 2);
-  assert.equal(chonMocKhung(cuts, 84, 10).mocs.length, 10);
-  assert.equal(chonMocKhung([30], 60, 40).cheDo, 'deu');
+  assert.equal(chonMocKhung(cuts, cuts, 84, 10).mocs.length, 10);
+  // không có cảnh mạnh nhưng có đổi hình nhẹ (mỗi lần vài khung liên tiếp) → dùng điểm nhẹ đã gộp
+  const nhe = cuts.flatMap((t) => [t, t + 0.1, t + 0.2]);
+  const n = chonMocKhung([], nhe, 84, 40);
+  assert.equal(n.cheDo, 'canh-nhe');
+  assert.equal(n.mocs.length, 21);
+  // quá ít cảnh: lấy đều, ~6 s một khung nhưng tối thiểu 16
+  assert.equal(chonMocKhung([30], [30], 60, 40).cheDo, 'deu');
+  assert.equal(chonMocKhung([], [], 60, 40).mocs.length, 16);
+  assert.equal(chonMocKhung([], [], 450, 80).mocs.length, 75);
+  assert.deepEqual(gopDiem([5, 5.2, 5.9, 7, 7.5]), [5, 7]);
 });

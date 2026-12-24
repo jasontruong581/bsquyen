@@ -46,7 +46,7 @@ Hình
 - **Độ trống**: dùng nguyên `kiem-khung-trong.mjs` (ô 40×40 phẳng; khung > 40% ô trống; khung đen; đoạn đứng yên ≥ 3 s theo freezedetect).
 - **Độ màu** Hasler–Süsstrunk và **độ sáng** (0–255) lấy mẫu 1 khung/giây (khung 180×320 hoặc 320×180). Có tính cả thanh phụ đề đốt.
 - **Mở đầu**: số lần đổi hình và chuyển động trong 3 giây đầu; có chữ to ở giây đầu hay không thì xem `dau-video.jpg`.
-- Lưới ảnh: khung giữa mỗi cảnh theo điểm đổi cảnh mạnh (tối đa 40 khung video ngắn, 80 video dài > 180 s); ít hơn 12 cảnh thì lấy 16 khung chia đều (`cheDoChonKhung: deu`).
+- Lưới ảnh: khung giữa mỗi cảnh (tối đa 40 khung video ngắn, 80 video dài > 180 s). Thứ tự thử: điểm đổi cảnh mạnh (`canh`), rồi thay đổi đáng kể đã gộp các điểm cách nhau < 1 s (`canh-nhe`); mỗi cách cần ≥ 12 cảnh, nếu không thì lấy đều mỗi ~6 s, tối thiểu 16 khung (`deu`). Quá nhiều cảnh thì lấy mẫu đều xuống mức tối đa (`...-lay-mau`). Chế độ đã dùng ghi ở `cheDoChonKhung`.
 
 ## Ngưỡng gợi ý (điểm xuất phát từ số đo thật, chỉnh theo kinh nghiệm)
 
@@ -57,10 +57,10 @@ Hình
 | Mẫu chạm trần / lặng giữa > 1,5 s | 0 / 0 | khác 0 |
 | Giọng - nền trung vị | 15 … 25 dB | < 15 dB |
 | % giây giọng - nền < 10 dB | 0 … 6% | > 5%; mở từng cửa sổ tệ nhất để nghe |
-| WER giọng tách | 4 … 17% | > 15% rồi xem từng cụm lệch (tên riêng, chữ Anh do Whisper sai nên nhiều cụm là giả) |
+| WER giọng tách | 3 … 19% | > 15% rồi xem từng cụm lệch (tên riêng, chữ Anh do Whisper sai nên nhiều cụm là giả) |
 | Gai vượt mức giọng | tối đa +4,5 … +7,2 dB | ≥ +6 dB, nghe lại SFX tại mốc |
 | % giây gần như đứng yên | 0 … 25% | > 10% hoặc đoạn đứng yên > 5 s ở video ngắn |
-| Độ trống trung vị (ô 40×40) | xem báo cáo | theo ngưỡng của `check:trong` |
+| Độ trống trung vị (ô 40×40) | lai ảnh AI 17 … 42%, 3D 3 … 76% | theo ngưỡng của `check:trong` |
 
 ## Hạn chế
 

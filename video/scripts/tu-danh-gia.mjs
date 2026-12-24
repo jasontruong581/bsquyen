@@ -384,20 +384,34 @@ const docMauMoiGiay = async (file, w, h) => {
 const tomTatPhanBo = (v) => ({trungBinh: v.reduce((a, b) => a + b, 0) / (v.length || 1), trungVi: phanVi(v, 0.5), p10: phanVi(v, 0.1), p90: phanVi(v, 0.9)});
 
 /* ---------- ảnh ---------- */
-/** Chọn mốc giữa mỗi cảnh (theo điểm đổi cảnh mạnh). Ít cảnh quá thì lấy đều. Trả {mocs, cheDo} */
-export const chonMocKhung = (cuts, duration, toiDa) => {
-  const biên = [0, ...cuts.filter((t) => t > 0 && t < duration), duration];
-  const mid = [];
-  for (let i = 0; i + 1 < biên.length; i++) if (biên[i + 1] - biên[i] >= 0.5) mid.push((biên[i] + biên[i + 1]) / 2);
-  if (mid.length < 12) {
-    const k = Math.min(toiDa, 16);
-    return {mocs: Array.from({length: k}, (_, i) => ((i + 0.5) * duration) / k), cheDo: 'deu'};
-  }
-  if (mid.length <= toiDa) return {mocs: mid, cheDo: 'canh'};
-  return {mocs: Array.from({length: toiDa}, (_, i) => mid[Math.round((i * (mid.length - 1)) / (toiDa - 1))]), cheDo: 'canh-lay-mau'};
+/** Gộp các điểm đổi hình cách nhau < gop giây thành một (chuyển cảnh mờ dần cho nhiều khung liên tiếp vượt ngưỡng) */
+export const gopDiem = (ts, gop = 1) => {
+  const out = [];
+  for (const t of [...ts].sort((a, b) => a - b)) if (!out.length || t - out[out.length - 1] >= gop) out.push(t);
+  return out;
 };
 
-const lamLuoi = (file, work, ra, mocs, rongO) => {
+const giuaCanh = (cuts, duration) => {
+  const bien = [0, ...cuts.filter((t) => t > 0 && t < duration), duration];
+  const mid = [];
+  for (let i = 0; i + 1 < bien.length; i++) if (bien[i + 1] - bien[i] >= 0.5) mid.push((bien[i] + bien[i + 1]) / 2);
+  return mid;
+};
+
+/** Chọn mốc lấy khung (giữa mỗi cảnh). Thử điểm đổi cảnh mạnh, rồi thay đổi đáng kể (đã gộp); ít hơn 12 cảnh thì lấy đều
+    mỗi ~6 s (tối thiểu 16 khung). Quá nhiều thì lấy mẫu đều xuống toiDa. Trả {mocs, cheDo} */
+export const chonMocKhung = (cutsManh, cutsNhe, duration, toiDa) => {
+  const thu = [['canh', giuaCanh(gopDiem(cutsManh), duration)], ['canh-nhe', giuaCanh(gopDiem(cutsNhe), duration)]];
+  for (const [cheDo, mid] of thu) {
+    if (mid.length < 12) continue;
+    if (mid.length <= toiDa) return {mocs: mid, cheDo};
+    return {mocs: Array.from({length: toiDa}, (_, i) => mid[Math.round((i * (mid.length - 1)) / (toiDa - 1))]), cheDo: `${cheDo}-lay-mau`};
+  }
+  const k = Math.min(toiDa, Math.max(16, Math.round(duration / 6)));
+  return {mocs: Array.from({length: k}, (_, i) => ((i + 0.5) * duration) / k), cheDo: 'deu'};
+};
+
+export const lamLuoi = (file, work, ra, mocs, rongO) => {
   const khung = path.join(work, 'khung');
   fs.mkdirSync(khung, {recursive: true});
   const sheets = [];
@@ -500,7 +514,7 @@ const doHinh = async (file, work, ra, info) => {
   const dong = doChuyenDong(file, work);
   const trong = await kiemTra(file);
   const mau = await docMauMoiGiay(file, dung[0], dung[1]);
-  const moc = chonMocKhung(manh.map((c) => c.t), info.duration, dai ? 80 : 40);
+  const moc = chonMocKhung(manh.map((c) => c.t), canh.map((c) => c.t), info.duration, dai ? 80 : 40);
   const luoi = lamLuoi(file, work, ra, moc.mocs, info.h > info.w ? 480 : 640);
   const dau = lamHangDau(file, ra, info.h > info.w ? 270 : 400);
   const dauCanh = canh.filter((c) => c.t < 3);
