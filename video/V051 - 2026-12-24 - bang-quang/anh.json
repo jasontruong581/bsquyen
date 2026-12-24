@@ -1,0 +1,17 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm friendly mood, no text, no letters, no numbers, no labels, no logos, no watermark, no faces.",
+  "items": [
+    {"file": "01-bang-quang-qua-bong.png", "prompt": "A single human urinary bladder shown as a smooth, rounded, balloon-shaped muscular organ, softly translucent so that pale amber fluid is visible inside, floating alone in dark space with a gentle rim light and a glossy highlight. Only the bladder, with the short stub of the urethra below it."},
+    {"file": "02-he-tiet-nieu.png", "prompt": "Anatomical front view of the urinary tract in the human torso: two bean-shaped kidneys high at the back of the abdomen, from each kidney one thin ureter tube running straight down, both ureters entering one single rounded bladder in the lower pelvis, and a single urethra leaving from the bottom of the bladder. Symmetrical, clear, translucent ghost body, rib cage and spine faintly visible. Exactly two kidneys, two ureters, one bladder, one urethra."},
+    {"file": "03-thanh-bang-quang-gian.png", "prompt": "Cutaway of a bladder gradually filling with pale amber urine: the smooth muscular wall relaxed and stretched evenly outward like a balloon, the wall visibly thin and soft, with a faint pleated inner lining that is smoothing out as it expands. Side cutaway, close view."},
+    {"file": "04-tin-hieu-len-nao.png", "prompt": "Side view of a translucent human figure from the head to the pelvis, only the brain, spinal cord and bladder drawn in detail: fine thin nerve lines run from the bladder up along the spinal cord to the brain, with a gentle bright pulse of light travelling upward along the nerves. Calm, clear, no face details."},
+    {"file": "05-co-that-dong.png", "prompt": "Close-up cutaway of the bottom of a bladder where it narrows into the urethra: a ring of muscle (the sphincter) squeezed tightly shut around the urethra opening, pale amber urine pooled above held back by it. Pink-red muscle fibres arranged in a ring, front cutaway, one clear sphincter."},
+    {"file": "06-co-that-mo-xa.png", "from": "05-co-that-dong.png", "prompt": "Keep the same cutaway view. Now the ring of sphincter muscle is relaxed and open, and the muscular bladder wall above is tightened and squeezing, pushing pale amber urine in a smooth stream down into the urethra."},
+    {"file": "07-bang-quang-qua-cang.png", "from": "03-thanh-bang-quang-gian.png", "prompt": "Keep the same cutaway view. The bladder is now overstretched and overly full, the wall pale and very thin, with a few tired, loose muscle fibres visible, looking strained but not damaged or bloody."},
+    {"file": "08-dau-bung-duoi.png", "prompt": "Translucent anatomical torso seen from the front, head and limbs cropped out, the bladder drawn in the lower pelvis with a soft red glow over the lower abdomen above it, suggesting discomfort. Calm, clear, not graphic."},
+    {"file": "09-nuoc-tieu-xuong-bang-quang.png", "prompt": "Close-up cutaway where a thin ureter tube enters the wall of the bladder at an angle, a small drop of pale amber urine emerging from the ureter opening into the bladder cavity, the muscular bladder wall around it. Clear, side cutaway, macro view."}
+  ]
+}

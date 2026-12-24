@@ -1,0 +1,74 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"115": "một một năm", "Follow": "phô lô"},
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Cả buổi họp dài, bạn nhịn tiểu mà không rò một giọt. Bàng quang làm điều đó bằng cách nào? Và vì sao lúc được xả lại nhẹ nhõm đến vậy?",
+      "tu_khoa": [{"at": "nhịn", "text": "NHỊN MÀ KHÔNG RÒ"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Bàng quang là một túi cơ rỗng hình quả bóng, nằm ở bụng dưới. Nước tiểu từ hai quả thận chảy theo hai ống dẫn niệu xuống đây.",
+      "tu_khoa": [],
+      "labels": [{"at": "Bàng", "text": "Bàng quang"}, {"at": "thận", "text": "Thận"}, {"at": "ống", "text": "Ống dẫn niệu"}]
+    },
+    {
+      "id": "s3",
+      "text": "Bước một: chứa. Cơ ở thành bàng quang thả lỏng, thành giãn ra như bóng bay khi nước tiểu đầy dần. Một bàng quang bình thường chứa được chừng hai cốc nước tiểu.",
+      "tu_khoa": [{"at": "chứa.", "text": "1. CHỨA"}],
+      "labels": [{"at": "thành", "text": "Thành bàng quang"}]
+    },
+    {
+      "id": "s4",
+      "text": "Bước hai: báo đầy. Khi đầy dần, tín hiệu gửi lên não nhắc bạn tìm nhà vệ sinh.",
+      "tu_khoa": [{"at": "báo", "text": "2. BÁO ĐẦY"}],
+      "labels": [{"at": "não", "text": "Tín hiệu lên não"}]
+    },
+    {
+      "id": "s5",
+      "text": "Bước ba: giữ cổng. Ở cổ bàng quang và niệu đạo có các cơ thắt, như một cái cổng. Chúng siết chặt, giữ nước tiểu lại cho đến khi não ra lệnh.",
+      "tu_khoa": [{"at": "giữ", "text": "3. GIỮ CỔNG"}],
+      "labels": [{"at": "cơ", "text": "Cơ thắt"}, {"at": "niệu", "text": "Niệu đạo"}]
+    },
+    {
+      "id": "s6",
+      "text": "Vậy nên buổi họp dài kia, bạn nhịn được là nhờ cánh cổng này, và nhờ bộ não biết chờ lệnh.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Bước bốn: xả. Vào nhà vệ sinh, não ra lệnh: cơ thắt thả lỏng, rồi thành bàng quang co bóp, ép nước tiểu qua niệu đạo ra ngoài.",
+      "tu_khoa": [{"at": "xả.", "text": "4. XẢ"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Bao lâu bạn đi một lần còn tùy thận lọc nhanh hay chậm, và bàng quang chứa được bao nhiêu. Bạn có biết: nhịn tiểu quá lâu thường xuyên có thể làm yếu cơ bàng quang, khiến việc xả hết nước tiểu khó hơn. Buồn thì nên đi.",
+      "tu_khoa": [{"at": "nhịn", "text": "ĐỪNG NHỊN QUÁ LÂU"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Khi nào cần đi khám? Không đi tiểu được, hoặc đau dữ dội ở bụng dưới, hãy đến cấp cứu ngay, đừng chờ.",
+      "tu_khoa": [{"at": "cấp", "text": "KHÔNG TIỂU ĐƯỢC: CẤP CỨU"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Còn tiểu buốt, tiểu ra máu, tiểu mãi không hết, hoặc tiểu nhiều lần bất thường, hãy hẹn gặp bác sĩ sớm.",
+      "tu_khoa": [{"at": "máu,", "text": "TIỂU RA MÁU: ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Bàng quang âm thầm giữ cổng cả ngày. Đi tiểu khi buồn là cách thương nó đó. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
