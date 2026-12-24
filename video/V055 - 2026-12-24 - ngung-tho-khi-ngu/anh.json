@@ -15,11 +15,11 @@
     {
       "file": "03-duong-tho-khi-ngu.png",
       "from": "02-duong-tho-khi-thuc.png",
-      "prompt": "Keep exactly the same cutaway view, camera angle and lighting. Now show the sleeping state: the tongue has slipped backward and the soft palate sags back, so the throat (pharynx) air channel behind the tongue is squeezed almost completely shut, only a very thin slit remains. The airflow glow is faint and stops at the blockage. No text."
+      "prompt": "Keep exactly the same cutaway view, camera angle and lighting. Now show the sleeping state with an obvious change: the base of the tongue has fallen far backward until it touches the back wall of the throat, and the soft palate and uvula droop down onto it, so the throat air channel behind the tongue is closed. A soft red glow marks the exact blocked spot. The blue-white airflow line coming in from the nose stops abruptly right above the blockage and does not reach the trachea. No text."
     },
     {
       "file": "04-nhin-doc-duong-tho-bi-hep.png",
-      "prompt": "Endoscopic point of view looking down a soft pink-red throat tunnel (pharynx): the tunnel walls are smooth moist tissue, the opening in the centre has narrowed to a small slit-shaped gap with the walls pressing in from the sides and from below. Cool white light from the endoscope. No instruments visible, no text."
+      "prompt": "View into a wide-open human mouth from the front, as a doctor sees it with a small light: the tongue in the foreground, the uvula hanging at the back, and large rounded tonsils on both sides crowding in, so the dark opening of the throat behind them is small and narrow. The lips form a soft blurred frame at the edges of the image; no face beyond the mouth, no teeth close-up, not gory, no instruments, no text."
     },
     {
       "file": "05-sang-day-met-moi.png",
