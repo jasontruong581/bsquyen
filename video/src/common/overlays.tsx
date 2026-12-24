@@ -16,14 +16,16 @@ export const endOf = (tl: Timeline) => {
 /* ---------- phụ đề theo cụm 2–4 chữ (tối đa ~24 ký tự để vừa một dòng), chữ đang đọc tô cam ---------- */
 type Chunk = {words: Word[]; from: number; to: number};
 const MAX_CHARS = 24;
-const makeChunks = (tl: Timeline): Chunk[] => {
+/** Khung ngang 1920x1080: phụ đề một dòng dài hơn (tối đa ~46 ký tự, 8 chữ) */
+const MAX_CHARS_WIDE = 46;
+const makeChunks = (tl: Timeline, maxChars = MAX_CHARS, maxWords = 4): Chunk[] => {
   const out: Chunk[] = [];
   for (const sc of tl.scenes) {
     let cur: Chunk | null = null;
     let chars = 0;
     sc.words.forEach((w, i) => {
       const prev = sc.words[i - 1];
-      const breakHere = !cur || cur.words.length >= 4 || chars + w.text.length + 1 > MAX_CHARS || (prev && w.t0 - prev.t1 > 0.25);
+      const breakHere = !cur || cur.words.length >= maxWords || chars + w.text.length + 1 > maxChars || (prev && w.t0 - prev.t1 > 0.25);
       if (breakHere) {
         cur = {words: [], from: w.t0 - 0.05, to: 0};
         out.push(cur);
@@ -41,18 +43,20 @@ const makeChunks = (tl: Timeline): Chunk[] => {
 };
 
 const chunkCache = new WeakMap<Timeline, Chunk[]>();
-const chunksOf = (tl: Timeline) => {
-  let c = chunkCache.get(tl);
-  if (!c) chunkCache.set(tl, (c = makeChunks(tl)));
+const chunkCacheWide = new WeakMap<Timeline, Chunk[]>();
+const chunksOf = (tl: Timeline, wide = false) => {
+  const cache = wide ? chunkCacheWide : chunkCache;
+  let c = cache.get(tl);
+  if (!c) cache.set(tl, (c = wide ? makeChunks(tl, MAX_CHARS_WIDE, 8) : makeChunks(tl)));
   return c;
 };
 
-export const Captions = ({t, tl}: {t: number; tl: Timeline}) => {
-  const c = chunksOf(tl).find((x) => t >= x.from && t < x.to);
+export const Captions = ({t, tl, wide = false}: {t: number; tl: Timeline; /** khung ngang 1920x1080: một dòng ở đáy khung */ wide?: boolean}) => {
+  const c = chunksOf(tl, wide).find((x) => t >= x.from && t < x.to);
   if (!c) return null;
   return (
-    <div style={{position: 'absolute', left: 50, right: SAFE.rightMargin, top: SAFE.captionTop, display: 'flex', justifyContent: 'center'}}>
-      <div style={{background: 'rgba(255,255,255,0.95)', borderRadius: 28, padding: '14px 30px', boxShadow: '0 8px 30px rgba(18,59,99,0.18)', fontFamily: FONT, fontWeight: 800, fontSize: 58, lineHeight: 1.22, textAlign: 'center', color: NAVY}}>
+    <div style={wide ? {position: 'absolute', left: 80, right: 80, bottom: 56, display: 'flex', justifyContent: 'center'} : {position: 'absolute', left: 50, right: SAFE.rightMargin, top: SAFE.captionTop, display: 'flex', justifyContent: 'center'}}>
+      <div style={{background: 'rgba(255,255,255,0.95)', borderRadius: wide ? 24 : 28, padding: wide ? '10px 32px' : '14px 30px', boxShadow: '0 8px 30px rgba(18,59,99,0.18)', fontFamily: FONT, fontWeight: 800, fontSize: wide ? 46 : 58, lineHeight: 1.22, textAlign: 'center', color: NAVY}}>
         {c.words.map((w, i) => (
           <span key={i} style={{color: t >= w.t0 ? (t < w.t1 + 0.08 ? ORANGE : NAVY) : '#8796A5'}}>
             {w.text}
