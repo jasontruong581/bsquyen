@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-24T02:45:28.190Z",
+    "step": "anh",
+    "detail": "batch: 11 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 11,
+    "tokensIn": 1668,
+    "tokensOut": 12452,
+    "usd": 0.191
+  },
+  {
+    "at": "2026-12-24T02:50:12.396Z",
+    "step": "anh",
+    "detail": "batch: 1 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 1,
+    "tokensIn": 1728,
+    "tokensOut": 1132,
+    "usd": 0.0236
+  },
+  {
+    "at": "2026-12-24T02:54:22.989Z",
+    "step": "anh",
+    "detail": "batch: 1 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 1,
+    "tokensIn": 160,
+    "tokensOut": 1132,
+    "usd": 0.0174
+  }
+]
