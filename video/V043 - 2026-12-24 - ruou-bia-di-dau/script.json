@@ -1,0 +1,74 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"ADH": "a đê hát", "acetaldehyde": "a xê tan đê hai", "acetate": "a xê tát", "enzyme": "en dim", "CDC": "xê đê xê","Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Một ly bia vừa trôi qua cổ họng. Nhưng hành trình của nó mới bắt đầu thôi. Mình đi theo nó nhé!",
+      "tu_khoa": [{"at": "hành", "text": "HÀNH TRÌNH CỦA CỒN"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Chặng một: dạ dày và ruột non. Cồn thấm qua thành dạ dày và ruột để vào máu, và vào nhanh hơn ở ruột non.",
+      "tu_khoa": [{"at": "Chặng", "text": "CHẶNG 1: VÀO MÁU"}],
+      "labels": [{"at": "dạ", "text": "Dạ dày"}, {"at": "ruột", "text": "Ruột non"}]
+    },
+    {
+      "id": "s3",
+      "text": "Vào máu rồi, cồn đi khắp cơ thể, kể cả lên não, làm nhiễu các đường truyền tín hiệu giữa các tế bào thần kinh.",
+      "tu_khoa": [],
+      "labels": [{"at": "não", "text": "Não"}]
+    },
+    {
+      "id": "s4",
+      "text": "Chặng hai: gan, nhà máy xử lý cồn. Phần lớn việc xử lý diễn ra ở đây. Một loại enzyme gọi tắt là ADH biến cồn thành acetaldehyde.",
+      "tu_khoa": [{"at": "Chặng", "text": "CHẶNG 2: GAN XỬ LÝ"}],
+      "labels": [{"at": "gan,", "text": "Gan"}, {"at": "ADH", "text": "Enzyme ADH"}]
+    },
+    {
+      "id": "s5",
+      "text": "Acetaldehyde là chất độc với tế bào. May là gan có thêm một enzyme nữa, biến nó thành acetate, rồi cuối cùng thành nước và khí cacbonic.",
+      "tu_khoa": [],
+      "labels": [{"at": "Acetaldehyde", "text": "Acetaldehyde"}, {"at": "acetate,", "text": "Acetate"}]
+    },
+    {
+      "id": "s6",
+      "text": "Nhưng gan chỉ xử lý được một lượng nhỏ cồn mỗi lần. Phần còn lại cứ chạy vòng vòng trong máu, tiếp tục tác động lên các cơ quan khác.",
+      "tu_khoa": [{"at": "nhỏ", "text": "GAN LÀM TỪNG CHÚT"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Chặng ba là phần nghiêm túc. Uống nhiều và kéo dài, chính gan phải trả giá: từ gan nhiễm mỡ, đến viêm gan, rồi xơ gan.",
+      "tu_khoa": [{"at": "gan", "text": "GAN NHIỄM MỠ → VIÊM GAN → XƠ GAN"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Tin tốt: ở giai đoạn gan nhiễm mỡ, gan thường hồi phục được nếu ngừng uống.",
+      "tu_khoa": [{"at": "hồi", "text": "GAN CÓ THỂ HỒI PHỤC"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Uống nặng kéo dài cũng làm yếu cơ tim. Và rượu bia nằm trong danh sách chất gây ung thư đã biết ở người. Theo CDC, nguy cơ một số loại ung thư tăng lên ở bất kỳ mức uống nào.",
+      "tu_khoa": [],
+      "labels": [{"at": "tim.", "text": "Cơ tim"}]
+    },
+    {
+      "id": "s10",
+      "text": "Vậy mình làm gì? Uống ít hơn, thưa hơn nghĩa là gan đỡ vất vả hơn. Nếu bạn uống thường xuyên hoặc thấy khó bớt, hãy nói với bác sĩ để được kiểm tra gan và hỗ trợ.",
+      "tu_khoa": [{"at": "bác", "text": "NÓI VỚI BÁC SĨ"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Một ly bia đi qua ruột, máu, não, và gan là nơi làm việc vất vả nhất. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
