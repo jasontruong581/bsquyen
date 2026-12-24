@@ -78,3 +78,18 @@ export const taoMayQuayDoan = (doan: DoanMayQuay[], fov = 34, lift = 0.26) => {
     },
   };
 };
+
+/** Danh sách mốc (thời điểm, mắt, điểm nhìn) trong toạ độ thế giới → mốc [t, phương vị, góc nâng, khoảng cách, x, y, z] của makeCamera,
+    đã gỡ nhảy góc 360 độ để phương vị không quay vòng ngược */
+export const khoaTuMat = (m: {t: number; mat: THREE.Vector3; nhin: THREE.Vector3}[]): CamKey[] => {
+  const keys: CamKey[] = m.map(({t, mat, nhin}) => {
+    const v = mat.clone().sub(nhin);
+    const d = Math.max(1e-3, v.length());
+    return [t, THREE.MathUtils.radToDeg(Math.atan2(v.x, v.z)), THREE.MathUtils.radToDeg(Math.asin(THREE.MathUtils.clamp(v.y / d, -1, 1))), d, nhin.x, nhin.y, nhin.z];
+  });
+  for (let i = 1; i < keys.length; i++) {
+    while (keys[i][1] - keys[i - 1][1] > 180) keys[i][1] -= 360;
+    while (keys[i][1] - keys[i - 1][1] < -180) keys[i][1] += 360;
+  }
+  return keys;
+};
