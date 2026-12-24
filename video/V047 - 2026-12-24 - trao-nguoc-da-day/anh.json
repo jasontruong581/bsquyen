@@ -1,0 +1,17 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. Stomach acid is always shown as a faint orange-yellow glowing liquid. No people's faces, no text, no letters, no numbers, no labels, no watermark.",
+  "items": [
+    {"file": "s1-nguc-rat-bong.png", "prompt": "Translucent anatomical view of the upper chest and upper abdomen from the front, showing only the esophagus (a muscular tube) running down behind the breastbone toward the stomach below the diaphragm, with a soft orange glow along the lower part of the esophagus near the stomach. No face, no head, no ribs detail beyond a faint outline."},
+    {"file": "s2-thuc-quan-da-day.png", "prompt": "Anatomical front view: the esophagus (long muscular tube) coming down from the throat, passing through the diaphragm and entering a J-shaped stomach whose inner wall shows folds (rugae) and a little orange-yellow acidic fluid pooling at the bottom. Clean, accurate, translucent walls."},
+    {"file": "s3-co-that-dong.png", "prompt": "Close-up cutaway of the lower end of the esophagus meeting the stomach: a ring of muscle (the lower esophageal sphincter) tightly closed like a one-way valve at the junction, food bolus above it just passing through. Smooth pink esophagus lining above, folded stomach lining below. One idea: a closed muscular ring valve."},
+    {"file": "s4-van-yeu-trao-nguoc.png", "prompt": "The same close-up cutaway of the lower esophagus and stomach junction, but the ring of muscle is slack and slightly open; orange-yellow stomach acid rises upward through it into the lower esophagus, whose pink lining looks red and irritated. Clear before-and-after sense, no text."},
+    {"file": "s5-thoat-vi-hoanh.png", "prompt": "Cutaway showing the diaphragm as a thin dome-shaped muscle sheet with the esophagus passing through an opening, and the upper part of the stomach pushed up through that opening into the chest cavity (hiatal hernia), orange acid glow near the junction. Accurate and simple, one idea only."},
+    {"file": "s6-nuoc-chua-len-hong.png", "prompt": "Cutaway of the throat and upper esophagus: orange-yellow acid fluid rising up the esophagus toward the back of the throat, the lining slightly red and irritated, the windpipe (trachea) shown in front as a ribbed tube. Neck structures only, no face."},
+    {"file": "s7-dau-hieu-bao-dong.png", "prompt": "Anatomical view of the esophagus as a long narrow tube with a short narrowed segment in its lower part, and a few tiny red droplets near the narrowing, serious calm clinical tone, translucent walls. No blood spray, not gory, no text."},
+    {"file": "s8-dau-nguc-do-tim.png", "prompt": "Anatomical human heart in front view with the coronary arteries on its surface, a soft red glow on the left side of the heart suggesting chest pain from the heart, faint outline of the upper chest behind it. Serious calm tone. Heart only, no face, no text."},
+    {"file": "s9-ke-cao-dau-giuong.png", "prompt": "Side view of a bed in a dark room with the head of the mattress raised by a foam wedge pillow under the upper body, a person lying on the incline seen only as a dark silhouette under a blanket, no face, soft warm bedside light, calm restful mood."}
+  ]
+}

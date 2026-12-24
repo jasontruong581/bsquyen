@@ -1,0 +1,68 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"115": "một một năm", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Rát bỏng giữa ngực sau bữa ăn. Mà dạ dày đâu có nằm ở đó? Vậy cái gì đang cháy? Mình chui xuống xem nhé!",
+      "tu_khoa": [{"at": "bỏng", "text": "RÁT BỎNG GIỮA NGỰC"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Thức ăn đi từ miệng xuống thực quản, một ống nối họng với dạ dày. Dạ dày chứa dịch rất chua để tiêu hóa thức ăn.",
+      "tu_khoa": [],
+      "labels": [{"at": "quản,", "text": "Thực quản"}, {"at": "dày.", "text": "Dạ dày"}]
+    },
+    {
+      "id": "s3",
+      "text": "Ở chỗ nối giữa thực quản và dạ dày có một vòng cơ, gọi là cơ thắt thực quản dưới. Nó như cái van: mở cho thức ăn xuống, rồi đóng lại.",
+      "tu_khoa": [{"at": "van:", "text": "CƠ THẮT THỰC QUẢN DƯỚI"}],
+      "labels": [{"at": "cơ", "text": "Cơ thắt thực quản dưới"}]
+    },
+    {
+      "id": "s4",
+      "text": "Ở người bị trào ngược, cái van này yếu đi, hoặc mở ra vào lúc không nên. Dịch dạ dày trào ngược lên thực quản và làm nó bị kích ứng. Thế là rát bỏng.",
+      "tu_khoa": [{"at": "trào", "text": "TRÀO NGƯỢC"}],
+      "labels": [{"at": "van", "text": "Van yếu"}]
+    },
+    {
+      "id": "s5",
+      "text": "Thừa cân, mang thai, hút thuốc, hay thoát vị hoành, đều có thể làm trào ngược dễ xảy ra hơn.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Triệu chứng không chỉ là ợ nóng. Có thể là nước chua trào lên miệng, khó nuốt, ho dai dẳng hay khàn giọng. Ở Mỹ, khoảng 20% người dân bị trào ngược mạn tính.",
+      "tu_khoa": [{"at": "20%", "text": "MỸ: ~20% BỊ GERD"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Nhưng có những dấu hiệu không được chủ quan: nuốt nghẹn hoặc đau khi nuốt, nôn dai dẳng, sụt cân không rõ lý do, nôn ra máu hoặc chất giống bã cà phê, đi ngoài phân đen. Gặp những dấu hiệu này, hãy đi khám.",
+      "tu_khoa": [{"at": "khám.", "text": "DẤU HIỆU BÁO ĐỘNG → ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Và đau ngực cũng có thể là do tim, không phải dạ dày. Đau ngực kèm khó thở, hoặc đau lan lên hàm, vai, tay, thì gọi 115 ngay, đừng tự cho là ợ nóng.",
+      "tu_khoa": [{"at": "115", "text": "GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Còn hằng ngày: giảm cân nếu đang thừa cân, bỏ thuốc lá, kê cao đầu khi ngủ bằng gối hoặc nêm xốp, và để ý thói quen ăn uống. Triệu chứng cứ quay lại hoài, hãy hỏi bác sĩ.",
+      "tu_khoa": [{"at": "kê", "text": "KÊ CAO ĐẦU KHI NGỦ"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Hóa ra, chuyện cháy ở ngực là chuyện của một cái van nhỏ. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
