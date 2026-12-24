@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"oxalate": "ốc xa lát", "phosphorus": "phốt pho", "golf": "gôn", "11%": "mười một phần trăm", "6%": "sáu phần trăm", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Có viên sỏi chỉ bằng hạt cát mà gây ra cơn đau nhói, từng đợt. Nó từ đâu ra vậy? Mình chui vào thận xem nhé!",
+      "tu_khoa": [{"at": "hạt", "text": "BẰNG HẠT CÁT"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Bước một: thận lọc máu và tạo ra nước tiểu. Trong nước tiểu luôn có sẵn các khoáng chất như canxi, oxalate và phosphorus. Ở mức thấp thì chúng chẳng gây vấn đề gì.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 1: KHOÁNG CHẤT TRONG NƯỚC TIỂU"}],
+      "labels": [{"at": "thận", "text": "Thận"}, {"at": "canxi,", "text": "Canxi"}]
+    },
+    {
+      "id": "s3",
+      "text": "Bước hai: khi các khoáng chất này lên quá cao, chúng bắt đầu kết lại với nhau thành những hạt cứng như đá.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 2: KẾT LẠI THÀNH HẠT CỨNG"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Bước ba: hạt lớn dần. Có viên bé như hạt cát, có viên to bằng hạt đậu, và hiếm hơn là to bằng quả bóng golf.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 3: LỚN DẦN"}],
+      "labels": [{"at": "cát,", "text": "Hạt cát"}, {"at": "đậu,", "text": "Hạt đậu"}, {"at": "golf.", "text": "Bóng golf"}]
+    },
+    {
+      "id": "s5",
+      "text": "Loại phổ biến nhất là sỏi canxi. Nghe tên dễ tưởng ăn canxi là thủ phạm, nhưng không phải. Canxi trong thức ăn, ở mức vừa đủ, còn giúp chặn các chất gây sỏi.",
+      "tu_khoa": [{"at": "không", "text": "CANXI KHÔNG PHẢI THỦ PHẠM"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Bước bốn: sỏi đi xuống đường tiểu. Viên nhỏ có thể tự ra ngoài, ít hoặc không đau. Viên mắc kẹt thì có thể chặn dòng nước tiểu, kèm cơn đau nhói từng đợt ở lưng, hông hay bụng dưới.",
+      "tu_khoa": [{"at": "Bước", "text": "BƯỚC 4: ĐI XUỐNG ĐƯỜNG TIỂU"}],
+      "labels": [{"at": "tiểu.", "text": "Niệu quản"}, {"at": "mắc", "text": "Sỏi kẹt"}]
+    },
+    {
+      "id": "s7",
+      "text": "Đau dữ dội, tiểu ra máu, buồn nôn, nhất là kèm sốt hoặc ớn lạnh, thì hãy đi khám ngay, đừng chờ.",
+      "tu_khoa": [{"at": "khám", "text": "ĐI KHÁM NGAY"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Còn phòng sỏi? Uống đủ nước, chủ yếu là nước lọc, là việc quan trọng nhất bạn có thể làm. Ăn bớt mặn cũng giúp. Muốn biết mình nên uống bao nhiêu, hãy hỏi bác sĩ.",
+      "tu_khoa": [{"at": "nước", "text": "UỐNG ĐỦ NƯỚC"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Sỏi thận khá thường gặp. Ở Mỹ, khoảng 11% đàn ông và 6% phụ nữ từng bị ít nhất một lần trong đời. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [{"at": "11%", "text": "MỸ: 11% NAM · 6% NỮ"}],
+      "labels": []
+    }
+  ]
+}

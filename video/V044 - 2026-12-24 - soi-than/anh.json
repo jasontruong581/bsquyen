@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. Kidney stones are always shown as small rough pale-brown mineral stones. No people's faces, no text, no letters, no numbers, no labels, no watermark.",
+  "items": [
+    {"file": "s1-vien-soi-nho.png", "prompt": "Extreme close-up of one tiny rough pale-brown kidney stone about the size of a grain of sand resting next to a few real grains of sand on a dark glossy surface, warm rim light, macro photograph look."},
+    {"file": "s2-than-cat-doc.png", "prompt": "Anatomical coronal cut-through of one human kidney (bean shaped): outer reddish cortex, inner darker cone-shaped medullary pyramids pointing toward the center, the funnel-like renal pelvis in the middle that narrows into the ureter leaving at the bottom, the renal artery and renal vein entering at the hilum. Clean, accurate, translucent soft glow, kidney only."},
+    {"file": "s2-nuoc-tieu-khoang-chat.png", "prompt": "Microscopic-style view of pale yellow fluid (urine) with tiny scattered mineral particles floating inside, softly glowing, sparse and calm. Abstract but realistic, no text."},
+    {"file": "s3-ket-lai-thanh-hat.png", "prompt": "Close-up inside a kidney collecting chamber (renal calyx, smooth pink-red lining): tiny pale mineral particles clumping together into a small hard rough pebble attached near the wall, a few more particles drifting toward it. One idea only: minerals sticking together into a stone."},
+    {"file": "s4-ba-co-soi.png", "prompt": "Three kidney stones lined up from left to right on a dark glossy surface, each beside a familiar real object for scale: a tiny stone beside a few grains of sand, a medium stone beside a green pea, and a large stone beside a white golf ball. Rough pale-brown stones, even lighting, clean composition, no text."},
+    {"file": "s5-soi-canxi.png", "prompt": "Macro close-up of a single spiky, rough, dark-brown calcium oxalate kidney stone with tiny sharp crystal points on its surface, dramatic rim light on a dark red background."},
+    {"file": "s6-duong-tiet-nieu.png", "prompt": "Anatomical front view of the urinary tract: two bean-shaped kidneys high on both sides of the spine area, each with a thin tube, the ureter, running down toward the pear-shaped bladder at the bottom center. Symmetrical, clean, accurate, translucent soft glow, urinary organs only."},
+    {"file": "s6-soi-ket-nieu-quan.png", "prompt": "Cutaway of a ureter (a thin muscular tube) with a small rough kidney stone lodged inside it, blocking the passage. Above the stone the tube is slightly widened with pale yellow urine collecting, below the stone the tube is narrow and empty. Side view, one stone only."},
+    {"file": "s7-dau-lung-hong.png", "prompt": "A person seen from behind in a dark room, only the back and waist visible from shoulders to hips in a simple loose shirt, one hand pressing on the side of the lower back where a soft warm red glow marks the area of pain. No face, no head details, calm and restrained, not dramatic."},
+    {"file": "s8-ly-nuoc.png", "prompt": "A clear glass of water with a soft highlight and a few ripples, standing on a dark surface with a jug of water blurred behind it, fresh clean feeling, warm rim light."}
+  ]
+}
