@@ -55,6 +55,8 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V038 | dot-quy | feat/video-v038-dot-quy | 24/02/2027 17:30 (khung ngang) | 27/01/2027 | CÓ: chủ kênh đã duyệt bản làm lại hình 23/12/2026, đã có Release; chưa có PR (không cần) |
 | V039 | thuoc-giam-dau | feat/video-v039-thuoc-giam-dau | 26/02/2027 17:30 | 29/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần) |
 | V040 | lap-da-day | feat/video-v040-lap-da-day | 28/02/2027 17:30 | 31/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần); 141,9 giây nên đăng qua /videos |
+| V041 | mot-giot-mau | feat/video-v041-giot-mau | 02/03/2027 17:30 | 02/02/2027 | CÓ: chủ kênh duyệt hình 24/12/2026, đổi chữ "Bản N" thành "Thành phần N" theo góp ý, đã có Release; chưa có PR (không cần); 90,1 giây nên đăng qua /videos; video thử bộ 3D mới |
+| V042 | mang-xo-vua | feat/video-v042-mang-xo-vua | 04/03/2027 17:30 | 04/02/2027 | CÓ: chủ kênh đã duyệt 24/12/2026 (đổi chữ "Bản N" thành "Bước N" theo góp ý), đã có Release; chưa có PR (không cần); video thử bộ 3D mới |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
