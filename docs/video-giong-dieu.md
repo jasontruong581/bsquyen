@@ -59,3 +59,24 @@ Khuôn tham chiếu: `video/V004 - 2026-11-26 - gan-tham-lang/canh/` (`World.tsx
 - Bố cục an toàn Reels (khung 1080x1920, hằng số ở `video/src/common/layout.ts`): phụ đề nằm ở khoảng 60 đến 68% chiều cao (y 1150 đến 1300), lề phải chừa 160px cho cột nút, từ y 1450 trở xuống chỉ là nền, hình quan trọng nằm trong y 250 đến 1150.
 - Câu kết bắt buộc, đọc thành lời và hiện phụ đề: "Follow để hiểu rõ hơn về cơ thể mình nhé!"
 - Hình mặc định là 2D (SVG trong Remotion). Chủ đề cần chiều sâu (cấu trúc cơ quan, chuyển động không gian) thì dùng 3D bằng three.js.
+- Bộ dựng giải phẫu 3D (ống mạch, mạch nhánh, hồng cầu, lớp kính) ở `video/src/common/giai-phau/` (xem README trong thư mục); đo khung trống bằng `npm run check:trong -- <mp4|id|slug>` (trong `video/`), ngưỡng 40% như mục 7 ở trên.
+
+## Lên cảnh
+
+Làm trước khi viết `canh/*.tsx`, cho mỗi cảnh (beat) của video.
+
+1. **Một câu tóm cảnh:** "Người xem thấy [vật] làm [gì] ở [đâu], hé lộ [ý]." Ví dụ: "thấy hồng cầu trôi trong lòng mạch rồi lùi ra thấy mạch chia nhánh trên dạ dày, hé lộ máu đi nuôi từng lớp thành dạ dày". Không viết được một câu thì cảnh chưa rõ, tách hoặc bỏ.
+2. **Thử che chữ 2 giây:** che hết chữ, xem 2 giây. Ánh sáng, tỉ lệ và chuyển động vẫn phải cho biết đang xem gì và chuyện gì đang xảy ra. Nếu chỉ còn các khung phẳng thì thiết kế lại quanh một vật có thật.
+3. **Ngân sách chữ:** mỗi cảnh tối đa 1 cụm chữ chính và 1 dòng phụ (phụ đề lời đọc không tính). Nhãn khác gắn thẳng vào bộ phận bằng đường chỉ; bỏ chữ nhỏ trang trí.
+4. **Dựng dần trong mỗi cảnh, đừng đổ hết ở giây đầu:**
+
+   | Thời điểm trong cảnh | Việc |
+   | --- | --- |
+   | 0 – 0,3 s | Khung, bối cảnh, mốc toạ độ |
+   | 0,3 – 1,6 s | Cấu trúc chính hiện dần (đường cong, mạch, lớp) |
+   | 1,6 – 2,4 s | Điểm nhấn đúng câu chốt, kèm SFX |
+   | giữ 0,8 – 1,2 s | Để mắt kịp hiểu rồi mới chuyển |
+
+   Đổi tâm điểm (camera, vật chính) mỗi 3,5 – 5 giây. Camera chỉ chuyển động khi bộc lộ tỉ lệ hoặc đổi quan hệ với vật, không trôi vô cớ.
+5. **Chọn thẻ phong cách** cho cảnh 3D giải phẫu: [nội soi](the-phong-cach/noi-soi.md), [mặt cắt mô](the-phong-cach/mat-cat-mo.md), [tế bào vi mô](the-phong-cach/te-bao-vi-mo.md). Thẻ ghi bảng cảnh, bảng màu và phạm vi y khoa; chỉ là gợi ý dựng, không sao chép hình hay bố cục của nguồn nào.
+6. **Gắn nhãn "Hình minh hoạ"** cho mọi cảnh giải phẫu 3D: kích thước, tốc độ và màu là ước lệ, không phải ảnh thật của bệnh nhân.
