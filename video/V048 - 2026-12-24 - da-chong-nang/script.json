@@ -1,0 +1,74 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"UV": "u vê", "UVA": "u vê a", "UVB": "u vê bê", "SPF": "ét pê ép", "30": "ba mươi", "97%": "chín mươi bảy phần trăm", "15": "mười lăm", "ml": "mi li lít", "DNA": "đê en a", "CDC": "xê đê xê", "Follow": "phô lô"},
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Da bạn chống nắng cả ngày mà bạn không hay biết. Bằng cách nào? Và vì sao da rám nắng thật ra là da đang kêu cứu?",
+      "tu_khoa": [{"at": "kêu", "text": "DA ĐANG KÊU CỨU"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Da có ba lớp: biểu bì ở ngoài cùng, lớp bì bên dưới, sâu nhất là lớp mỡ dưới da.",
+      "tu_khoa": [],
+      "labels": [{"at": "biểu", "text": "Biểu bì"}, {"at": "bì", "text": "Lớp bì"}, {"at": "mỡ", "text": "Lớp mỡ dưới da"}]
+    },
+    {
+      "id": "s3",
+      "text": "Nắng có hai loại tia cực tím chính. UVB tác động lớp biểu bì, gây cháy nắng. UVA đi sâu tới lớp bì, liên quan lão hóa, nếp nhăn.",
+      "tu_khoa": [{"at": "UVB", "text": "UVB: CHÁY NẮNG"}, {"at": "UVA", "text": "UVA: LÃO HÓA"}],
+      "labels": [{"at": "UVB", "text": "UVB"}, {"at": "UVA", "text": "UVA"}]
+    },
+    {
+      "id": "s4",
+      "text": "Nhưng biểu bì có đội bảo vệ: tế bào sắc tố ở đáy làm ra melanin, sắc tố nâu giúp da hấp thụ bớt tia cực tím.",
+      "tu_khoa": [{"at": "melanin,", "text": "MELANIN"}],
+      "labels": [{"at": "tế", "text": "Tế bào sắc tố"}]
+    },
+    {
+      "id": "s5",
+      "text": "Nắng nhiều, các tế bào này tăng ca, da sẫm lại: gọi là rám nắng. Nhưng theo CDC, rám hay cháy đều là dấu hiệu da bị tổn thương.",
+      "tu_khoa": [{"at": "rám", "text": "RÁM NẮNG = TỔN THƯƠNG"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Tổn thương cộng dồn theo năm tháng: tia cực tím làm hỏng DNA tế bào da, về lâu dài có thể dẫn đến ung thư da, kể cả ở người da sẫm màu.",
+      "tu_khoa": [],
+      "labels": [{"at": "DNA", "text": "DNA bị tổn thương"}]
+    },
+    {
+      "id": "s7",
+      "text": "Tin tốt: bảo vệ da mỗi ngày giúp giảm nguy cơ này. Tránh nắng gắt, nhất là mười giờ sáng đến bốn giờ chiều, và che chắn: bóng râm, áo dài tay, mũ rộng vành, kính chống tia cực tím.",
+      "tu_khoa": [{"at": "mười", "text": "TRÁNH 10H – 16H"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Kem chống nắng chỉ là lớp bảo vệ thêm. Hội Da liễu Hoa Kỳ khuyên loại phổ rộng, SPF 30 trở lên. SPF 30 lọc khoảng 97% tia UVB; phổ rộng là chắn cả UVA lẫn UVB.",
+      "tu_khoa": [{"at": "SPF", "text": "SPF 30+  PHỔ RỘNG"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Bôi cho đủ: người lớn cần khoảng 30 ml, đầy một ly nhỏ, bôi trước khi ra nắng 15 phút, rồi bôi lại mỗi hai giờ, hoặc sau khi bơi, đổ mồ hôi.",
+      "tu_khoa": [{"at": "30", "text": "30 ML · 15 PHÚT · 2 GIỜ"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Đừng dùng giường tắm nắng nhân tạo. Mảng da lạ lớn dần, đổi màu, hoặc ngứa, chảy máu, đóng vảy quá bốn tuần: hãy đi khám da liễu.",
+      "tu_khoa": [{"at": "bốn", "text": "BẤT THƯỜNG > 4 TUẦN: ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Da là lá chắn đầu tiên của cơ thể. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
