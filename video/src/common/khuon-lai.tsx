@@ -29,10 +29,10 @@ export const MoCat = ({t, at, mo = 0.25, mau = '#1a0508'}: {t: number; at: numbe
 };
 
 /* ---------- thẻ kính tối ---------- */
-export const The = ({children, style, sang = false, mo = 1}: {children: ReactNode; style?: CSSProperties; /** viền hổ phách, nổi bật */ sang?: boolean; /** độ mờ cả thẻ */ mo?: number}) => (
+export const The = ({children, style, sang = false, mo = 1, nhe = false}: {children: ReactNode; style?: CSSProperties; /** viền hổ phách, nổi bật */ sang?: boolean; /** độ mờ cả thẻ */ mo?: number; /** nền kính nhẹ (ảnh phía sau còn thấy chi tiết) */ nhe?: boolean}) => (
   <div
     style={{
-      background: sang ? 'rgba(54,12,22,0.9)' : 'rgba(26,5,10,0.78)',
+      background: nhe ? (sang ? 'rgba(54,12,22,0.62)' : 'rgba(26,5,10,0.5)') : sang ? 'rgba(54,12,22,0.9)' : 'rgba(26,5,10,0.78)',
       border: `3px solid ${sang ? MAU.ham : 'rgba(255,255,255,0.16)'}`,
       borderRadius: 32,
       boxShadow: sang ? '0 0 38px rgba(255,179,71,0.35), 0 14px 40px rgba(0,0,0,0.45)' : '0 14px 40px rgba(0,0,0,0.45)',
@@ -70,7 +70,7 @@ export type MucLuoi = {bieuTuong: string; tieuDe: string; phu?: string; /** giâ
 
 /** Lưới thẻ biểu tượng: thẻ hiện lúc `t` của nó, thẻ đang nói sáng (viền hổ phách, phóng nhẹ), thẻ còn lại mờ 45 %.
  *  `hetLuc` = giây thẻ cuối hết sáng (mặc định sáng tới hết cảnh). `vung` = {x, y, w, h} vùng đặt lưới (mặc định giữa khung ngang, chừa phụ đề). */
-export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150, w: 1640, h: 740}, cao, kieu = 'doc', co = 40}: {t: number; muc: MucLuoi[]; cot: number; hetLuc?: number; vung?: {x: number; y: number; w: number; h: number}; cao?: number; /** doc: biểu tượng trên, chữ dưới; ngang: biểu tượng trái, chữ phải (cột hẹp) */ kieu?: 'doc' | 'ngang'; /** cỡ chữ tiêu đề */ co?: number}) => {
+export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150, w: 1640, h: 740}, cao, kieu = 'doc', co = 40, nhe = false}: {t: number; muc: MucLuoi[]; cot: number; nhe?: boolean; hetLuc?: number; vung?: {x: number; y: number; w: number; h: number}; cao?: number; /** doc: biểu tượng trên, chữ dưới; ngang: biểu tượng trái, chữ phải (cột hẹp) */ kieu?: 'doc' | 'ngang'; /** cỡ chữ tiêu đề */ co?: number}) => {
   const hang = Math.ceil(muc.length / cot);
   const gap = 34;
   const cw = (vung.w - gap * (cot - 1)) / cot;
@@ -91,7 +91,7 @@ export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150,
         if (!hienRoi) return null;
         return (
           <div key={i} style={{position: 'absolute', left: vung.x + lech + c * (cw + gap), top: vung.y + r * (ch + gap), width: cw, height: ch, opacity: (laDang ? 1 : 0.45) * vao, transform: `translateY(${(1 - vao) * 26}px) scale(${laDang ? 1.035 : 1})`}}>
-            <The sang={laDang} style={{width: '100%', height: '100%', display: 'flex', flexDirection: kieu === 'doc' ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: kieu === 'doc' ? 14 : 28, padding: '0 28px', textAlign: kieu === 'doc' ? 'center' : 'left'}}>
+            <The nhe={nhe} sang={laDang} style={{width: '100%', height: '100%', display: 'flex', flexDirection: kieu === 'doc' ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: kieu === 'doc' ? 14 : 28, padding: '0 28px', textAlign: kieu === 'doc' ? 'center' : 'left'}}>
               <div style={{position: 'relative', width: ico, height: ico, flexShrink: 0}}>
                 <BieuTuong ten={m.bieuTuong} size={ico} color={m.mauBieuTuong ?? (laDang ? MAU.ham : '#ffd9c2')} />
                 {m.gachCheo && <GachCheo size={ico} />}
@@ -111,11 +111,11 @@ export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150,
 /* ---------- danh sách tick (khung ngang) ---------- */
 export type DongTick = {text: string; t: number; bieuTuong?: string};
 /** Thẻ lớn có tiêu đề và các dòng tick hiện lần lượt theo lời. `mau` = màu viền/tiêu đề ('ham' mặc định, 'do' cho cấp cứu). */
-export const DanhSachTick = ({t, tieuDe, dong, x = 360, y = 160, w = 1200, mau = 'ham', co = 44}: {t: number; tieuDe: string; dong: DongTick[]; x?: number; y?: number; w?: number; mau?: 'ham' | 'do'; co?: number}) => {
+export const DanhSachTick = ({t, tieuDe, dong, x = 360, y = 160, w = 1200, mau = 'ham', co = 44, nhe = false}: {t: number; nhe?: boolean; tieuDe: string; dong: DongTick[]; x?: number; y?: number; w?: number; mau?: 'ham' | 'do'; co?: number}) => {
   const m = mau === 'do' ? MAU.do : MAU.ham;
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w}}>
-      <The style={{padding: '30px 44px', borderColor: m}}>
+      <The nhe={nhe} style={{padding: '30px 44px', borderColor: m}}>
         <div style={{fontWeight: 900, fontSize: co + 8, color: m, marginBottom: 18, lineHeight: 1.2}}>{tieuDe}</div>
         {dong.map((d, i) => {
           const hien = P(t, d.t, 0.35);

@@ -150,4 +150,4 @@ Ngày truy cập tất cả nguồn: **24/12/2026**. Khuôn theo `NGUON.md` củ
 
 ## Âm thanh
 
-Toàn bộ nhạc không phải ghi công (`docs/video-nhac-sfx.md`): `handel-la-paix` (CC0), `sci-fi-game`, `pop-06`, `hazy-after-hours`, `digital-clouds`, `down-the-river`, `just-keep-walking` (Mixkit, chỉ bản cục bộ). Chi tiết theo chương ở `canh-ke-hoach.md`.
+Bản dựng khuôn lai dùng (theo chương): `silver-blue-light` (chương 0-1) và `windswept` (chương 2), cả hai Kevin MacLeod, CC BY 4.0, đã ghi công trong caption `post.json`; `handel-la-paix` (CC0, các chương giữa); `mountains` (Mixkit, kết, **chỉ có bản cục bộ**, không đưa lên kho). Chưa nghe thử bản trộn. Đoạn cấp cứu và nội dung nặng được hạ nhạc, chỉ dùng SFX nhẹ.
