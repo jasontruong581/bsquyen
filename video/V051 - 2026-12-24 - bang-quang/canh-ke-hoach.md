@@ -21,9 +21,8 @@ Chưa dựng code cảnh. Khi dựng: ảnh nằm trong vùng y 250 đến 1150,
 
 ## Nhạc và SFX
 
-- Nhạc chính `sincerely` (Kevin MacLeod, CC BY 4.0, đã có dòng ghi công trong caption `post.json`) từ 0,0; bài kết `just-keep-walking` (Mixkit, không ghi công) vào từ giây 61,0 để sáng lên đúng lúc lời chuyển sang việc nên làm (`musicEnd="just-keep-walking" musicEndAt={61}`, chéo 1,5 giây; bài dài 100 giây, đủ phủ đến 82,0).
-- Khớp quy tắc không lặp: `sincerely` ở V037 và V044 (cách 7 video); `just-keep-walking` ở V037, V041 và V047 (cách 4 video).
-- `sincerely` nằm ở `video/public/music/` (đã commit); `just-keep-walking` ở `audio-local/music/` trên máy dựng (không commit).
+- Bản dựng khuôn lai (`canh-lai/`): một bài nền `november-snow` (CC0, không ghi công, nằm ở `video/public/music/`) cả video; nhạc hạ 2,5 dB ở s9 (cấp cứu), SFX trong s9 chỉ `tick-soft-01` và `thump-soft-01`. Dòng ghi công `sincerely` (CC BY) đã bỏ khỏi caption `post.json`.
+- Kế hoạch cũ (không dùng nữa): `sincerely` (Kevin MacLeod, CC BY 4.0) + bài kết `just-keep-walking` (Mixkit) từ giây 61,0.
 
 ## Điểm cần chú ý khi dựng
 
