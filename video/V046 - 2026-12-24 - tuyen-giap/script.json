@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"hoóc": "hoóc", "5%": "năm phần trăm", "1%": "một phần trăm", "12": "mười hai", "i-ốt": "i ốt", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Một tuyến nhỏ hình cánh bướm ở trước cổ, mà điều khiển cách cả cơ thể dùng năng lượng. Tuyến giáp nhỏ mà có võ đấy!",
+      "tu_khoa": [{"at": "cánh", "text": "TUYẾN GIÁP"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Nó nằm ngay phía trước khí quản, ở cổ. Nó tạo ra hoóc môn giáp, loại hoóc môn ảnh hưởng đến nhịp tim, nhiệt độ cơ thể và cách cơ thể dùng năng lượng.",
+      "tu_khoa": [],
+      "labels": [{"at": "tuyến,", "text": "Tuyến giáp"}, {"at": "khí", "text": "Khí quản"}]
+    },
+    {
+      "id": "s3",
+      "text": "Cứ tưởng tượng tuyến giáp là nút chỉnh ga của cơ thể. Hoóc môn vừa đủ thì mọi thứ chạy êm.",
+      "tu_khoa": [{"at": "nút", "text": "NÚT CHỈNH GA"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Khi tuyến giáp làm việc quá mạnh, gọi là cường giáp: tim đập nhanh, sụt cân dù ăn vẫn ngon miệng, ra nhiều mồ hôi, sợ nóng, hay bồn chồn và khó ngủ.",
+      "tu_khoa": [{"at": "cường", "text": "CƯỜNG GIÁP"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Ngược lại, khi nó làm việc yếu, gọi là suy giáp: mệt mỏi, tăng cân, sợ lạnh, da khô, tim đập chậm.",
+      "tu_khoa": [{"at": "suy", "text": "SUY GIÁP"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Điều đáng chú ý là suy giáp thường đến từ từ, nhiều người không nhận ra trong nhiều tháng, thậm chí nhiều năm. Ở Mỹ, gần 5% người từ 12 tuổi trở lên bị suy giáp, phần lớn là nhẹ. Cường giáp khoảng 1%.",
+      "tu_khoa": [{"at": "5%", "text": "MỸ: SUY GIÁP ~5% · CƯỜNG GIÁP ~1%"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Cổ sưng to, hoặc những dấu hiệu trên kéo dài, thì nên đi khám. Bác sĩ sẽ tìm nguyên nhân và điều trị cho đúng.",
+      "tu_khoa": [{"at": "khám.", "text": "ĐI KHÁM"}],
+      "labels": [{"at": "sưng", "text": "Cổ sưng"}]
+    },
+    {
+      "id": "s8",
+      "text": "Và một lời dặn quan trọng: đừng tự uống hoóc môn giáp hay bổ sung i-ốt liều cao. Thừa hay thiếu hoóc môn đều gây vấn đề, và i-ốt quá nhiều cũng có thể làm tuyến giáp hoạt động kém đi. Đang dùng thuốc thì không tự ngưng, hãy hỏi bác sĩ.",
+      "tu_khoa": [{"at": "đừng", "text": "KHÔNG TỰ UỐNG HOÓC MÔN, I-ỐT"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Tuyến giáp nhỏ, nhưng giữ nhịp cho cả cơ thể. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

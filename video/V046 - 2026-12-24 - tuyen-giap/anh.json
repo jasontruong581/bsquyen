@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. The thyroid gland is always a butterfly-shaped, warm pinkish-brown gland. No people's faces, no text, no letters, no numbers, no labels, no watermark.",
+  "items": [
+    {"file": "s1-tuyen-giap-o-co.png", "prompt": "Anatomical front view of the neck in cut-away: the larynx (voice box) at the top, the trachea (windpipe, a ribbed tube) running down the middle, and the butterfly-shaped thyroid gland wrapped around the front of the upper trachea just below the larynx, with its two lobes on either side and a thin bridge across the middle. Neck structures only, no face, no head."},
+    {"file": "s2-tuyen-giap-gan-canh.png", "prompt": "Close-up of the thyroid gland alone: two plump pinkish-brown lobes connected by a narrow bridge (isthmus) in front of a section of the ribbed trachea, fine red blood vessels on its surface, soft glow. Symmetrical butterfly shape, clean and accurate."},
+    {"file": "s2-te-bao-tuyen-giap.png", "prompt": "Microscopic view of thyroid tissue: round hollow follicles lined by a single ring of cube-shaped cells, filled with pale pink gel in the center, small red capillaries between follicles, tiny glowing golden particles leaving the cells into the capillaries. Cells only, no text."},
+    {"file": "s3-nut-chinh-ga.png", "prompt": "A single large vintage metal control knob in the middle position on a dark panel, soft glowing ring around it, a few warm light particles around, abstract metaphor for a body's energy dial. No numbers, no markings, no text on the dial."},
+    {"file": "s4-tim-dap-nhanh.png", "prompt": "Anatomical human heart in front view with aorta and coronary arteries, glowing bright red with several soft concentric pulse rings radiating outward as if beating fast, energetic but not alarming, dark wine-red background. Heart only."},
+    {"file": "s4-mo-hoi.png", "prompt": "Macro close-up of skin of a forearm with fine beads of sweat catching the light, warm tones. Skin only, no face, no text."},
+    {"file": "s5-lanh-met.png", "prompt": "Two hands wrapped around a warm mug under a thick knitted blanket, soft low warm light, slow tired mood, only hands and the blanket visible, no face."},
+    {"file": "s6-dong-ho-cat.png", "prompt": "An hourglass with fine sand slowly falling, soft warm light, dark wine-red background, calm metaphor for slow gradual change over months and years. No numbers, no text."},
+    {"file": "s7-co-sung-to.png", "prompt": "Anatomical front view of the neck structures: larynx, trachea, and an enlarged thyroid gland (goiter) with both lobes visibly swollen and bulging outward at the front of the neck, still symmetrical butterfly shape, pinkish-brown, with fine red vessels. Neck structures only, no face, no head, calm clinical tone."},
+    {"file": "s8-vien-nang-dung-lai.png", "prompt": "An open palm of a hand held out, a few plain unlabeled white capsules scattered on it, with a soft red glow behind and a feeling of caution, dark background. Capsules plain without any marking or text, no face."}
+  ]
+}
