@@ -14,7 +14,7 @@ Phần mã viết lại từ các demo MIT của `doorlessai/explainer-video` (b
 | `dong-mau.ts` + `hong-cau.tsx` | Hồng cầu lõm hai mặt (`InstancedMesh`) chảy trong lòng ống; `dong-mau.ts` là phần thuần để test bằng node, `HongCauChay` là component. |
 | `lop-kinh.tsx` | Lớp kính tuỳ chọn (DOF, AO, vầng sáng, vignette, hạt phim). **Mặc định tắt**; bật bằng cách render `<LopKinh tieuCu={...} />` trong canvas. |
 
-| `vat-lieu.tsx` | `vatLieuTrongSuot` / `OngTrongSuot`: thành mạch, màng tế bào trong suốt theo góc nhìn (Fresnel), không có vệt sáng dọc tim ống; độ mờ đổi qua `datDoDuc` mà không biên dịch lại. |
+| `vat-lieu.tsx` | `vatLieuTrongSuot` / `OngTrongSuot`: thành mạch, màng tế bào trong suốt theo góc nhìn (Fresnel), không có vệt sáng dọc tim ống; độ mờ đổi qua `datDoDuc` mà không biên dịch lại. `themHoaVan` thêm vân màu lên mặt tế bào lớn (nhiễu theo toạ độ trong vật thể) để cận cảnh không phẳng một màu. |
 | `nen-mo.tsx` | `NenMo`: vòm nền chuyển màu có vân + đốm mô lớn mờ + hạt huyết tương mịn, bám theo máy quay (không còn mảng tối phẳng ở đỉnh cảnh rộng). `DamHat`: đám hạt cuộn vòng. Shader có `colorspace_fragment` vì R3F bật lại quản lý màu khi chạy. |
 | `moi-truong.tsx` | `useMoiTruong` (phản chiếu), `DenTheoCamera` (ba đèn), `taoMayQuayDoan` (máy quay nhiều đoạn, mỗi thế giới một đường Hermite, có `project` cho nhãn 2D). |
 | `sinh-hoc.tsx` | Tế bào và hạt cho cảnh máu: `BachCau` (biến dạng, thò chân giả), `taoHinhTieuCau`, `taoHinhViKhuan`, `taoHinhLDL`, và `DongHatChay` (một đám hạt bất kỳ chảy theo làn trong lòng ống). |
