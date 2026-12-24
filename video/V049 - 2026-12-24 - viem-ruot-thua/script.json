@@ -1,0 +1,80 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"115": "một một năm", "Follow": "phô lô"},
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đau âm ỉ quanh rốn, vài giờ sau lại dồn xuống bụng dưới bên phải. Cơn đau đi đường đó là có lý do, mình vào xem.",
+      "tu_khoa": [{"at": "rốn,", "text": "RỐN → BỤNG PHẢI"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Ruột thừa là một ống nhỏ cỡ ngón tay, gắn vào đầu ruột già, ở phía dưới bên phải bụng. Bình thường nó nằm im.",
+      "tu_khoa": [],
+      "labels": [{"at": "Ruột", "text": "Ruột thừa"}, {"at": "già,", "text": "Ruột già"}]
+    },
+    {
+      "id": "s3",
+      "text": "Bước một: tắc. Có thứ gì đó chặn lối vào ruột thừa, thường là một cục phân cứng nhỏ.",
+      "tu_khoa": [{"at": "tắc.", "text": "1. TẮC"}],
+      "labels": [{"at": "cục", "text": "Cục phân cứng"}]
+    },
+    {
+      "id": "s4",
+      "text": "Bước hai: sưng và nhiễm trùng. Vi khuẩn sinh sôi, ruột thừa viêm, sưng căng, áp lực trong ống tăng dần.",
+      "tu_khoa": [{"at": "sưng", "text": "2. SƯNG, NHIỄM TRÙNG"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Bước ba: cơn đau đầu tiên. Thần kinh chỉ báo mơ hồ về vùng giữa bụng, nên bạn đau âm ỉ quanh rốn, không chỉ ra được đúng chỗ.",
+      "tu_khoa": [{"at": "đau", "text": "3. ĐAU QUANH RỐN"}],
+      "labels": [{"at": "rốn,", "text": "Quanh rốn"}]
+    },
+    {
+      "id": "s6",
+      "text": "Bước bốn: cơn đau dời chỗ. Viêm lan ra lớp màng lót thành bụng, nơi thần kinh định vị chính xác. Giờ cơn đau dồn xuống bụng dưới bên phải, rõ và tăng dần. Ho cũng làm đau hơn.",
+      "tu_khoa": [{"at": "dời", "text": "4. ĐAU DỒN XUỐNG PHẢI"}],
+      "labels": [{"at": "bên", "text": "Bụng dưới bên phải"}]
+    },
+    {
+      "id": "s7",
+      "text": "Kèm theo thường có buồn nôn, chán ăn, sốt nhẹ.",
+      "tu_khoa": [{"at": "nôn,", "text": "BUỒN NÔN · CHÁN ĂN · SỐT"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Đừng chờ cơn đau tự hết. Chậm trễ, ruột thừa có thể vỡ và lan nhiễm trùng vào ổ bụng. Tin tốt: khám sớm, điều trị nhanh thì phòng được phần lớn biến chứng.",
+      "tu_khoa": [{"at": "chờ", "text": "ĐỪNG CHỜ"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Việc nên làm: đau bụng dưới bên phải tăng dần, kèm sốt hoặc buồn nôn, hãy đến cơ sở cấp cứu ngay. Đau dữ dội thì gọi 115.",
+      "tu_khoa": [{"at": "115.", "text": "ĐAU DỮ DỘI: GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Việc không nên làm: chườm nóng, hay tự uống thuốc giảm đau, thuốc nhuận tràng để chờ. Thuốc giảm đau có thể che mất dấu hiệu, làm bác sĩ khó chẩn đoán.",
+      "tu_khoa": [{"at": "chườm", "text": "KHÔNG CHƯỜM · KHÔNG TỰ UỐNG THUỐC"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Điều trị thường là phẫu thuật cắt ruột thừa kèm kháng sinh; ca nhẹ có thể chỉ dùng kháng sinh. Cách nào, bác sĩ quyết định.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Nhớ nhé: đau từ rốn dồn xuống bụng dưới bên phải là tín hiệu nên đi khám ngay. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
