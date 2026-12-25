@@ -1,0 +1,129 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "Follow": "phô lô"
+  },
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Sốt, đau đầu, tưởng cảm cúm. Nhưng nếu kèm những đốm tím không mất đi khi ấn vào thì sao? Đó có thể là não mô cầu.",
+      "tu_khoa": [
+        {
+          "at": "tím",
+          "text": "ĐỐM TÍM KHÔNG MẤT"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Não mô cầu là một loại vi khuẩn. Khoảng một phần mười người mang nó ở mũi họng mà không bị bệnh. Nó lây qua dịch hô hấp, khi tiếp xúc gần hoặc lâu.",
+      "tu_khoa": [],
+      "labels": [
+        {
+          "at": "họng",
+          "text": "Mũi họng"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Khi vi khuẩn lọt vào máu và lên màng não, bệnh gây viêm màng não hoặc nhiễm khuẩn huyết, và có thể nặng lên chỉ trong vài giờ.",
+      "tu_khoa": [
+        {
+          "at": "vài",
+          "text": "CHỈ TRONG VÀI GIỜ"
+        }
+      ],
+      "labels": [
+        {
+          "at": "não,",
+          "text": "Màng não"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Dấu hiệu đầu dễ nhầm với cúm: sốt đột ngột, đau đầu, cứng gáy, nôn, sợ ánh sáng, lơ mơ. Tay chân lạnh, thở nhanh là báo động; ban đỏ tím đến muộn hơn.",
+      "tu_khoa": [
+        {
+          "at": "sốt",
+          "text": "SỐT · ĐAU ĐẦU · CỨNG GÁY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Thử bằng ly thủy tinh trong: ấn thành ly lên vết ban. Vết vẫn rõ, không mờ đi là cấp cứu. Da sẫm màu khó thấy hơn, hãy xem lòng bàn tay, bàn chân.",
+      "tu_khoa": [
+        {
+          "at": "Thử",
+          "text": "THỬ BẰNG LY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Ban có thể đến muộn, hoặc không có. Đừng chờ có ban mới đi khám. Trẻ nhỏ bỏ bú, quấy khóc, người mềm nhũn, thóp phồng cũng cần đi viện ngay.",
+      "tu_khoa": [
+        {
+          "at": "chờ",
+          "text": "ĐỪNG CHỜ CÓ BAN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Dù có kháng sinh, khoảng mười đến mười lăm phần trăm người bệnh vẫn tử vong, và một phần năm người sống sót có di chứng.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Tin tốt: dùng kháng sinh sớm làm giảm nguy cơ tử vong, và đã có vắc xin. Ở Việt Nam hiện có vắc xin phòng nhiều nhóm não mô cầu; mỗi loại chỉ phòng một số nhóm.",
+      "tu_khoa": [
+        {
+          "at": "vắc",
+          "text": "ĐÃ CÓ VẮC XIN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Vắc xin hiệu quả nhưng không phòng được mọi ca. Hỏi bác sĩ xem bạn hoặc con mình có nên tiêm.",
+      "tu_khoa": [
+        {
+          "at": "Hỏi",
+          "text": "HỎI BÁC SĨ VỀ VẮC XIN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Người tiếp xúc gần với ca bệnh có thể được cho kháng sinh phòng ngừa.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Nhớ nhé: sốt kèm ban không mất khi ấn là đi cấp cứu ngay. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "cấp",
+          "text": "ĐI CẤP CỨU NGAY"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}

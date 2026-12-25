@@ -1,0 +1,56 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no logos, no watermark, no faces, no visible faces.",
+  "items": [
+    {
+      "file": "01-dom-tim-tren-da.png",
+      "prompt": "Macro close-up of a patch of pale human forearm skin with a scatter of small flat dark-purple spots and a few larger purple patches, soft side light, skin texture visible. Only skin of the forearm, no face, no blood, clean clinical look."
+    },
+    {
+      "file": "02-vi-khuan-mui-hong.png",
+      "prompt": "Close-up cutaway of the lining of the back of the nose and throat (nasopharynx): a pink moist mucosa with tiny paired round bacteria (diplococci) sitting on its surface, quiet and harmless-looking, soft glow. Only the mucosal surface and a little mucus in frame, no head or face."
+    },
+    {
+      "file": "03-vi-khuan-vao-mau.png",
+      "prompt": "Inside a blood vessel, a lengthwise view of the lumen with many red biconcave disc-shaped red blood cells flowing, and among them small paired round bacteria (diplococci) glowing pale yellow-green, a few attached to the vessel wall. Scientific illustration, clean, not gory."
+    },
+    {
+      "file": "04-mang-nao-viem.png",
+      "prompt": "Side view of a human brain with a cutaway of its three protective membranes (meninges) over the surface: the outer tough layer, the middle layer and the thin inner layer hugging the brain, the membranes looking red and inflamed with a thin layer of cloudy fluid between them. Medical illustration, only the brain, no skull face."
+    },
+    {
+      "file": "05-co-cung-dau-nhuc.png",
+      "prompt": "Translucent anatomical human figure seen from behind, only head and neck and upper back, the back of the head and the cervical spine visible as a glowing column, a soft red glow along the neck and at the base of the skull. Seen from behind so no face. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "06-tay-chan-lanh-tim.png",
+      "prompt": "A pair of adult hands resting on a plain white sheet, the fingertips pale and slightly bluish-grey as if cold, soft cool light. Only hands visible, no face, no blood, no text."
+    },
+    {
+      "file": "07-thu-bang-ly.png",
+      "prompt": "A clear drinking glass pressed with its side against the skin of a pale forearm, and through the glass the small purple spots remain clearly visible and do not fade, while some surrounding faint redness has blanched. Close-up, only forearm and glass, no face. Clinical, sober."
+    },
+    {
+      "file": "08-ban-tren-da-sam-mau.png",
+      "prompt": "The palm of a dark brown-skinned hand turned upward, with a few small slightly darker purplish-brown spots on the palm and the creases visible, soft warm light. Only the palm and fingers in frame, no face, no text."
+    },
+    {
+      "file": "09-binh-sua-khong-bu.png",
+      "prompt": "A full baby milk bottle untouched on a bedside table at night beside a soft folded blanket and a dim small lamp, quiet and worrying mood. No baby visible, no people, no text, no logos."
+    },
+    {
+      "file": "10-vac-xin-ong-tiem.png",
+      "prompt": "A small glass vaccine vial and a sterile syringe lying on a clean metal tray with an alcohol swab, cool light, dark wine-red background. No labels, no text, no people."
+    },
+    {
+      "file": "11-cap-cuu-benh-vien-dem.png",
+      "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a plain glowing white light strip above the doors, wet pavement reflecting the lights. No cross symbol of any kind, no emblems, no signs with writing, no people, calm and reassuring."
+    },
+    {
+      "file": "12-truyen-khang-sinh.png",
+      "prompt": "A hospital IV drip: a clear fluid bag hanging from a pole with a drip chamber and a thin tube running down toward a bed rail with a white sheet, dim ward light, calm and focused. No people, no labels, no text on the bag."
+    }
+  ]
+}
