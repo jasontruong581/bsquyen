@@ -1,8 +1,10 @@
 /* Bộ biểu tượng nét đơn giản (SVG 64x64, nét `currentColor`) dùng cho thẻ 2D của khuôn lai ảnh AI: lưới biểu tượng, danh sách, hàng người.
    Dùng: <BieuTuong ten="lich" size={96} color="#FFB347" />. Thêm biểu tượng mới: thêm một khoá vào ICONS (nét vẽ trong khung 0..64). */
 import type {ReactNode} from 'react';
+import {ICONS_THEM} from './bieu-tuong-them';
 
 const ICONS: Record<string, ReactNode> = {
+  ...ICONS_THEM,
   // --- chung ---
   tick: <path d="M14 34 L27 46 L51 18" />,
   dauHoi: (
