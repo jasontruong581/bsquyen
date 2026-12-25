@@ -1,0 +1,22 @@
+[
+  {
+    "at": "2026-12-25T18:23:01.358Z",
+    "step": "anh",
+    "detail": "batch: 17 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 17,
+    "tokensIn": 2603,
+    "tokensOut": 19244,
+    "usd": 0.2952
+  },
+  {
+    "at": "2026-12-25T18:27:43.907Z",
+    "step": "anh",
+    "detail": "batch: 1 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 1,
+    "tokensIn": 1733,
+    "tokensOut": 1132,
+    "usd": 0.0236
+  }
+]
