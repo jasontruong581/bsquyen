@@ -1,0 +1,56 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no logos, no watermark, no faces, no people.",
+  "items": [
+    {
+      "file": "01-ban-tiec-do-an-de-lau.png",
+      "prompt": "Warm dim still-life of a Vietnamese party table seen from a slightly raised angle: several crusty Vietnamese baguette sandwiches cut in halves with fillings, a plate of cold cooked meat, a bowl of rice, a dish of cold sliced pork, everything lukewarm and left sitting out, no steam, a few empty plates and chopsticks. Plain unbranded dishes, no people, no text."
+    },
+    {
+      "file": "02-vi-khuan-tren-thuc-an.png",
+      "prompt": "Macro view of the surface of a slice of cooked meat and soft bread filling, the food texture in the foreground, with a translucent microscopic overlay showing many tiny rod-shaped bacteria and round bacteria multiplying in clusters on the surface, glowing faintly greenish-yellow against the dark red-brown food. Scientific illustration, clean, not disgusting, no mold."
+    },
+    {
+      "file": "03-vi-khuan-bam-niem-mac-ruot.png",
+      "prompt": "Cutaway close-up of the inner lining of the small intestine: dense finger-like villi covered by a pink mucosa, with many small rod-shaped bacteria sitting on and between the villi, the mucosa slightly red and swollen near the bacteria, mucus strands. Clean medical illustration, single view, nothing else in frame."
+    },
+    {
+      "file": "04-tu-cau-vang-tiet-doc-to.png",
+      "prompt": "Macro illustration of grape-like clusters of round golden-yellow bacteria (Staphylococcus aureus) sitting in a bed of food particles, each cluster releasing tiny bright glowing particles into the surrounding food, the glowing particles clearly distinct from the bacteria. Dark red background, scientific look, no faces."
+    },
+    {
+      "file": "05-nau-chin-doc-to-van-con.png",
+      "prompt": "A steaming black cooking pot on a stove seen from the side with a translucent cutaway window into the food inside: the round bacteria are greyed out and lifeless, while small bright glowing toxin particles still float among them untouched by the heat. Orange heat glow under the pot, steam rising, dark background. One pot only."
+    },
+    {
+      "file": "06-bung-quan-dau.png",
+      "prompt": "Translucent anatomical figure of a human torso seen from the front, facing the viewer, from chest to pelvis, head and limbs cropped out of the frame, stomach and intestines visible inside, the stomach and coiled small intestine glowing soft red and slightly contracted as if cramping, faint wave-like ripples around the intestines. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "07-coc-nuoc-can.png",
+      "prompt": "A clear drinking glass almost empty, only a thin film of water and a few drops at the bottom, standing on a dark wine-red surface, a few loose salt crystals scattered beside it, dry and sparse mood, soft side light. Plain glass, no text, no logo."
+    },
+    {
+      "file": "08-pha-oresol.png",
+      "prompt": "Top-down view of a kitchen table: a clear glass of water being stirred with a spoon while pale powder dissolves into it, beside an opened plain white sachet with no printing and a measuring jug of clean water. Simple, clean, reassuring, warm light. No text, no logos, no hands showing faces."
+    },
+    {
+      "file": "09-cap-cuu-benh-vien-dem.png",
+      "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a plain glowing white light strip above the doors, wet pavement reflecting the lights. No cross symbol of any kind, no emblems, no signs with writing, no people, calm and reassuring."
+    },
+    {
+      "file": "10-khang-sinh-thuoc-cam-tieu-chay.png",
+      "prompt": "Still-life on a dark wine-red surface seen from above: a blister strip of plain white capsules next to a small brown glass bottle of tablets, arranged side by side with space around them. Plain unbranded objects, no text, no logos, no crossing symbols."
+    },
+    {
+      "file": "11-tach-do-song-do-chin.png",
+      "prompt": "Kitchen counter seen from above: two separate cutting boards side by side, one with raw red meat and a knife, the other with cooked sliced food, a bar of soap and a bowl of clean water between them, clearly separated. Clean modern kitchen look, no people, no text."
+    },
+    {
+      "file": "12-tu-lanh-cat-do-an.png",
+      "prompt": "Open household refrigerator seen from the front, cool white-blue light, covered containers of cooked food on the upper shelves and a separate sealed container of raw meat on the lowest shelf, neat and orderly. The surrounding room is dark wine-red. No people, no text, no labels."
+    }
+  ]
+}

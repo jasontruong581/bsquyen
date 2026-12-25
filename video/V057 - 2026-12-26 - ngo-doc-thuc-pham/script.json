@@ -1,0 +1,144 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "Salmonella": "san mô nê la",
+    "E": "e",
+    "coli": "cô li",
+    "oresol": "o rê xôn",
+    "Follow": "phô lô"
+  },
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Vì sao hàng trăm người ăn chung một bữa lại cùng nôn, đau bụng, như các vụ ngộ độc tập thể gần đây? Vào bụng xem vi khuẩn làm gì.",
+      "tu_khoa": [
+        {
+          "at": "ngộ",
+          "text": "NGỘ ĐỘC TẬP THỂ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Để lâu ở nhiệt độ phòng, thức ăn là khách sạn năm sao của vi khuẩn. Salmonella, E. coli, tụ cầu vàng sinh sôi nhanh.",
+      "tu_khoa": [],
+      "labels": [
+        {
+          "at": "tụ",
+          "text": "Tụ cầu vàng"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Kiểu một là nhiễm khuẩn: bạn nuốt vi khuẩn sống. Chúng nhân lên, làm ruột viêm, gây đau quặn và tiêu chảy, thường sau vài giờ đến vài ngày.",
+      "tu_khoa": [
+        {
+          "at": "nhiễm",
+          "text": "1. NHIỄM KHUẨN"
+        }
+      ],
+      "labels": [
+        {
+          "at": "ruột",
+          "text": "Niêm mạc ruột"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Kiểu hai là độc tố: tụ cầu vàng tiết độc tố ngay trong thức ăn. Nấu chín giết được vi khuẩn, nhưng độc tố vẫn còn, nên có người nôn sau nửa giờ đến tám giờ.",
+      "tu_khoa": [
+        {
+          "at": "độc",
+          "text": "2. ĐỘC TỐ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Hay gặp: buồn nôn, nôn, đau quặn bụng, tiêu chảy, đôi khi sốt. Cơ thể đang tống thứ lạ ra ngoài.",
+      "tu_khoa": [
+        {
+          "at": "nôn,",
+          "text": "NÔN · ĐAU BỤNG · TIÊU CHẢY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Nguy hiểm nhất là mất nước. Nôn và tiêu chảy kéo theo nước và muối. Khô miệng, tiểu ít, chóng mặt khi đứng dậy là dấu hiệu cảnh báo.",
+      "tu_khoa": [
+        {
+          "at": "mất",
+          "text": "NGUY HIỂM NHẤT: MẤT NƯỚC"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Uống từng ngụm nhỏ, đều đặn. Có oresol thì pha đúng hướng dẫn trên gói. Nôn thì nghỉ ít phút rồi uống tiếp, chậm hơn.",
+      "tu_khoa": [
+        {
+          "at": "ngụm",
+          "text": "UỐNG TỪNG NGỤM NHỎ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Đi viện ngay nếu tiêu chảy ra máu, sốt cao, nôn không giữ được nước, tiêu chảy quá ba ngày hoặc mất nước. Trẻ nhỏ, thai phụ đừng chờ.",
+      "tu_khoa": [
+        {
+          "at": "viện",
+          "text": "ĐI VIỆN NGAY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Đừng tự mua kháng sinh hay thuốc cầm tiêu chảy, nhất là cho trẻ. Hãy hỏi bác sĩ.",
+      "tu_khoa": [
+        {
+          "at": "kháng",
+          "text": "KHÔNG TỰ DÙNG KHÁNG SINH"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Tết đến, đồ nấu sẵn nhiều. Nhớ năm điều của Tổ chức Y tế Thế giới: giữ sạch, tách sống chín, nấu kỹ, giữ nhiệt độ an toàn, dùng nước sạch.",
+      "tu_khoa": [
+        {
+          "at": "năm",
+          "text": "5 ĐIỀU AN TOÀN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Đồ nấu sẵn đừng để nguội lâu ngoài phòng, cất tủ lạnh sớm. Nghi ngờ thì bỏ, đừng tiếc.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Nhớ nhé: ăn chín, uống sạch, thấy mất nước thì đi khám. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
