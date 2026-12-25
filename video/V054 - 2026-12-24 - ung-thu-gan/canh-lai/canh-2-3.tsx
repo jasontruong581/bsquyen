@@ -120,7 +120,8 @@ export const Canh2 = ({t}: {t: number}) => (
       <TheChu t={t} tu={W('c2-7', 'nguy')} x={90} y={780} w={1740} icon="canhBao" text="Nguy cơ tăng thêm nếu cùng lúc nhiễm viêm gan B hoặc C" co={38} sang />
     </Phan>
 
-    <Phan t={t} id="c2-8" src={IMG.gan} from={{scale: 1.1, at: {x: 0.45, y: 0.35}}} to={{scale: 1.5, at: {x: 0.4, y: 0.35}}} glow={{x: 0.45, y: 0.35, radius: 0.32, color: HO_PHACH, from: S('c2-8'), pulse: true}}>
+    {/* bàn khám: mô hình gan ở nửa trái ảnh, thẻ dồn sang phải */}
+    <Phan t={t} id="c2-8" src={IMG.banKham} from={{scale: 1.1, at: {x: 0.35, y: 0.4}}} to={{scale: 1.45, at: {x: 0.27, y: 0.36}}} glow={{x: 0.22, y: 0.27, radius: 0.22, color: HO_PHACH, from: S('c2-8'), pulse: true}}>
       <TheChu t={t} tu={W('c2-8', 'có')} x={1010} y={170} w={860} icon="khienBaoVe" text="Có nguy cơ ≠ chắc chắn sẽ bị bệnh" co={38} sang />
       <TheChu t={t} tu={W('c2-8', 'nhóm')} x={1010} y={340} w={860} icon="lich" text="Chỉ là nhóm cần theo dõi kỹ hơn" co={38} />
       <TheChu t={t} tu={W('c2-8', 'phần')} x={1010} y={510} w={860} icon="tick" text="Phần sau: theo dõi như thế nào" co={38} />
@@ -135,15 +136,15 @@ export const Canh3 = ({t}: {t: number}) => (
     <Phan
       t={t}
       id="c3-1"
-      src={IMG.gan}
-      from={{scale: 1.3, at: {x: 0.5, y: 0.35}}}
-      to={{scale: 1.6, at: {x: 0.55, y: 0.33}}}
-      glow={{x: 0.62, y: 0.3, radius: 0.18, color: 'rgba(255,90,80,0.35)', from: S('c3-1') + 1, pulse: true}}
-      callouts={[{text: 'Thuỳ phải', at: {x: 0.62, y: 0.3}, box: {x: 0.78, y: 0.7}, t: W('c3-1', 'ở')}]}
+      src={IMG.ganImLang}
+      from={{scale: 1.05, at: {x: 0.5, y: 0.4}}}
+      to={{scale: 1.3, at: {x: 0.42, y: 0.38}}}
+      glow={{x: 0.34, y: 0.3, radius: 0.2, color: 'rgba(255,90,80,0.3)', from: S('c3-1') + 1, pulse: true}}
+      callouts={[{text: 'Thuỳ phải', at: {x: 0.34, y: 0.3}, box: {x: 0.25, y: 0.82}, t: W('c3-1', 'ở')}]}
     >
       <Chuong t={t} id="c3-1" so={3} />
-      <TheChu t={t} tu={S('c3-1') + 0.3} x={70} y={170} w={1000} icon="trang" text="Giai đoạn đầu: thường rất im lặng" co={40} />
-      <TheChu t={t} tu={W('c3-1', 'chưa')} x={70} y={350} w={1000} icon="mat" text="Chưa có triệu chứng nhìn thấy hay cảm nhận được" co={36} />
+      <TheChu t={t} tu={S('c3-1') + 0.3} x={950} y={170} w={920} icon="trang" text="Giai đoạn đầu: thường rất im lặng" co={40} />
+      <TheChu t={t} tu={W('c3-1', 'chưa')} x={950} y={350} w={920} icon="mat" text="Chưa có triệu chứng nhìn thấy hay cảm nhận được" co={36} />
       <Nguon t={t} tu={S('c3-1') + 1} text="CDC; NHS" />
     </Phan>
 
@@ -175,7 +176,7 @@ export const Canh3 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c3-3" src={IMG.sieuAm} from={{scale: 1.3, at: {x: 0.35, y: 0.45}}} to={{scale: 1.5, at: {x: 0.3, y: 0.5}}}>
+    <Phan t={t} id="c3-3" src={IMG.banKham} from={{scale: 1.25, at: {x: 0.3, y: 0.45}}} to={{scale: 1.5, at: {x: 0.22, y: 0.4}}}>
       <TheChu t={t} tu={W('c3-3', 'không')} x={900} y={160} w={970} icon="canhBao" text="Không riêng gì ung thư gan" co={38} />
       <TheChu t={t} tu={W('c3-3', 'tự')} x={900} y={330} w={970} icon="bacSi" gach text="Không tự chẩn đoán" co={38} />
       <TheChu t={t} tu={W('c3-3', 'tự', 1)} x={900} y={500} w={970} icon="khienBaoVe" gach text="Cũng không tự yên tâm" co={38} />

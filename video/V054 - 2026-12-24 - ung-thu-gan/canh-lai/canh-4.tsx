@@ -47,7 +47,7 @@ const KinhHienVi = ({t, tu}: {t: number; tu: number}) => (
 
 export const Canh4 = ({t}: {t: number}) => (
   <>
-    <Phan t={t} id="c4-1" src={IMG.doiNgu} from={{scale: 1.3, at: {x: 0.3, y: 0.45}}} to={{scale: 1.6, at: {x: 0.35, y: 0.5}}}>
+    <Phan t={t} id="c4-1" src={IMG.banKham} from={{scale: 1.2, at: {x: 0.62, y: 0.5}}} to={{scale: 1.45, at: {x: 0.68, y: 0.5}}}>
       <Chuong t={t} id="c4-1" so={4} />
       <TheChu t={t} tu={W('c4-1', 'tầm')} x={70} y={170} w={900} icon="sieuAm" text="Tầm soát = kiểm tra khi chưa có triệu chứng" co={36} sang />
       <TheChu t={t} tu={W('c4-1', 'không')} x={70} y={380} w={900} icon="nguoi" gach text="Không dành cho tất cả mọi người" co={36} />

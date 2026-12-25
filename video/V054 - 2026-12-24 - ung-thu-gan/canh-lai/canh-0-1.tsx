@@ -44,10 +44,19 @@ export const Canh0 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c0-2" src={IMG.gan} from={{scale: 1.8, at: {x: 0.3, y: 0.3}}} to={{scale: 1.9, at: {x: 0.6, y: 0.3}}} glow={{x: 0.7, y: 0.3, radius: 0.18, color: DO_DIU, from: S('c0-2') + 1, pulse: true}}>
-      <TheChu t={t} tu={W('c0-2', 'giai')} x={70} y={160} w={1000} icon="trang" text="Giai đoạn đầu: thường chưa có dấu hiệu gì" co={40} />
-      <TheChu t={t} tu={W('c0-2', 'nhưng')} x={70} y={340} w={1000} icon="khienBaoVe" text="Nhưng không có nghĩa là bất lực" co={40} sang />
-      <TheChu t={t} tu={W('c0-2', 'nhóm')} x={70} y={520} w={1000} icon="lich" text="Có nhóm nguy cơ, và có cách theo dõi riêng cho họ" co={40} />
+    {/* c0-2 NGHIÊM: ảnh gan trong bóng tối, chấm nhỏ nhạt ở mép thùy phải (nửa trái ảnh) = giai đoạn đầu im lặng; thẻ dồn sang phải */}
+    <Phan
+      t={t}
+      id="c0-2"
+      src={IMG.ganImLang}
+      from={{scale: 1.2, at: {x: 0.45, y: 0.42}}}
+      to={{scale: 1.4, at: {x: 0.36, y: 0.48}}}
+      glow={{x: 0.16, y: 0.59, radius: 0.1, color: DO_DIU, from: S('c0-2') + 1, pulse: true}}
+      callouts={[{text: 'Tổn thương nhỏ, chưa gây triệu chứng', at: {x: 0.16, y: 0.59}, box: {x: 0.27, y: 0.7}, t: W('c0-2', 'giai')}]}
+    >
+      <TheChu t={t} tu={W('c0-2', 'giai')} x={960} y={160} w={910} icon="trang" text="Giai đoạn đầu: thường chưa có dấu hiệu gì" co={40} />
+      <TheChu t={t} tu={W('c0-2', 'nhưng')} x={960} y={340} w={910} icon="khienBaoVe" text="Nhưng không có nghĩa là bất lực" co={40} sang />
+      <TheChu t={t} tu={W('c0-2', 'nhóm')} x={960} y={520} w={910} icon="lich" text="Có nhóm nguy cơ, và có cách theo dõi riêng cho họ" co={40} />
     </Phan>
 
     <Phan t={t} id="c0-3" src={IMG.viTri} from={{scale: 1.4, at: {x: 0.5, y: 0.35}}} to={{scale: 1.7, at: {x: 0.35, y: 0.35}}}>
@@ -162,17 +171,18 @@ export const Canh1 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c1-6 NGHIÊM */}
-    <Phan t={t} id="c1-6" src={IMG.viTri} from={{scale: 1.4, at: {x: 0.45, y: 0.4}}} to={{scale: 1.8, at: {x: 0.42, y: 0.5}}} callouts={[{text: 'Gan', at: {x: 0.42, y: 0.54}, box: {x: 0.2, y: 0.74}, t: S('c1-6') + 0.4}]}>
-      <SoLon t={t} tu={S('c1-6') + 0.2} so="thứ 6" moTa="về số ca ung thư mới trên toàn thế giới (2022)" phu="Ước tính GLOBOCAN 2022, Cơ quan Nghiên cứu Ung thư Quốc tế (WHO)" x={940} y={200} w={930} co={170} />
-      <TheChu t={t} tu={W('c1-6', 'ung')} x={940} y={640} w={930} icon="gan" text="Ung thư gan" co={40} sang />
+    {/* trái đất ban đêm nằm ở nửa PHẢI ảnh: số liệu dồn sang trái, nhãn "Gan" bỏ (ảnh này không có gan) */}
+    <Phan t={t} id="c1-6" src={IMG.traiDat} from={{scale: 1.05, at: {x: 0.6, y: 0.45}}} to={{scale: 1.4, at: {x: 0.68, y: 0.45}}} glow={{x: 0.66, y: 0.42, radius: 0.34, color: 'rgba(255,170,70,0.35)', from: S('c1-6') + 0.4, pulse: true}}>
+      <SoLon t={t} tu={S('c1-6') + 0.2} so="thứ 6" moTa="về số ca ung thư mới trên toàn thế giới (2022)" phu="Ước tính GLOBOCAN 2022, Cơ quan Nghiên cứu Ung thư Quốc tế (WHO)" x={70} y={190} w={900} co={170} />
+      <TheChu t={t} tu={W('c1-6', 'ung')} x={70} y={690} w={900} icon="gan" text="Ung thư gan" co={40} sang />
       <Nguon t={t} tu={S('c1-6') + 1} text="GLOBOCAN 2022, IARC/WHO" />
     </Phan>
 
-    {/* c1-7 NGHIÊM */}
-    <Phan t={t} id="c1-7" src={IMG.gan} from={{scale: 1.6, at: {x: 0.5, y: 0.35}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}}>
-      <SoLon t={t} tu={W('c1-7', 'nam', 1) - 0.2} so="Số 1" moTa="Nam giới: được ghi nhận nhiều nhất" phu="Việt Nam, 2022" x={90} y={190} w={860} co={150} />
-      <SoLon t={t} tu={W('c1-7', 'đứng') - 0.2} so="Số 2" moTa="Cả nam và nữ: đứng thứ hai" phu="Việt Nam, 2022" x={990} y={190} w={860} co={150} />
-      <TheChu t={t} tu={W('c1-7', 'chủ')} x={90} y={760} w={1740} icon="tick" text="Chủ đề này rất đáng được biết rõ" co={40} sang />
+    {/* c1-7 NGHIÊM: vùng sáng đèn Đông Nam Á, hai số dồn bên trái, không chỉ đích danh một nước trên quả cầu minh hoạ */}
+    <Phan t={t} id="c1-7" src={IMG.traiDat} from={{scale: 1.7, at: {x: 0.7, y: 0.48}}} to={{scale: 1.3, at: {x: 0.66, y: 0.45}}} glow={{x: 0.68, y: 0.46, radius: 0.22, color: 'rgba(255,190,90,0.42)', from: S('c1-7') + 0.3, pulse: true}} callouts={[{text: 'Đông Nam Á', at: {x: 0.68, y: 0.46}, box: {x: 0.83, y: 0.62}, t: W('c1-7', 'nam', 1)}]}>
+      <SoLon t={t} tu={W('c1-7', 'nam', 1) - 0.2} so="Số 1" moTa="Nam giới: được ghi nhận nhiều nhất" phu="Việt Nam, 2022" x={70} y={150} w={900} co={105} />
+      <SoLon t={t} tu={W('c1-7', 'đứng') - 0.2} so="Số 2" moTa="Cả nam và nữ: đứng thứ hai" phu="Việt Nam, 2022" x={70} y={510} w={900} co={105} />
+      <TheChu t={t} tu={W('c1-7', 'chủ')} x={70} y={880} w={900} icon="tick" text="Chủ đề này rất đáng được biết rõ" co={38} sang />
       <Nguon t={t} tu={S('c1-7') + 1} text="GLOBOCAN 2022, IARC/WHO" />
     </Phan>
   </>

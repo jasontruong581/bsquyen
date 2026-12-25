@@ -1,7 +1,8 @@
 /* V054, chương 5 (Điều trị ở mức tổng quát), 6 (Giữ gan khoẻ và khi nào đi khám), 7 (Lời kết).
    Cảnh NGHIÊM (không SFX vui, nhạc hạ ở c5-5/c5-6 và đoạn cấp cứu c6-7): c5-2, c5-3, c5-5, c5-6, c6-7, c7-3. */
 import {BieuTuong} from '../../src/common/bieu-tuong';
-import {DanhSachTick, Hien, LuoiThe, ManKetNgang, MAU, Nguon, Vien} from '../../src/common/khuon-lai';
+import {DanhSachTick, Hien, LuoiThe, MAU, Nguon, Vien} from '../../src/common/khuon-lai';
+import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
@@ -82,7 +83,7 @@ export const Canh5 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c5-2 NGHIÊM nhẹ (nói về ung thư): không SFX vui */}
-    <Phan t={t} id="c5-2" src={IMG.khoiU} from={{scale: 1.2, at: {x: 0.5, y: 0.4}}} to={{scale: 1.4, at: {x: 0.4, y: 0.4}}}>
+    <Phan t={t} id="c5-2" src={IMG.banKham} from={{scale: 1.15, at: {x: 0.5, y: 0.45}}} to={{scale: 1.35, at: {x: 0.45, y: 0.5}}}>
       <Venn t={t} />
       <Nguon t={t} tu={S('c5-2') + 1} text="Hội Ung thư Hoa Kỳ" />
     </Phan>
@@ -190,7 +191,7 @@ export const Canh6 = ({t}: {t: number}) => (
       <Nguon t={t} tu={S('c6-2') + 1} text="Hội Ung thư Hoa Kỳ" />
     </Phan>
 
-    <Phan t={t} id="c6-4" src={IMG.gan} from={{scale: 1.4, at: {x: 0.3, y: 0.3}}} to={{scale: 1.7, at: {x: 0.5, y: 0.35}}}>
+    <Phan t={t} id="c6-4" src={IMG.nhiemMo} from={{scale: 1.2, at: {x: 0.35, y: 0.4}}} to={{scale: 1.45, at: {x: 0.4, y: 0.4}}}>
       <TenBuoc t={t} tu={S('c6-4') + 0.2} text="Thứ ba: hạn chế rượu bia" />
       <TheChu t={t} tu={W('c6-4', 'càng')} x={900} y={270} w={970} icon="ly" text="Càng ít càng tốt" co={42} sang />
       <TheChu t={t} tu={W('c6-4', 'nếu')} x={900} y={450} w={970} icon="bacSi" text="Đã có bệnh gan: hỏi bác sĩ có nên bỏ hẳn không" co={34} />
@@ -235,7 +236,7 @@ export const Canh6 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c6-7 NGHIÊM: dấu hiệu cấp cứu ở người xơ gan (NHS), không phụ đề đè lên thẻ */}
-    <Phan t={t} id="c6-7" src={IMG.gan} from={{scale: 1.4, at: {x: 0.4, y: 0.3}}} to={{scale: 1.3, at: {x: 0.5, y: 0.35}}} glow={{x: 0.5, y: 0.35, radius: 0.3, color: 'rgba(255,60,50,0.4)', from: S('c6-7'), pulse: true}}>
+    <Phan t={t} id="c6-7" src={IMG.hanhLang} from={{scale: 1.15, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.55, y: 0.42}}} glow={{x: 0.55, y: 0.36, radius: 0.22, color: 'rgba(255,60,50,0.4)', from: S('c6-7'), pulse: true}}>
       <Hien t={t} tu={S('c6-7') + 0.1} dy={0} style={{position: 'absolute', left: 70, top: 170, width: 800}}>
         <TheNhe style={{borderColor: MAU.do, padding: '30px 40px', display: 'flex', alignItems: 'center', gap: 36, boxShadow: '0 0 40px rgba(255,90,77,0.4)'}}>
           <BieuTuong ten="xeCapCuu" size={170} color={MAU.do} width={3} />
@@ -247,7 +248,6 @@ export const Canh6 = ({t}: {t: number}) => (
       </Hien>
       <DanhSachTick
         t={t}
-        nhe
         mau="do"
         x={930}
         y={150}
@@ -269,7 +269,7 @@ export const Canh6 = ({t}: {t: number}) => (
 /* ---------- chương 7 ---------- */
 export const Canh7 = ({t}: {t: number}) => (
   <>
-    <Phan t={t} id="c7-2" src={IMG.gan} from={{scale: 1.3, at: {x: 0.35, y: 0.3}}} to={{scale: 1.6, at: {x: 0.5, y: 0.35}}}>
+    <Phan t={t} id="c7-2" src={IMG.banKham} from={{scale: 1.15, at: {x: 0.45, y: 0.4}}} to={{scale: 1.4, at: {x: 0.6, y: 0.45}}}>
       <Chuong t={t} id="c7-2" so={7} />
       <DanhSachTick
         t={t}
@@ -317,7 +317,7 @@ export const Canh7 = ({t}: {t: number}) => (
     </Phan>
 
     <Phan t={t} id="c7-5" src={IMG.gan} from={{scale: 1.05, at: {x: 0.5, y: 0.45}}} to={{scale: 1.18, at: {x: 0.5, y: 0.42}}}>
-      <ManKetNgang t={t} tu={S('c7-5') - 0.2} />
+      <ManKetRuou t={t} tu={S('c7-5') - 0.2} />
     </Phan>
   </>
 );

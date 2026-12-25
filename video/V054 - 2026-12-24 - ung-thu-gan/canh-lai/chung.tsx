@@ -1,6 +1,6 @@
 /* Phần dùng chung của các cảnh V054: <Phan> = một cảnh ảnh AI (CanhAnh theo mốc cắt của cảnh) kèm lớp phủ 2D, ruy băng chương, thẻ chữ, khối ảnh cắt, bước + mũi tên.
    Toạ độ nhãn theo ảnh gốc 1536x1024 (coords="anh", aspect 3/2). Ảnh: 01 gan khoẻ, 02 gan trong thân, 03 tiểu thuỳ gan, 04 tế bào bất thường, 05 xơ gan,
-   06 virus viêm gan, 07 gan nhiễm mỡ, 08 ngũ cốc mốc, 09 siêu âm, 10 xét nghiệm máu, 11 máy MRI, 12 gan có khối u, 13 đội ngũ y tế, 14 tiêm vắc xin. */
+   06 virus viêm gan, 07 gan nhiễm mỡ, 08 ngũ cốc mốc, 09 siêu âm, 10 xét nghiệm máu, 11 máy MRI, 12 gan có khối u, 13 đội ngũ y tế, 14 tiêm vắc xin, 15 gan trong bóng tối (thùy phải ở nửa TRÁI ảnh), 16 bàn khám + mô hình gan (bên trái), 17 hành lang cấp cứu, 18 trái đất đêm (bên phải). */
 import type {ReactNode} from 'react';
 import {CanhAnh, type CanhAnhProps} from '../../src/common/canh-anh';
 import {Chu, useCoChu} from '../../src/common/chu-the';
@@ -44,6 +44,10 @@ export const IMG = {
   khoiU: '12-gan-co-khoi-u.png',
   doiNgu: '13-doi-ngu-y-te.png',
   vacXin: '14-tiem-vac-xin.png',
+  ganImLang: '15-gan-im-lang.png',
+  banKham: '16-ban-kham-bac-si.png',
+  hanhLang: '17-hanh-lang-cap-cuu.png',
+  traiDat: '18-trai-dat-dem-ca-moi.png',
 } as const;
 
 /** Thẻ kính nhẹ một dòng: biểu tượng + chữ (+ dòng phụ), hiện lúc `tu`. gach = gạch chéo lên biểu tượng. mau = MAU.do cho viền đỏ. */
