@@ -218,7 +218,7 @@ export const Canh4 = ({t}: {t: number}) => {
         src2={IMG.phet}
         tCheo={tc1}
         dai={1.5}
-        p1={{from: {scale: 1.1, at: {x: 0.5, y: 0.5}}, to: {scale: 1.25, at: {x: 0.5, y: 0.5}}, callouts: [{text: 'Công thức máu', at: {x: 0.45, y: 0.5}, box: {x: 0.72, y: 0.28}, t: W('c4-1', 'xét')}]}}
+        p1={{from: {scale: 1.1, at: {x: 0.5, y: 0.5}}, to: {scale: 1.25, at: {x: 0.5, y: 0.5}}, callouts: [{text: 'Công thức máu', at: {x: 0.68, y: 0.47}, box: {x: 0.4, y: 0.2}, t: W('c4-1', 'xét')}]}}
         p2={{from: {scale: 1.1, at: {x: 0.5, y: 0.5}}, to: {scale: 1.25, at: {x: 0.5, y: 0.5}}, callouts: [{text: 'Phết máu ngoại vi', at: {x: 0.5, y: 0.55}, box: {x: 0.74, y: 0.3}, t: tc1 + 1.7}]}}
         kids1={<Chuong t={t} id="c4-1" so={4} />}
         kids2={<TheChu t={t} tu={W('c4-1', 'có tế')} x={90} y={170} w={1000} icon="kinhHienVi" text="Xem hình dạng tế bào, có tế bào non bất thường không" co={36} />}
@@ -239,12 +239,12 @@ export const Canh4 = ({t}: {t: number}) => {
         src2={IMG.chau}
         tCheo={tc3}
         dai={1.5}
-        p1={{from: {scale: 1.05, at: {x: 0.5, y: 0.5}}, to: {scale: 1.2, at: {x: 0.5, y: 0.5}}, callouts: [{text: 'Chọc hút và sinh thiết tủy xương', at: {x: 0.5, y: 0.5}, box: {x: 0.72, y: 0.3}, t: W('c4-3', 'chọc')}]}}
+        p1={{from: {scale: 1.05, at: {x: 0.5, y: 0.5}}, to: {scale: 1.2, at: {x: 0.5, y: 0.5}}, callouts: [{text: 'Chọc hút và sinh thiết tủy xương', at: {x: 0.42, y: 0.26}, box: {x: 0.72, y: 0.3}, t: W('c4-3', 'chọc')}]}}
         p2={{
           from: {scale: 1.05, at: {x: 0.5, y: 0.5}},
           to: {scale: 1.3, at: {x: 0.5, y: 0.45}},
           glow: {x: 0.5, y: 0.45, radius: 0.22, color: HO_PHACH, from: tc3 + 1.6, pulse: true},
-          callouts: [{text: 'Thường lấy ở phía sau xương chậu', at: {x: 0.5, y: 0.42}, box: {x: 0.2, y: 0.3}, t: tc3 + 1.7}],
+          callouts: [{text: 'Thường lấy ở phía sau xương chậu', at: {x: 0.5, y: 0.3}, box: {x: 0.25, y: 0.3}, t: tc3 + 1.7}],
         }}
         kids2={<TheChu t={t} tu={W('c4-3', 'với')} x={1000} y={170} w={870} icon="hoSo" text="Bạch cầu cấp: thường cần xem mẫu tủy mới chẩn đoán" co={34} dac />}
       />

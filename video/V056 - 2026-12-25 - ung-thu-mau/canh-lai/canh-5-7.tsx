@@ -1,7 +1,7 @@
 /* V056, chương 5 (Điều trị ở mức tổng quát), chương 6 (Nguyên nhân và hiểu lầm) và chương 7 (Lời kết).
    Cảnh NGHIÊM (không SFX, máy chậm): c5-5, c5-6, c5-8, c5-9. Toạ độ at/glow là phân số ảnh gốc, box là phân số khung, x/y/w là pixel khung 1920x1080. */
 import {DanhSachTick, LuoiThe, Nguon} from '../../src/common/khuon-lai';
-import {SoLon} from '../../src/common/khuon-lai-them';
+import {SoLon, TieuDe} from '../../src/common/khuon-lai-them';
 import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {CanhAnh} from '../../src/common/canh-anh';
 import {Cat} from '../../src/common/khuon-lai';
@@ -97,12 +97,14 @@ export const Canh5 = ({t}: {t: number}) => {
 
       {/* c5-8 NGHIÊM: một con số, chữ hiện chậm, nền sơ đồ tối */}
       <Nen2D t={t} id="c5-8">
+        <TieuDe t={t} tu={S('c5-8') + 0.5} text="Sống sau 5 năm: con số chung" top={150} co={54} />
         <SoLon t={t} tu={W('c5-8', 'sáu')} so="khoảng 69%" moTa="người mắc bệnh bạch cầu còn sống sau 5 năm" phu="tính chung mọi loại bệnh bạch cầu và mọi lứa tuổi, giai đoạn 2016–2022" x={160} y={260} w={1600} co={190} />
         <Nguon t={t} tu={S('c5-8') + 1} text="NCI SEER" />
       </Nen2D>
 
       {/* c5-9 NGHIÊM: hai số của trẻ em trên nền sơ đồ, rồi ảnh gia đình sáng dần khi nói "y học đã tiến bộ" */}
       <Nen2D t={t} id="c5-9">
+        <TieuDe t={t} tu={S('c5-9') + 0.5} den={tSang - 0.1} text="Ở trẻ em, kết quả khác hơn" top={130} co={54} />
         <SoLon t={t} tu={W('c5-9', 'all')} den={tSang - 0.1} so="khoảng 90%" moTa="ALL ở trẻ em" x={120} y={240} w={820} co={130} />
         <SoLon t={t} tu={W('c5-9', 'aml')} den={tSang - 0.1} so="65–70%" moTa="AML ở trẻ em" x={980} y={240} w={820} co={130} />
         <TheChu t={t} tu={W('c5-9', 'đây')} den={tSang - 0.1} x={120} y={640} w={1680} icon="canhBao" text="Số trung bình của nhóm trẻ điều trị cách đây ít nhất 5 năm, không dự đoán cho riêng ai" co={34} dac />
