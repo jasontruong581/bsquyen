@@ -1,6 +1,7 @@
 /* V050, chương 2 (Vì sao thận yếu dần) và chương 3 (Dấu hiệu và biến chứng). c3-6 là cảnh NGHIÊM (tim và đột quỵ): không SFX. */
 import {BieuTuong} from '../../src/common/bieu-tuong';
 import {Hien, LuoiThe, MAU, Nguon, Vien} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
 import {LuoiAnh, TheNhe, ThuocDo, TieuDe} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
@@ -157,7 +158,7 @@ export const Canh3 = ({t}: {t: number}) => (
       <Nguon t={t} tu={S('c3-1') + 1} text="NIDDK (NIH)" />
     </Phan>
 
-    <Phan t={t} id="c3-2" src={IMG.bacSi} from={{scale: 1.5, at: {x: 0.72, y: 0.45}}} to={{scale: 1.7, at: {x: 0.8, y: 0.45}}}>
+    <Phan t={t} id="c3-2" src={IMG.nuocTieuBot} from={{scale: 1.15, at: {x: 0.3, y: 0.42}}} to={{scale: 1.35, at: {x: 0.34, y: 0.42}}} callouts={[{text: 'Lớp bọt trên nước tiểu', at: {x: 0.47, y: 0.3}, box: {x: 0.8, y: 0.3}, t: W('c3-2', 'nước')}]}>
       <LuoiThe
         t={t}
         cot={2}
@@ -213,7 +214,7 @@ export const Canh3 = ({t}: {t: number}) => (
       <Hien t={t} tu={S('c3-5') + 0.1} dy={0} style={{position: 'absolute', left: 560, top: 140, width: 800}}>
         <TheNhe style={{padding: '14px 30px', display: 'flex', alignItems: 'center', gap: 20, justifyContent: 'center'}}>
           <BieuTuong ten="giot" size={60} color={MAU.xanh} />
-          <div style={{fontWeight: 800, fontSize: 40}}>Chất thải và nước ứ lại trong cơ thể</div>
+          <Chu style={{fontWeight: 800, fontSize: 40}}>Chất thải và nước ứ lại trong cơ thể</Chu>
         </TheNhe>
       </Hien>
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
@@ -233,17 +234,17 @@ export const Canh3 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c3-6 NGHIÊM: không SFX */}
-    <Phan t={t} id="c3-6" src={IMG.haiThan} from={{scale: 1.5, at: {x: 0.5, y: 0.38}}} to={{scale: 1.35, at: {x: 0.5, y: 0.42}}} glow={{x: 0.5, y: 0.4, radius: 0.3, color: HONG, from: S('c3-6'), pulse: true}}>
+    <Phan t={t} id="c3-6" src={IMG.machMau} from={{scale: 1.5, at: {x: 0.5, y: 0.38}}} to={{scale: 1.35, at: {x: 0.5, y: 0.42}}} glow={{x: 0.5, y: 0.4, radius: 0.3, color: HONG, from: S('c3-6'), pulse: true}}>
       <Hien t={t} tu={S('c3-6') + 0.3} dy={0} style={{position: 'absolute', left: 100, top: 170, width: 560}}>
         <TheNhe sang style={{height: 380, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
           <BieuTuong ten="tim" size={200} color={MAU.do} width={3} />
-          <div style={{fontWeight: 900, fontSize: 56}}>Tim, mạch máu</div>
+          <Chu style={{fontWeight: 900, fontSize: 56}}>Tim, mạch máu</Chu>
         </TheNhe>
       </Hien>
       <Hien t={t} tu={S('c3-6') + 0.3} dy={0} style={{position: 'absolute', left: 1260, top: 170, width: 560}}>
         <TheNhe sang style={{height: 380, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14}}>
           <BieuTuong ten="than" size={200} color={MAU.ham} width={3} />
-          <div style={{fontWeight: 900, fontSize: 56}}>Thận</div>
+          <Chu style={{fontWeight: 900, fontSize: 56}}>Thận</Chu>
         </TheNhe>
       </Hien>
       <Hien t={t} tu={W('c3-6', 'Vì')} dy={0} style={{position: 'absolute', left: 660, top: 330, width: 600, display: 'flex', justifyContent: 'center'}}>

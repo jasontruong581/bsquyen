@@ -1,7 +1,9 @@
 /* V050, chương 5 (Điều trị và sống chung với bệnh), 6 (Khi nào đi khám, khi nào đi cấp cứu), 7 (Lời kết).
    Cảnh NGHIÊM (không SFX, nhạc hạ): c5-10 (suy thận nặng, lọc máu, ghép thận), c6-4 và c6-5 (cấp cứu), c7-3 ("chưa chữa khỏi"). */
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
-import {DanhSachTick, Hien, LuoiThe, ManKetNgang, MAU, Nguon} from '../../src/common/khuon-lai';
+import {DanhSachTick, Hien, LuoiThe, MAU, Nguon} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
+import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {LuoiAnh, TheNhe} from '../../src/common/khuon-lai-them';
 import {anh, S, W} from './moc';
 import {Chuong, IMG, Phan, TheChu} from './chung';
@@ -15,8 +17,8 @@ const The115 = ({t, tu, co = 200}: {t: number; tu: number; co?: number}) => (
     <TheNhe style={{borderColor: MAU.do, padding: '30px 40px', display: 'flex', alignItems: 'center', gap: 36, boxShadow: '0 0 40px rgba(255,90,77,0.4)'}}>
       <BieuTuong ten="xeCapCuu" size={170} color={MAU.do} width={3} />
       <div>
-        <div style={{fontWeight: 900, fontSize: co, lineHeight: 1, color: MAU.do}}>115</div>
-        <div style={{fontWeight: 800, fontSize: 38, lineHeight: 1.2, marginTop: 8}}>hoặc đến cấp cứu ngay</div>
+        <Chu style={{fontWeight: 900, fontSize: co, lineHeight: 1, color: MAU.do}}>115</Chu>
+        <Chu style={{fontWeight: 800, fontSize: 38, lineHeight: 1.2, marginTop: 8}}>hoặc đến cấp cứu ngay</Chu>
       </div>
     </TheNhe>
   </Hien>
@@ -46,10 +48,10 @@ export const Canh5 = ({t}: {t: number}) => (
     <Phan
       t={t}
       id="c5-2"
-      src={IMG.thanHaiBen}
-      from={{scale: 1.9, at: {x: 0.24, y: 0.45}}}
-      to={{scale: 1.4, at: {x: 0.4, y: 0.5}}}
-      callouts={[{text: 'Bảo vệ phần thận còn lại', at: {x: 0.22, y: 0.42}, box: {x: 0.5, y: 0.2}, t: W('c5-2', 'bảo')}]}
+      src={IMG.banTayThan}
+      from={{scale: 1.25, at: {x: 0.52, y: 0.42}}}
+      to={{scale: 1.4, at: {x: 0.5, y: 0.4}}}
+      callouts={[{text: 'Bảo vệ phần thận còn lại', at: {x: 0.45, y: 0.4}, box: {x: 0.55, y: 0.14}, t: W('c5-2', 'bảo')}]}
     >
       <LuoiThe
         t={t}
@@ -87,7 +89,7 @@ export const Canh5 = ({t}: {t: number}) => (
       <TheChu t={t} tu={W('c5-4', 'đo')} x={70} y={350} w={760} icon="mayDoDuong" text="Đo đều đặn" co={42} />
     </Phan>
 
-    <Phan t={t} id="c5-5" src={IMG.bacSi} from={{scale: 1.5, at: {x: 0.22, y: 0.5}}} to={{scale: 1.3, at: {x: 0.4, y: 0.5}}}>
+    <Phan t={t} id="c5-5" src={IMG.thuocBoSung} from={{scale: 1.1, at: {x: 0.5, y: 0.45}}} to={{scale: 1.3, at: {x: 0.55, y: 0.5}}} dim={0.2}>
       <LuoiThe
         t={t}
         cot={3}
@@ -108,14 +110,13 @@ export const Canh5 = ({t}: {t: number}) => (
     <Phan
       t={t}
       id="c5-6"
-      src={IMG.cauThan}
-      from={{scale: 1.5, at: {x: 0.62, y: 0.42}}}
-      to={{scale: 1.75, at: {x: 0.58, y: 0.4}}}
-      glow={{x: 0.62, y: 0.42, radius: 0.18, color: HONG, from: W('c5-6', 'làm'), pulse: true}}
-      callouts={[{text: 'Bộ lọc của thận', at: {x: 0.62, y: 0.42}, box: {x: 0.82, y: 0.68}, t: W('c5-6', 'làm')}]}
+      src={IMG.thuocBoSung}
+      from={{scale: 1.2, at: {x: 0.5, y: 0.45}}}
+      to={{scale: 1.35, at: {x: 0.46, y: 0.42}}}
+      glow={{x: 0.27, y: 0.46, radius: 0.16, color: 'rgba(255,190,90,0.5)', from: W('c5-6', 'làm'), pulse: true}}
     >
-      <TheChu t={t} tu={S('c5-6') + 0.2} x={70} y={160} w={1180} icon="canhBao" text="Thuốc giảm đau, thuốc cảm mua không cần đơn" phu="một số loại có thể làm hại thận" co={42} sang />
-      <TheChu t={t} tu={W('c5-6', 'Trước')} x={70} y={400} w={1180} icon="bacSi" text="Hỏi bác sĩ hoặc dược sĩ trước khi dùng" co={42} />
+      <TheChu t={t} tu={S('c5-6') + 0.2} x={560} y={160} w={1290} icon="canhBao" text="Thuốc giảm đau, thuốc cảm mua không cần đơn" phu="một số loại có thể làm hại thận" co={42} sang />
+      <TheChu t={t} tu={W('c5-6', 'Trước')} x={560} y={400} w={1290} icon="bacSi" text="Hỏi bác sĩ hoặc dược sĩ trước khi dùng" co={42} />
     </Phan>
 
     <Phan t={t} id="c5-7" src={IMG.phuChan} from={{scale: 1.5, at: {x: 0.35, y: 0.5}}} to={{scale: 1.3, at: {x: 0.6, y: 0.4}}}>
@@ -200,10 +201,10 @@ export const Canh5 = ({t}: {t: number}) => (
     <Phan
       t={t}
       id="c5-11"
-      src={IMG.bacSi}
-      from={{scale: 1.5, at: {x: 0.76, y: 0.45}}}
-      to={{scale: 1.15, at: {x: 0.5, y: 0.5}}}
-      callouts={[{text: 'Theo dõi đều đặn', at: {x: 0.22, y: 0.5}, box: {x: 0.28, y: 0.22}, t: S('c5-11') + 0.2}]}
+      src={IMG.banTayThan}
+      from={{scale: 1.4, at: {x: 0.4, y: 0.4}}}
+      to={{scale: 1.1, at: {x: 0.5, y: 0.45}}}
+      callouts={[{text: 'Theo dõi đều đặn', at: {x: 0.25, y: 0.3}, box: {x: 0.2, y: 0.76}, t: S('c5-11') + 0.2}]}
     >
       <LuoiThe
         t={t}
@@ -245,7 +246,7 @@ export const Canh6 = ({t}: {t: number}) => (
       <TheChu t={t} tu={W('c6-1', 'mà')} x={930} y={720} w={930} icon="ongNghiem" text="Mà chưa bao giờ xét nghiệm thận" co={38} sang />
     </Phan>
 
-    <Phan t={t} id="c6-2" src={IMG.phuChan} from={{scale: 1.4, at: {x: 0.3, y: 0.4}}} to={{scale: 1.5, at: {x: 0.7, y: 0.3}}}>
+    <Phan t={t} id="c6-2" src={IMG.nuocTieuBot} from={{scale: 1.1, at: {x: 0.45, y: 0.45}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}}>
       <LuoiThe
         t={t}
         cot={3}
@@ -264,7 +265,7 @@ export const Canh6 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c6-3" src={IMG.bacSi} from={{scale: 1.5, at: {x: 0.55, y: 0.7}}} to={{scale: 1.4, at: {x: 0.35, y: 0.62}}}>
+    <Phan t={t} id="c6-3" src={IMG.thuocBoSung} from={{scale: 1.2, at: {x: 0.5, y: 0.5}}} to={{scale: 1.35, at: {x: 0.6, y: 0.5}}}>
       <LuoiThe
         t={t}
         cot={3}
@@ -281,11 +282,10 @@ export const Canh6 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c6-4 NGHIÊM */}
-    <Phan t={t} id="c6-4" src={IMG.haiThan} from={{scale: 1.4, at: {x: 0.45, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.42}}} glow={{x: 0.5, y: 0.4, radius: 0.3, color: 'rgba(255,60,50,0.45)', from: S('c6-4'), pulse: true}}>
+    <Phan t={t} id="c6-4" src={IMG.cuaCapCuu} from={{scale: 1.1, at: {x: 0.5, y: 0.45}}} to={{scale: 1.3, at: {x: 0.5, y: 0.38}}} dim={0.25} glow={{x: 0.5, y: 0.36, radius: 0.22, color: 'rgba(255,60,50,0.45)', from: S('c6-4'), pulse: true}}>
       <The115 t={t} tu={S('c6-4') + 0.1} />
       <DanhSachTick
         t={t}
-        nhe
         mau="do"
         x={930}
         y={150}
@@ -302,13 +302,12 @@ export const Canh6 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c6-5" src={IMG.haiThan} from={{scale: 1.3, at: {x: 0.5, y: 0.4}}} to={{scale: 1.2, at: {x: 0.5, y: 0.42}}} glow={{x: 0.5, y: 0.4, radius: 0.3, color: 'rgba(255,60,50,0.4)', from: S('c6-5'), pulse: true}}>
+    <Phan t={t} id="c6-5" src={IMG.cuaCapCuu} from={{scale: 1.3, at: {x: 0.5, y: 0.38}}} to={{scale: 1.12, at: {x: 0.5, y: 0.45}}} dim={0.25} glow={{x: 0.5, y: 0.36, radius: 0.22, color: 'rgba(255,60,50,0.4)', from: S('c6-5'), pulse: true}}>
       <The115 t={t} tu={S('c6-5')} />
       <LuoiThe
         t={t}
         cot={1}
         kieu="ngang"
-        nhe
         cao={210}
         co={38}
         vung={{x: 930, y: 170, w: 930, h: 450}}
@@ -344,9 +343,9 @@ export const Canh7 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c7-3 NGHIÊM: câu "chưa chữa khỏi được", không SFX */}
-    <Phan t={t} id="c7-3" src={IMG.thanCat} from={{scale: 1.2, at: {x: 0.5, y: 0.4}}} to={{scale: 1.45, at: {x: 0.5, y: 0.5}}}>
-      <TheChu t={t} tu={S('c7-3') + 0.3} x={70} y={170} w={1100} icon="khienBaoVe" text="Theo dõi và điều trị đều đặn giúp bảo vệ phần thận còn lại" co={38} sang />
-      <TheChu t={t} tu={W('c7-3', 'bác')} x={70} y={380} w={1100} icon="bacSi" text="Bác sĩ là người tư vấn phù hợp nhất cho bạn" co={38} />
+    <Phan t={t} id="c7-3" src={IMG.banTayThan} from={{scale: 1.15, at: {x: 0.58, y: 0.42}}} to={{scale: 1.28, at: {x: 0.6, y: 0.42}}}>
+      <TheChu t={t} tu={S('c7-3') + 0.3} x={960} y={170} w={900} icon="khienBaoVe" text="Theo dõi và điều trị đều đặn giúp bảo vệ phần thận còn lại" co={38} sang />
+      <TheChu t={t} tu={W('c7-3', 'bác')} x={960} y={400} w={900} icon="bacSi" text="Bác sĩ là người tư vấn phù hợp nhất cho bạn" co={38} />
     </Phan>
 
     <Phan t={t} id="c7-4" src={IMG.bacSi} from={{scale: 1.15, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.76, y: 0.45}}}>
@@ -354,7 +353,7 @@ export const Canh7 = ({t}: {t: number}) => (
     </Phan>
 
     <Phan t={t} id="c7-5" src={IMG.haiThan} from={{scale: 1.05, at: {x: 0.5, y: 0.45}}} to={{scale: 1.18, at: {x: 0.5, y: 0.42}}}>
-      <ManKetNgang t={t} tu={S('c7-5') - 0.2} />
+      <ManKetRuou t={t} tu={S('c7-5') - 0.2} note="Hỏi bác sĩ về xét nghiệm thận nếu bạn có nguy cơ" />
     </Phan>
   </>
 );

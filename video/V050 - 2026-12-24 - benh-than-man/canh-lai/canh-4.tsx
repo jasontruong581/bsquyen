@@ -2,6 +2,7 @@
    chồng lên ảnh AI. Chỉ nêu mốc nguồn đã có: eGFR 60 và 15, UACR 30 mg/g, giai đoạn 1 đến 5 (giai đoạn 5 dưới 15), ba mức albumin. */
 import {BieuTuong} from '../../src/common/bieu-tuong';
 import {Hien, LuoiThe, MAU, Nguon, Vien} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
 import {TheNhe, ThuocDo, TieuDe} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
@@ -110,7 +111,7 @@ export const Canh4 = ({t}: {t: number}) => (
       <Buoc t={t} tu={W('c4-2', 'tính')} x={1310} y={330} w={520} icon="mayDoDuong" text="Tính ra mức lọc" phu="eGFR" />
     </Phan>
 
-    <Phan t={t} id="c4-3" src={IMG.thanCat} from={{scale: 1.15, at: {x: 0.5, y: 0.4}}} to={{scale: 1.35, at: {x: 0.5, y: 0.45}}}>
+    <Phan t={t} id="c4-3" src={IMG.cauThan} from={{scale: 1.15, at: {x: 0.5, y: 0.4}}} to={{scale: 1.35, at: {x: 0.5, y: 0.45}}}>
       <TieuDe t={t} tu={S('c4-3') + 0.1} text="eGFR cho biết thận đang lọc máu tốt đến đâu" top={150} co={50} />
       <ThuocDo
         t={t}
@@ -149,7 +150,7 @@ export const Canh4 = ({t}: {t: number}) => (
       <Hien t={t} tu={W('c4-4', 'đo')} dy={0} style={{position: 'absolute', left: 70, top: 160, width: 1020}}>
         <TheNhe sang style={{padding: '16px 28px', display: 'flex', alignItems: 'center', gap: 20}}>
           <BieuTuong ten="coc" size={64} color={MAU.ham} />
-          <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.2}}>UACR: albumin so với creatinine trong nước tiểu</div>
+          <Chu style={{fontWeight: 800, fontSize: 40, lineHeight: 1.2}}>UACR: albumin so với creatinine trong nước tiểu</Chu>
         </TheNhe>
       </Hien>
     </Phan>
@@ -212,8 +213,8 @@ export const Canh4 = ({t}: {t: number}) => (
         <TheNhe sang style={{padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 26}}>
           <BieuTuong ten="lich" size={110} color={MAU.ham} />
           <div>
-            <div style={{fontWeight: 800, fontSize: 44, lineHeight: 1.2}}>Đái tháo đường: kiểm tra thận mỗi năm</div>
-            <div style={{fontWeight: 500, fontSize: 30, marginTop: 6, color: 'rgba(255,255,255,0.85)'}}>NIDDK (NIH)</div>
+            <Chu style={{fontWeight: 800, fontSize: 44, lineHeight: 1.2}}>Đái tháo đường: kiểm tra thận mỗi năm</Chu>
+            <Chu style={{fontWeight: 500, fontSize: 30, marginTop: 6, color: 'rgba(255,255,255,0.85)'}}>NIDDK (NIH)</Chu>
           </div>
         </TheNhe>
       </Hien>

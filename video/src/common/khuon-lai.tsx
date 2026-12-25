@@ -7,9 +7,13 @@ import {spring, useVideoConfig} from 'remotion';
 import {FPS, P} from '../timeline';
 import {BieuTuong, GachCheo} from './bieu-tuong';
 import {SAFE} from './layout';
-import {BigLabel, FONT, NAVY, ORANGE} from './overlays';
+import {Chu, useCoChu} from './chu-the';
+import {MAU} from './mau-khuon-lai';
+import {BigLabel, FONT} from './overlays';
 
-export const MAU = {nen: '#1a0508', ruou: '#4a0d1c', ham: '#FFB347', do: '#ff5a4d', vang: '#FFC93C', trang: '#ffffff', kem: '#fbf1e1', xanh: '#7fd6ff', navy: NAVY, cam: ORANGE};
+export {MAU};
+/** Màn kết khung ngang: nền đỏ rượu đồng bộ với video, kèm thẻ "Ảnh minh họa" (bản 2; trước đây nền kem) */
+export {ManKetRuou as ManKetNgang} from './khuon-lai-dong';
 
 /** Ẩn/hiện theo khoảng [tu, den] (giây), mờ vào 0,35 giây và mờ ra 0,3 giây, trượt lên nhẹ lúc vào. Ngoài khoảng trả null (không tốn dựng). */
 export const Hien = ({t, tu, den = Infinity, dy = 22, style, children}: {t: number; tu: number; den?: number; dy?: number; style?: CSSProperties; children: ReactNode}) => {
@@ -58,9 +62,10 @@ export const Vien = ({text, so, style}: {text: string; /** số trong vòng trò
 export const Nguon = ({t, tu, den, text}: {t: number; tu: number; den?: number; text: string}) => {
   const {width: w, height: h} = useVideoConfig();
   const vertical = h > w;
+  const cc = useCoChu();
   return (
     <Hien t={t} tu={tu} den={den} dy={8} style={vertical ? {position: 'absolute', left: 50, right: SAFE.rightMargin, top: SAFE.captionTop - 52, textAlign: 'center'} : {position: 'absolute', right: 56, bottom: 150, textAlign: 'right'}}>
-      <span style={{fontFamily: FONT, fontWeight: 600, fontSize: vertical ? 28 : 26, color: 'rgba(255,255,255,0.78)', background: 'rgba(26,5,10,0.55)', padding: '4px 16px', borderRadius: 14}}>Nguồn: {text}</span>
+      <span style={{fontFamily: FONT, fontWeight: 600, fontSize: cc(vertical ? 28 : 26), color: 'rgba(255,255,255,0.85)', background: 'rgba(26,5,10,0.55)', padding: '4px 16px', borderRadius: 14}}>Nguồn: {text}</span>
     </Hien>
   );
 };
@@ -77,6 +82,9 @@ export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150,
   const ch = cao ?? (vung.h - gap * (hang - 1)) / hang;
   const dang = muc.reduce((k, m, i) => (t >= m.t ? i : k), -1);
   const ico = kieu === 'doc' ? 104 : 84;
+  const cc = useCoChu();
+  const coT = cc(co);
+  const coP = cc(Math.round(co * 0.7));
   return (
     <>
       {muc.map((m, i) => {
@@ -91,14 +99,14 @@ export const LuoiThe = ({t, muc, cot, hetLuc = Infinity, vung = {x: 140, y: 150,
         if (!hienRoi) return null;
         return (
           <div key={i} style={{position: 'absolute', left: vung.x + lech + c * (cw + gap), top: vung.y + r * (ch + gap), width: cw, height: ch, opacity: (laDang ? 1 : 0.45) * vao, transform: `translateY(${(1 - vao) * 26}px) scale(${laDang ? 1.035 : 1})`}}>
-            <The nhe={nhe} sang={laDang} style={{width: '100%', height: '100%', display: 'flex', flexDirection: kieu === 'doc' ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: kieu === 'doc' ? 14 : 28, padding: '0 28px', textAlign: kieu === 'doc' ? 'center' : 'left'}}>
+            <The nhe={nhe} sang={laDang} style={{width: '100%', minHeight: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: kieu === 'doc' ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: kieu === 'doc' ? 14 : 28, padding: '0 28px', textAlign: kieu === 'doc' ? 'center' : 'left'}}>
               <div style={{position: 'relative', width: ico, height: ico, flexShrink: 0}}>
                 <BieuTuong ten={m.bieuTuong} size={ico} color={m.mauBieuTuong ?? (laDang ? MAU.ham : '#ffd9c2')} />
                 {m.gachCheo && <GachCheo size={ico} />}
               </div>
               <div>
-                <div style={{fontWeight: 800, fontSize: co, lineHeight: 1.2}}>{m.tieuDe}</div>
-                {m.phu && <div style={{fontWeight: 500, fontSize: Math.round(co * 0.7), lineHeight: 1.3, marginTop: 6, color: 'rgba(255,255,255,0.82)'}}>{m.phu}</div>}
+                <Chu style={{fontWeight: 800, fontSize: coT, lineHeight: 1.2}}>{m.tieuDe}</Chu>
+                {m.phu && <Chu style={{fontWeight: 500, fontSize: coP, lineHeight: 1.3, marginTop: 6, color: 'rgba(255,255,255,0.88)'}}>{m.phu}</Chu>}
               </div>
             </The>
           </div>
@@ -113,10 +121,12 @@ export type DongTick = {text: string; t: number; bieuTuong?: string};
 /** Thẻ lớn có tiêu đề và các dòng tick hiện lần lượt theo lời. `mau` = màu viền/tiêu đề ('ham' mặc định, 'do' cho cấp cứu). */
 export const DanhSachTick = ({t, tieuDe, dong, x = 360, y = 160, w = 1200, mau = 'ham', co = 44, nhe = false}: {t: number; nhe?: boolean; tieuDe: string; dong: DongTick[]; x?: number; y?: number; w?: number; mau?: 'ham' | 'do'; co?: number}) => {
   const m = mau === 'do' ? MAU.do : MAU.ham;
+  const cc = useCoChu();
+  co = cc(co);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w}}>
       <The nhe={nhe} style={{padding: '30px 44px', borderColor: m}}>
-        <div style={{fontWeight: 900, fontSize: co + 8, color: m, marginBottom: 18, lineHeight: 1.2}}>{tieuDe}</div>
+        <Chu style={{fontWeight: 900, fontSize: co + 8, color: m, marginBottom: 18, lineHeight: 1.2}}>{tieuDe}</Chu>
         {dong.map((d, i) => {
           const hien = P(t, d.t, 0.35);
           const sang = t >= d.t && (i === dong.length - 1 || t < dong[i + 1].t);
@@ -125,7 +135,7 @@ export const DanhSachTick = ({t, tieuDe, dong, x = 360, y = 160, w = 1200, mau =
               <div style={{width: 58, height: 58, borderRadius: '50%', border: `3px solid ${m}`, background: sang ? m : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
                 {d.bieuTuong ? <BieuTuong ten={d.bieuTuong} size={34} color={sang ? '#2a0810' : m} /> : <BieuTuong ten="tick" size={34} color={sang ? '#2a0810' : m} width={6} />}
               </div>
-              <div style={{fontWeight: 700, fontSize: co, lineHeight: 1.25}}>{d.text}</div>
+              <Chu style={{fontWeight: 700, fontSize: co, lineHeight: 1.25}}>{d.text}</Chu>
             </div>
           );
         })}
@@ -143,7 +153,7 @@ export const TheSo = ({t, tu, den, so, donVi, moTa, phu, mauSo = MAU.ham, trai =
         {donVi && <span style={{fontWeight: 800, fontSize: 80, color: '#fff'}}>{donVi}</span>}
       </div>
       <div style={{fontWeight: 800, fontSize: 52, lineHeight: 1.25, marginTop: 14}}>{moTa}</div>
-      {phu && <div style={{fontWeight: 500, fontSize: 32, lineHeight: 1.3, marginTop: 14, color: 'rgba(255,255,255,0.8)'}}>{phu}</div>}
+      {phu && <Chu style={{fontWeight: 500, fontSize: 32, lineHeight: 1.3, marginTop: 14, color: 'rgba(255,255,255,0.85)'}}>{phu}</Chu>}
     </The>
   </Hien>
 );
@@ -202,22 +212,6 @@ export const DauThuongHieu = ({t, den}: {t: number; den: number}) =>
   t >= den ? null : (
     <div style={{position: 'absolute', right: 44, bottom: 22, fontFamily: FONT, fontWeight: 800, fontSize: 24, letterSpacing: 2, color: '#fff', opacity: 0.55 * (1 - P(t, den - 0.4, 0.4))}}>HIỂU ĐÚNG Y KHOA</div>
   );
-
-/** Màn kết khung ngang: nền kem phủ gần kín (ảnh phía sau còn lờ mờ, nội dung trôi chậm để màn không đứng yên), thương hiệu, câu follow, lời miễn trừ */
-export const ManKetNgang = ({t, tu}: {t: number; tu: number}) => {
-  const p = P(t, tu, 0.6);
-  if (p <= 0) return null;
-  return (
-    <div style={{position: 'absolute', inset: 0, background: `rgba(255,249,244,${0.88 * p})`, opacity: p, fontFamily: FONT, color: NAVY, textAlign: 'center'}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 250, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28}}>
-        <div style={{fontWeight: 900, fontSize: 110, transform: `translateY(${(1 - p) * 40}px)`}}>Hiểu Đúng Y Khoa</div>
-        <div style={{width: 160, height: 10, borderRadius: 5, background: ORANGE}} />
-        <div style={{fontWeight: 700, fontSize: 52}}>Follow để hiểu rõ hơn về cơ thể mình nhé!</div>
-      </div>
-      <div style={{position: 'absolute', left: 120, right: 120, top: 760, fontWeight: 600, fontSize: 34, color: '#5b6b7b', lineHeight: 1.4}}>Thông tin chỉ để tham khảo, không thay thế tư vấn của bác sĩ.</div>
-    </div>
-  );
-};
 
 /** Thẻ chữ lớn vàng viền xanh (BigLabel) hiện bằng spring trong [tu, den] giây; khung dọc */
 export const TheChu = ({t, tu, den, text, size}: {t: number; tu: number; den: number; text: string; size?: number}) => {

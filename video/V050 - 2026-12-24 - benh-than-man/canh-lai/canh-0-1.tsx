@@ -2,7 +2,9 @@
    Toạ độ at/glow là phân số ảnh gốc, box là phân số khung. */
 import {BieuTuong} from '../../src/common/bieu-tuong';
 import {Hien, HangNguoi, LuoiThe, MAU, Nguon, Vien} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
 import {dem, LuoiAnh, Mini, so, SoLon, TheNhe} from '../../src/common/khuon-lai-them';
+import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
 import {anh, CE, S, W} from './moc';
@@ -18,6 +20,7 @@ export const Canh0 = ({t}: {t: number}) => (
       t={t}
       id="c0-1"
       src={IMG.haiThan}
+      moDau
       from={{scale: 1.1, at: {x: 0.5, y: 0.45}}}
       to={{scale: 1.6, at: {x: 0.5, y: 0.38}}}
       glow={{x: 0.5, y: 0.4, radius: 0.34, color: HONG, from: 3, pulse: true}}
@@ -28,12 +31,13 @@ export const Canh0 = ({t}: {t: number}) => (
       ]}
     >
       <Chuong t={t} id="c0-1" so={0} />
+      <MoDauManh t={t} text="Cơ quan nào làm việc cả ngày mà chẳng kêu ca?" />
     </Phan>
 
     <Phan t={t} id="c0-2" src={IMG.haiThan} from={{scale: 1.8, at: {x: 0.5, y: 0.42}}} to={{scale: 2.2, at: {x: 0.4, y: 0.4}}} glow={{x: 0.4, y: 0.4, radius: 0.2, color: HONG, from: S('c0-2'), pulse: true}}>
       <Hien t={t} tu={S('c0-2') + 0.2} dy={0} style={{position: 'absolute', left: 130, top: 150, width: 1660}}>
         <TheNhe style={{height: 560, padding: '26px 40px'}}>
-          <div style={{fontWeight: 800, fontSize: 44, textAlign: 'center'}}>Người trưởng thành ở Mỹ, bệnh thận mạn</div>
+          <Chu style={{fontWeight: 800, fontSize: 44, textAlign: 'center'}}>Người trưởng thành ở Mỹ, bệnh thận mạn</Chu>
         </TheNhe>
       </Hien>
       <HangNguoi t={t} tu={S('c0-2') + 0.4} n={10} y={290} co={120} khoang={44} trangThai={(i, tt) => (tt >= W('c0-2', '9') ? (i < 9 ? 'hoi' : 'sang') : 'thuong')} />
@@ -60,13 +64,13 @@ export const Canh0 = ({t}: {t: number}) => (
         <TheNhe sang style={{padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 22}}>
           <BieuTuong ten="ongNghiem" size={78} color={MAU.ham} />
           <BieuTuong ten="coc" size={78} color={MAU.ham} />
-          <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.2}}>Hai xét nghiệm đơn giản</div>
+          <Chu style={{fontWeight: 800, fontSize: 40, lineHeight: 1.2}}>Hai xét nghiệm đơn giản</Chu>
         </TheNhe>
       </Hien>
       <Hien t={t} tu={W('c0-3', 'khi')} dy={0} style={{position: 'absolute', right: 70, top: 160, width: 640}}>
         <TheNhe style={{padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 22}}>
           <BieuTuong ten="khienBaoVe" size={78} color={MAU.xanh} />
-          <div style={{fontWeight: 800, fontSize: 38, lineHeight: 1.2}}>Biết sớm: bảo vệ phần thận còn lại</div>
+          <Chu style={{fontWeight: 800, fontSize: 38, lineHeight: 1.2}}>Biết sớm: bảo vệ phần thận còn lại</Chu>
         </TheNhe>
       </Hien>
     </Phan>
@@ -167,19 +171,19 @@ export const Canh1 = ({t}: {t: number}) => (
       {t >= W('c1-4', 'những') && (
         <Hien t={t} tu={W('c1-4', 'những')} dy={0} style={{position: 'absolute', left: 170, top: 570, width: 260, textAlign: 'center', fontFamily: FONT, color: '#fff'}}>
           <Mini src={anh(IMG.xetNghiem)} pos="42% 40%" zoom={2.4} style={{width: 150, height: 150, borderRadius: '50%', border: `5px solid ${MAU.do}`, margin: '0 auto', position: 'absolute', left: 55, top: -140}} />
-          <div style={{fontWeight: 800, fontSize: 36, lineHeight: 1.2, textShadow: '0 2px 10px #000'}}>Xét nghiệm lần 1: bất thường</div>
+          <Chu style={{fontWeight: 800, fontSize: 36, lineHeight: 1.2, textShadow: '0 2px 10px #000'}}>Xét nghiệm lần 1: bất thường</Chu>
         </Hien>
       )}
       {t >= W('c1-4', 'bác') && (
         <Hien t={t} tu={W('c1-4', 'bác')} dy={0} style={{position: 'absolute', left: 1490, top: 570, width: 260, textAlign: 'center', fontFamily: FONT, color: '#fff'}}>
           <Mini src={anh(IMG.xetNghiem)} pos="42% 40%" zoom={2.4} style={{width: 150, height: 150, borderRadius: '50%', border: `5px solid ${MAU.xanh}`, margin: '0 auto', position: 'absolute', left: 55, top: -140}} />
-          <div style={{fontWeight: 800, fontSize: 36, lineHeight: 1.2, textShadow: '0 2px 10px #000'}}>Thử lại để chắc chắn</div>
+          <Chu style={{fontWeight: 800, fontSize: 36, lineHeight: 1.2, textShadow: '0 2px 10px #000'}}>Thử lại để chắc chắn</Chu>
         </Hien>
       )}
       <Hien t={t} tu={W('c1-4', 'Vì')} dy={0} style={{position: 'absolute', left: 260, right: 260, top: 760}}>
         <TheNhe sang style={{padding: '18px 40px', display: 'flex', alignItems: 'center', gap: 24, justifyContent: 'center'}}>
           <BieuTuong ten="canhBao" size={64} color={MAU.ham} />
-          <div style={{fontWeight: 800, fontSize: 42}}>Một lần xét nghiệm bất thường chưa đủ để kết luận</div>
+          <Chu style={{fontWeight: 800, fontSize: 42}}>Một lần xét nghiệm bất thường chưa đủ để kết luận</Chu>
         </TheNhe>
       </Hien>
       <Nguon t={t} tu={W('c1-4', 'Theo')} text="KDIGO 2024" />

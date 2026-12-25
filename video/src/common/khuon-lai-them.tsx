@@ -5,6 +5,7 @@ import type {CSSProperties, ReactNode} from 'react';
 import {Img, staticFile} from 'remotion';
 import {P} from '../timeline';
 import {BieuTuong} from './bieu-tuong';
+import {Chu, useCoChu} from './chu-the';
 import {Hien, MAU} from './khuon-lai';
 import {FONT} from './overlays';
 
@@ -51,6 +52,8 @@ export const LuoiAnh = ({t, muc, cot, vung = {x: 90, y: 150, w: 1740, h: 760}, c
   const cw = (vung.w - gap * (cot - 1)) / cot;
   const ch = (vung.h - gap * (hang - 1)) / hang;
   const dang = muc.reduce((k, m, i) => (t >= m.t ? i : k), -1);
+  const cc = useCoChu();
+  co = cc(co);
   return (
     <>
       {muc.map((m, i) => {
@@ -67,8 +70,8 @@ export const LuoiAnh = ({t, muc, cot, vung = {x: 90, y: 150, w: 1740, h: 760}, c
               <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '14px 22px 16px', background: 'linear-gradient(to top, rgba(20,3,8,0.92) 55%, rgba(20,3,8,0))', color: '#fff', fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 16}}>
                 {m.bieuTuong && <BieuTuong ten={m.bieuTuong} size={co + 20} color={sang ? MAU.ham : '#ffd9c2'} />}
                 <div>
-                  <div style={{fontWeight: 800, fontSize: co, lineHeight: 1.15}}>{m.tieuDe}</div>
-                  {m.phu && <div style={{fontWeight: 500, fontSize: Math.round(co * 0.68), lineHeight: 1.25, marginTop: 4, color: 'rgba(255,255,255,0.85)'}}>{m.phu}</div>}
+                  <Chu style={{fontWeight: 800, fontSize: co, lineHeight: 1.15}}>{m.tieuDe}</Chu>
+                  {m.phu && <Chu style={{fontWeight: 500, fontSize: cc(Math.round(co * 0.68)), lineHeight: 1.25, marginTop: 4, color: 'rgba(255,255,255,0.88)'}}>{m.phu}</Chu>}
                 </div>
               </div>
             </Mini>
@@ -96,7 +99,7 @@ export const ThuocDo = ({t, x, y, w, h = 96, doan, moc = [], con, co = 40}: {t: 
             <div style={{position: 'absolute', inset: '0 2px', background: d.mau, borderRadius: i === 0 ? '24px 6px 6px 24px' : i === doan.length - 1 ? '6px 24px 24px 6px' : 6, transform: `scaleX(${vao})`, transformOrigin: 'left', boxShadow: `0 0 26px ${d.mau}66`}} />
             <div style={{position: 'absolute', left: 0, right: 0, top: h + 26, textAlign: 'center', fontFamily: FONT, color: '#fff', textShadow: '0 2px 10px #000'}}>
               <div style={{fontWeight: 800, fontSize: co, lineHeight: 1.2}}>{d.nhan}</div>
-              {d.phu && <div style={{fontWeight: 600, fontSize: Math.round(co * 0.72), color: 'rgba(255,255,255,0.88)', marginTop: 4}}>{d.phu}</div>}
+              {d.phu && <div style={{fontWeight: 600, fontSize: Math.max(30, Math.round(co * 0.72)), color: 'rgba(255,255,255,0.88)', marginTop: 4}}>{d.phu}</div>}
             </div>
           </div>
         );
@@ -131,8 +134,8 @@ export const SoLon = ({t, tu, den, so: soText, donVi, moTa, phu, x = 900, y = 19
         <span style={{fontWeight: 900, fontSize: co, lineHeight: 1, color: mauSo, textShadow: '0 4px 20px rgba(0,0,0,0.6)'}}>{soText}</span>
         {donVi && <span style={{fontWeight: 800, fontSize: Math.round(co * 0.36), color: '#fff'}}>{donVi}</span>}
       </div>
-      <div style={{fontWeight: 800, fontSize: 46, lineHeight: 1.25, marginTop: 12}}>{moTa}</div>
-      {phu && <div style={{fontWeight: 500, fontSize: 30, lineHeight: 1.3, marginTop: 10, color: 'rgba(255,255,255,0.85)'}}>{phu}</div>}
+      <Chu style={{fontWeight: 800, fontSize: 46, lineHeight: 1.25, marginTop: 12}}>{moTa}</Chu>
+      {phu && <Chu style={{fontWeight: 500, fontSize: 32, lineHeight: 1.3, marginTop: 10, color: 'rgba(255,255,255,0.88)'}}>{phu}</Chu>}
     </TheNhe>
   </Hien>
 );
