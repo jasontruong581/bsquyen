@@ -57,6 +57,19 @@ Cửa sổ mở vào ngày "Mở cửa sổ", đúng giờ ghi ở cột "Giờ 
 | V040 | lap-da-day | feat/video-v040-lap-da-day | 28/02/2027 17:30 | 31/01/2027 | CÓ: chủ kênh đã duyệt bản render 23/12/2026, đã có Release; chưa có PR (không cần); 141,9 giây nên đăng qua /videos |
 | V041 | mot-giot-mau | feat/video-v041-giot-mau | 02/03/2027 17:30 | 02/02/2027 | CÓ: chủ kênh duyệt hình 24/12/2026, đổi chữ "Bản N" thành "Thành phần N" theo góp ý, đã có Release; chưa có PR (không cần); 90,1 giây nên đăng qua /videos; video thử bộ 3D mới |
 | V042 | mang-xo-vua | feat/video-v042-mang-xo-vua | 04/03/2027 17:30 | 04/02/2027 | CÓ: chủ kênh đã duyệt 24/12/2026 (đổi chữ "Bản N" thành "Bước N" theo góp ý), đã có Release; chưa có PR (không cần); video thử bộ 3D mới |
+| V043 | ruou-bia-di-dau | feat/video-v043-ruou-bia-di-dau | 06/03/2027 17:30 | 06/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 84,8 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V044 | soi-than | feat/video-v044-soi-than | 08/03/2027 17:30 | 08/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 83,9 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V045 | benh-phoi-tac-nghen-man-tinh | feat/video-v045-benh-phoi-tac-nghen-man-tinh | 10/03/2027 17:30 | 10/02/2027 | CHƯA: chờ chủ kênh duyệt bản khuôn lai bản 2 |
+| V046 | tuyen-giap | feat/video-v046-tuyen-giap | 12/03/2027 17:30 | 12/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 81,1 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V047 | trao-nguoc-da-day | feat/video-v047-trao-nguoc-da-day | 14/03/2027 17:30 | 14/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 85,3 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V048 | da-chong-nang | feat/video-v048-da-chong-nang | 16/03/2027 17:30 | 16/02/2027 | CHƯA: chờ chủ kênh duyệt bản khuôn lai bản 2 |
+| V049 | viem-ruot-thua | feat/video-v049-viem-ruot-thua | 18/03/2027 17:30 | 18/02/2027 | CHƯA: chờ chủ kênh duyệt bản khuôn lai bản 2 |
+| V050 | benh-than-man | feat/video-v050-benh-than-man | 20/03/2027 17:30 | 20/02/2027 | CHƯA: chờ chủ kênh duyệt bản khuôn lai bản 2 |
+| V051 | bang-quang | feat/video-v051-bang-quang | 22/03/2027 17:30 | 22/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 82,0 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V052 | duc-thuy-tinh-the | feat/video-v052-duc-thuy-tinh-the | 24/03/2027 17:30 | 24/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 85,9 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V053 | loang-xuong | feat/video-v053-loang-xuong | 26/03/2027 17:30 | 26/02/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 86,2 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
+| V054 | ung-thu-gan | feat/video-v054-ung-thu-gan | 28/03/2027 17:30 | 28/02/2027 | CHƯA: chờ chủ kênh duyệt bản khuôn lai bản 2 |
+| V055 | ngung-tho-khi-ngu | feat/video-v055-ngung-tho-khi-ngu | 30/03/2027 17:30 | 02/03/2027 | CÓ: chủ kênh đã duyệt bản khuôn lai bản 2 ngày 25/12/2026, đã có Release; chưa có PR (không cần); 87,2 giây, dưới 90 giây nên đăng Reel; video ngắn dọc khuôn lai (ảnh AI) |
 
 Khi tới ngày ở dòng CHỜ hoặc KHÔNG mà chủ kênh chưa cập nhật tệp này: **chỉ báo, đừng chạy**. Máy render sẽ sửa cột "Được chạy thật" và `ref` khi chủ kênh duyệt.
 
