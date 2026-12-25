@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"hemoglobin": "hê mô glô bin", "oxy": "ô xi", "vitamin": "vi ta min", "WHO": "vê kép hát ô", "30%": "ba mươi phần trăm", "37%": "ba mươi bảy phần trăm", "40%": "bốn mươi phần trăm", "15": "mười lăm", "49": "bốn mươi chín", "6": "sáu", "59": "năm mươi chín", "C": "xê", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Bạn hay mệt, da xanh xao, leo mấy bậc cầu thang đã hụt hơi? Vì sao thiếu sắt lại khiến cơ thể đuối pin như vậy?",
+      "tu_khoa": [{"at": "mệt,", "text": "THIẾU SẮT"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Trong hồng cầu có huyết sắc tố làm nhiệm vụ chở oxy đi khắp cơ thể. Sắt chính là nguyên liệu để cơ thể làm ra nó.",
+      "tu_khoa": [],
+      "labels": [{"at": "hồng", "text": "Hồng cầu"}, {"at": "huyết", "text": "Huyết sắc tố (hemoglobin)"}]
+    },
+    {
+      "id": "s3",
+      "text": "Thiếu sắt thì ít huyết sắc tố, máu chở ít oxy. Cơ thể mệt, chóng mặt, nhức đầu, da xanh, khó thở khi gắng sức. Nhẹ thì có thể chưa có triệu chứng.",
+      "tu_khoa": [{"at": "mệt,", "text": "MÁU CHỞ ÍT OXY"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Thiếu máu rất phổ biến. WHO ước tính khoảng 30% phụ nữ từ 15 đến 49 tuổi, 37% phụ nữ mang thai và 40% trẻ nhỏ bị thiếu máu, và thiếu sắt là nguyên nhân thường gặp.",
+      "tu_khoa": [{"at": "30%", "text": "WHO: 30% · 37% · 40%"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Ai dễ thiếu sắt? Phụ nữ kinh nguyệt nhiều, phụ nữ mang thai và cho con bú, trẻ ăn dặm không đủ sắt, và người mất máu âm ỉ.",
+      "tu_khoa": [{"at": "Phụ", "text": "NGƯỜI DỄ THIẾU SẮT"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Sắt có trong thịt đỏ nạc, cá hồi, trứng, đậu, đậu phụ, rau lá xanh đậm. Ăn kèm cam hay cà chua giàu vitamin C giúp hấp thu tốt hơn. Trà, cà phê uống ngay sau bữa thì ngược lại.",
+      "tu_khoa": [{"at": "vitamin", "text": "SẮT + VITAMIN C"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Nhưng đừng tự mua viên sắt uống kéo dài. Cần xét nghiệm máu để biết có thiếu thật không, và liều do bác sĩ chỉ định. Viên sắt có tác dụng phụ, và phải để xa tầm tay trẻ em.",
+      "tu_khoa": [{"at": "đừng", "text": "KHÔNG TỰ UỐNG SẮT DÀI NGÀY"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Quan trọng nhất là tìm nguyên nhân. Thiếu sắt thường do mất máu: kinh nguyệt nhiều, hoặc chảy máu âm ỉ ở dạ dày, ruột. Chưa rõ lý do, bác sĩ có thể cho làm thêm xét nghiệm.",
+      "tu_khoa": [{"at": "tìm", "text": "TÌM NGUYÊN NHÂN"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Mệt kéo dài, da xanh, đừng đổ lỗi cho thời tiết. Đi khám, làm công thức máu. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

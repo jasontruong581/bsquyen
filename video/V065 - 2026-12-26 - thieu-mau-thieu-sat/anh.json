@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and friendly mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. No people's faces, no text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {"file": "s1-cau-thang-met.png", "prompt": "A woman's hand resting on a stair railing at the bottom of a long staircase going up into soft light, tired and slightly pale mood. Only a hand, forearm and the staircase visible, no face, no head."},
+    {"file": "s2-hong-cau.png", "prompt": "Red blood cells as smooth round biconcave discs, deep red, flowing along the inside of a blood vessel with the glowing vessel wall around them, dark wine-red background. Cells and vessel only."},
+    {"file": "s2-oxy-tren-hong-cau.png", "prompt": "Extreme close-up of one red blood cell, a smooth biconcave disc, with many tiny bright translucent bubbles clinging to its surface like oxygen being carried, soft glow, other cells blurred behind. No text."},
+    {"file": "s3-pin-yeu.png", "prompt": "A single cylindrical battery with no markings glowing only weakly, one thin dim ring of light around it, other dim batteries blurred behind, dark background. A metaphor for a drained body. No numbers, no symbols, no text."},
+    {"file": "s4-phu-nu-tre-em.png", "prompt": "Soft warm silhouette of a pregnant woman seen from the side as a dark outline with a rim of golden light, and a small toddler's hand holding one of her fingers. Silhouettes only, no faces, no details of faces."},
+    {"file": "s5-an-dam.png", "prompt": "A small bowl of baby rice porridge with a tiny spoon on a high-chair tray, warm morning light, soft blur behind. No baby visible, no faces, no text."},
+    {"file": "s6-thuc-pham-giau-sat.png", "prompt": "Top view flat lay on a dark wooden board: slices of lean red meat, a salmon fillet, boiled eggs, tofu, a bowl of beans and a bunch of dark green leafy vegetables, warm light. Food only, no text."},
+    {"file": "s6-cam-ca-chua.png", "prompt": "Halved oranges and cherry tomatoes with water droplets, glowing softly against a dark wine-red background, fresh and bright. Fruit only, no text."},
+    {"file": "s7-vien-sat.png", "prompt": "A few plain reddish-brown round tablets with no marking in a small white dish, a glass of water beside it, on a dark surface, a calm cautionary feeling. No packaging, no text, no people."},
+    {"file": "s8-xet-nghiem-mau.png", "prompt": "A gloved hand holding up a glass test tube of dark red blood, a rack of tubes blurred in the background of a clean clinic laboratory, soft light. Only the hand and tubes, no faces, no labels on the tubes."}
+  ]
+}
