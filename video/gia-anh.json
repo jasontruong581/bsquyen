@@ -1,0 +1,34 @@
+{
+  "verified": false,
+  "ghiChu": "Giá lấy từ trang giá và hướng dẫn tạo ảnh của OpenAI ngày 2026-12-23, CHƯA đối chiếu với usage thật. Sau lần chạy thật đầu tiên: so tokensIn/tokensOut trong chi-phi.json với bảng outputTokens và giá, sửa số nào lệch rồi đổi verified thành true.",
+  "capUsd": 2,
+  "batchFactor": 0.5,
+  "editInputImageTokens": 1600,
+  "charsPerTextToken": 3,
+  "models": {
+    "gpt-image-2.6": {
+      "inputPerMillion": 8,
+      "inputTextPerMillion": 5,
+      "outputPerMillion": 30,
+      "outputTokens": {
+        "low": {"1024x1024": 824, "1536x1024": 664, "1024x1536": 664},
+        "medium": {"1024x1024": 1449, "1536x1024": 1132, "1024x1536": 1132},
+        "high": {"1024x1024": 1756, "1536x1024": 1372, "1024x1536": 1372},
+        "xhigh": {"1024x1024": 3122, "1536x1024": 2459, "1024x1536": 2459},
+        "max": {"1024x1024": 7024, "1536x1024": 5488, "1024x1536": 5488}
+      }
+    },
+    "gpt-image-2.5": {
+      "inputPerMillion": 8,
+      "inputTextPerMillion": 5,
+      "outputPerMillion": 30,
+      "outputTokens": {
+        "low": {"1024x1024": 196, "1536x1024": 158, "1024x1536": 158},
+        "medium": {"1024x1024": 439, "1536x1024": 343, "1024x1536": 343},
+        "high": {"1024x1024": 1756, "1536x1024": 1372, "1024x1536": 1372},
+        "xhigh": {"1024x1024": 3122, "1536x1024": 2459, "1024x1536": 2459},
+        "max": {"1024x1024": 7024, "1536x1024": 5488, "1024x1536": 5488}
+      }
+    }
+  }
+}
