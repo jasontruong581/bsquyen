@@ -2,11 +2,12 @@
    Lớp, từ dưới lên: cảnh (canh.tsx) → phụ đề → màn kết → âm thanh. Mốc thời gian: moc.ts (theo giọng đọc). */
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {useFonts} from '../../src/common/fonts';
-import {Captions, Outro} from '../../src/common/overlays';
+import {ManKetRuou} from '../../src/common/khuon-lai-dong';
+import {Captions} from '../../src/common/overlays';
 import {FPS} from '../../src/timeline';
 import {AmThanh} from './am-thanh';
 import {CacCanh} from './canh';
-import {tl} from './moc';
+import {E, tl} from './moc';
 
 export const id = 'ruou-bia-di-dau';
 export const durationInFrames = Math.ceil(tl.total * FPS);
@@ -19,7 +20,7 @@ export const RuouBiaVideo = () => {
     <AbsoluteFill style={{background: '#1a0508'}}>
       <CacCanh t={t} />
       <Captions t={t} tl={tl} />
-      <Outro t={t} tl={tl} note="Gan làm việc vất vả hơn ta nghĩ" />
+      <ManKetRuou t={t} tu={E(11) + 0.4} note="Gan làm việc vất vả hơn ta nghĩ" />
       <AmThanh />
     </AbsoluteFill>
   );
