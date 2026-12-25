@@ -40,6 +40,16 @@
     {
       "file": "09-ngu-yen-binh-buoi-sang.png",
       "prompt": "A calm bedroom at dawn with warm golden light streaming through thin curtains onto a neatly made bed with soft pillows, a small plant on the window sill. Peaceful, reassuring, hopeful mood. No people, no text."
+    },
+    {
+      "file": "10-may-tho-cpap.png",
+      "canh": "s11",
+      "prompt": "A bedside table at night with a small compact sleep-therapy air pressure machine, a soft clear hose looping from it to a nasal mask resting on a folded blanket, a glass of water and a small closed notebook beside it, warm low lamp light. No person, no screens or readable displays, no brand names, no logos, no text on the device."
+    },
+    {
+      "file": "11-nguoi-ngoi-mep-giuong.png",
+      "canh": "s7",
+      "prompt": "A heavyset middle-aged man seen strictly from behind, sitting on the edge of a bed at night in a plain t-shirt, broad shoulders and a thick short neck clearly visible, hands resting on his knees, head slightly lowered, a dim bedside lamp casting a warm edge light on his shoulders. Respectful, realistic, not a caricature. Face not visible, no side profile, no text. Dark wine-red color grade, quiet tired mood."
     }
   ]
 }
