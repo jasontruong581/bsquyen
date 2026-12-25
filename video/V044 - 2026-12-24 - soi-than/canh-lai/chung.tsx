@@ -1,7 +1,8 @@
-﻿/* Phần dựng riêng của V044 dùng lại nhiều lần trong canh.tsx: biểu tượng thêm (ngoài bộ chung), thẻ ngang biểu tượng + chữ,
+/* Phần dựng riêng của V044 dùng lại nhiều lần trong canh.tsx: biểu tượng thêm (ngoài bộ chung), thẻ ngang biểu tượng + chữ,
    thẻ "Ảnh minh họa" vẽ lại phía trên màn kết, chip "BƯỚC n". Bộ chung ở src/common/khuon-lai.tsx và bieu-tuong.tsx không sửa. */
 import type {ReactNode} from 'react';
 import {BieuTuong} from '../../src/common/bieu-tuong';
+import {Chu, useCoChu} from '../../src/common/chu-the';
 import {Hien, MAU, The, Vien} from '../../src/common/khuon-lai';
 import {FONT} from '../../src/common/overlays';
 import {SAFE} from '../../src/common/layout';
@@ -81,6 +82,7 @@ export const Bt = ({ten, size = 64, color = '#ffffff', width = 3.5}: {ten: strin
 /** Thẻ ngang: vòng tròn biểu tượng bên trái, chữ bên phải. Đặt tại (x, y) với chiều rộng w; `phu` là dòng chữ nhỏ dưới tiêu đề. */
 export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, mau = MAU.ham, sang = true, co = 56, cao = 150, mo = 1}: {t: number; tu: number; den?: number; y: number; x?: number; w?: number; bieuTuong: string; text: string; phu?: string; mau?: string; sang?: boolean; co?: number; cao?: number; mo?: number}) => {
   // chữ vừa một dòng nếu được (không nhỏ hơn 38 px), không thì xuống hai dòng và thẻ cao thêm
+  const cc = useCoChu();
   const rong = w - 68 - (cao - 40) - 28 - 10;
   const size = Math.max(38, Math.min(co, Math.floor(rong / (0.72 * text.length))));
   return (
@@ -90,8 +92,8 @@ export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, 
         <Bt ten={bieuTuong} size={cao - 80} color={mau} />
       </div>
       <div style={{flex: 1}}>
-        <div style={{fontWeight: 900, fontSize: size, lineHeight: 1.12}}>{text}</div>
-        {phu && <div style={{fontWeight: 600, fontSize: Math.round(Math.min(co, size + 8) * 0.58), marginTop: 6, color: 'rgba(255,255,255,0.85)', lineHeight: 1.2}}>{phu}</div>}
+        <Chu style={{fontWeight: 900, fontSize: size, lineHeight: 1.12}}>{text}</Chu>
+        {phu && <Chu style={{fontWeight: 600, fontSize: cc(Math.round(Math.min(co, size + 8) * 0.58)), marginTop: 6, color: 'rgba(255,255,255,0.85)', lineHeight: 1.2}}>{phu}</Chu>}
       </div>
     </The>
   </Hien>
@@ -99,15 +101,18 @@ export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, 
 };
 
 /** Thẻ vuông biểu tượng trên, chữ dưới (lưới 2x2) */
-export const TheVuong = ({t, tu, den, x, y, w = 410, cao = 300, bieuTuong, text, phu, mau = MAU.ham, sang = false, co = 46}: {t: number; tu: number; den?: number; x: number; y: number; w?: number; cao?: number; bieuTuong: string; text: string; phu?: string; mau?: string; sang?: boolean; co?: number}) => (
+export const TheVuong = ({t, tu, den, x, y, w = 410, cao = 300, bieuTuong, text, phu, mau = MAU.ham, sang = false, co = 46}: {t: number; tu: number; den?: number; x: number; y: number; w?: number; cao?: number; bieuTuong: string; text: string; phu?: string; mau?: string; sang?: boolean; co?: number}) => {
+  const cc = useCoChu();
+  return (
   <Hien t={t} tu={tu} den={den} style={{position: 'absolute', left: x, top: y, width: w}}>
     <The sang={sang} style={{height: cao, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: '0 14px', borderColor: sang ? mau : 'rgba(255,255,255,0.2)'}}>
       <Bt ten={bieuTuong} size={110} color={mau} />
-      <div style={{fontWeight: 900, fontSize: co, lineHeight: 1.12}}>{text}</div>
-      {phu && <div style={{fontWeight: 600, fontSize: Math.round(co * 0.6), color: 'rgba(255,255,255,0.85)'}}>{phu}</div>}
+      <Chu style={{fontWeight: 900, fontSize: cc(co), lineHeight: 1.12}}>{text}</Chu>
+      {phu && <Chu style={{fontWeight: 600, fontSize: cc(Math.round(co * 0.6)), color: 'rgba(255,255,255,0.85)'}}>{phu}</Chu>}
     </The>
   </Hien>
-);
+  );
+};
 
 /** Chip "BƯỚC n" (hoặc tên chặng) ở đầu khung, giữ trong [tu, den] */
 export const Chip = ({t, tu, den, so, text}: {t: number; tu: number; den: number; so?: number | string; text: string}) => (
