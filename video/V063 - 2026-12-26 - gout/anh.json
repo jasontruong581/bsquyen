@@ -1,0 +1,19 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and friendly mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. No people's faces, no text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {"file": "s1-ngon-chan-cai.png", "prompt": "Close-up of a bare human foot on a dark surface, the big toe visibly swollen, shiny and red with a warm inflamed glow, the other toes normal. Only the foot and ankle, no face, no other person."},
+    {"file": "s1-ban-tiec-tet.png", "prompt": "A Vietnamese Tet feast table in warm light: boiled chicken, jellied pork, pickled onions, sticky rice cakes, grilled shrimp and glasses of golden beer, red and gold decorations blurred behind. Food and glasses only, no people."},
+    {"file": "s2-tinh-the-urat.png", "prompt": "Microscopic view inside a joint space: clusters of thin, translucent, needle-shaped urate crystals pointing in many directions, a few round white blood cells nearby, pale pink fluid, dark wine-red background. Crystals and cells only, no text."},
+    {"file": "s2-khop-ngon-chan-cai.png", "prompt": "Anatomical cutaway of the big toe joint seen from the side: the first metatarsal bone and the proximal phalanx bone with a smooth cartilage-capped joint space between them, the joint capsule around it, and a few tiny glowing needle-shaped crystals in the joint space. Clean, symmetrical bones, only the joint of one big toe."},
+    {"file": "s3-khop-viem.png", "from": "s2-khop-ngon-chan-cai.png", "prompt": "Keep the same joint and composition. Make the joint capsule red, swollen and inflamed with a warm glow, and show many small white blood cells gathered around the needle-shaped crystals in the joint space. Do not add text."},
+    {"file": "s4-bia-hai-san.png", "prompt": "Two glasses of golden beer with foam clinking on a dark table, beside a plate of grilled shrimp and clams, warm festive light and blurred red decorations behind. Food and drinks only, no people, no faces."},
+    {"file": "s4-nuoc-ngot.png", "prompt": "Tall glasses of sweet orange and cola soft drinks with ice cubes and condensation on a dark table, a bowl of Tet candied fruit beside them, warm light. Drinks and sweets only, no labels, no people."},
+    {"file": "s5-than.png", "prompt": "Anatomical front view of two bean-shaped kidneys with their renal arteries, renal veins and ureters running downward, small glowing amber particles being filtered out along the ureters. Exactly two kidneys, two ureters, symmetrical, ghost-like translucent torso faintly behind."},
+    {"file": "s6-kham-chan.png", "prompt": "Gloved hands of a doctor gently examining a swollen foot resting on a clean examination bed in a quiet clinic, soft warm light. Only hands and foot visible, no faces."},
+    {"file": "s7-thuoc.png", "prompt": "A small dish of a few plain white tablets with no marking next to a glass of water on a dark surface, a soft warm glow behind, calm reassuring mood. No packaging text, no people."},
+    {"file": "s8-nuoc-uong.png", "prompt": "A glass jug and a glass of clear water with lemon slices on a wooden table, a bowl of fresh vegetables and fruit beside it, soft morning light with a dark warm background. No people, no text."}
+  ]
+}

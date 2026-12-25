@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"uric": "u rích", "axit": "a xít", "urat": "u rát", "fructose": "phờ rúc tô", "gout": "gao", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Vì sao sau một bữa tiệc, ngón chân cái bỗng sưng đỏ, nóng và đau dữ dội? Không phải va đập đâu, có thể là gout. Cùng xem trong khớp đang xảy ra chuyện gì nhé!",
+      "tu_khoa": [{"at": "gout.", "text": "GOUT"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Trong máu có chất axit uric. Khi quá nhiều, nó có thể kết tinh thành những tinh thể urat nhỏ như mũi kim, lắng quanh khớp.",
+      "tu_khoa": [],
+      "labels": [{"at": "axit", "text": "Axit uric"}, {"at": "tinh", "text": "Tinh thể urat"}]
+    },
+    {
+      "id": "s3",
+      "text": "Hệ miễn dịch xem tinh thể là kẻ lạ và lao vào tấn công. Kết quả là viêm: khớp nóng, đỏ, sưng, đau, thường bùng lên đột ngột và hay gặp nhất ở ngón chân cái.",
+      "tu_khoa": [{"at": "viêm:", "text": "VIÊM KHỚP"}],
+      "labels": [{"at": "ngón", "text": "Ngón chân cái"}]
+    },
+    {
+      "id": "s4",
+      "text": "Cơn đau hay bùng sau những dịp ăn nhậu: bia rượu, nội tạng, hải sản, nước ngọt có đường fructose. Thiếu nước hay đang ốm cũng có thể kích hoạt. Mùa Tết thì đúng quá rồi!",
+      "tu_khoa": [{"at": "bia", "text": "BIA RƯỢU · NỘI TẠNG · HẢI SẢN"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Nhưng không chỉ do ăn uống. Bệnh gout có thể mang tính gia đình, hay gặp ở nam giới, người thừa cân, người bệnh thận, và người dùng một số thuốc như thuốc lợi tiểu.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Khớp sưng đỏ nóng còn có thể là nhiễm trùng khớp, nên đừng tự đoán. Đau tăng nhanh, hoặc kèm sốt cao: đi khám sớm. Lần đầu bị cũng nên đi khám.",
+      "tu_khoa": [{"at": "đi", "text": "SỐT + KHỚP ĐAU: ĐI KHÁM"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Tin vui: gout kiểm soát được. Cơn cấp có thuốc chống viêm. Để ngừa tái phát, có thuốc hạ axit uric dùng đều, kể cả khi hết đau. Thuốc nào, liều nào do bác sĩ quyết, đừng tự dùng.",
+      "tu_khoa": [{"at": "đừng", "text": "KHÔNG TỰ DÙNG THUỐC"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Mỗi ngày: uống đủ nước, bớt bia rượu và đồ ngọt, có những ngày không uống rượu, giữ cân nặng. Đừng nhịn ăn đột ngột để giảm cân nhanh.",
+      "tu_khoa": [{"at": "nước,", "text": "UỐNG ĐỦ NƯỚC · BỚT BIA RƯỢU"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Tinh thể nhỏ xíu mà gây đau lớn. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
