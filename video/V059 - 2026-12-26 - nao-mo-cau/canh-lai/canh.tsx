@@ -220,8 +220,9 @@ const Canh8 = ({t}: {t: number}) => (
       glow={{x: 0.43, y: 0.3, radius: 0.22, color: 'rgba(160,210,255,0.45)', from: W(8, 'đã')}}
       callouts={[{text: 'Lọ vắc xin', at: {x: 0.43, y: 0.3}, box: {x: 0.6, y: 0.5}, t: W(8, 'vắc'), end: W(8, 'Ở') - 0.1}]}
     >
-      <Chip t={t} tu={S(8) + 0.1} den={W(8, 'đã') - 0.1} text="TIN TỐT" />
-      <Chip t={t} tu={W(8, 'đã') - 0.05} den={W(8, 'Ở') - 0.1} text="ĐÃ CÓ VẮC XIN" />
+      {/* Chip vui tắt trước "tử vong" (W 'tử' ≈ 58,9 s) hơn 1 s và chỉ hiện lại sau khi câu ấy đã đọc xong */}
+      <Chip t={t} tu={W(8, 'Tin') - 0.05} den={W(8, 'sớm') + 0.1} text="TIN TỐT" />
+      <Chip t={t} tu={W(8, 'đã') + 0.05} den={W(8, 'Ở') - 0.1} text="ĐÃ CÓ VẮC XIN" />
       <Chip t={t} tu={W(8, 'Ở') - 0.05} den={W(8, 'mỗi') - 0.1} text="VẮC XIN TẠI VIỆT NAM" co={42} />
       <Chip t={t} tu={W(8, 'mỗi') - 0.05} den={E(8) + 0.1} text="MỖI LOẠI: MỘT SỐ NHÓM" co={42} />
     </CanhAnh>

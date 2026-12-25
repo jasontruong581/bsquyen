@@ -26,7 +26,7 @@ const sfx = (): Sfx[] => [
   {t: W(6, 'thóp'), src: 'tick-soft-01'},
   {t: W(7, 'Dù') - 0.1, src: 'thump-soft-01'},
   {t: C(8) + 0.05, src: 'harp-sweep-01'},
-  {t: W(8, 'đã') - 0.05, src: 'chime-soft-01'},
+  {t: W(8, 'đã') + 0.05, src: 'chime-soft-01'},
   {t: W(8, 'Ở') - 0.05, src: 'pop-01'},
   {t: W(8, 'mỗi') - 0.05, src: 'tick-core-01'},
   {t: W(9, 'Hỏi') - 0.05, src: 'tick-core-01'},
