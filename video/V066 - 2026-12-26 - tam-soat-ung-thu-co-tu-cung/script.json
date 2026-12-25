@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"HPV": "hát pê vê", "Pap": "pấp", "WHO": "vê kép hát ô", "15": "mười lăm", "20": "hai mươi", "30": "ba mươi", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Có cách nào phát hiện ung thư cổ tử cung từ khi nó còn chưa thành ung thư không? Có đấy, và đơn giản hơn bạn nghĩ.",
+      "tu_khoa": [{"at": "chưa", "text": "PHÁT HIỆN TỪ KHI CHƯA THÀNH UNG THƯ"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Hầu hết ung thư cổ tử cung do một số chủng HPV nguy cơ cao, lây qua tiếp xúc da kề da vùng sinh dục. Nhưng đa số nhiễm HPV được cơ thể tự dọn sạch sau một đến hai năm.",
+      "tu_khoa": [{"at": "HPV", "text": "HPV"}],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Chỉ khi virus ở lại lâu, tế bào cổ tử cung mới dần biến đổi thành tổn thương tiền ung thư. Quá trình này thường mất 15 đến 20 năm, và đó chính là cơ hội để tầm soát.",
+      "tu_khoa": [{"at": "15", "text": "15–20 NĂM: CƠ HỘI TẦM SOÁT"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Có hai xét nghiệm chính. Pap, hay phết tế bào cổ tử cung, tìm tế bào bất thường. Xét nghiệm HPV tìm chính virus nguy cơ cao. Cả hai lấy mẫu ngay trong một lần khám phụ khoa.",
+      "tu_khoa": [],
+      "labels": [{"at": "Pap,", "text": "Xét nghiệm Pap"}, {"at": "HPV", "text": "Xét nghiệm HPV"}]
+    },
+    {
+      "id": "s5",
+      "text": "Làm khi nào? WHO khuyến cáo bắt đầu từ 30 tuổi, hoặc 25 tuổi nếu có HIV. Nếu kết quả bình thường, thường vài năm mới cần làm lại. Bác sĩ sẽ tư vấn lịch riêng cho bạn.",
+      "tu_khoa": [{"at": "30", "text": "TỪ 30 TUỔI (WHO)"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Vắc xin HPV là cách phòng ngừa rất tốt. Nhưng vì vắc xin không phủ hết mọi chủng nguy cơ cao, người đã tiêm vẫn nên tầm soát định kỳ.",
+      "tu_khoa": [{"at": "tiêm", "text": "ĐÃ TIÊM VẮC XIN VẪN CẦN TẦM SOÁT"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Kết quả bất thường chưa có nghĩa là ung thư. Thường chỉ là tế bào thay đổi hoặc có HPV, và bác sĩ sẽ theo dõi hay làm thêm xét nghiệm. Tổn thương tiền ung thư phát hiện sớm có thể điều trị trước khi thành ung thư.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Dù đã tầm soát, nếu ra máu âm đạo bất thường, khí hư thay đổi, đau khi quan hệ hay đau vùng chậu, hãy đi khám sớm.",
+      "tu_khoa": [{"at": "đi", "text": "BẤT THƯỜNG: ĐI KHÁM SỚM"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Một lần khám có thể giúp phát hiện sớm. Rủ mẹ, chị, bạn gái cùng đi nhé. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm, caring and reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. No people's faces, no text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {"file": "s1-co-tu-cung.png", "prompt": "Anatomical front view of the female reproductive organs in cut-away: the pear-shaped uterus in the centre, two fallopian tubes curving to the two ovaries, the narrow cervix at the lower end of the uterus opening into the upper vagina. Symmetrical, soft pinkish translucent tissue, cervix gently highlighted with a warm glow. No other organs, no text."},
+    {"file": "s2-virus-hpv.png", "prompt": "Many small round virus particles with regular geometric icosahedral shells, softly glowing, drifting near the smooth pink surface of a layer of cervical epithelial tissue, microscopic view, dark wine-red background. No text."},
+    {"file": "s2-te-bao-mien-dich.png", "prompt": "Microscopic view of white blood cells (immune cells) gathering around and engulfing small round particles, bright soft light, calm and hopeful mood, dark background. Cells only, no text."},
+    {"file": "s3-te-bao-bien-doi.png", "prompt": "Microscopic histology-style view of layered flat epithelial cells of the cervix: the left half orderly and regular with small round nuclei, the right half with slightly enlarged and irregular nuclei, a clear soft divide between the halves, pink tones on dark background. Clinical, calm, no text."},
+    {"file": "s3-con-duong-dai.png", "prompt": "A long winding country road stretching far toward a hazy golden sunrise on the horizon, quiet and still, a metaphor for slow years of time. No people, no vehicles, no signs, no text."},
+    {"file": "s4-ban-chai-lay-mau.png", "prompt": "A sterile soft cervical sampling brush and a small glass vial of clear liquid on a clean steel tray, soft clinical light, dark wine-red background. Instruments only, no people, no packaging text."},
+    {"file": "s4-kinh-hien-vi.png", "prompt": "The eyepiece and lens of a laboratory microscope with a glass slide on its stage, soft warm light, shallow depth of field, clean lab bench. No people, no text."},
+    {"file": "s5-phong-kham.png", "prompt": "A calm, warm and welcoming gynecology clinic room with soft light, an examination chair with a privacy curtain, a small plant by the window. Nobody in the room, no signs, no text."},
+    {"file": "s6-vacxin.png", "prompt": "A small glass vaccine vial with no label and a syringe on a dark surface, a faint translucent shield of soft light glowing around them, reassuring mood. No text, no people."},
+    {"file": "s7-nam-tay.png", "prompt": "Two hands gently holding each other in comfort, one older and one younger, warm soft light, shallow depth of field, dark warm background. Only the hands, no faces, no text."}
+  ]
+}
