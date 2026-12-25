@@ -29,15 +29,15 @@ Toàn bộ **CC0 có tệp trong repo**, không có dòng ghi công trong captio
 
 | Chương | Từ | Bài | Giấy phép / ghi chú |
 |---|---|---|---|
-| 0 Mở đầu, 1 Mỡ máu là gì | 00:00 | `another-august` | CC0 (206 giây; tĩnh lặng, thư giãn); bài chính |
-| 2 LDL, HDL, triglyceride | 01:24 | `november-snow` | CC0 (downtempo lặng, hợp phần số liệu) |
-| 3 Mỡ máu và xơ vữa | 02:45 | `icy-realm` | CC0 (81,5 giây, sáng lạnh nhẹ); `dips` hạ ở c3-3 và c3-4 |
-| 4 Không triệu chứng, khi nào xét nghiệm | 03:53 | `deep-blue-ambient-piano` | CC0 (trầm, piano rộng) |
-| 5 Vì sao tăng, và lối sống | 05:14 | `serenade-guitar` | CC0 (guitar ấm, tích cực nhẹ) |
+| 0 Mở đầu, 1 Mỡ máu là gì | 00:00 | `november-snow` | CC0 (240 giây; downtempo lặng); bài chính |
+| 2 LDL, HDL, triglyceride | 01:24 | `another-august` | CC0 (tĩnh lặng, hợp phần giải thích số liệu) |
+| 3 Mỡ máu và xơ vữa | 02:45 | `deep-blue-ambient-piano` | CC0 (trầm, piano rộng); `dips` hạ ở c3-3 và c3-4 |
+| 4 Không triệu chứng, khi nào xét nghiệm | 03:53 | `lifewave-2k` | CC0 (pad piano ấm, nhẹ) |
+| 5 Vì sao tăng, và lối sống | 05:14 | `synthwave-421k` | CC0 (pad đều, thư giãn, tích cực nhẹ) |
 | 6 Thuốc statin | 06:26 | `vaporware` | CC0 (piano và pad nhẹ; giải thích) |
-| 7 Lời kết | 07:51 | `handel-la-paix` | CC0 (organ, thanh bình; âm sắc có thể nghe "nhà thờ", nghe thử, nếu không hợp đổi `a-new-town`) |
+| 7 Lời kết | 07:51 | `serenade-guitar` | CC0 (guitar ấm, thanh bình; đủ dài cho bài kết) |
 
-Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V067) phải khác `another-august`. Nhóm CC0 có tệp trong repo chỉ khoảng 13 bài (V056 đã dùng 7), nên ba video trong lô này **dùng lại một số bài ở chương phụ** (không phải bài chính): serenade-guitar, vaporware, sirens-in-darkness, synthwave-421k, november-snow, icy-realm, deep-blue-ambient-piano, another-august; muốn khác hẳn thì chọn thêm bài Mixkit (chỉ dùng cục bộ, copy tệp từ thư mục chính) theo `docs/video-nhac-sfx.md`.
+Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V067) phải khác `another-august`. Nhóm CC0 có tệp trong repo và chưa bị V062–V066 dùng chỉ còn 9 bài (V056 và V062–V066 đã lấy phần lớn), nên ba video trong lô này **dùng lại bài ở chương phụ** (không phải bài chính), mỗi bài 2–3 lần, không bao giờ hai lần trong cùng một video, và không bài nào thuộc danh sách V062–V066 đã dùng (sci-fi-game, digital-clouds, pop-06, just-keep-walking, vastness, icy-realm, hazy-after-hours, a-new-town, handel-la-paix). Muốn khác hơn nữa thì thêm bài CC-BY trong danh mục (phải ghi công trong caption) theo `docs/video-nhac-sfx.md`.
 
 ## Cảnh theo mốc giây (thật)
 
