@@ -2,7 +2,9 @@
    thẻ "Ảnh minh họa" vẽ lại phía trên màn kết, chip "BƯỚC n". Bộ chung ở src/common/khuon-lai.tsx và bieu-tuong.tsx không sửa. */
 import type {ReactNode} from 'react';
 import {BieuTuong} from '../../src/common/bieu-tuong';
+import {Chu} from '../../src/common/chu-the';
 import {Hien, MAU, The, Vien} from '../../src/common/khuon-lai';
+import {TheAnhMinhHoa as TheMinhHoaChung} from '../../src/common/khuon-lai-dong';
 import {FONT} from '../../src/common/overlays';
 import {SAFE} from '../../src/common/layout';
 
@@ -114,8 +116,8 @@ export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, 
         <Bt ten={bieuTuong} size={cao - 80} color={mau} />
       </div>
       <div style={{flex: 1}}>
-        <div style={{fontWeight: 900, fontSize: size, lineHeight: 1.12}}>{text}</div>
-        {phu && <div style={{fontWeight: 600, fontSize: Math.round(Math.min(co, size + 8) * 0.58), marginTop: 6, color: 'rgba(255,255,255,0.85)', lineHeight: 1.2}}>{phu}</div>}
+        <Chu style={{fontWeight: 900, fontSize: size, lineHeight: 1.12}}>{text}</Chu>
+        {phu && <Chu style={{fontWeight: 600, fontSize: Math.max(34, Math.round(Math.min(co, size + 8) * 0.58)), marginTop: 6, color: 'rgba(255,255,255,0.88)', lineHeight: 1.2}}>{phu}</Chu>}
       </div>
     </The>
   </Hien>
@@ -127,8 +129,8 @@ export const TheVuong = ({t, tu, den, x, y, w = 410, cao = 300, bieuTuong, text,
   <Hien t={t} tu={tu} den={den} style={{position: 'absolute', left: x, top: y, width: w}}>
     <The sang={sang} style={{height: cao, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: '0 14px', borderColor: sang ? mau : 'rgba(255,255,255,0.2)'}}>
       <Bt ten={bieuTuong} size={110} color={mau} />
-      <div style={{fontWeight: 900, fontSize: co, lineHeight: 1.12}}>{text}</div>
-      {phu && <div style={{fontWeight: 600, fontSize: Math.round(co * 0.6), color: 'rgba(255,255,255,0.85)'}}>{phu}</div>}
+      <Chu style={{fontWeight: 900, fontSize: co, lineHeight: 1.12}}>{text}</Chu>
+      {phu && <Chu style={{fontWeight: 600, fontSize: Math.max(34, Math.round(co * 0.6)), color: 'rgba(255,255,255,0.88)'}}>{phu}</Chu>}
     </The>
   </Hien>
 );
@@ -140,7 +142,5 @@ export const Chip = ({t, tu, den, so, text}: {t: number; tu: number; den: number
   </Hien>
 );
 
-/** Thẻ "Ảnh minh họa" vẽ lại cho màn kết (màn kết kem phủ gần kín nên thẻ của CanhAnh bị che) */
-export const TheAnhMinhHoa = () => (
-  <div style={{position: 'absolute', top: SAFE.watermarkTop + 70, left: 40, background: 'rgba(0,0,0,0.6)', color: '#ffffff', fontFamily: FONT, fontWeight: 700, fontSize: 30, padding: '6px 18px', borderRadius: 999, letterSpacing: 0.5}}>Ảnh minh họa</div>
-);
+/** Thẻ "Ảnh minh họa" cố định cả video, kể cả màn kết (đặt trên cùng trong video.tsx): dùng chung với CanhAnh */
+export const TheAnhMinhHoa = () => <TheMinhHoaChung />;
