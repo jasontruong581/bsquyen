@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"methanol": "mê ta nol", "ethanol": "ê ta nol", "formaldehyde": "fooc man đê hít", "axit": "a xít", "formic": "fooc mích", "12": "mười hai", "24": "hai mươi tư", "48": "bốn mươi tám", "4": "bốn", "10": "mười", "115": "một một năm", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Một ly rượu trông y như thật, nhưng một ngụm nhầm có thể gây mù, thậm chí tử vong. Thủ phạm là methanol. Tết sắp đến, mình cùng tìm hiểu nhé!",
+      "tu_khoa": [{"at": "methanol.", "text": "METHANOL"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Rượu uống được chứa ethanol. Còn methanol là cồn công nghiệp, có trong nước rửa kính, chất chống đông. Nó giống rượu cả về mùi vị nên khó nhận ra. Rượu nấu lậu hay không rõ nguồn gốc có thể lẫn nó.",
+      "tu_khoa": [],
+      "labels": [{"at": "ethanol.", "text": "Ethanol: rượu uống được"}, {"at": "methanol", "text": "Methanol: cồn công nghiệp"}]
+    },
+    {
+      "id": "s3",
+      "text": "Bản thân methanol không độc ngay. Vào gan, nó bị biến thành formaldehyde, rồi thành axit formic. Chính axit formic là chất độc chính, làm máu bị toan hóa và làm hỏng dây thần kinh thị giác.",
+      "tu_khoa": [{"at": "Chính", "text": "AXIT FORMIC: CHẤT ĐỘC CHÍNH"}],
+      "labels": [{"at": "gan,", "text": "Gan"}, {"at": "thần", "text": "Dây thần kinh thị giác"}]
+    },
+    {
+      "id": "s4",
+      "text": "Vì cần thời gian biến đổi, triệu chứng đến muộn: có thể im lặng 12 đến 24 giờ, đôi khi tới 48 giờ. Lúc đầu chỉ giống say rượu, nên dễ chủ quan.",
+      "tu_khoa": [{"at": "im", "text": "IM LẶNG 12–24 GIỜ"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Rồi đến mắt: nhìn mờ như có sương, có thể mất thị lực, mù có khi không hồi phục. Chỉ khoảng 4 đến 10 mi li lít ở người lớn đã có thể gây tổn thương vĩnh viễn.",
+      "tu_khoa": [{"at": "mờ", "text": "MẮT MỜ: CẤP CỨU"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Uống rượu không rõ nguồn gốc rồi nhìn mờ, nhức đầu dữ dội, buồn nôn hay lơ mơ: đến cấp cứu ngay hoặc gọi 115, đừng chờ đến sáng. Nói rõ với bác sĩ là nghi methanol, và báo cả người cùng uống.",
+      "tu_khoa": [{"at": "cấp", "text": "ĐẾN CẤP CỨU / GỌI 115"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Đừng tự chữa ở nhà: không tự gây nôn, không uống thêm rượu bia hay mẹo giải độc. Bệnh viện có thuốc giải độc và lọc máu; đến càng sớm, càng giữ được thị lực.",
+      "tu_khoa": [{"at": "Đừng", "text": "KHÔNG TỰ CHỮA Ở NHÀ"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Phòng thì dễ hơn: chọn rượu có nhãn, tem, nguồn gốc rõ ràng, mua nơi uy tín. Dè chừng rượu rẻ bất thường hay chai không nhãn.",
+      "tu_khoa": [{"at": "nhãn,", "text": "RÕ NGUỒN GỐC, CÓ NHÃN"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Tết này, uống ít hoặc không uống thì càng an toàn. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic documentary-style illustration, deep dark wine-red background, soft warm rim lighting, shallow depth of field, calm and serious but reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. Vietnamese setting. Bottles and containers are always completely plain with blank surfaces. No people's faces, no text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {"file": "s1-ly-ruou.png", "prompt": "A small clear glass of pale spirit on a dark wooden table, a plain clear glass bottle without any label beside it, blurred yellow kumquat tree and red lunar-new-year decorations glowing softly in the background. Only the glass and bottle, no people."},
+    {"file": "s2-hai-chai-giong-nhau.png", "prompt": "Two identical plain clear glass bottles side by side, both filled with the same clear liquid, same caps, completely blank with no labels, lit from the side so they look exactly alike. Dark surface, nothing else in the frame."},
+    {"file": "s2-binh-cong-nghiep.png", "prompt": "A plain translucent blue plastic jug of industrial solvent and a plain spray bottle of window cleaner standing together on a garage workbench, blank surfaces without any label or writing, moody dark light with a faint red glow. Objects only."},
+    {"file": "s3-gan.png", "prompt": "Anatomical front view of the human liver floating in dark space: the large right lobe and the smaller left lobe, the gallbladder tucked beneath, fine red blood vessels entering the underside, small glowing amber particles flowing into the vessels. Liver only, no other organs, no text."},
+    {"file": "s3-day-than-kinh-thi-giac.png", "prompt": "A single human eyeball seen from the side in anatomical style, with the optic nerve as a pale cord leaving the back of the eyeball, the nerve fibres faintly glowing, floating alone in dark space. No eyelids, no face."},
+    {"file": "s4-dem-khuya.png", "prompt": "A quiet bedroom at night: a single warm bedside lamp, an unmade bed with a crumpled blanket and pillow, a glass of water on the nightstand, city lights blurred through the window. Empty room, nobody in it, calm and slightly uneasy mood."},
+    {"file": "s5-nhin-mo.png", "prompt": "A night street in a Vietnamese city seen through failing vision: heavy blur, soft glowing bokeh circles of red and amber lights, a dark vignette closing in from the edges, no readable shapes. Abstract and atmospheric, no people, no signs."},
+    {"file": "s6-den-cap-cuu.png", "prompt": "Close-up of the red and blue rotating emergency lights of an ambulance glowing in a rain-wet dark street at night, reflections on the wet road, soft bokeh. Only the light bar, no writing on the vehicle, no people."},
+    {"file": "s7-tay-bac-si.png", "prompt": "Gloved hands of a doctor adjusting the tubing of a clear intravenous drip bag in a calm hospital room, soft warm light, shallow depth of field. Only hands and the drip equipment, plain bag with no printing, no face."},
+    {"file": "s8-ruou-co-nhan.png", "prompt": "A traditional Vietnamese Tet table with a tray of five fruits in warm light, and beside it a properly sealed glass bottle of spirit with a plain cream label left completely blank and a small red wax seal on the cork. No writing anywhere, no people."}
+  ]
+}
