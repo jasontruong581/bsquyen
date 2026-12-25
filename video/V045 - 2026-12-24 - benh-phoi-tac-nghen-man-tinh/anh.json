@@ -69,6 +69,26 @@
       "file": "13-di-bo-phuc-hoi.png",
       "canh": "c5-1, c5-6, c7-3, c7-4, c7-5",
       "prompt": "Two older adults walking slowly side by side along a tree-lined park path at golden hour, seen from behind at a distance, relaxed posture, one gently supporting the other's arm. Warm light filtering through leaves, dark wine-red shadows. No faces visible."
+    },
+    {
+      "file": "14-niem-mac-ton-thuong.png",
+      "canh": "c2-2, c2-3",
+      "prompt": "Macro view of the inside lining of an airway after many years of smoke exposure: the cilia are sparse, short, bent and matted, large patches of the lining look thickened, dull and scarred, and thick grey-yellow mucus clings to it in strands with tiny dark soot-like specks caught in it. The surface looks tired and worn, in clear contrast to a few healthy tiny cilia still visible at one edge. Slow, serious but calm atmosphere, shallow depth of field, one patch of lining only. No cigarettes, no people, no branding."
+    },
+    {
+      "file": "15-phoi-trong-long-nguc.png",
+      "canh": "c0-4, c2-6, c2-8",
+      "prompt": "Front view of a person's chest drawn as a faint transparent torso outline with the rib cage softly visible, and the two lungs glowing pale pink inside it, the windpipe and main bronchi at the top, the heart only as a dim shape between the lungs. Seen from the front, the person's own right side appears on the LEFT half of the image and the person's own left side on the RIGHT half of the image: the person's own right lung (three lobes) is on the LEFT half of the image and the person's own left lung (two lobes, with a notch for the heart) is on the RIGHT half. Gentle breathing glow, centered symmetrical framing. No head, no face, no text."
+    },
+    {
+      "file": "16-ban-tay-nang-do.png",
+      "canh": "c5-2, c7-4",
+      "prompt": "Close-up of a younger adult's hand gently holding the hand of an older adult, both resting on a wooden table beside a window in warm late-afternoon light. The older hand shows fine wrinkles and a thin plain ring, the younger hand wraps around it protectively. Only the two hands and forearms are in frame, shallow depth of field, soft dark wine-red background. No faces, no text."
+    },
+    {
+      "file": "17-xe-cap-cuu-dem.png",
+      "canh": "c6-5",
+      "prompt": "A plain white ambulance-type van seen from behind and slightly from the side, parked at the curb of a quiet city street at night, its blue emergency lights glowing softly and reflecting on the wet road, rear doors closed. The vehicle body is completely plain: no writing, no symbols, no red cross, no logos, no licence plate characters. Calm, steady mood, dark wine-red night tones, no people."
     }
   ]
 }
