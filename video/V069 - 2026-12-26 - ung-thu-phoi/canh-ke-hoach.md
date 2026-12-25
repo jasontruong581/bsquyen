@@ -30,14 +30,14 @@ Toàn bộ **CC0 có tệp trong repo**, không có dòng ghi công trong captio
 | Chương | Từ | Bài | Giấy phép / ghi chú |
 |---|---|---|---|
 | 0 Mở đầu, 1 Ung thư phổi là gì | 00:00 | `contemplation` | CC0 (120 giây; rất lặng, không giai điệu); bài chính |
-| 2 Nguyên nhân và yếu tố nguy cơ | 01:36 | `synthwave-421k` | CC0 (pad đều, thư giãn) |
+| 2 Nguyên nhân và yếu tố nguy cơ | 01:36 | `november-snow` | CC0 (downtempo lặng) |
 | 3 Dấu hiệu cần để ý | 02:40 | `sirens-in-darkness` | CC0 (trầm, pad piano); `dips` hạ ở c3-1 và c3-6 |
-| 4 Tầm soát bằng CT liều thấp | 03:35 | `november-snow` | CC0 (downtempo lặng) |
-| 5 Chẩn đoán và giai đoạn | 04:54 | `deep-blue-ambient-piano` | CC0 (trầm, piano rộng); hạ thêm -2,5 dB ở c5-6 và c5-7 |
-| 6 Điều trị ở mức tổng quát | 06:17 | `icy-realm` | CC0 (81,5 giây, sáng lạnh nhẹ); hạ thêm ở c6-1 và c6-6 |
-| 7 Lời kết | 07:31 | `another-august` | CC0 (tĩnh lặng, ấm dần; đủ dài cho bài kết) |
+| 4 Tầm soát bằng CT liều thấp | 03:35 | `deep-blue-ambient-piano` | CC0 (trầm, piano rộng) |
+| 5 Chẩn đoán và giai đoạn | 04:54 | `vaporware` | CC0 (piano và pad nhẹ); hạ thêm -2,5 dB ở c5-6 và c5-7 |
+| 6 Điều trị ở mức tổng quát | 06:17 | `synthwave-421k` | CC0 (pad đều, thư giãn); hạ thêm ở c6-1 và c6-6 |
+| 7 Lời kết | 07:31 | `serenade-guitar` | CC0 (guitar ấm, thanh bình) |
 
-Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V068) phải khác `contemplation`. Nhóm CC0 có tệp trong repo chỉ khoảng 13 bài (V056 đã dùng 7), nên ba video trong lô này **dùng lại một số bài ở chương phụ** (không phải bài chính): serenade-guitar, vaporware, sirens-in-darkness, synthwave-421k, november-snow, icy-realm, deep-blue-ambient-piano, another-august; muốn khác hẳn thì chọn thêm bài Mixkit (chỉ dùng cục bộ, copy tệp từ thư mục chính) theo `docs/video-nhac-sfx.md`.
+Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V068) phải khác `contemplation`. Nhóm CC0 có tệp trong repo và chưa bị V062–V066 dùng chỉ còn 9 bài (V056 và V062–V066 đã lấy phần lớn), nên ba video trong lô này **dùng lại bài ở chương phụ** (không phải bài chính), mỗi bài 2–3 lần, không bao giờ hai lần trong cùng một video, và không bài nào thuộc danh sách V062–V066 đã dùng (sci-fi-game, digital-clouds, pop-06, just-keep-walking, vastness, icy-realm, hazy-after-hours, a-new-town, handel-la-paix). Muốn khác hơn nữa thì thêm bài CC-BY trong danh mục (phải ghi công trong caption) theo `docs/video-nhac-sfx.md`.
 
 ## Cảnh theo mốc giây (thật)
 
