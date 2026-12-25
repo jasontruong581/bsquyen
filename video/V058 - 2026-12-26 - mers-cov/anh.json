@@ -1,0 +1,52 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no logos, no watermark, no faces, no visible faces.",
+  "items": [
+    {
+      "file": "01-virus-corona-gai.png",
+      "prompt": "Macro scientific illustration of a single spherical coronavirus particle floating in dark space, its surface densely covered by club-shaped spike proteins forming a crown-like halo, soft rim light, a few faint out-of-focus particles behind. One virus particle centered and large in frame."
+    },
+    {
+      "file": "02-ca-benh-tan-cuong.png",
+      "prompt": "A dark stylized globe seen from above Asia, no borders, no country outlines, no text, with a small glowing red dot in the far northwest of China and a very faint thin trail of light fading toward the south. Minimal, calm, sober, deep red-black space background."
+    },
+    {
+      "file": "03-lac-da-mot-buou.png",
+      "prompt": "A single dromedary camel with one hump seen from the side standing on desert sand at golden dusk, long shadow, dust in the air, warm light against a dark red sky. No people, no buildings, no text."
+    },
+    {
+      "file": "04-lay-gan-trong-benh-vien.png",
+      "prompt": "A dim empty hospital corridor with a glass-windowed isolation room door on one side, a protective gown, a plain surgical mask and gloves hanging on a rack near the door, cool light from the room, long perspective. No people, no signs with writing, no cross symbol."
+    },
+    {
+      "file": "05-phoi-viem-sot-ho-kho-tho.png",
+      "prompt": "Translucent anatomical human chest seen from the front, head and arms cropped out of the frame, showing the trachea branching into the two lungs, the lower parts of both lungs glowing a soft inflamed red as in pneumonia while the upper parts stay pale pink. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "06-nguoi-lon-tuoi-benh-nen.png",
+      "prompt": "Close view of wrinkled elderly hands resting on top of a wooden walking cane, a small plain pill organizer and a glass of water on the table beside them, warm soft lamp light, dark red room. Only hands, no face visible, no text."
+    },
+    {
+      "file": "07-kiem-soat-cua-khau.png",
+      "prompt": "An empty airport arrival corridor with a freestanding infrared thermal scanner stand and a barrier rope, polished floor reflecting cool light, blurred glass wall behind. No people, no signs, no text, no logos."
+    },
+    {
+      "file": "08-chua-co-vac-xin.png",
+      "prompt": "A rack of empty clear glass vaccine vials standing in rows next to an empty sterile syringe tray, cool light, everything neat but empty, dark wine-red background. No labels, no text."
+    },
+    {
+      "file": "09-rua-tay-xa-phong.png",
+      "prompt": "Close-up of two hands washing under a running tap with rich white soap lather, water streaming, clean bathroom light with a dark red tiled wall behind. Hands only, no faces, no text."
+    },
+    {
+      "file": "10-khau-trang-nhiet-ke.png",
+      "prompt": "Still-life on a dark wine-red table seen from above: a plain light-blue surgical mask folded neatly, an infrared forehead thermometer, and an unlabeled hand-sanitizer pump bottle, arranged with space around them. No text, no logos."
+    },
+    {
+      "file": "11-theo-doi-suc-khoe-14-ngay.png",
+      "prompt": "Bedside table at night: a digital thermometer lying next to a smartphone with a dark blank screen and a glass of water, a soft warm lamp glow, a folded blanket nearby. No people, no text, no numbers on any screen."
+    }
+  ]
+}

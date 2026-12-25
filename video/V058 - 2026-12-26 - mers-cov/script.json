@@ -1,0 +1,74 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"MERS-CoV": "mơ cô vi", "MERS": "mơ", "COVID": "cô vít", "virus": "vi rút", "corona": "cô rô na", "2012": "hai nghìn không trăm mười hai", "Follow": "phô lô"},
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "MERS-CoV, họ hàng của virus corona gây COVID, vừa được Bộ Y tế cảnh báo. Vì sao? Mình giải thích nhanh, không hoảng.",
+      "tu_khoa": [{"at": "MERS-CoV,", "text": "MERS-CoV"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Tháng này Trung Quốc báo cáo ba ca MERS-CoV ở Tân Cương, một người đã tử vong. Việt Nam hiện chưa ghi nhận ca nào.",
+      "tu_khoa": [{"at": "Việt", "text": "VIỆT NAM: CHƯA CÓ CA"}],
+      "labels": [{"at": "Cương,", "text": "Tân Cương"}]
+    },
+    {
+      "id": "s3",
+      "text": "MERS xuất hiện từ năm 2012, chủ yếu ở Trung Đông. Virus có ở lạc đà một bướu và có thể lây sang người khi tiếp xúc gần.",
+      "tu_khoa": [],
+      "labels": [{"at": "lạc", "text": "Lạc đà một bướu"}]
+    },
+    {
+      "id": "s4",
+      "text": "Lây từ người sang người thì sao? Có, nhưng hạn chế: qua tiếp xúc gần với người bệnh, nhất là ở bệnh viện. Chưa thấy lây lan bền vững.",
+      "tu_khoa": [{"at": "hạn", "text": "LÂY HẠN CHẾ"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Triệu chứng: sốt, ho, khó thở, có người tiêu chảy. Thường xuất hiện sau hai đến mười bốn ngày kể từ lúc phơi nhiễm.",
+      "tu_khoa": [{"at": "sốt,", "text": "SỐT · HO · KHÓ THỞ"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Bệnh có thể nặng, nhất là ở người lớn tuổi và người có bệnh nền. Trong các ca được ghi nhận, khoảng một phần ba tử vong, nhưng ca nhẹ thường bị bỏ sót.",
+      "tu_khoa": [{"at": "nặng,", "text": "NGƯỜI LỚN TUỔI · BỆNH NỀN"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Bình tĩnh: chưa có lây lan trong cộng đồng, ngành y tế đang tăng giám sát ở cửa khẩu và bệnh viện.",
+      "tu_khoa": [{"at": "giám", "text": "TĂNG GIÁM SÁT"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Hiện chưa có vắc xin và chưa có thuốc đặc hiệu, điều trị chủ yếu là hỗ trợ. Nên phòng bệnh là chính.",
+      "tu_khoa": [{"at": "vắc", "text": "CHƯA CÓ VẮC XIN"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Phòng bệnh: rửa tay bằng xà phòng, che miệng khi ho, đeo khẩu trang khi chăm người ốm. Đi vùng có lạc đà thì tránh tiếp xúc gần, không uống sữa lạc đà sống.",
+      "tu_khoa": [{"at": "rửa", "text": "RỬA TAY · CHE MIỆNG KHI HO"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Vừa về từ vùng có ca bệnh? Theo dõi sức khỏe mười bốn ngày. Sốt, ho, khó thở thì đeo khẩu trang, gọi cơ sở y tế trước khi đến, khai rõ lịch sử đi lại.",
+      "tu_khoa": [{"at": "mười", "text": "THEO DÕI 14 NGÀY"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Không hoang mang, cũng không chủ quan: rửa tay, theo dõi thông tin chính thức. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
