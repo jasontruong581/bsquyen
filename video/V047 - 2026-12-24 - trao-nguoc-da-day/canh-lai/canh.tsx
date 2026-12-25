@@ -1,9 +1,12 @@
-/* Các cảnh của V047 "Trào ngược dạ dày thực quản" (khuôn lai: ảnh AI + thẻ 2D, khung dọc 1080x1920).
-   Mỗi cảnh bọc trong <Cat> theo mốc cắt C(n)..CE(n) của moc.ts. Toạ độ nhãn (coords="anh") là phân số của file ảnh 1024x1536;
+/* Các cảnh của V047 "Trào ngược dạ dày thực quản" (khuôn lai bản 2: ảnh AI 2.5D + thẻ 2D, khung dọc 1080x1920).
+   Mỗi cảnh bọc trong <Cat> theo mốc cắt C(n)..CE(n) của moc.ts. Thẻ và nhãn là `children` của CanhAnh (tự mờ hết trước mốc cắt, nhãn cũ tắt trước nhãn mới);
+   chip/thẻ kéo qua hai CanhAnh bọc bằng LopPhu. Toạ độ nhãn/glow/flows (coords="anh") là phân số của file ảnh 1024x1536;
    hộp nhãn `box` là phân số khung. Vùng an toàn Reels: SAFE trong src/common/layout.ts (hình y 250–1150, phụ đề từ 1150).
    Đoạn nghiêm túc s7–s8 (dấu hiệu báo động, đau ngực gọi 115): thẻ đỏ, không pop vui, nhạc hạ. */
-import {CanhAnh} from '../../src/common/canh-anh';
+import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
+import {Chu, useCoChu} from '../../src/common/chu-the';
 import {Cat, Hien, MAU, Nguon, TheChu} from '../../src/common/khuon-lai';
+import {LopPhu, MoDauManh} from '../../src/common/khuon-lai-dong';
 import {FONT} from '../../src/common/overlays';
 import {SAFE} from '../../src/common/layout';
 import {lerp, P} from '../../src/timeline';
@@ -12,6 +15,10 @@ import {Bt, Chip, TheNgang, TheVuong} from './chung';
 
 const CAM = 'rgba(255,150,40,0.7)';
 const DO = 'rgba(255,70,50,0.6)';
+const VANG = '#FFB347';
+
+/** Cảnh ảnh với parallax mạnh hơn mặc định (0,08): nhiều cảnh có bố cục tĩnh, thẻ 2D chiếm phần lớn khung */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.08} {...p} />;
 
 type Dong = {bt: string; text: string; tu: number; mau?: string};
 /** Danh sách xếp dọc: thẻ mới hiện đúng chữ (sáng), thẻ cũ mờ bớt */
@@ -33,18 +40,21 @@ const Canh1 = ({t}: {t: number}) => (
       coords="anh"
       start={0}
       end={CE(1)}
+      moDau
       from={{scale: 1.05, at: {x: 0.5, y: 0.4}}}
       to={{scale: 1.3, at: {x: 0.53, y: 0.5}}}
-      glow={{x: 0.53, y: 0.46, radius: 0.24, color: CAM, from: 1.5, pulse: true}}
+      glow={{x: 0.53, y: 0.46, radius: 0.24, color: CAM, from: 2.0, pulse: true}}
       callouts={[
-        {text: 'Giữa ngực', at: {x: 0.5, y: 0.3}, box: {x: 0.76, y: 0.24}, t: W(1, 'giữa'), end: W(1, 'Mà') + 0.2},
-        {text: 'Dạ dày', at: {x: 0.6, y: 0.6}, box: {x: 0.76, y: 0.62}, t: W(1, 'dạ'), end: W(1, 'Vậy') - 0.1},
+        {text: 'Giữa ngực', at: {x: 0.5, y: 0.3}, box: {x: 0.76, y: 0.24}, t: 2.0, end: W(1, 'Vậy') - 0.1},
+        {text: 'Dạ dày', at: {x: 0.6, y: 0.6}, box: {x: 0.76, y: 0.42}, t: W(1, 'dạ'), end: W(1, 'Vậy') - 0.1},
       ]}
-    />
-    <TheChu t={t} tu={0.28} den={W(1, 'Mà') - 0.15} text="RÁT BỎNG GIỮA NGỰC" />
-    <TheNgang t={t} tu={W(1, 'Mà')} den={W(1, 'Vậy') - 0.1} y={960} bieuTuong="dauHoi" text="DẠ DÀY ĐÂU CÓ Ở ĐÓ?" />
-    <TheNgang t={t} tu={W(1, 'Vậy')} den={W(1, 'Mình') - 0.1} y={960} bieuTuong="lua" text="CÁI GÌ ĐANG CHÁY?" mau={MAU.do} />
-    <TheNgang t={t} tu={W(1, 'Mình')} den={E(1) + 0.2} y={960} bieuTuong="mui" text="CHUI XUỐNG XEM NHÉ" />
+      flows={[{from: {x: 0.6, y: 0.66}, to: {x: 0.54, y: 0.4}, t: W(1, 'cháy') - 0.3, end: E(1), color: VANG, cong: 0.15}]}
+    >
+      <MoDauManh t={t} text="Vì sao ngực rát bỏng sau bữa ăn?" />
+      <TheNgang t={t} tu={W(1, 'Mà')} den={W(1, 'Vậy') - 0.1} y={960} bieuTuong="dauHoi" text="DẠ DÀY ĐÂU CÓ Ở ĐÓ?" />
+      <TheNgang t={t} tu={W(1, 'Vậy')} den={W(1, 'Mình') - 0.1} y={960} bieuTuong="lua" text="CÁI GÌ ĐANG CHÁY?" mau={MAU.do} />
+      <TheNgang t={t} tu={W(1, 'Mình')} den={E(1) + 0.2} y={960} bieuTuong="mui" text="CHUI XUỐNG XEM NHÉ" />
+    </CanhAnh>
   </Cat>
 );
 
@@ -59,13 +69,16 @@ const Canh2 = ({t}: {t: number}) => (
       end={CE(2)}
       from={{scale: 1.45, at: {x: 0.5, y: 0.12}}}
       to={{scale: 1.2, at: {x: 0.6, y: 0.52}}}
+      glow={{x: 0.7, y: 0.6, radius: 0.2, color: CAM, from: W(2, 'Dạ', 1), pulse: true}}
       callouts={[
         {text: 'Thực quản', at: {x: 0.5, y: 0.2}, box: {x: 0.25, y: 0.3}, t: W(2, 'thực'), end: W(2, 'Dạ', 0) + 0.3},
-        {text: 'Dạ dày', at: {x: 0.72, y: 0.58}, box: {x: 0.3, y: 0.52}, t: W(2, 'dạ')},
+        {text: 'Dạ dày', at: {x: 0.72, y: 0.58}, box: {x: 0.3, y: 0.52}, t: W(2, 'dạ'), end: W(2, 'Dạ', 1) + 1.5},
       ]}
-    />
-    <TheNgang t={t} tu={W(2, 'Thức')} den={W(2, 'Dạ', 1) - 0.1} y={960} bieuTuong="mui" text="MIỆNG → THỰC QUẢN → DẠ DÀY" co={44} />
-    <TheNgang t={t} tu={W(2, 'Dạ', 1)} den={E(2) + 0.2} y={960} bieuTuong="binhThi" text="DỊCH DẠ DÀY RẤT CHUA" phu="Để tiêu hóa thức ăn" mau={MAU.vang} />
+      flows={[{from: {x: 0.52, y: 0.05}, to: {x: 0.58, y: 0.45}, t: W(2, 'xuống') - 0.1, end: W(2, 'Dạ', 1) - 0.2, color: VANG, cong: 0.08}]}
+    >
+      <TheNgang t={t} tu={W(2, 'Thức')} den={W(2, 'Dạ', 1) - 0.1} y={960} bieuTuong="mui" text="MIỆNG → THỰC QUẢN → DẠ DÀY" co={44} />
+      <TheNgang t={t} tu={W(2, 'Dạ', 1)} den={E(2) + 0.2} y={960} bieuTuong="binhThi" text="DỊCH DẠ DÀY RẤT CHUA" phu="Để tiêu hóa thức ăn" mau={MAU.vang} />
+    </CanhAnh>
   </Cat>
 );
 
@@ -97,13 +110,16 @@ const Canh3 = ({t}: {t: number}) => (
       end={CE(3)}
       from={{scale: 1.05, at: {x: 0.5, y: 0.3}}}
       to={{scale: 1.4, at: {x: 0.47, y: 0.4}}}
+      glow={{x: 0.47, y: 0.38, radius: 0.16, color: 'rgba(255,170,90,0.5)', from: W(3, 'vòng')}}
       callouts={[{text: 'Cơ thắt thực quản dưới', at: {x: 0.47, y: 0.4}, box: {x: 0.5, y: 0.22}, t: W(3, 'vòng'), end: W(3, 'Nó') - 0.1}]}
-    />
-    <Van t={t} />
-    <TheNgang t={t} tu={W(3, 'Ở')} den={W(3, 'Nó') - 0.1} y={960} bieuTuong="van" text="VÒNG CƠ Ở CHỖ NỐI" phu="Thực quản và dạ dày" />
-    <TheNgang t={t} tu={W(3, 'Nó')} den={W(3, 'mở')} y={960} bieuTuong="van" text="NÓ NHƯ CÁI VAN" mau={MAU.vang} />
-    <TheNgang t={t} tu={W(3, 'mở')} den={W(3, 'rồi') - 0.05} y={960} bieuTuong="mui" text="MỞ: THỨC ĂN XUỐNG" mau="#7fe3a6" />
-    <TheNgang t={t} tu={W(3, 'rồi')} den={E(3) + 0.2} y={960} bieuTuong="khien" text="RỒI ĐÓNG LẠI" mau={MAU.xanh} />
+      flows={[{from: {x: 0.5, y: 0.1}, to: {x: 0.47, y: 0.33}, t: W(3, 'mở') - 0.2, end: W(3, 'rồi'), color: VANG, cong: 0.08}]}
+    >
+      <Van t={t} />
+      <TheNgang t={t} tu={W(3, 'Ở')} den={W(3, 'Nó') - 0.1} y={960} bieuTuong="van" text="VÒNG CƠ Ở CHỖ NỐI" phu="Thực quản và dạ dày" />
+      <TheNgang t={t} tu={W(3, 'Nó')} den={W(3, 'mở')} y={960} bieuTuong="van" text="NÓ NHƯ CÁI VAN" mau={MAU.vang} />
+      <TheNgang t={t} tu={W(3, 'mở')} den={W(3, 'rồi') - 0.05} y={960} bieuTuong="mui" text="MỞ: THỨC ĂN XUỐNG" mau="#7fe3a6" />
+      <TheNgang t={t} tu={W(3, 'rồi')} den={E(3) + 0.2} y={960} bieuTuong="khien" text="RỒI ĐÓNG LẠI" mau={MAU.xanh} />
+    </CanhAnh>
   </Cat>
 );
 
@@ -113,7 +129,7 @@ const Canh4 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(4)} den={cat}>
-        <CanhAnh t={t} src={anh('s4-van-yeu-trao-nguoc.png')} coords="anh" start={C(4)} end={cat} from={{scale: 1.7, at: {x: 0.62, y: 0.2}}} to={{scale: 1.8, at: {x: 0.62, y: 0.2}}} callouts={[{text: 'Bình thường: van đóng', at: {x: 0.64, y: 0.1}, box: {x: 0.4, y: 0.32}, t: W(4, 'người'), end: cat - 0.1}]} />
+        <CanhAnh t={t} src={anh('s4-van-yeu-trao-nguoc.png')} coords="anh" start={C(4)} end={cat} from={{scale: 1.7, at: {x: 0.62, y: 0.2}}} to={{scale: 1.8, at: {x: 0.62, y: 0.2}}} glow={{x: 0.64, y: 0.1, radius: 0.18, color: 'rgba(255,200,120,0.4)', from: C(4) + 0.3, end: cat}} callouts={[{text: 'Bình thường: van đóng', at: {x: 0.64, y: 0.1}, box: {x: 0.4, y: 0.32}, t: W(4, 'người'), end: cat - 0.1}]} />
       </Cat>
       <Cat t={t} tu={cat} den={CE(4)}>
         <CanhAnh
@@ -129,15 +145,16 @@ const Canh4 = ({t}: {t: number}) => {
             {text: 'Van yếu', at: {x: 0.64, y: 0.5}, box: {x: 0.28, y: 0.3}, t: W(4, 'van'), end: W(4, 'Dịch') - 0.1},
             {text: 'Dịch trào lên', at: {x: 0.65, y: 0.6}, box: {x: 0.28, y: 0.36}, t: W(4, 'Dịch'), end: W(4, 'Thế') - 0.1},
           ]}
+          flows={[{from: {x: 0.64, y: 0.88}, to: {x: 0.64, y: 0.52}, t: W(4, 'Dịch') - 0.1, color: '#ff9a3c', cong: 0.1}]}
         />
       </Cat>
-      <Cat t={t} tu={C(4)} den={CE(4)}>
+      <LopPhu t={t} den={CE(4)}>
         <Chip t={t} tu={W(4, 'trào') - 0.1} den={CE(4)} text="TRÀO NGƯỢC" />
         <TheNgang t={t} tu={W(4, 'cái')} den={W(4, 'hoặc') - 0.1} y={960} bieuTuong="van" text="VAN NÀY YẾU ĐI" mau={MAU.vang} />
         <TheNgang t={t} tu={W(4, 'hoặc')} den={W(4, 'Dịch') - 0.1} y={960} bieuTuong="van" text="HOẶC MỞ LÚC KHÔNG NÊN" mau={MAU.vang} />
         <TheNgang t={t} tu={W(4, 'Dịch')} den={W(4, 'Thế') - 0.1} y={960} bieuTuong="mui" text="DỊCH TRÀO LÊN THỰC QUẢN" mau={MAU.do} co={46} />
         <TheNgang t={t} tu={W(4, 'Thế')} den={E(4) + 0.2} y={960} bieuTuong="lua" text="KÍCH ỨNG → RÁT BỎNG" mau={MAU.do} />
-      </Cat>
+      </LopPhu>
     </>
   );
 };
@@ -153,22 +170,35 @@ const Canh5 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(5)} den={cat}>
-        <CanhAnh t={t} src={anh('s5-thoat-vi-hoanh.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.2, at: {x: 0.35, y: 0.45}}} to={{scale: 1.2, at: {x: 0.6, y: 0.45}}} dim={0.5} blur={4} />
-        <DanhSach t={t} dong={dong} den={cat} x={110} w={800} y0={440} buoc={190} cao={160} co={56} />
+        <CanhAnh t={t} src={anh('s5-thoat-vi-hoanh.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.2, at: {x: 0.35, y: 0.45}}} to={{scale: 1.2, at: {x: 0.6, y: 0.45}}} dim={0.5} blur={4}>
+          <DanhSach t={t} dong={dong} den={cat} x={110} w={800} y0={440} buoc={190} cao={160} co={56} />
+        </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(5)}>
-        <CanhAnh t={t} src={anh('s5-thoat-vi-hoanh.png')} coords="anh" start={cat} end={CE(5)} from={{scale: 1.05, at: {x: 0.5, y: 0.4}}} to={{scale: 1.4, at: {x: 0.5, y: 0.35}}} glow={{x: 0.52, y: 0.31, radius: 0.2, color: CAM, from: cat, pulse: true}} callouts={[{text: 'Dạ dày chui lên ngực', at: {x: 0.52, y: 0.28}, box: {x: 0.5, y: 0.2}, t: W(5, 'thoát') + 0.2, end: W(5, 'đều') - 0.1}]} />
-        <TheNgang t={t} tu={W(5, 'thoát')} den={E(5) + 0.2} y={960} bieuTuong="hoanh" text="THOÁT VỊ HOÀNH" mau={MAU.vang} />
+        <CanhAnh
+          t={t}
+          src={anh('s5-thoat-vi-hoanh.png')}
+          coords="anh"
+          start={cat}
+          end={CE(5)}
+          from={{scale: 1.05, at: {x: 0.5, y: 0.4}}}
+          to={{scale: 1.4, at: {x: 0.5, y: 0.35}}}
+          glow={{x: 0.52, y: 0.31, radius: 0.2, color: CAM, from: cat, pulse: true}}
+          callouts={[{text: 'Dạ dày chui lên ngực', at: {x: 0.52, y: 0.28}, box: {x: 0.5, y: 0.2}, t: W(5, 'thoát') + 0.2, end: W(5, 'đều') - 0.1}]}
+        >
+          <TheNgang t={t} tu={W(5, 'thoát')} den={E(5) + 0.2} y={960} bieuTuong="hoanh" text="THOÁT VỊ HOÀNH" mau={MAU.vang} />
+        </CanhAnh>
       </Cat>
-      <Cat t={t} tu={C(5)} den={CE(5)}>
+      <LopPhu t={t} den={CE(5)}>
         <Chip t={t} tu={S(5) - 0.05} den={CE(5)} text="DỄ TRÀO NGƯỢC HƠN KHI" />
-      </Cat>
+      </LopPhu>
     </>
   );
 };
 
 /* ---------- s6: triệu chứng không chỉ là ợ nóng; số liệu Mỹ ---------- */
 const Canh6 = ({t}: {t: number}) => {
+  const cc = useCoChu();
   const cat = W(6, 'Ở') - 0.25;
   const so = W(6, '20%');
   const dong: Dong[] = [
@@ -181,25 +211,38 @@ const Canh6 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(6)} den={cat}>
-        <CanhAnh t={t} src={anh('s6-nuoc-chua-len-hong.png')} coords="anh" start={C(6)} end={cat} from={{scale: 1.1, at: {x: 0.62, y: 0.6}}} to={{scale: 1.3, at: {x: 0.62, y: 0.35}}} glow={{x: 0.61, y: 0.55, radius: 0.22, color: CAM, from: W(6, 'nước'), pulse: true}} callouts={[{text: 'Dịch chua', at: {x: 0.61, y: 0.5}, box: {x: 0.8, y: 0.62}, t: W(6, 'trào'), end: cat - 0.1}]} />
-        <Chip t={t} tu={S(6) - 0.05} den={cat} text="KHÔNG CHỈ LÀ Ợ NÓNG" />
-        <DanhSach t={t} dong={dong} den={cat} x={50} w={620} y0={430} />
+        <CanhAnh
+          t={t}
+          src={anh('s6-nuoc-chua-len-hong.png')}
+          coords="anh"
+          start={C(6)}
+          end={cat}
+          from={{scale: 1.1, at: {x: 0.62, y: 0.6}}}
+          to={{scale: 1.3, at: {x: 0.62, y: 0.35}}}
+          glow={{x: 0.61, y: 0.55, radius: 0.22, color: CAM, from: W(6, 'nước'), pulse: true}}
+          callouts={[{text: 'Dịch chua', at: {x: 0.61, y: 0.5}, box: {x: 0.8, y: 0.62}, t: W(6, 'trào'), end: cat - 0.1}]}
+          flows={[{from: {x: 0.6, y: 0.78}, to: {x: 0.6, y: 0.3}, t: W(6, 'nước') - 0.2, end: cat - 0.05, color: '#ff9a3c', cong: 0.06}]}
+        >
+          <Chip t={t} tu={S(6) - 0.05} den={cat} text="KHÔNG CHỈ LÀ Ợ NÓNG" />
+          <DanhSach t={t} dong={dong} den={cat} x={50} w={620} y0={430} />
+        </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(6)}>
-        <CanhAnh t={t} src={anh('s6-nuoc-chua-len-hong.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.1, at: {x: 0.55, y: 0.45}}} dim={0.68} blur={5} />
-        <Chip t={t} tu={cat} den={CE(6)} text="Ở MỸ" />
-        <Hien t={t} tu={so} den={CE(6)} dy={20} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 30, top: 400, textAlign: 'center'}}>
-          <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 230, color: MAU.ham, lineHeight: 1, textShadow: '0 6px 24px rgba(0,0,0,0.7)'}}>~20%</div>
-          <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 48, color: '#fff', lineHeight: 1.25, marginTop: 10, textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>người dân bị trào ngược mạn tính</div>
-        </Hien>
-        <Hien t={t} tu={so + 0.3} den={CE(6)} dy={0} style={{position: 'absolute', left: 120, width: 760, top: 840, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 22}}>
-          {Array.from({length: 10}, (_, i) => (
-            <div key={i} style={{opacity: i < 2 ? 1 : 0.4}}>
-              <Bt ten="nguoi" size={110} color={i < 2 ? MAU.ham : '#ffffff'} width={i < 2 ? 4.5 : 3.5} />
-            </div>
-          ))}
-        </Hien>
-        <Nguon t={t} tu={so} den={CE(6)} text="NIDDK (Mỹ)" />
+        <CanhAnh t={t} src={anh('s6-nuoc-chua-len-hong.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.1, at: {x: 0.55, y: 0.45}}} dim={0.68} blur={5}>
+          <Chip t={t} tu={cat} den={CE(6)} text="Ở MỸ" />
+          <Hien t={t} tu={so} den={CE(6)} dy={20} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 30, top: 400, textAlign: 'center'}}>
+            <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 230, color: MAU.ham, lineHeight: 1, textShadow: '0 6px 24px rgba(0,0,0,0.7)'}}>~20%</div>
+            <Chu style={{fontFamily: FONT, fontWeight: 800, fontSize: cc(48), color: '#fff', lineHeight: 1.25, marginTop: 10, textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>người dân bị trào ngược mạn tính</Chu>
+          </Hien>
+          <Hien t={t} tu={so + 0.3} den={CE(6)} dy={0} style={{position: 'absolute', left: 120, width: 760, top: 840, display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 22}}>
+            {Array.from({length: 10}, (_, i) => (
+              <div key={i} style={{opacity: i < 2 ? 1 : 0.4, transform: i < 2 ? `scale(${1 + 0.04 * Math.sin((t - so) * 5 + i)})` : undefined}}>
+                <Bt ten="nguoi" size={110} color={i < 2 ? MAU.ham : '#ffffff'} width={i < 2 ? 4.5 : 3.5} />
+              </div>
+            ))}
+          </Hien>
+          <Nguon t={t} tu={so} den={CE(6)} text="NIDDK (Mỹ)" />
+        </CanhAnh>
       </Cat>
     </>
   );
@@ -219,17 +262,19 @@ const Canh7 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(7)} den={cat}>
-        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={C(7)} end={cat} from={{scale: 1.05, at: {x: 0.4, y: 0.3}}} to={{scale: 1.3, at: {x: 0.38, y: 0.28}}} />
-        <TheNgang t={t} tu={W(7, 'có')} den={cat} y={960} bieuTuong="khien" text="KHÔNG ĐƯỢC CHỦ QUAN" mau={MAU.vang} />
+        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={C(7)} end={cat} from={{scale: 1.05, at: {x: 0.4, y: 0.3}}} to={{scale: 1.3, at: {x: 0.38, y: 0.28}}} glow={{x: 0.38, y: 0.32, radius: 0.16, color: 'rgba(255,60,50,0.45)', from: W(7, 'có'), end: cat}}>
+          <TheNgang t={t} tu={W(7, 'có')} den={cat} y={960} bieuTuong="khien" text="KHÔNG ĐƯỢC CHỦ QUAN" mau={MAU.vang} />
+        </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(7)}>
-        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={cat} end={CE(7)} from={{scale: 1.3, at: {x: 0.5, y: 0.35}}} to={{scale: 1.15, at: {x: 0.5, y: 0.4}}} dim={0.55} blur={3} />
-        <DanhSach t={t} dong={dong} den={CE(7)} x={70} w={880} y0={420} buoc={140} cao={125} co={44} />
+        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={cat} end={CE(7)} from={{scale: 1.3, at: {x: 0.5, y: 0.35}}} to={{scale: 1.15, at: {x: 0.5, y: 0.4}}} dim={0.55} blur={3} glow={{x: 0.38, y: 0.32, radius: 0.18, color: 'rgba(255,60,50,0.4)', from: cat}}>
+          <DanhSach t={t} dong={dong} den={CE(7)} x={70} w={880} y0={420} buoc={140} cao={125} co={44} />
+        </CanhAnh>
       </Cat>
-      <Cat t={t} tu={C(7)} den={CE(7)}>
+      <LopPhu t={t} den={CE(7)}>
         <Chip t={t} tu={S(7) - 0.05} den={kham} text="DẤU HIỆU BÁO ĐỘNG" />
         <TheChu t={t} tu={kham} den={E(7) + 0.2} text="HÃY ĐI KHÁM" />
-      </Cat>
+      </LopPhu>
     </>
   );
 };
@@ -244,11 +289,23 @@ const Canh8 = ({t}: {t: number}) => {
   ];
   return (
     <Cat t={t} tu={C(8)} den={CE(8)}>
-      <CanhAnh t={t} src={anh('s8-dau-nguc-do-tim.png')} coords="anh" start={C(8)} end={CE(8)} from={{scale: 1.05, at: {x: 0.5, y: 0.42}}} to={{scale: 1.25, at: {x: 0.55, y: 0.42}}} glow={{x: 0.64, y: 0.44, radius: 0.22, color: DO, from: S(8) + 0.2, pulse: false}} callouts={[{text: 'Tim', at: {x: 0.45, y: 0.3}, box: {x: 0.24, y: 0.26}, t: W(8, 'tim'), end: W(8, 'Đau', 1) - 0.1}]} />
-      <Chip t={t} tu={S(8) - 0.05} den={goi - 0.1} text="ĐAU NGỰC CŨNG CÓ THỂ DO TIM" />
-      <DanhSach t={t} dong={dong} den={E(8) + 0.2} x={70} w={880} y0={470} buoc={140} cao={120} co={46} />
-      <TheChu t={t} tu={goi} den={E(8) + 0.2} text="GỌI 115 NGAY" />
-      <TheNgang t={t} tu={W(8, 'đừng')} den={E(8) + 0.2} y={930} bieuTuong="khien" text="ĐỪNG TỰ CHO LÀ Ợ NÓNG" mau={MAU.do} co={46} />
+      <CanhAnh
+        t={t}
+        src={anh('s8-dau-nguc-do-tim.png')}
+        coords="anh"
+        start={C(8)}
+        end={CE(8)}
+        from={{scale: 1.05, at: {x: 0.5, y: 0.42}}}
+        to={{scale: 1.25, at: {x: 0.55, y: 0.42}}}
+        glow={{x: 0.64, y: 0.44, radius: 0.22, color: DO, from: S(8) + 0.2}}
+        callouts={[{text: 'Tim', at: {x: 0.45, y: 0.3}, box: {x: 0.24, y: 0.26}, t: W(8, 'tim'), end: W(8, 'Đau', 1) - 0.1}]}
+        flows={[{from: {x: 0.62, y: 0.42}, to: {x: 0.5, y: 0.08}, t: W(8, 'lan') - 0.1, end: E(8), color: '#ff6a5c', cong: 0.2}]}
+      >
+        <Chip t={t} tu={S(8) - 0.05} den={goi - 0.1} text="ĐAU NGỰC CŨNG CÓ THỂ DO TIM" />
+        <DanhSach t={t} dong={dong} den={E(8) + 0.2} x={70} w={880} y0={470} buoc={140} cao={120} co={46} />
+        <TheChu t={t} tu={goi} den={E(8) + 0.2} text="GỌI 115 NGAY" />
+        <TheNgang t={t} tu={W(8, 'đừng')} den={E(8) + 0.2} y={930} bieuTuong="khien" text="ĐỪNG TỰ CHO LÀ Ợ NÓNG" mau={MAU.do} co={46} />
+      </CanhAnh>
     </Cat>
   );
 };
@@ -272,13 +329,15 @@ const Canh9 = ({t}: {t: number}) => {
         end={CE(9)}
         from={{scale: 1.15, at: {x: 0.5, y: 0.5}}}
         to={{scale: 1.25, at: {x: 0.5, y: 0.48}}}
+        glow={{x: 0.53, y: 0.41, radius: 0.14, color: 'rgba(255,170,70,0.5)', from: W(9, 'kê'), end: hoi}}
         callouts={[{text: 'Gối nêm', at: {x: 0.27, y: 0.37}, box: {x: 0.72, y: 0.25}, t: W(9, 'kê'), end: hoi}]}
-      />
-      <Chip t={t} tu={S(9) - 0.05} den={CE(9)} text="HẰNG NGÀY" />
-      {the.map((c, i) => (
-        <TheVuong key={i} t={t} tu={c.tu - 0.05} den={hoi} x={c.x} y={c.y} w={410} cao={200} bieuTuong={c.bt} text={c.text} phu={c.phu} co={c.text.length > 11 ? 34 : 40} sang={t >= c.tu && (i === the.length - 1 || t < the[i + 1].tu)} />
-      ))}
-      <TheNgang t={t} tu={hoi + 0.1} den={E(9) + 0.2} y={900} bieuTuong="bacSi" text="CỨ QUAY LẠI: HỎI BÁC SĨ" mau={MAU.xanh} co={48} />
+      >
+        <Chip t={t} tu={S(9) - 0.05} den={CE(9)} text="HẰNG NGÀY" />
+        {the.map((c, i) => (
+          <TheVuong key={i} t={t} tu={c.tu - 0.05} den={hoi} x={c.x} y={c.y} w={410} cao={200} bieuTuong={c.bt} text={c.text} phu={c.phu} co={c.text.length > 11 ? 34 : 40} sang={t >= c.tu && (i === the.length - 1 || t < the[i + 1].tu)} />
+        ))}
+        <TheNgang t={t} tu={hoi + 0.1} den={E(9) + 0.2} y={900} bieuTuong="bacSi" text="CỨ QUAY LẠI: HỎI BÁC SĨ" mau={MAU.xanh} co={48} />
+      </CanhAnh>
     </Cat>
   );
 };
@@ -286,9 +345,10 @@ const Canh9 = ({t}: {t: number}) => {
 /* ---------- s10: kết, chuyện của một cái van nhỏ ---------- */
 const Canh10 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(10)} den={CE(10)}>
-    <CanhAnh t={t} src={anh('s2-thuc-quan-da-day.png')} coords="anh" start={C(10)} end={CE(10)} from={{scale: 1.3, at: {x: 0.55, y: 0.42}}} to={{scale: 1.05, at: {x: 0.5, y: 0.45}}} glow={{x: 0.52, y: 0.47, radius: 0.2, color: CAM, from: C(10)}} callouts={[{text: 'Cái van nhỏ', at: {x: 0.52, y: 0.47}, box: {x: 0.76, y: 0.3}, t: W(10, 'van'), end: E(10)}]} />
-    <Chip t={t} tu={S(10) - 0.05} den={CE(10)} text="CHUYỆN CỦA MỘT CÁI VAN NHỎ" />
-    <TheNgang t={t} tu={W(10, 'chuyện')} den={W(10, 'Follow') - 0.1} y={960} bieuTuong="lua" text="CHÁY Ở NGỰC" phu="Hóa ra là chuyện của một cái van" mau={MAU.ham} />
+    <CanhAnh t={t} src={anh('s2-thuc-quan-da-day.png')} coords="anh" start={C(10)} end={CE(10)} hetCanh={CE(10) + 1} from={{scale: 1.3, at: {x: 0.55, y: 0.42}}} to={{scale: 1.05, at: {x: 0.5, y: 0.45}}} glow={{x: 0.52, y: 0.47, radius: 0.2, color: CAM, from: C(10)}} callouts={[{text: 'Cái van nhỏ', at: {x: 0.52, y: 0.47}, box: {x: 0.76, y: 0.3}, t: W(10, 'van'), end: E(10)}]}>
+      <Chip t={t} tu={S(10) - 0.05} den={CE(10)} text="CHUYỆN CỦA MỘT CÁI VAN NHỎ" />
+      <TheNgang t={t} tu={W(10, 'chuyện')} den={W(10, 'Follow') - 0.1} y={960} bieuTuong="lua" text="CHÁY Ở NGỰC" phu="Hóa ra là chuyện của một cái van" mau={MAU.ham} />
+    </CanhAnh>
   </Cat>
 );
 
