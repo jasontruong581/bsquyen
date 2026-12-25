@@ -1,0 +1,137 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "115": "một một năm",
+    "RSV": "e rờ ét vê",
+    "virus": "vi rút",
+    "Follow": "phô lô"
+  },
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Bé ho, sổ mũi như cảm lạnh, vài ngày sau lại thở khò khè, bỏ bú. Thủ phạm có thể là RSV, virus mùa đông của trẻ nhỏ.",
+      "tu_khoa": [
+        {
+          "at": "RSV,",
+          "text": "RSV"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "RSV cao điểm ở miền Bắc từ tháng mười đến tháng ba. Hầu hết trẻ nhiễm RSV trước hai tuổi, qua giọt bắn khi ho, hắt hơi.",
+      "tu_khoa": [
+        {
+          "at": "mười",
+          "text": "MIỀN BẮC: THÁNG 10 → THÁNG 3"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Đường thở của bé nhỏ như ống hút. Virus làm niêm mạc viêm, phù, đầy đờm nhớt nên dễ bị bít: đó là viêm tiểu phế quản.",
+      "tu_khoa": [
+        {
+          "at": "viêm",
+          "text": "VIÊM TIỂU PHẾ QUẢN"
+        }
+      ],
+      "labels": [
+        {
+          "at": "bít:",
+          "text": "Tiểu phế quản bị bít"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Trẻ dưới sáu tháng, trẻ sinh non, bệnh tim bẩm sinh, bệnh phổi mạn có nguy cơ cao hơn. Có bé không hề sốt.",
+      "tu_khoa": [
+        {
+          "at": "sáu",
+          "text": "NGUY CƠ CAO HƠN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Cần đi khám ngay nếu bé thở nhanh bất thường, lõm ngực khi hít vào, bú kém hoặc bỏ bú, li bì, ít đi tiểu.",
+      "tu_khoa": [
+        {
+          "at": "khám",
+          "text": "DẤU HIỆU CẦN ĐI KHÁM"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Thở nhanh là bao nhiêu? Đếm một phút khi bé nằm yên: dưới hai tháng từ sáu mươi lần, hai đến mười một tháng từ năm mươi, từ một tuổi từ bốn mươi.",
+      "tu_khoa": [
+        {
+          "at": "Đếm",
+          "text": "ĐẾM NHỊP THỞ 1 PHÚT"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Tím môi, ngừng thở từng cơn, rên rỉ, khó đánh thức: đưa bé đến cấp cứu ngay hoặc gọi 115.",
+      "tu_khoa": [
+        {
+          "at": "115.",
+          "text": "CẤP CỨU: GỌI 115"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Khi bé còn ổn: cho bú hoặc uống ít một, thường xuyên; nhỏ nước muối sinh lý làm sạch mũi; dùng thuốc hạ sốt đúng liều theo hướng dẫn.",
+      "tu_khoa": [
+        {
+          "at": "bú",
+          "text": "ĂN UỐNG ÍT MỘT · NHỎ MŨI"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Đừng tự cho dùng kháng sinh vì RSV là virus. Chưa có thuốc đặc hiệu; bệnh viện chủ yếu hỗ trợ oxy và bù dịch khi cần.",
+      "tu_khoa": [
+        {
+          "at": "kháng",
+          "text": "KHÔNG TỰ DÙNG KHÁNG SINH"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Phòng bệnh: rửa tay, lau đồ chơi, tránh nơi đông người, không để người đang ho lại gần bé.",
+      "tu_khoa": [
+        {
+          "at": "rửa",
+          "text": "RỬA TAY · LAU ĐỒ CHƠI"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Nhớ nhé: cảm lạnh mà bé thở nhanh, lõm ngực, bỏ bú thì đi khám ngay. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

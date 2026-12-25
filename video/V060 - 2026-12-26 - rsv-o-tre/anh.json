@@ -1,0 +1,56 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no logos, no watermark, no faces, no visible faces.",
+  "items": [
+    {
+      "file": "01-ban-tay-be-nho.png",
+      "prompt": "A tiny infant hand lying open on a soft cream cotton blanket, an adult finger gently held by the small fingers, warm night lamp glow, dark red room. Only the hand and finger in frame, no face, no text."
+    },
+    {
+      "file": "02-virus-rsv-giot-ban.png",
+      "prompt": "Macro scientific illustration of a respiratory syncytial virus particle: a roughly spherical particle with many short fine glycoprotein spikes on its surface and a few filamentous strands, floating among tiny glistening respiratory droplets in dark space. One virus particle large and centered, no faces."
+    },
+    {
+      "file": "03-duong-tho-tre-nho.png",
+      "prompt": "Translucent anatomical infant chest seen from the front, head cropped out of the frame, small lungs with the windpipe branching into very fine tiny bronchioles like a delicate tree, everything healthy, pale pink, glowing softly. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "04-tieu-phe-quan-viem-bit.png",
+      "prompt": "Cross-section close-up of a tiny bronchiole airway: the wall swollen, red and inflamed, the opening narrowed and partly blocked by thick sticky mucus, a few small arrows of airflow squeezing through the narrow gap. Clean medical illustration, one airway only, no faces."
+    },
+    {
+      "file": "05-tim-phoi-tre-nguy-co.png",
+      "prompt": "Translucent infant chest seen from the front, head cropped out of the frame, showing a small heart in the center and two small lungs on both sides, calm soft glow. Glass-like ghost body, dark background, one infant chest only."
+    },
+    {
+      "file": "06-tho-nhanh-lom-nguc.png",
+      "prompt": "Translucent infant torso seen from the side, head cropped out of the frame, the thin rib cage with the soft skin between the ribs and below the breastbone visibly pulled inward as the baby breathes in, the lungs glowing softly behind. Glass-like ghost body, dark background, anatomical, calm."
+    },
+    {
+      "file": "07-dem-nhip-tho.png",
+      "prompt": "An adult hand resting gently on the chest of a sleeping baby wearing plain cotton clothing, seen from above at an angle that keeps the baby's face out of the frame, soft warm lamp light. No face, no text, no clock numbers."
+    },
+    {
+      "file": "08-cap-cuu-benh-vien-dem.png",
+      "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a plain glowing white light strip above the doors, wet pavement reflecting the lights. No cross symbol of any kind, no emblems, no signs with writing, no people, calm and reassuring."
+    },
+    {
+      "file": "09-nho-mui-nuoc-muoi.png",
+      "prompt": "Still-life on a dark wine-red surface seen from above: a small plain unlabeled plastic saline dropper bottle, a baby milk bottle with a little milk, a soft folded cotton cloth, arranged with space around them. No text, no logos."
+    },
+    {
+      "file": "10-khang-sinh-khong-tri-virus.png",
+      "prompt": "A blister strip of plain white capsules lying next to a small brown glass medicine bottle, and above them a faint glowing virus particle floating untouched, the capsules clearly unable to reach it. Dark wine-red background, plain unbranded objects, no text."
+    },
+    {
+      "file": "11-rua-tay-lau-do-choi.png",
+      "prompt": "Top-down view of a tray of plastic children's toys being wiped with a cloth, soap bubbles beside it and a pair of wet hands with lather under a tap at the edge of frame. Hands only, no faces, clean bright light, no text."
+    },
+    {
+      "file": "12-oxy-ho-tro-tho.png",
+      "prompt": "A small pediatric nasal oxygen cannula tube lying on a white hospital sheet next to a wall oxygen outlet with a flow meter, dim ward light, calm and reassuring. No people, no labels, no text, no numbers."
+    }
+  ]
+}
