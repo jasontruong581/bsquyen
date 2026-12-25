@@ -7,7 +7,7 @@ import {CanhAnh} from '../../src/common/canh-anh';
 import {Cat} from '../../src/common/khuon-lai';
 import {P} from '../../src/timeline';
 import {anh, C, CE, S, W} from './moc';
-import {BuocThe, Chuong, HangTheLon, IMG, Nen2D, Phan, PhanCheo, TheChu} from './chung';
+import {BuocThe, Chuong, HangTheLon, IMG, Mui, Phan, PhanCheo, TheChu} from './chung';
 
 const HO_PHACH = 'rgba(255,190,90,0.5)';
 /** Mốc bắt đầu màn kết (câu "Follow ..."); phụ đề tắt từ mốc này (xem video.tsx) */
@@ -45,11 +45,16 @@ export const Canh5 = ({t}: {t: number}) => {
         <Nguon t={t} tu={S('c5-3') + 1} text="Hội Ung thư Hoa Kỳ" />
       </Phan>
 
-      <Nen2D t={t} id="c5-4">
-        <TheChu t={t} tu={S('c5-4') + 0.3} x={330} y={260} w={1260} icon="dongHoCat" text="CLL giai đoạn sớm, chưa có triệu chứng" co={46} sang dac />
-        <TheChu t={t} tu={W('c5-4', 'theo')} x={330} y={470} w={1260} icon="lich" text="Nhiều người chỉ cần theo dõi định kỳ" phu="chưa cần điều trị ngay" co={46} dac />
+      <Phan t={t} id="c5-4" src={IMG.ongMau} dim={0.5} blur={3} from={{scale: 1.15, at: {x: 0.35, y: 0.5}}} to={{scale: 1.6, at: {x: 0.65, y: 0.5}}}>
+        <TheChu t={t} tu={S('c5-4') + 0.3} x={330} y={170} w={1260} icon="dongHoCat" text="CLL giai đoạn sớm, chưa có triệu chứng" co={44} sang dac />
+        <TheChu t={t} tu={W('c5-4', 'theo')} x={330} y={350} w={1260} icon="lich" text="Nhiều người chỉ cần theo dõi định kỳ" phu="chưa cần điều trị ngay" co={44} dac />
+        <BuocThe t={t} tu={W('c5-4', 'theo') + 0.8} x={330} y={580} w={350} icon="lich" text="Khám định kỳ" co={32} />
+        <Mui t={t} tu={W('c5-4', 'theo') + 1.6} x={702} y={690} size={56} />
+        <BuocThe t={t} tu={W('c5-4', 'theo') + 1.6} x={780} y={580} w={350} icon="ongNghiem" text="Xét nghiệm máu" co={32} />
+        <Mui t={t} tu={W('c5-4', 'chưa') - 0.2} x={1152} y={690} size={56} />
+        <BuocThe t={t} tu={W('c5-4', 'chưa') - 0.2} x={1230} y={580} w={350} icon="bacSi" text="Điều trị khi cần" co={32} sang />
         <Nguon t={t} tu={S('c5-4') + 1} text="Viện Ung thư Quốc gia Hoa Kỳ (NCI)" />
-      </Nen2D>
+      </Phan>
 
       {/* c5-5 NGHIÊM: CAR-T, ba bước trên đáy ảnh, nhạc hạ nhẹ */}
       <Phan
@@ -96,20 +101,20 @@ export const Canh5 = ({t}: {t: number}) => {
       />
 
       {/* c5-8 NGHIÊM: một con số, chữ hiện chậm, nền sơ đồ tối */}
-      <Nen2D t={t} id="c5-8">
+      <Phan t={t} id="c5-8" src={IMG.carT} dim={0.62} blur={6} from={{scale: 1.2, at: {x: 0.45, y: 0.5}}} to={{scale: 1.4, at: {x: 0.55, y: 0.5}}}>
         <TieuDe t={t} tu={S('c5-8') + 0.5} text="Sống sau 5 năm: con số chung" top={150} co={54} />
         <SoLon t={t} tu={W('c5-8', 'sáu')} so="khoảng 69%" moTa="người mắc bệnh bạch cầu còn sống sau 5 năm" phu="tính chung mọi loại bệnh bạch cầu và mọi lứa tuổi, giai đoạn 2016–2022" x={160} y={260} w={1600} co={190} />
         <Nguon t={t} tu={S('c5-8') + 1} text="NCI SEER" />
-      </Nen2D>
+      </Phan>
 
       {/* c5-9 NGHIÊM: hai số của trẻ em trên nền sơ đồ, rồi ảnh gia đình sáng dần khi nói "y học đã tiến bộ" */}
-      <Nen2D t={t} id="c5-9">
+      <Phan t={t} id="c5-9" src={IMG.phet} dim={0.62} blur={6} from={{scale: 1.2, at: {x: 0.55, y: 0.5}}} to={{scale: 1.4, at: {x: 0.45, y: 0.5}}}>
         <TieuDe t={t} tu={S('c5-9') + 0.5} den={tSang - 0.1} text="Ở trẻ em, kết quả khác hơn" top={130} co={54} />
         <SoLon t={t} tu={W('c5-9', 'all')} den={tSang - 0.1} so="khoảng 90%" moTa="ALL ở trẻ em" x={120} y={240} w={820} co={130} />
         <SoLon t={t} tu={W('c5-9', 'aml')} den={tSang - 0.1} so="65–70%" moTa="AML ở trẻ em" x={980} y={240} w={820} co={130} />
         <TheChu t={t} tu={W('c5-9', 'đây')} den={tSang - 0.1} x={120} y={640} w={1680} icon="canhBao" text="Số trung bình của nhóm trẻ điều trị cách đây ít nhất 5 năm, không dự đoán cho riêng ai" co={34} dac />
         <Nguon t={t} tu={S('c5-9') + 1} den={tSang - 0.1} text="Hội Ung thư Hoa Kỳ" />
-      </Nen2D>
+      </Phan>
       <Cat t={t} tu={tSang} den={CE('c5-9')}>
         <div style={{position: 'absolute', inset: 0, opacity: P(t, tSang, 2.2)}}>
           <CanhAnh t={t} src={anh(IMG.giaDinh)} coords="anh" aspect={3 / 2} start={tSang} end={CE('c5-9')} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.22, at: {x: 0.5, y: 0.5}}} glow={{x: 0.5, y: 0.55, radius: 0.36, color: HO_PHACH, from: tSang + 1.5}}>
@@ -130,12 +135,13 @@ export const Canh6 = ({t}: {t: number}) => (
       <Nguon t={t} tu={S('c6-1') + 1} text="Hội Ung thư Hoa Kỳ" />
     </Phan>
 
-    <Nen2D t={t} id="c6-2">
+    <Phan t={t} id="c6-2" src={IMG.diTruyen} dim={0.6} blur={4} from={{scale: 1.15, at: {x: 0.4, y: 0.5}}} to={{scale: 1.6, at: {x: 0.6, y: 0.5}}}>
+      <TieuDe t={t} tu={S('c6-2') + 0.3} text="Những yếu tố có thể làm tăng nguy cơ" top={110} co={50} />
       <LuoiThe
         t={t}
         cot={3}
         co={40}
-        vung={{x: 150, y: 150, w: 1620, h: 560}}
+        vung={{x: 150, y: 210, w: 1620, h: 520}}
         muc={[
           {bieuTuong: 'thuocLa', tieuDe: 'Hút thuốc lá', t: W('c6-2', 'hút')},
           {bieuTuong: 'loThuoc', tieuDe: 'Benzen (hóa chất)', t: W('c6-2', 'benzen')},
@@ -146,7 +152,7 @@ export const Canh6 = ({t}: {t: number}) => (
         ]}
       />
       <TheChu t={t} tu={W('c6-2', 'có yếu')} x={150} y={770} w={1620} icon="canhBao" text="Có yếu tố nguy cơ không có nghĩa là chắc chắn bị bệnh" co={42} sang dac />
-    </Nen2D>
+    </Phan>
 
     <Phan t={t} id="c6-3" src={IMG.giaDinh} dim={0.5} blur={3} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.25, at: {x: 0.5, y: 0.5}}}>
       <HangTheLon
@@ -163,8 +169,9 @@ export const Canh6 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Nen2D t={t} id="c6-4">
+    <Phan t={t} id="c6-4" src={IMG.binhMinh} dim={0.55} blur={4} from={{scale: 1.2, at: {x: 0.35, y: 0.55}}} to={{scale: 1.55, at: {x: 0.65, y: 0.5}}}>
       <TheChu t={t} tu={S('c6-4') + 0.3} x={330} y={150} w={1260} icon="canhBao" text="Chưa có cách phòng ngừa được chứng minh cho phần lớn các loại" co={36} dac />
+      <div style={{opacity: P(t, W('c6-4', 'không') - 0.4, 0.4)}}>
       <DanhSachTick
         t={t}
         x={330}
@@ -178,8 +185,9 @@ export const Canh6 = ({t}: {t: number}) => (
           {text: 'Đi khám sớm khi dấu hiệu kéo dài', t: W('c6-4', 'đi khám'), bieuTuong: 'bacSi'},
         ]}
       />
+      </div>
       <Nguon t={t} tu={S('c6-4') + 1} text="Hội Ung thư Hoa Kỳ" />
-    </Nen2D>
+    </Phan>
   </>
 );
 

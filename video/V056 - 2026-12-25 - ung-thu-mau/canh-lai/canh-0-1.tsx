@@ -7,7 +7,7 @@ import {Chu, useCoChu} from '../../src/common/chu-the';
 import {P} from '../../src/timeline';
 import {FONT} from '../../src/common/overlays';
 import {S, W} from './moc';
-import {Chuong, HangTheLon, IMG, Nen2D, Phan, TheChu} from './chung';
+import {Chuong, HangTheLon, IMG, Phan, TheChu} from './chung';
 
 const HO_PHACH = 'rgba(255,190,90,0.5)';
 
@@ -148,10 +148,10 @@ export const Canh1 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c1-3 và c1-4: một bảng bốn loại, nền sơ đồ */}
-    <Nen2D t={t} id="c1-3" denId="c1-4">
+    <Phan t={t} id="c1-3" denId="c1-4" src={IMG.phet} dim={0.62} blur={5} from={{scale: 1.15, at: {x: 0.4, y: 0.5}}} to={{scale: 1.6, at: {x: 0.6, y: 0.5}}}>
       <BangBonLoai t={t} />
       <Nguon t={t} tu={W('c1-4', 'aml')} text="Hội Ung thư Hoa Kỳ" />
-    </Nen2D>
+    </Phan>
 
     <Phan t={t} id="c1-5" src={IMG.mau} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.3, at: {x: 0.45, y: 0.5}}}>
       <TheChu t={t} tu={W('c1-5', 'trẻ')} x={90} y={170} w={1000} icon="nguoi" text="Ở trẻ em: ALL là loại hay gặp nhất" co={42} sang />
@@ -160,10 +160,10 @@ export const Canh1 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c1-6 NGHIÊM: hai thẻ số nối tiếp, tắt hẳn trước phụ đề cảnh sau */}
-    <Nen2D t={t} id="c1-6">
+    <Phan t={t} id="c1-6" src={IMG.mauBenh} dim={0.6} blur={6} from={{scale: 1.2, at: {x: 0.5, y: 0.5}}} to={{scale: 1.4, at: {x: 0.5, y: 0.5}}}>
       <SoLon t={t} tu={S('c1-6') + 0.4} den={W('c1-6', 'ở việt') - 0.15} so="hơn 480.000" moTa="ca bệnh bạch cầu mới trên thế giới" phu="năm 2022, ước tính GLOBOCAN của IARC (WHO)" x={260} y={250} w={1400} co={150} />
       <SoLon t={t} tu={W('c1-6', 'ở việt')} so="gần 8.000" moTa="ca ung thư huyết học mới ở Việt Nam" phu="năm 2024, ước tính GLOBOCAN; gồm bệnh bạch cầu, u lympho và đa u tủy" x={260} y={250} w={1400} co={150} />
       <Nguon t={t} tu={S('c1-6') + 1} text="GLOBOCAN, IARC/WHO (Global Cancer Observatory)" />
-    </Nen2D>
+    </Phan>
   </>
 );

@@ -4,7 +4,7 @@
 import type {ReactNode} from 'react';
 import {AbsoluteFill} from 'remotion';
 import {P} from '../../src/timeline';
-import {CanhAnh, type CanhAnhProps} from '../../src/common/canh-anh';
+import {CanhAnh, type CameraPose, type CanhAnhProps} from '../../src/common/canh-anh';
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
 import {Cat, Hien, MAU, RuyBangChuong} from '../../src/common/khuon-lai';
@@ -13,14 +13,41 @@ import {Mini, TheNhe} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {anh, C, CE, S} from './moc';
 
+/* Máy chạy mạnh hơn: mỗi cảnh ảnh đẩy/lùi ít nhất 	oiThieu (đổi hướng nếu chạm trần/sàn) và lia ngang/dọc nhẹ theo mã cảnh;
+   cảnh nghiêm (NGHIEM) chạy chậm hơn. Toạ độ nhãn tự theo máy nên vẫn trỏ đúng. */
+const NGHIEM = new Set(['c0-1', 'c1-6', 'c2-2', 'c2-3', 'c5-5', 'c5-6', 'c5-8', 'c5-9']);
+const hatCanh = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 3);
+const kep = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+export const manhHoa = (id: string, from?: CameraPose, to?: CameraPose): {from?: CameraPose; to?: CameraPose; parallax: number} => {
+  const nghiem = NGHIEM.has(id);
+  const parallax = nghiem ? 0.08 : 0.12;
+  if (!from) return {from, to, parallax};
+  const toiThieu = nghiem ? 0.28 : 0.5;
+  const h = hatCanh(id);
+  const s0 = from.scale ?? 1;
+  const doi = to ?? from;
+  let s1 = doi.scale ?? s0;
+  if (Math.abs(s1 - s0) < toiThieu) s1 = s1 >= s0 ? s0 + toiThieu : s0 - toiThieu;
+  if (s1 > 1.75) s1 = s0 - toiThieu;
+  if (s1 < 1.05) s1 = s0 + toiThieu;
+  let at = doi.at;
+  if (at && from.at && Math.abs(at.x - from.at.x) < 0.03 && Math.abs(at.y - from.at.y) < 0.03) {
+    const dx = (h % 2 ? 1 : -1) * (nghiem ? 0.05 : 0.12);
+    const dy = ((h >> 1) % 2 ? 1 : -1) * (nghiem ? 0.03 : 0.06);
+    at = {x: kep(at.x + dx, 0.3, 0.7), y: kep(at.y + dy, 0.35, 0.65)};
+  }
+  return {from, to: {...doi, scale: s1, at}, parallax};
+};
+
 export type PhanProps = Partial<Omit<CanhAnhProps, 'src' | 't'>> & {t: number; id: string; src: string; /** đến hết cảnh `denId` (mặc định cùng cảnh `id`) */ denId?: string; children?: ReactNode};
 
 /** Một cảnh ảnh AI: dựng trong [C(id), CE(denId ?? id)), máy chạy suốt khoảng đó, `children` là lớp phủ 2D vẽ trên ảnh (nằm trong CanhAnh nên tự mờ hết trước khi cảnh cắt) */
-export const Phan = ({t, id, src, denId, children, ...p}: PhanProps) => {
+export const Phan = ({t, id, src, denId, children, from: f0, to: t0, parallax, ...p}: PhanProps) => {
   const den = CE(denId ?? id);
+  const m = manhHoa(id, f0, t0);
   return (
     <Cat t={t} tu={C(id)} den={den}>
-      <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={den} {...p}>
+      <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={den} from={m.from} to={m.to} parallax={parallax ?? m.parallax} {...p}>
         {children}
       </CanhAnh>
     </Cat>
@@ -32,16 +59,18 @@ export const Phan = ({t, id, src, denId, children, ...p}: PhanProps) => {
 export const PhanCheo = ({t, id, src, src2, tCheo, dai = 1.5, p1 = {}, p2 = {}, kids1, kids2, denId}: {t: number; id: string; src: string; src2: string; tCheo: number; dai?: number; p1?: Partial<Omit<CanhAnhProps, 'src' | 't'>>; p2?: Partial<Omit<CanhAnhProps, 'src' | 't'>>; kids1?: ReactNode; kids2?: ReactNode; denId?: string}) => {
   const den = CE(denId ?? id);
   const vao = P(t, tCheo, dai);
+  const m1 = manhHoa(id, p1.from, p1.to);
+  const m2 = manhHoa(id, p2.from, p2.to);
   return (
     <>
       <Cat t={t} tu={C(id)} den={tCheo + dai + 0.05}>
-        <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={tCheo + dai} hetCanh={tCheo + 0.25} {...p1}>
+        <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={tCheo + dai} hetCanh={tCheo + 0.25} {...p1} from={m1.from} to={m1.to} parallax={p1.parallax ?? m1.parallax}>
           {kids1}
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={tCheo} den={den}>
         <div style={{position: 'absolute', inset: 0, opacity: vao}}>
-          <CanhAnh t={t} src={anh(src2)} coords="anh" aspect={3 / 2} start={tCheo} end={den} {...p2}>
+          <CanhAnh t={t} src={anh(src2)} coords="anh" aspect={3 / 2} start={tCheo} end={den} {...p2} from={m2.from} to={m2.to} parallax={p2.parallax ?? m2.parallax}>
             {kids2}
           </CanhAnh>
         </div>

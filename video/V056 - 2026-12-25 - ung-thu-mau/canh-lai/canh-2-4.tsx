@@ -2,7 +2,7 @@
    Cảnh NGHIÊM (tế bào bất thường, không SFX, máy chậm): c2-2, c2-3. Toạ độ at/glow là phân số ảnh gốc, box là phân số khung, x/y/w là pixel khung 1920x1080. */
 import {DanhSachTick, LuoiThe, Nguon} from '../../src/common/khuon-lai';
 import {S, W} from './moc';
-import {BuocThe, Chuong, HangTheLon, IMG, Mui, Nen2D, Phan, PhanCheo, TheChu} from './chung';
+import {BuocThe, Chuong, HangTheLon, IMG, Mui, Phan, PhanCheo, TheChu} from './chung';
 
 const HO_PHACH = 'rgba(255,190,90,0.5)';
 const DO_DIU = 'rgba(255,90,80,0.45)';
@@ -182,7 +182,7 @@ export const Canh3 = ({t}: {t: number}) => {
       </Phan>
 
       {/* c3-6: thẻ cấp cứu viền đỏ trên nền sơ đồ */}
-      <Nen2D t={t} id="c3-6">
+      <Phan t={t} id="c3-6" src={IMG.chayMau} dim={0.6} blur={4} from={{scale: 1.2, at: {x: 0.55, y: 0.5}}} to={{scale: 1.55, at: {x: 0.45, y: 0.5}}}>
         <DanhSachTick
           t={t}
           mau="do"
@@ -200,7 +200,7 @@ export const Canh3 = ({t}: {t: number}) => {
           ]}
         />
         <Nguon t={t} tu={S('c3-6') + 1} text="Hội Ung thư Hoa Kỳ; Sức khoẻ & Đời sống" />
-      </Nen2D>
+      </Phan>
     </>
   );
 };
