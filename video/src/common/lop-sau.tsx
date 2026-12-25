@@ -71,11 +71,14 @@ void main() {
 
 const FRAG = `
 precision highp float;
+#define NO_NGOAI 5.0
+#define NO_TRONG 2.5
 varying vec2 vUv;
 uniform sampler2D tAnh;
 uniform sampler2D tSau;
 uniform vec2 uRes;      // kích thước khung (px)
 uniform vec4 uMay;      // x, y (phân số khung), scale, góc xoay (radian)
+uniform vec2 uPx;       // 1 / kích thước bản độ sâu (px)
 uniform vec2 uCover;    // phần ảnh nhìn thấy theo kiểu cover (su, sv)
 uniform vec2 uLech;     // độ lệch máy (đơn vị uv ảnh) ứng với độ sâu 1
 uniform float uTam;     // tiêu điểm (độ sâu không bị dịch)
@@ -83,6 +86,19 @@ uniform float uTiaz;    // dịch hướng tâm theo độ sâu (vật gần ph�
 uniform vec4 uSang;     // đèn quét: tâm (phân số khung), độ mạnh, nhịp thở độ sáng
 
 
+// Độ sâu "nở" ra vài điểm ảnh: bản độ sâu thường hụt vào trong so với mép màu của vật (viền sáng 2–4 px của mép tay, găng, tay áo
+// vẫn mang độ sâu của nền), nên viền đó trượt theo nền và tách khỏi vật thành một đường chấm li ti. Lấy độ sâu lớn nhất trong
+// vòng quanh điểm đang xét để viền màu đi cùng vật.
+float doSau(vec2 p) {
+  float d = texture2D(tSau, p).r;
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 0.7853982;
+    vec2 o = vec2(cos(a), sin(a));
+    d = max(d, texture2D(tSau, p + o * uPx * NO_NGOAI).r);
+    d = max(d, texture2D(tSau, p + o * uPx * NO_TRONG).r);
+  }
+  return d;
+}
 void main() {
   vec2 s = vec2(vUv.x, 1.0 - vUv.y);
   vec2 p = (s - 0.5) * uRes;
@@ -95,7 +111,7 @@ void main() {
   vec2 g = uv;
   // hai lượt: lượt đầu đọc độ sâu tại chỗ, lượt hai đọc lại tại điểm đã dịch cho bớt rách mép vật
   for (int i = 0; i < 2; i++) {
-    float d = texture2D(tSau, g).r;
+    float d = doSau(g);
     float k = d - uTam;
     g = (uv - 0.5) * (1.0 - uTiaz * k) + 0.5 - uLech * k;
   }
@@ -151,6 +167,7 @@ const MatPhang = ({anh, sau, width, height, may, aspect, lech, tam = 0.45, tiaz 
           uRes: {value: new THREE.Vector2(width, height)},
           uMay: {value: new THREE.Vector4(0, 0, 1, 0)},
           uCover: {value: new THREE.Vector2(1, 1)},
+          uPx: {value: new THREE.Vector2(1 / sau.naturalWidth, 1 / sau.naturalHeight)},
           uLech: {value: new THREE.Vector2(0, 0)},
           uTam: {value: tam},
           uTiaz: {value: 0},
