@@ -22,6 +22,8 @@ Nên dùng: tự giễu của nhân vật, ví von đời thường (áo mưa, n
 
 Không nên dùng: câu nói về nạn nhân hoặc mô đang bị tổn thương ("vui ghê" khi mô viêm), mỉa mai bệnh, đùa về cái chết, chê người không đi khám, coi bệnh là "chuyện nhỏ" khi thật ra cần theo dõi.
 
+Không dùng chữ "Bản 1, Bản 2…" để đánh số phần, cả trong lời đọc lẫn chữ trên hình: chữ "Bản" không có nghĩa với người xem. Cần đánh số thì chọn từ hợp nội dung: "Bước 1, Bước 2…" cho một quá trình, "Thành phần 1…" cho các phần cấu tạo, hoặc "Chặng", "Giai đoạn". Không cần đánh số thì thôi.
+
 Bong bóng phụ như tiếng la ("Á á á!") để nhỏ (khoảng 70% cỡ bong bóng thường, `size` trong `video/src/common/bubble.tsx`) và âm báo bong bóng nhỏ hơn bình thường; không thêm tiếng ồn.
 
 ## Kiểm tra trước khi xuất
