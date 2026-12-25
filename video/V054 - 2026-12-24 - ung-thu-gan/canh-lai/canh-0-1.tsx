@@ -3,6 +3,7 @@
 import {Hien, LuoiThe, MAU, Nguon} from '../../src/common/khuon-lai';
 import {LuoiAnh, Mini, SoLon, TheNhe} from '../../src/common/khuon-lai-them';
 import {BieuTuong} from '../../src/common/bieu-tuong';
+import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {anh, S, W} from './moc';
 import {Chuong, IMG, Khoi, Mui, Phan, TheChu} from './chung';
 
@@ -16,15 +17,17 @@ export const Canh0 = ({t}: {t: number}) => (
       t={t}
       id="c0-1"
       src={IMG.gan}
+      moDau
       from={{scale: 1.15, at: {x: 0.45, y: 0.36}}}
       to={{scale: 1.55, at: {x: 0.42, y: 0.34}}}
       glow={{x: 0.47, y: 0.34, radius: 0.34, color: HO_PHACH, from: 2.5, pulse: true}}
       callouts={[
-        {text: 'Gan', at: {x: 0.5, y: 0.25}, box: {x: 0.72, y: 0.2}, t: W('c0-1', 'gan')},
+        {text: 'Gan', at: {x: 0.5, y: 0.25}, box: {x: 0.72, y: 0.2}, t: Math.max(W('c0-1', 'gan'), 2.1)},
         {text: 'Túi mật', at: {x: 0.27, y: 0.57}, box: {x: 0.14, y: 0.78}, t: W('c0-1', 'dự')},
       ]}
     >
       <Chuong t={t} id="c0-1" so={0} />
+      <MoDauManh t={t} text="Vì sao gan có chuyện mà ít ai hay?" />
       <LuoiThe
         t={t}
         cot={1}
@@ -47,7 +50,7 @@ export const Canh0 = ({t}: {t: number}) => (
       <TheChu t={t} tu={W('c0-2', 'nhóm')} x={70} y={520} w={1000} icon="lich" text="Có nhóm nguy cơ, và có cách theo dõi riêng cho họ" co={40} />
     </Phan>
 
-    <Phan t={t} id="c0-3" src={IMG.gan} from={{scale: 1.4, at: {x: 0.5, y: 0.35}}} to={{scale: 1.7, at: {x: 0.35, y: 0.35}}}>
+    <Phan t={t} id="c0-3" src={IMG.viTri} from={{scale: 1.4, at: {x: 0.5, y: 0.35}}} to={{scale: 1.7, at: {x: 0.35, y: 0.35}}}>
       <LuoiAnh
         t={t}
         cot={3}
@@ -64,7 +67,7 @@ export const Canh0 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c0-4" src={IMG.gan} from={{scale: 1.7, at: {x: 0.3, y: 0.3}}} to={{scale: 1.5, at: {x: 0.6, y: 0.35}}}>
+    <Phan t={t} id="c0-4" src={IMG.xoGan} from={{scale: 1.7, at: {x: 0.3, y: 0.3}}} to={{scale: 1.5, at: {x: 0.6, y: 0.35}}}>
       <Khoi t={t} tu={S('c0-4') + 0.3} x={90} y={190} w={520} h={470} src={anh(IMG.virus)} pos="45% 40%" zoom={1.5} nhan="Viêm gan B" icon="virus" />
       <Mui t={t} tu={W('c0-4', 'nhiễm')} x={640} y={380} />
       <Khoi t={t} tu={W('c0-4', 'nhiễm')} x={760} y={190} w={520} h={470} src={anh(IMG.nhiemMo)} pos="50% 45%" zoom={1.3} nhan="Gan nhiễm mỡ" icon="gan" />
@@ -102,8 +105,12 @@ export const Canh1 = ({t}: {t: number}) => (
       src={IMG.tieuThuy}
       from={{scale: 1.2, at: {x: 0.4, y: 0.35}}}
       to={{scale: 1.8, at: {x: 0.5, y: 0.35}}}
+      flows={[
+        {from: {x: 0.2, y: 0.66}, to: {x: 0.46, y: 0.35}, t: W('c1-2', 'phân'), cong: 0.12},
+        {from: {x: 0.8, y: 0.66}, to: {x: 0.53, y: 0.35}, t: W('c1-2', 'phân') + 0.3, cong: -0.12},
+      ]}
       callouts={[
-        {text: 'Tĩnh mạch trung tâm', at: {x: 0.49, y: 0.32}, box: {x: 0.3, y: 0.7}, t: W('c1-2', 'phân')},
+        {text: 'Tĩnh mạch trung tâm', at: {x: 0.49, y: 0.32}, box: {x: 0.27, y: 0.2}, t: W('c1-2', 'phân')},
         {text: 'Tế bào gan', at: {x: 0.4, y: 0.5}, box: {x: 0.1, y: 0.5}, t: W('c1-2', 'tạo')},
       ]}
     >

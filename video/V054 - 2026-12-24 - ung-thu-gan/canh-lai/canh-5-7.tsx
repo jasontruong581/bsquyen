@@ -114,7 +114,7 @@ export const Canh5 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c5-5 NGHIÊM */}
-    <Phan t={t} id="c5-5" src={IMG.khoiU} from={{scale: 1.5, at: {x: 0.3, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}}>
+    <Phan t={t} id="c5-5" src={IMG.teBao} from={{scale: 1.5, at: {x: 0.3, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}}>
       <LuoiThe
         t={t}
         cot={3}

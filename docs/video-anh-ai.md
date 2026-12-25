@@ -88,6 +88,35 @@ Video dùng ảnh AI dựng trong `<thư mục video>/canh-lai/` với entry ri�
 
 Cách làm từng bước, lệnh kiểm và lỗi hay gặp: `plans/reports/khuon-lai-cach-dung-261224.md`. Ví dụ: `video/V043 - 2026-12-24 - ruou-bia-di-dau/canh-lai/` (dọc) và `video/V045 - 2026-12-24 - benh-phoi-tac-nghen-man-tinh/canh-lai/` (ngang).
 
+## Khuôn lai bản 2: ảnh chuyển động 2.5D, lớp động, mở đầu mạnh
+
+Nâng cấp theo đánh giá chất lượng 25/12/2026 (ảnh gần như đứng, 3 giây đầu không đổi hình, chữ thẻ nhỏ, nhãn cũ dính sang cảnh sau, màn kết nền kem). Các cảnh cũ chạy bản mới mà không phải sửa; chỉ cần tạo bản độ sâu.
+
+**Tạo bản độ sâu (parallax)**. Mỗi ảnh `<tên>.png` cần `<tên>.sau.png` (xám 8-bit, sáng = gần) cạnh nó. Sinh bằng Depth Anything V2 Small (chạy GPU, ~0,2 giây mỗi ảnh; lần đầu tự tải model ~100 MB):
+
+```
+D:\tools\danh-gia-venv\Scripts\python.exe -I scripts/tao-do-sau.py public/<slug>/anh
+```
+
+Venv cần `torch` (CUDA), `transformers`, `pillow` (xem cài đặt ở `docs/video-tu-danh-gia.md`). Ảnh đã có bản độ sâu mới hơn thì bỏ qua, nên chạy lại sau mỗi lần `npm run anh`. Tệp nằm trong `public/` (git bỏ qua). Không có `.sau.png` thì `CanhAnh` tự lùi về ảnh phẳng như bản 1 (không báo lỗi).
+
+**Parallax trong `CanhAnh`** (`src/common/canh-anh.tsx` + `lop-sau.tsx`): mặc định bật. Một mặt phẳng three (shader) lấy ảnh và bản độ sâu, dịch từng điểm theo độ sâu × độ lệch máy (máy trôi chậm quanh giữa, đẩy vào thì vật gần phóng nhanh hơn), đèn quét trôi chậm và độ sáng thở nhẹ. Máy (đẩy, lia, xoay) tính trong shader theo đúng công thức CSS cũ nên `project()`, nhãn, chấm, quầng sáng vẫn trỏ đúng chỗ (độ lệch tối đa vài chục pixel ở vật gần nhất/xa nhất, chấm đặt vào mô lớn nên không thấy). Khi bật, ảnh phóng thêm 9 % để độ lệch không lộ mép. Tắt: `parallax={false}`; chỉnh biên độ: `parallax={0.03}` (mặc định 0,055). `dim` và `blur` dùng được. Màu: shader không qua `colorspace_fragment` và texture không gán colorSpace nên điểm ảnh ra đúng như tệp (không phụ thuộc cờ ColorManagement); entry vẫn phải `import '../../src/common/mau-three'` đầu tiên như mọi video có three. Mỗi cảnh dựng một canvas WebGL riêng (chỉ một cảnh mount tại một lúc); `render:seek` đã đợi canvas vẽ xong (shim đếm `gl.clear`).
+
+**Lớp động** (`src/common/khuon-lai-dong.tsx`, toạ độ pixel khung; trong `CanhAnh` đã tự quy đổi theo máy):
+- `callouts` của `CanhAnh` tự có: đường nhãn vẽ dần, chấm trắng với hai vòng sáng loang theo nhịp, hộp nhãn bật lên. `glow` mặc định đập nhịp (`pulse: false` để sáng đều).
+- `flows={[{from, to, t, cong?, color?}]}` trong `CanhAnh`: mũi tên/đường gạch vẽ dần rồi chảy (dòng máu, đường lan, thứ tự bước), cùng hệ toạ độ `coords` với `at`. Dùng rời: `<MuiChay t tu x1 y1 x2 y2 />`.
+- Rời: `<ChamNhan>`, `<DuongNhan>`, `<QuangNhip>` (quầng sáng nhịp đập + vòng loang).
+
+**Mở đầu mạnh.** Cảnh đầu video: `<CanhAnh moDau ...>` (0,55 giây khung cận lệch sang vùng khác, cắt cứng sang khung rộng rồi lùi ra) kèm `<MoDauManh t text="Câu hỏi ngắn ≤ 7 từ" />` (chữ to trong 1,9 giây đầu). Câu viết theo ý câu mở của `script.json`, nêu câu hỏi/điều bất ngờ, không giật gân, không hứa hẹn; chủ kênh duyệt. Nhãn và chip của cảnh đầu nên hiện sau 2 giây (`Math.max(W(...), 2.1)`) để không đè chữ to.
+
+**Chữ trong thẻ** (`src/common/chu-the.tsx`): cỡ tối thiểu 34 px khung dọc 1080, 30 px khung ngang 1920 (`useCoChu()`), `text-wrap: balance` và dính hai từ cuối để không có dòng một từ (`<Chu>`). Thẻ tự cao thêm theo chữ (`minHeight`), không thu chữ. Mọi thẻ dùng chung (`LuoiThe`, `DanhSachTick`, `TheSo`, `LuoiAnh`, `SoLon`, `Nguon`) đã áp; thẻ riêng của từng video phải dùng `Chu` và `useCoChu` (mẫu: `LuoiChip` của V049, `TheChu` của V054).
+
+**Nhãn cũ không dính sang cảnh sau.** Mọi thứ đặt làm `children` của `CanhAnh` (thẻ, huy hiệu, ruy băng, nhãn, chấm, mũi tên) tự mờ hết trước khi cảnh cắt 0,05 giây. Thẻ trải qua hai `CanhAnh` liền nhau thì bọc `<LopPhu t den={CE(n)}>`. `hetCanh` đặt mốc cuối khi `end` của máy sớm hơn cuối cảnh.
+
+**Màn kết** `<ManKetRuou t tu note?>` (nền đỏ rượu có ánh trôi, thẻ "Ảnh minh họa" trên cùng; `ManKetNgang` của `khuon-lai.tsx` là tên cũ trỏ về nó). Khung dọc dùng `note` cho dòng thêm; đã có thẻ "Ảnh minh họa" riêng thì `hienThe={false}`.
+
+**Ảnh không lặp quá 2 cảnh liền.** Xen ảnh khác trong cùng bộ, hoặc cắt cận vùng khác của ảnh; cảnh nào thật sự cần ảnh mới thì ghi ở `canh-ke-hoach.md` để vẽ thêm.
+
 ## Sổ chi phí và trần ngân sách
 
 - `video/gia-anh.json`: giá mỗi triệu token theo model (vào ảnh, vào chữ, ra), hệ số batch 0,5, bảng số token ra ước tính cho mỗi ảnh theo chất lượng và cỡ, và trần `capUsd` (mặc định 2). Hiện `verified: false`: số lấy từ trang giá và hướng dẫn của OpenAI ngày 23/12/2026, chưa đối chiếu với usage thật.
