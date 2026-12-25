@@ -17,6 +17,7 @@
     "oxy": "ô xi",
     "2016": "hai nghìn không trăm mười sáu",
     "2022": "hai nghìn không trăm hai mươi hai",
+    "2024": "hai nghìn không trăm hai mươi tư",
     "Follow": "phô lô"
   },
   "scenes": [
@@ -28,7 +29,7 @@
     {"id": "c1-3", "text": "Bệnh bạch cầu được chia theo tốc độ: thể cấp tính tiến triển nhanh, thường cần điều trị sớm, còn thể mạn tính tiến triển chậm hơn. Và chia theo loại tế bào bị bệnh, thuộc dòng tủy hoặc dòng lympho.", "labels": []},
     {"id": "c1-4", "text": "Ghép lại, ta có bốn loại chính: bạch cầu cấp dòng tủy, AML. Bạch cầu cấp dòng lympho, ALL. Bạch cầu mạn dòng tủy, CML. Và bạch cầu mạn dòng lympho, CLL.", "labels": []},
     {"id": "c1-5", "text": "Bệnh gặp ở mọi lứa tuổi. Ở trẻ em, ALL là loại hay gặp nhất. Tính chung mọi lứa tuổi, theo dữ liệu giám sát ung thư của Viện Ung thư Quốc gia Hoa Kỳ, tuổi trung bình khi chẩn đoán là khoảng sáu mươi tám.", "labels": []},
-    {"id": "c1-6", "text": "Theo ước tính GLOBOCAN năm 2022 của Cơ quan Nghiên cứu Ung thư Quốc tế, thế giới có hơn bốn trăm tám mươi nghìn ca bệnh bạch cầu mới trong năm đó. Ở Việt Nam, theo một báo cáo dẫn cùng nguồn, mỗi năm có hơn mười nghìn ca ung thư huyết học mới, gồm cả bệnh bạch cầu, u lympho và đa u tủy.", "labels": [], "nghiSau": 2.4},
+    {"id": "c1-6", "text": "Theo ước tính GLOBOCAN năm 2022 của Cơ quan Nghiên cứu Ung thư Quốc tế, thế giới có hơn bốn trăm tám mươi nghìn ca bệnh bạch cầu mới trong năm đó. Ở Việt Nam, theo bản ước tính mới hơn của cùng cơ quan, năm 2024 có gần tám nghìn ca ung thư huyết học mới, gồm cả bệnh bạch cầu, u lympho và đa u tủy.", "labels": [], "nghiSau": 2.4},
     {"id": "c2-1", "chuong": "Máu được tạo ra thế nào, và điều gì trục trặc", "text": "Máu được tạo ra ở tủy xương, một mô mềm ở trung tâm của nhiều xương. Tủy xương làm ra hồng cầu mang oxy, bạch cầu chống nhiễm trùng, và tiểu cầu giúp máu đông.", "labels": []},
     {"id": "c2-2", "text": "Ở bệnh bạch cầu, một tế bào máu non trong tủy xương bị biến đổi và nhân lên ngoài tầm kiểm soát. Những tế bào bất thường này không trưởng thành đúng cách, nên không làm được việc của bạch cầu bình thường.", "labels": []},
     {"id": "c2-3", "text": "Chúng tích tụ, chen lấn, khiến tủy xương khó làm ra đủ tế bào khoẻ, và có thể tràn vào máu.", "labels": []},
