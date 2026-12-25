@@ -34,12 +34,22 @@ Mọi bài đã chuẩn hoá cùng mức (-16,2 LUFS, bằng `hope-piano`), nên
 
 | Đoạn video | Vai trò | Gợi ý (không ghi công trước) |
 |---|---|---|
-| Mở đầu tò mò, kể từng phần ("Bước N", "Thành phần N") | `mo-dau`, `ban-n` | `pop-06`, `vastness`; ghi công: `soaring`, `clear-air` |
-| Giải thích cơ chế | `giai-thich` | `pop-06`, `hazy-after-hours`; ghi công: `sincerely` |
-| "Vì sao", hơi bí ẩn | `vi-sao` | `sci-fi-game`, `vastness`; ghi công: `mystery-bazaar`, `scp-x6x-hopes` |
-| Số liệu | `so-lieu` | `hazy-after-hours`, `digital-clouds`; ghi công: `scp-x6x-hopes` |
-| Suy ngẫm, trấn an | `suy-ngam` | `down-the-river`, `handel-la-paix`; ghi công: `late-night-radio` |
-| Kết sáng, khuyến nghị đi khám | `ket-sang` | `just-keep-walking`, `digital-clouds`, `mountains`; ghi công: `clear-air`, `reawakening` |
+| Mở đầu tò mò, kể từng phần ("Bước N", "Thành phần N") | `mo-dau`, `ban-n` | `pop-06`, `vastness`, `lifewave-2k`, `budding-of-consciousness`; ghi công: `soaring`, `clear-air`, `airship-serenity`, `odyssey`, `enchanted-journey` |
+| Giải thích cơ chế | `giai-thich` | `pop-06`, `hazy-after-hours`, `vaporware`, `another-august`, `serenade-guitar`; ghi công: `sincerely`, `evening`, `windswept`, `northern-glade` |
+| "Vì sao", hơi bí ẩn | `vi-sao` | `sci-fi-game`, `vastness`, `sirens-in-darkness`, `budding-of-consciousness`; ghi công: `mystery-bazaar`, `scp-x6x-hopes`, `almost-new`, `immersed` |
+| Số liệu | `so-lieu` | `hazy-after-hours`, `digital-clouds`, `contemplation`, `sirens-in-darkness`; ghi công: `scp-x6x-hopes`, `almost-new` |
+| Suy ngẫm, trấn an | `suy-ngam` | `down-the-river`, `handel-la-paix`, `deep-blue-ambient-piano`, `november-snow`, `contemplation`; ghi công: `late-night-radio`, `fresh-air`, `lost-time`, `silver-blue-light` |
+| Kết sáng, khuyến nghị đi khám | `ket-sang` | `just-keep-walking`, `digital-clouds`, `mountains`, `icy-realm`, `a-new-town`; ghi công: `clear-air`, `reawakening`, `morning`, `numinous-shine` |
+| Nhạc nền dài cho video ngang (`mo-dau-dai`) | `mo-dau-dai` | `mountains`, `synthwave-421k`, `november-snow`; ghi công: `odyssey`, `northern-glade`, `silver-blue-light` |
+
+Bài thêm ngày 24/12/2026 (25 bài, đều có file trong repo): 12 bài CC0 từ OpenGameArt (`another-august`, `lifewave-2k`,
+`vaporware`, `synthwave-421k`, `november-snow`, `sirens-in-darkness`, `a-new-town`, `budding-of-consciousness`,
+`deep-blue-ambient-piano`, `contemplation`, `serenade-guitar`, `icy-realm`) và 13 bài CC BY 4.0 của Kevin MacLeod
+(`airship-serenity`, `odyssey`, `evening`, `windswept`, `almost-new`, `immersed`, `fresh-air`, `lost-time`, `morning`,
+`enchanted-journey`, `northern-glade`, `silver-blue-light`, `numinous-shine`). Bài CC0 mới không cần ghi công, nên ưu tiên
+chúng trước khi dùng bài CC BY. Chưa ai nghe thử nhóm này: nghe trên loa điện thoại trước khi chốt. `a-new-town` (62 giây)
+và `icy-realm` (82 giây) chỉ hợp làm bài kết (`musicEnd`). Dưới đoạn bệnh nặng chỉ chọn bài ít giai điệu: `contemplation`,
+`sirens-in-darkness`, `deep-blue-ambient-piano`, `fresh-air`, `immersed`, `lost-time`.
 
 Không dùng nhạc nhịp nhanh, nhạc có lời, hay bài có giai điệu nổi bật dưới đoạn nói về bệnh nặng (quy tắc 2 ở
 `docs/video-giong-dieu.md`). Nghe thử trên loa điện thoại: mọi nhận định tâm trạng trong catalog suy từ nhãn và số đo.
