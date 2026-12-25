@@ -7,13 +7,15 @@ import {anh, C, CE, S} from './moc';
 
 export type PhanProps = Partial<Omit<CanhAnhProps, 'src' | 't'>> & {t: number; id: string; src: string; /** đến hết cảnh `denId` (mặc định cùng cảnh `id`) */ denId?: string; children?: ReactNode};
 
-/** Một cảnh ảnh AI: dựng trong [C(id), CE(denId ?? id)), máy chạy suốt khoảng đó, `children` là lớp phủ 2D vẽ trên ảnh */
+/** Một cảnh ảnh AI: dựng trong [C(id), CE(denId ?? id)), máy chạy suốt khoảng đó, `children` là lớp phủ 2D vẽ trên ảnh
+    (nằm trong CanhAnh nên tự mờ hết trước khi cảnh cắt, không dính sang cảnh sau) */
 export const Phan = ({t, id, src, denId, children, ...p}: PhanProps) => {
   const den = CE(denId ?? id);
   return (
     <Cat t={t} tu={C(id)} den={den}>
-      <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={den} {...p} />
-      {children}
+      <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={den} {...p}>
+        {children}
+      </CanhAnh>
     </Cat>
   );
 };

@@ -1,6 +1,7 @@
 /* V045, chương 2 (Vì sao có COPD) và chương 3 (Những dấu hiệu nên để ý). Ảnh: 07 khói đường thở, 08 bếp củi, 10 nghe phổi, 01 ông cụ.
    c2-6 là cảnh NGHIÊM (tử vong): không SFX vui, nhạc hạ (am-thanh.tsx). */
 import {DanhSachTick, Hien, HangNguoi, LuoiThe, MAU, Nguon, The, TheSo} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
 import {S, W} from './moc';
@@ -13,7 +14,7 @@ const ThanhNua = ({t}: {t: number}) => {
   return (
     <Hien t={t} tu={tu} style={{position: 'absolute', left: 260, right: 260, top: 640}}>
       <The style={{padding: '30px 50px'}}>
-        <div style={{fontWeight: 800, fontSize: 44, marginBottom: 20}}>Toàn cầu: thuốc lá liên quan khoảng một nửa số ca</div>
+        <Chu style={{fontWeight: 800, fontSize: 44, marginBottom: 20}}>Toàn cầu: thuốc lá liên quan khoảng một nửa số ca</Chu>
         <div style={{position: 'relative', height: 64, borderRadius: 32, background: 'rgba(255,255,255,0.14)', overflow: 'hidden'}}>
           <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${p * 100}%`, background: `linear-gradient(90deg, ${MAU.ham}, ${MAU.do})`}} />
           <div style={{position: 'absolute', left: '50%', top: 0, bottom: 0, width: 4, background: '#fff'}} />
@@ -49,9 +50,9 @@ export const Canh2 = ({t}: {t: number}) => (
       <Nguon t={t} tu={W('c2-1', 'ba')} text="NHLBI (NIH)" />
     </Phan>
 
-    <Phan t={t} id="c2-2" src="07-khoi-thuoc-duong-tho.png" from={{scale: 1.3, at: {x: 0.35, y: 0.4}}} to={{scale: 1.3, at: {x: 0.7, y: 0.4}}} />
+    <Phan t={t} id="c2-2" src="14-niem-mac-ton-thuong.png" from={{scale: 1.3, at: {x: 0.35, y: 0.4}}} to={{scale: 1.3, at: {x: 0.7, y: 0.4}}} glow={{x: 0.35, y: 0.3, radius: 0.22, color: 'rgba(255,170,80,0.35)', from: S('c2-2') + 1.5, pulse: true}} />
 
-    <Phan t={t} id="c2-3" src="07-khoi-thuoc-duong-tho.png" from={{scale: 1.4, at: {x: 0.7, y: 0.35}}} to={{scale: 1.4, at: {x: 0.4, y: 0.4}}} dim={0.4} blur={0}>
+    <Phan t={t} id="c2-3" src="14-niem-mac-ton-thuong.png" from={{scale: 1.4, at: {x: 0.7, y: 0.35}}} to={{scale: 1.4, at: {x: 0.4, y: 0.4}}} dim={0.5} blur={0}>
       <HangNguoi t={t} tu={S('c2-3')} n={4} y={190} co={170} khoang={80} trangThai={(i, tt) => (i === 3 && tt >= W('c2-3', 'phần') ? 'sang' : 'thuong')} />
       <Hien t={t} tu={W('c2-3', 'Khoảng')} dy={0} style={{position: 'absolute', left: 0, right: 0, top: 410, textAlign: 'center', fontFamily: FONT, color: '#fff', fontWeight: 800, fontSize: 46, textShadow: '0 2px 10px #000'}}>
         Khoảng một phần tư người bệnh <span style={{color: MAU.ham}}>chưa từng hút thuốc</span>
@@ -99,10 +100,10 @@ export const Canh2 = ({t}: {t: number}) => (
     </Phan>
 
     {/* c2-6 NGHIÊM: thẻ lớn, đứng yên, không SFX vui */}
-    <Phan t={t} id="c2-6" src="02-cay-phe-quan.png" from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.34, at: {x: 0.6, y: 0.4}}} dim={0.53} blur={0}>
+    <Phan t={t} id="c2-6" src="15-phoi-trong-long-nguc.png" from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.34, at: {x: 0.6, y: 0.4}}} dim={0.4} blur={0}>
       <Hien t={t} tu={S('c2-6')} dy={0} style={{position: 'absolute', left: 0, right: 0, top: 170, display: 'flex', justifyContent: 'center'}}>
         <The style={{padding: '24px 60px', textAlign: 'center'}}>
-          <div style={{fontWeight: 800, fontSize: 50}}>COPD: nguyên nhân tử vong đứng thứ ba trên thế giới</div>
+          <Chu style={{fontWeight: 800, fontSize: 50}}>COPD: nguyên nhân tử vong đứng thứ ba trên thế giới</Chu>
         </The>
       </Hien>
       <TheSo t={t} tu={W('c2-6', '3,4') - 0.3} top={400} so="3,4" donVi="triệu ca" moTa="tử vong do COPD trên thế giới năm 2023" />
@@ -112,18 +113,18 @@ export const Canh2 = ({t}: {t: number}) => (
     <Phan t={t} id="c2-7" src="10-nghe-phoi.png" from={{scale: 1.2, at: {x: 0.55, y: 0.45}}} to={{scale: 1.3, at: {x: 0.6, y: 0.42}}} dim={0.35} blur={0}>
       <Hien t={t} tu={S('c2-7')} den={W('c2-7', '4,2%') - 0.2} dy={0} style={{position: 'absolute', left: 80, top: 210, width: 820}}>
         <The style={{padding: '28px 40px'}}>
-          <div style={{fontWeight: 900, fontSize: 56, color: MAU.ham}}>Việt Nam</div>
-          <div style={{fontWeight: 700, fontSize: 42, lineHeight: 1.3, marginTop: 8}}>Một nghiên cứu trong nước, công bố năm 2011</div>
+          <Chu style={{fontWeight: 900, fontSize: 56, color: MAU.ham}}>Việt Nam</Chu>
+          <Chu style={{fontWeight: 700, fontSize: 42, lineHeight: 1.3, marginTop: 8}}>Một nghiên cứu trong nước, công bố năm 2011</Chu>
         </The>
       </Hien>
       <TheSo t={t} tu={W('c2-7', '4,2%') - 0.3} top={190} so="4,2%" moTa="người từ 40 tuổi trở lên mắc COPD" phu="Việt Nam, số liệu 2006–2007, công bố 2011" />
       <Hien t={t} tu={W('c2-7', 'cũ') - 0.3} dy={0} style={{position: 'absolute', left: 0, right: 0, top: 690, display: 'flex', justifyContent: 'center'}}>
-        <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 40, background: MAU.ham, color: '#2a0810', borderRadius: 999, padding: '10px 36px'}}>Số liệu đã cũ, chỉ để hình dung COPD không hề hiếm</div>
+        <Chu style={{fontFamily: FONT, fontWeight: 800, fontSize: 40, background: MAU.ham, color: '#2a0810', borderRadius: 999, padding: '10px 36px'}}>Số liệu đã cũ, chỉ để hình dung COPD không hề hiếm</Chu>
       </Hien>
       <Nguon t={t} tu={W('c2-7', '4,2%')} text="Báo Pháp Luật dẫn nghiên cứu trong nước" />
     </Phan>
 
-    <Phan t={t} id="c2-8" src="02-cay-phe-quan.png" from={{scale: 1.3, at: {x: 0.4, y: 0.4}}} to={{scale: 1.3, at: {x: 0.7, y: 0.4}}} dim={0.49} blur={0}>
+    <Phan t={t} id="c2-8" src="15-phoi-trong-long-nguc.png" from={{scale: 1.3, at: {x: 0.4, y: 0.4}}} to={{scale: 1.3, at: {x: 0.7, y: 0.4}}} dim={0.4} blur={0}>
       <HangNguoi
         t={t}
         tu={S('c2-8')}
@@ -138,8 +139,8 @@ export const Canh2 = ({t}: {t: number}) => (
       />
       <Hien t={t} tu={W('c2-8', 'nghĩa')} dy={0} style={{position: 'absolute', left: 0, right: 0, top: 560, display: 'flex', justifyContent: 'center'}}>
         <The style={{padding: '24px 60px', textAlign: 'center'}}>
-          <div style={{fontWeight: 800, fontSize: 52}}>COPD bị bỏ sót ở mức cao trên khắp thế giới</div>
-          <div style={{fontWeight: 600, fontSize: 38, marginTop: 8, color: 'rgba(255,255,255,0.85)'}}>nhiều người mắc bệnh mà chưa biết, nên cần nhận ra dấu hiệu sớm</div>
+          <Chu style={{fontWeight: 800, fontSize: 52}}>COPD bị bỏ sót ở mức cao trên khắp thế giới</Chu>
+          <Chu style={{fontWeight: 600, fontSize: 38, marginTop: 8, color: 'rgba(255,255,255,0.85)'}}>nhiều người mắc bệnh mà chưa biết, nên cần nhận ra dấu hiệu sớm</Chu>
         </The>
       </Hien>
     </Phan>
@@ -155,13 +156,13 @@ export const Canh3 = ({t}: {t: number}) => (
       src="01-leo-cau-thang.png"
       from={{scale: 1.15, at: {x: 0.62, y: 0.5}}}
       to={{scale: 1.3, at: {x: 0.64, y: 0.42}}}
-      callouts={[{text: 'Do tuổi già?', at: {x: 0.68, y: 0.2}, box: {x: 0.35, y: 0.3}, t: W('c3-1', 'tưởng'), end: W('c3-1', 'thiếu')}]}
+      callouts={[{text: 'Do tuổi già?', at: {x: 0.6, y: 0.2}, box: {x: 0.3, y: 0.3}, t: W('c3-1', 'tưởng'), end: W('c3-1', 'thiếu')}]}
     >
       <Chuong t={t} id="c3-1" so={3} />
     </Phan>
 
     {/* c3-2 … c3-4: lưới bốn dấu hiệu giữ nguyên qua ba cảnh */}
-    <Phan t={t} id="c3-2" denId="c3-4" src="01-leo-cau-thang.png" from={{scale: 1.4, at: {x: 0.4, y: 0.4}}} to={{scale: 1.4, at: {x: 0.75, y: 0.4}}} dim={0.47} blur={0}>
+    <Phan t={t} id="c3-2" denId="c3-4" src="05-viem-phe-quan-man.png" from={{scale: 1.4, at: {x: 0.4, y: 0.4}}} to={{scale: 1.4, at: {x: 0.75, y: 0.4}}} dim={0.47} blur={0}>
         <LuoiThe
           t={t}
           cot={2}

@@ -1,7 +1,9 @@
 /* V045, chương 4 (Chẩn đoán), 5 (Điều trị và sống chung), 6 (Khi nào đi khám, khi nào cấp cứu), 7 (Lời kết).
    Ảnh: 09 máy đo, 10 nghe phổi, 11 thuốc hít, 12 móng tay xanh, 13 đi dạo, 05 viêm phế quản, 01 ông cụ. c6-4 và c6-5 là cảnh NGHIÊM (cấp cứu). */
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
-import {DanhSachTick, Hien, LuoiThe, MAU, Nguon, The, ManKetNgang} from '../../src/common/khuon-lai';
+import {DanhSachTick, Hien, LuoiThe, MAU, Nguon, The} from '../../src/common/khuon-lai';
+import {Chu} from '../../src/common/chu-the';
+import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
 import {C, CE, S, W} from './moc';
@@ -44,7 +46,7 @@ const DoThi = ({t}: {t: number}) => {
         {veHep > 0.5 && (
           <text x={x0 + W_ * 0.55} y={y0 + H_ * 0.32} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.ham}>Đường thở hẹp</text>
         )}
-        <text x={x0 - 90 + (W_ + 170) / 2} y={y0 + H_ + 110} fontFamily={FONT} fontWeight={600} fontSize={28} fill="rgba(255,255,255,0.78)" textAnchor="middle">Sơ đồ minh hoạ, không phải số đo thật</text>
+        <text x={x0 - 90 + (W_ + 170) / 2} y={y0 + H_ + 110} fontFamily={FONT} fontWeight={600} fontSize={30} fill="rgba(255,255,255,0.78)" textAnchor="middle">Sơ đồ minh hoạ, không phải số đo thật</text>
       </svg>
     </>
   );
@@ -53,13 +55,13 @@ const DoThi = ({t}: {t: number}) => {
 const TheTiSo = ({t}: {t: number}) => (
   <Hien t={t} tu={W('c4-3', 'tỉ')} dy={20} style={{position: 'absolute', left: 1260, width: 560, top: 190}}>
     <The sang style={{padding: '34px 36px', textAlign: 'center'}}>
-      <div style={{fontWeight: 800, fontSize: 38, color: MAU.ham}}>Tỉ số</div>
-      <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.3, marginTop: 10}}>khí thổi ra trong giây đầu</div>
+      <Chu style={{fontWeight: 800, fontSize: 38, color: MAU.ham}}>Tỉ số</Chu>
+      <Chu style={{fontWeight: 800, fontSize: 40, lineHeight: 1.3, marginTop: 10}}>khí thổi ra trong giây đầu</Chu>
       <div style={{width: '70%', height: 5, background: '#fff', margin: '10px auto'}} />
-      <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.3}}>tổng lượng khí thổi ra</div>
+      <Chu style={{fontWeight: 800, fontSize: 40, lineHeight: 1.3}}>tổng lượng khí thổi ra</Chu>
       <Hien t={t} tu={W('c4-3', 'thấp')} dy={0}>
         <div style={{fontWeight: 900, fontSize: 130, lineHeight: 1, color: MAU.ham, marginTop: 22}}>{'< 0,7'}</div>
-        <div style={{fontWeight: 600, fontSize: 30, marginTop: 8}}>sau khi dùng thuốc mở đường thở</div>
+        <Chu style={{fontWeight: 600, fontSize: 30, marginTop: 8}}>sau khi dùng thuốc mở đường thở</Chu>
       </Hien>
     </The>
   </Hien>
@@ -78,7 +80,7 @@ export const Canh4 = ({t}: {t: number}) => (
       <Chuong t={t} id="c4-1" so={4} />
     </Phan>
 
-    <Phan t={t} id="c4-2" denId="c4-3" src="09-do-chuc-nang-ho-hap.png" from={{scale: 1.5, at: {x: 0.3, y: 0.4}}} to={{scale: 1.5, at: {x: 0.75, y: 0.4}}} dim={0.53} blur={0}>
+    <Phan t={t} id="c4-2" denId="c4-3" src="15-phoi-trong-long-nguc.png" from={{scale: 1.25, at: {x: 0.5, y: 0.4}}} to={{scale: 1.4, at: {x: 0.6, y: 0.4}}} dim={0.5} blur={0}>
       <DoThi t={t} />
       <TheTiSo t={t} />
       <Nguon t={t} tu={W('c4-3', 'GOLD')} text="Hướng dẫn quốc tế GOLD" />
@@ -126,23 +128,24 @@ export const Canh5 = ({t}: {t: number}) => (
       <Chuong t={t} id="c5-1" so={5} />
     </Phan>
 
-    <Phan t={t} id="c5-2" src="13-di-bo-phuc-hoi.png" from={{scale: 1.3, at: {x: 0.4, y: 0.4}}} to={{scale: 1.3, at: {x: 0.6, y: 0.4}}} dim={0.43} blur={0}>
-      <Hien t={t} tu={S('c5-2')} dy={0} style={{position: 'absolute', left: 200, top: 250, width: 360, height: 360}}>
-        <div style={{position: 'relative', width: 360, height: 360}}>
-          <BieuTuong ten="thuocLa" size={360} color="#fff" width={3} />
-          <GachCheo size={360} />
+    {/* ảnh bàn tay nắm tay: hai bàn tay ở nửa trên, thẻ dồn xuống vùng tối phía dưới */}
+    <Phan t={t} id="c5-2" src="16-ban-tay-nang-do.png" from={{scale: 1.1, at: {x: 0.55, y: 0.35}}} to={{scale: 1.25, at: {x: 0.6, y: 0.33}}} dim={0.15}>
+      <Hien t={t} tu={S('c5-2')} dy={0} style={{position: 'absolute', left: 120, top: 560, width: 300, height: 300}}>
+        <div style={{position: 'relative', width: 300, height: 300}}>
+          <BieuTuong ten="thuocLa" size={300} color="#fff" width={3} />
+          <GachCheo size={300} />
         </div>
       </Hien>
-      <Hien t={t} tu={W('c5-2', 'Việc')} style={{position: 'absolute', left: 700, top: 220, width: 1000}}>
+      <Hien t={t} tu={W('c5-2', 'Việc')} style={{position: 'absolute', left: 480, top: 540, width: 1340}}>
         <The sang style={{padding: '38px 48px'}}>
-          <div style={{fontWeight: 900, fontSize: 58, lineHeight: 1.25}}>Bỏ thuốc: việc chính để cải thiện COPD</div>
-          <div style={{fontWeight: 600, fontSize: 34, marginTop: 10, color: 'rgba(255,255,255,0.8)'}}>Cơ quan Y tế Anh (NHS)</div>
+          <Chu style={{fontWeight: 900, fontSize: 58, lineHeight: 1.25}}>Bỏ thuốc: việc chính để cải thiện COPD</Chu>
+          <Chu style={{fontWeight: 600, fontSize: 34, marginTop: 10, color: 'rgba(255,255,255,0.8)'}}>Cơ quan Y tế Anh (NHS)</Chu>
         </The>
       </Hien>
-      <Hien t={t} tu={W('c5-2', 'Bác')} style={{position: 'absolute', left: 700, top: 560, width: 1000}}>
+      <Hien t={t} tu={W('c5-2', 'Bác')} style={{position: 'absolute', left: 480, top: 770, width: 1340}}>
         <The style={{padding: '28px 48px', display: 'flex', alignItems: 'center', gap: 28}}>
           <BieuTuong ten="bacSi" size={84} color={MAU.ham} />
-          <div style={{fontWeight: 800, fontSize: 46, lineHeight: 1.25}}>Bác sĩ có thể hỗ trợ, bạn không cần làm một mình</div>
+          <Chu style={{fontWeight: 800, fontSize: 46, lineHeight: 1.25}}>Bác sĩ có thể hỗ trợ, bạn không cần làm một mình</Chu>
         </The>
       </Hien>
     </Phan>
@@ -174,7 +177,7 @@ export const Canh5 = ({t}: {t: number}) => (
       />
       <Hien t={t} tu={W('c5-4', 'Ở')} style={{position: 'absolute', left: 340, right: 340, top: 690}}>
         <The style={{padding: '24px 44px'}}>
-          <div style={{fontWeight: 800, fontSize: 40, marginBottom: 16}}>Ở Anh: thường một khoá từ 6 đến 8 tuần (NHS)</div>
+          <Chu style={{fontWeight: 800, fontSize: 40, marginBottom: 16}}>Ở Anh: thường một khoá từ 6 đến 8 tuần (NHS)</Chu>
           <div style={{display: 'flex', gap: 8}}>
             {Array.from({length: 8}, (_, i) => {
               const sang = P(t, W('c5-4', 'Ở') + 0.4 + i * 0.25, 0.3);
@@ -324,12 +327,12 @@ export const Canh6 = ({t}: {t: number}) => (
       />
     </Phan>
 
-    <Phan t={t} id="c6-5" src="10-nghe-phoi.png" from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}} dim={0.55} blur={0}>
+    <Phan t={t} id="c6-5" src="17-xe-cap-cuu-dem.png" from={{scale: 1.1, at: {x: 0.62, y: 0.5}}} to={{scale: 1.3, at: {x: 0.68, y: 0.45}}} glow={{x: 0.85, y: 0.14, radius: 0.12, color: 'rgba(80,120,255,0.4)', from: S('c6-5'), pulse: true}} dim={0.15}>
       <LuoiThe
         t={t}
         cot={2}
-        cao={470}
-        vung={{x: 200, y: 200, w: 1520, h: 470}}
+        cao={340}
+        vung={{x: 200, y: 540, w: 1520, h: 340}}
         muc={[
           {bieuTuong: 'xeMay', tieuDe: 'Đừng tự chạy xe đưa đi', phu: 'không tự lái xe đến khoa cấp cứu (NHS)', gachCheo: true, mauBieuTuong: '#ffd9c2', t: S('c6-5')},
           {bieuTuong: 'xeCapCuu', tieuDe: 'Gọi xe cấp cứu 115', phu: 'hoặc nhờ người khác đưa đi', t: W('c6-5', 'Hãy')},
@@ -375,10 +378,10 @@ export const Canh7 = ({t}: {t: number}) => (
     <Phan
       t={t}
       id="c7-4"
-      src="13-di-bo-phuc-hoi.png"
-      from={{scale: 1.1, at: {x: 0.6, y: 0.45}}}
-      to={{scale: 1.6, at: {x: 0.76, y: 0.4}}}
-      callouts={[{text: 'Bác sĩ hỗ trợ bỏ thuốc', at: {x: 0.76, y: 0.35}, box: {x: 0.3, y: 0.28}, t: W('c7-4', 'nhờ')}]}
+      src="16-ban-tay-nang-do.png"
+      from={{scale: 1.1, at: {x: 0.55, y: 0.4}}}
+      to={{scale: 1.4, at: {x: 0.6, y: 0.35}}}
+      callouts={[{text: 'Bác sĩ hỗ trợ bỏ thuốc', at: {x: 0.5, y: 0.3}, box: {x: 0.72, y: 0.8}, t: W('c7-4', 'nhờ')}]}
     >
       <Hien t={t} tu={S('c7-4')} dy={0} style={{position: 'absolute', left: 70, top: 600, width: 480}}>
         <The style={{padding: '24px 32px', display: 'flex', alignItems: 'center', gap: 22}}>
@@ -386,7 +389,7 @@ export const Canh7 = ({t}: {t: number}) => (
             <BieuTuong ten="thuocLa" size={90} color="#fff" />
             <GachCheo size={90} />
           </div>
-          <div style={{fontWeight: 800, fontSize: 38, lineHeight: 1.25}}>Bỏ thuốc: quan trọng nhất</div>
+          <Chu style={{fontWeight: 800, fontSize: 38, lineHeight: 1.25}}>Bỏ thuốc: quan trọng nhất</Chu>
         </The>
       </Hien>
     </Phan>
@@ -395,13 +398,13 @@ export const Canh7 = ({t}: {t: number}) => (
       <Hien t={t} tu={W('c7-5', 'chia')} dy={0} style={{position: 'absolute', left: 70, top: 220, width: 760}}>
         <The sang style={{padding: '28px 36px', display: 'flex', alignItems: 'center', gap: 26}}>
           <BieuTuong ten="chiaSe" size={92} color={MAU.ham} />
-          <div style={{fontWeight: 800, fontSize: 40, lineHeight: 1.25}}>Chia sẻ cho người thân hay ho kéo dài hoặc thở dốc</div>
+          <Chu style={{fontWeight: 800, fontSize: 40, lineHeight: 1.25}}>Chia sẻ cho người thân hay ho kéo dài hoặc thở dốc</Chu>
         </The>
       </Hien>
     </Phan>
 
     <Phan t={t} id="c7-6" src="13-di-bo-phuc-hoi.png" from={{scale: 1.05, at: {x: 0.6, y: 0.45}}} to={{scale: 1.16, at: {x: 0.6, y: 0.45}}}>
-      <ManKetNgang t={t} tu={S('c7-6') - 0.2} />
+      <ManKetRuou t={t} tu={S('c7-6') - 0.2} note="Ho kéo dài, thở dốc: hãy đi khám sớm" />
     </Phan>
   </>
 );
