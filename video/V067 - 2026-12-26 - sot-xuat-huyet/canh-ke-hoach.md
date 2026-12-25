@@ -35,9 +35,9 @@ Toàn bộ **CC0 có tệp trong repo**, không có dòng ghi công trong captio
 | 4 Chăm sóc tại nhà | 04:05 | `serenade-guitar` | CC0 (guitar ấm, thư giãn) |
 | 5 Khi nào cần vào viện | 05:18 | `contemplation` | CC0 (rất lặng, không giai điệu); hạ thêm -2,5 dB ở c5-4 |
 | 6 Vắc-xin và phòng bệnh | 06:10 | `synthwave-421k` | CC0 (pad đều, thư giãn) |
-| 7 Lời kết | 07:14 | `a-new-town` | CC0 (62 giây, đúng cho bài kết; thanh bình, hạc cầm) |
+| 7 Lời kết | 07:14 | `another-august` | CC0 (tĩnh lặng, ấm dần; đủ dài cho bài kết, vào từ đầu bài) |
 
-Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V066) phải khác `lifewave-2k`. Nhóm CC0 có tệp trong repo chỉ khoảng 13 bài (V056 đã dùng 7), nên ba video trong lô này **dùng lại một số bài ở chương phụ** (không phải bài chính): serenade-guitar, vaporware, sirens-in-darkness, synthwave-421k, november-snow, icy-realm, deep-blue-ambient-piano, another-august; muốn khác hẳn thì chọn thêm bài Mixkit (chỉ dùng cục bộ, copy tệp từ thư mục chính) theo `docs/video-nhac-sfx.md`.
+Kiểm tra trước khi chốt: bài chính của video đăng liền trước (V066) phải khác `lifewave-2k`. Nhóm CC0 có tệp trong repo và chưa bị V062–V066 dùng chỉ còn 9 bài (V056 và V062–V066 đã lấy phần lớn), nên ba video trong lô này **dùng lại bài ở chương phụ** (không phải bài chính), mỗi bài 2–3 lần, không bao giờ hai lần trong cùng một video, và không bài nào thuộc danh sách V062–V066 đã dùng (sci-fi-game, digital-clouds, pop-06, just-keep-walking, vastness, icy-realm, hazy-after-hours, a-new-town, handel-la-paix). Muốn khác hơn nữa thì thêm bài CC-BY trong danh mục (phải ghi công trong caption) theo `docs/video-nhac-sfx.md`.
 
 ## Cảnh theo mốc giây (thật)
 
