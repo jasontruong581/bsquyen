@@ -1,0 +1,80 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"virus": "vi rút", "Follow": "phô lô"},
+  "khuon": "anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Hắt hơi, sổ mũi, đau họng: cúm hay cảm lạnh? Hai bệnh này giống nhau đến mức đôi khi chỉ xét nghiệm mới phân biệt được.",
+      "tu_khoa": [{"at": "cúm", "text": "CÚM HAY CẢM LẠNH?"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Cảm lạnh đến từ từ, nhẹ, hay kèm sổ mũi, nghẹt mũi. Cúm ập đến như xe tải, thường trong vài giờ, nặng hơn nhiều.",
+      "tu_khoa": [{"at": "ập", "text": "CÚM: ĐỘT NGỘT"}],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Cúm hay có sốt, ớn lạnh, đau mỏi người, mệt rã rời đến mức không muốn rời giường.",
+      "tu_khoa": [{"at": "sốt,", "text": "SỐT · ĐAU MỎI NGƯỜI"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Cảm lạnh ít gây biến chứng nặng. Cúm thì có thể, như viêm phổi.",
+      "tu_khoa": [{"at": "biến", "text": "CÚM CÓ THỂ BIẾN CHỨNG NẶNG"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Nhóm dễ nặng: người từ sáu mươi lăm tuổi, trẻ dưới năm tuổi, phụ nữ mang thai hoặc mới sinh, người có bệnh mạn tính hoặc suy giảm miễn dịch.",
+      "tu_khoa": [{"at": "Nhóm", "text": "NHÓM NGUY CƠ CAO"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Đi khám ngay nếu khó thở, thở nhanh, tức ngực, lú lẫn, hoặc bệnh nền nặng lên nhanh.",
+      "tu_khoa": [{"at": "khó", "text": "KHÓ THỞ · TỨC NGỰC: ĐI KHÁM NGAY"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Cúm do virus, nên kháng sinh vô tác dụng. Thuốc kháng virus cúm chỉ dùng khi bác sĩ chỉ định, hiệu quả nhất khi bắt đầu sớm, trong khoảng hai ngày đầu.",
+      "tu_khoa": [{"at": "kháng", "text": "KHÁNG SINH KHÔNG TRỊ CÚM"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Ở nhà: nghỉ ngơi, uống nhiều nước, hạ sốt đúng liều. Quá bảy ngày không đỡ thì đi khám.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Cách phòng tốt nhất là tiêm vắc xin cúm mỗi năm, vì miễn dịch giảm dần và virus cúm hay đổi. Khi hợp chủng đang lưu hành, vắc xin giảm khoảng bốn mươi đến sáu mươi phần trăm nguy cơ phải đi khám vì cúm.",
+      "tu_khoa": [{"at": "tiêm", "text": "TIÊM VẮC XIN CÚM MỖI NĂM"}],
+      "labels": []
+    },
+    {
+      "id": "s10",
+      "text": "Cục Phòng bệnh cảnh báo cúm mùa đang tăng ở nhiều nước, và có thể tăng dịp Tết khi mọi người đi lại, tụ tập.",
+      "tu_khoa": [{"at": "Tết", "text": "DỊP TẾT: DỄ LÂY HƠN"}],
+      "labels": []
+    },
+    {
+      "id": "s11",
+      "text": "Ho, hắt hơi thì che miệng, rửa tay, đeo khẩu trang khi ốm, đừng đi thăm người già, em bé lúc đang bệnh.",
+      "tu_khoa": [],
+      "labels": []
+    },
+    {
+      "id": "s12",
+      "text": "Nhớ nhé: sốt đột ngột, đau mỏi người thì nghĩ đến cúm. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}

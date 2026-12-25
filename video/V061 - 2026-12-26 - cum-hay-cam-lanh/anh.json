@@ -1,0 +1,56 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm sober mood, not gory, vertical composition with the main subject in the upper two thirds and empty dark space in the lower third, no text, no letters, no numbers, no labels, no logos, no watermark, no faces, no visible faces.",
+  "items": [
+    {
+      "file": "01-dau-giuong-cam-cum.png",
+      "prompt": "Bedside table at night: a box of tissues with a few used tissues, a cup of hot tea with steam, a glass thermometer and a small lamp, a rumpled blanket in the background. Warm dim light, dark red room. No people, no text, no logos."
+    },
+    {
+      "file": "02-mui-nghet-cam-lanh.png",
+      "prompt": "Close-up anatomical cutaway of the inside of the nose: the nasal passage with swollen pink mucosa, clear watery mucus coating the walls, narrowing the airway. Clean medical illustration, no face outline, no head."
+    },
+    {
+      "file": "03-den-xe-tai-trong-suong-mu.png",
+      "prompt": "Night road in thick fog with the huge bright headlights of a large truck rushing straight toward the viewer, rain on the asphalt, dramatic glare, deep red-black atmosphere. No people, no text, no license plate, no logos."
+    },
+    {
+      "file": "04-dau-moi-toan-than.png",
+      "prompt": "Translucent anatomical human figure seen from the front, from neck to knees, head cropped out of the frame, muscles of the shoulders, arms and legs glowing a soft aching red-orange, the torso looking tired and slumped. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "05-phoi-viem-bien-chung.png",
+      "prompt": "Translucent anatomical chest seen from the front, head and arms cropped out, trachea branching into both lungs, patches of inflamed cloudy red consolidation in the lower parts of the lungs while the upper parts stay pale pink. Glass-like ghost body, dark background."
+    },
+    {
+      "file": "06-ba-the-he-ban-tay.png",
+      "prompt": "Close-up of three hands stacked gently together on a warm cloth: wrinkled elderly hand, an adult hand and a small child's hand, soft warm light, dark red background. Only hands, no faces, no text."
+    },
+    {
+      "file": "07-cap-cuu-benh-vien-dem.png",
+      "prompt": "Exterior of a hospital emergency entrance at night seen from across an empty driveway: automatic glass doors lit warm white from inside, a plain glowing white light strip above the doors, wet pavement reflecting the lights. No cross symbol of any kind, no emblems, no signs with writing, no people, calm and reassuring."
+    },
+    {
+      "file": "08-khang-sinh-khong-tri-cum.png",
+      "prompt": "A blister strip of plain white capsules and a small brown glass bottle on a dark surface, and above them a faint glowing influenza virus particle (sphere with two kinds of spikes) floating untouched, the capsules clearly unable to reach it. Plain unbranded objects, dark wine-red background, no text."
+    },
+    {
+      "file": "09-nghi-ngoi-uong-nuoc.png",
+      "prompt": "A cozy bed with a thick folded blanket and pillows, a glass of water and a cup of warm tea on the nightstand beside a soft lamp, calm restful mood, dark red room. No people, no faces, no text."
+    },
+    {
+      "file": "10-tiem-vac-xin-cum.png",
+      "prompt": "A small glass vaccine vial and a sterile syringe lying on a clean metal tray with an alcohol swab, cool light, dark wine-red background. No labels, no text, no people."
+    },
+    {
+      "file": "11-ban-an-tet-dong-nguoi.png",
+      "prompt": "Top-down view of a crowded Vietnamese Tet holiday table packed with dishes, a tray of sweets, a vase of yellow apricot blossoms and kumquat branches at the edge, many chopsticks and bowls, warm festive light, dark red surroundings. No people, no faces, no text."
+    },
+    {
+      "file": "12-rua-tay-deo-khau-trang.png",
+      "prompt": "Still-life on a dark wine-red surface: soap lather on a pair of hands being rinsed under a tap at the top, and below on the table a folded plain light-blue surgical mask. Hands only, no faces, no text."
+    }
+  ]
+}
