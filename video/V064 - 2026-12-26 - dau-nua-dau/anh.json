@@ -1,0 +1,18 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic medical illustration, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and reassuring mood, vertical composition with the main subject in the upper two thirds of the frame and quiet dark space at the bottom. No people's faces, no facial features, no text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {"file": "s1-dau-nhoi-mot-ben.png", "prompt": "A featureless translucent human head in side profile, like a glass anatomical model with no eyes, nose or mouth details, with a glowing red throbbing area on one temple and concentric pulse rings radiating outward. Dark background."},
+    {"file": "s2-nao-mach-mau.png", "prompt": "Anatomical left side view of the human brain with a fine network of glowing red blood vessels over its surface, and one region on the side lit with a pulsing orange glow. Brain only, no skull, no face."},
+    {"file": "s3-phong-toi.png", "prompt": "A dark quiet bedroom with curtains drawn, a single thin line of light slipping through the gap, a bed with a pillow and blanket, a glass of water on the nightstand. Empty room, nobody in it, calm and still."},
+    {"file": "s3-anh-sang-choi.png", "prompt": "Close-up of a harsh bright lamp beam in a dark room with strong glare and lens flare, the light spilling into a soft halo, uncomfortable brightness metaphor. No people, no text."},
+    {"file": "s4-aura.png", "prompt": "Abstract visual aura: shimmering zigzag crescent arcs of coloured light with jagged glittering edges expanding across a blurred dark background, like a visual disturbance in the corner of vision. No scene details, no text."},
+    {"file": "s5-yeu-to-khoi-phat.png", "prompt": "A flat arrangement on a dark table: a glass of Vietnamese iced milk coffee, a half-eaten bowl of noodles pushed aside, a pair of reading glasses and a small plant, soft evening light. No people, no screens, no text."},
+    {"file": "s5-nhat-ky.png", "prompt": "An open notebook with completely blank lined pages, a pen resting across it and a cup of tea beside it, warm lamp light. Pages are empty with no writing at all. No people."},
+    {"file": "s6-cap-cuu.png", "prompt": "An empty hospital emergency corridor at night blurred in soft focus, a stretcher at the side, red and white warning lights glowing at the far end. No people, no signs, no readable text."},
+    {"file": "s7-thuoc-giam-dau.png", "prompt": "A blister pack of plain white tablets with no printing, a few tablets spilled on a dark surface, a faint red warning glow behind them, calm cautionary mood. No text, no people."},
+    {"file": "s8-ban-bac-si.png", "prompt": "A calm doctor's desk in warm lamp light with a stethoscope coiled beside a blank clipboard and a small plant. No people, nothing written on the clipboard."}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.25,
+  "phat_am": {"migraine": "mai grên", "aura": "ô ra", "4": "bốn", "3": "ba", "1": "một", "2": "hai", "72": "bảy mươi hai", "NHS": "en hát ét", "caffeine": "ca phê in", "Follow": "phô lô"},
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đầu nhói theo nhịp ở một bên, sợ ánh sáng, buồn nôn. Đó có phải chỉ là đau đầu thường không? Có thể không, mà là đau nửa đầu, hay migraine.",
+      "tu_khoa": [{"at": "migraine.", "text": "ĐAU NỬA ĐẦU"}],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Chưa biết chính xác nguyên nhân, nhưng cơn đau xảy ra khi có thay đổi ở dây thần kinh và mạch máu trong não. Cơn thường đập theo nhịp, hay ở một bên, và nặng hơn khi vận động.",
+      "tu_khoa": [],
+      "labels": [{"at": "dây", "text": "Dây thần kinh"}, {"at": "mạch", "text": "Mạch máu"}]
+    },
+    {
+      "id": "s3",
+      "text": "Kèm theo thường là buồn nôn, sợ ánh sáng và tiếng ồn. Một cơn thường kéo dài từ 4 giờ đến 3 ngày, nên người bệnh chỉ muốn nằm yên trong phòng tối.",
+      "tu_khoa": [{"at": "4", "text": "CƠN KÉO DÀI 4 GIỜ – 3 NGÀY"}],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Một số người có aura, dấu hiệu báo trước cơn đau: chớp sáng, vệt mờ trước mắt, tê râm ran, nói khó. Thường aura không kéo dài quá 1 giờ rồi hết.",
+      "tu_khoa": [{"at": "aura,", "text": "AURA: DẤU HIỆU BÁO TRƯỚC"}],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Yếu tố khởi phát mỗi người một khác. Hay gặp: căng thẳng, mệt mỏi, bỏ bữa, nhiều caffeine, kỳ kinh nguyệt, ít vận động. Ghi nhật ký cơn đau giúp tìm ra yếu tố của riêng bạn.",
+      "tu_khoa": [{"at": "căng", "text": "STRESS · BỎ BỮA · CAFFEINE"}],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Nhưng không phải đau đầu nào cũng là đau nửa đầu. Đi cấp cứu ngay nếu đau đột ngột, cực kỳ dữ dội, hoặc kèm yếu hay tê một bên người, nói khó, mất thị lực, co giật, lú lẫn, hay sốt cao kèm cứng cổ.",
+      "tu_khoa": [{"at": "cấp", "text": "DẤU HIỆU NGUY HIỂM: CẤP CỨU"}],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Còn thuốc giảm đau thì sao? Dùng nhiều quá lại gây đau đầu nhiều hơn. Y tế Anh khuyên không dùng quá hai ngày mỗi tuần. Cơn đau cứ tái đi tái lại thì nên gặp bác sĩ.",
+      "tu_khoa": [{"at": "hai", "text": "KHÔNG LẠM DỤNG THUỐC GIẢM ĐAU"}],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Đau nửa đầu chưa chữa dứt được, nhưng điều trị giúp kiểm soát tốt hơn. Cơn kéo dài hơn 72 giờ, hay aura quá 1 giờ, cũng nên đi khám.",
+      "tu_khoa": [{"at": "điều", "text": "ĐIỀU TRỊ GIÚP KIỂM SOÁT"}],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Bộ não đang gửi tín hiệu xin nghỉ ngơi. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [],
+      "labels": []
+    }
+  ]
+}
