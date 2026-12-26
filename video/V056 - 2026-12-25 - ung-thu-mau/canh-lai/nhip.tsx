@@ -8,6 +8,7 @@ import {Chu, useCoChu} from '../../src/common/chu-the';
 import {Cat, Hien, MAU} from '../../src/common/khuon-lai';
 import {LopPhu} from '../../src/common/khuon-lai-dong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
+import {P} from '../../src/timeline';
 import {anh, C, CE, W} from './moc';
 
 export type Ben = 'l' | 'r' | null;
@@ -17,30 +18,40 @@ export const pn = (b: 'l' | 'r') => (b === 'l' ? {x: 60, w: 760} : {x: 1100, w: 
 /** Mốc theo chữ trong cảnh, lùi `lui` giây để hình vào trước chữ một nhịp */
 export const mw = (id: string, key: string, nth = 0, lui = 0.12) => W(id, key, nth) - lui;
 
-/* Mẫu máy: [phóng đầu, phóng cuối, x đầu, x cuối, y đầu, y cuối] (x, y theo phân số khung). Đổi mẫu theo vị trí ca để các ca liền nhau không cùng hướng. */
-const MAU_MAY: [number, number, number, number, number, number][] = [
-  [1.16, 1.4, 0, 0, 0, 0],
-  [1.4, 1.16, 0, 0, 0, 0],
-  [1.24, 1.3, -0.045, 0.045, 0, 0],
-  [1.24, 1.3, 0.045, -0.045, 0, 0],
-  [1.18, 1.38, 0, 0.02, -0.035, 0.035],
-  [1.36, 1.18, 0, -0.02, 0.035, -0.035],
-];
+/* Máy mỗi ca chỉ MỘT kiểu chuyển động, chạy đều (tuyến tính), không xoay, không parallax:
+   - đẩy vào hoặc lùi ra 1,5–3 %/s (độ phóng tối đa 1,15);
+   - lia ngang ≤2,5 % khung mỗi giây, tổng ≤0,06, luôn theo một chiều nên hai ca liền nhau không lia ngược chiều.
+   Ca có thẻ thì ảnh dịch tối đa 0,04 sang bên trống, kèm độ phóng ≥1,08 để không lộ mép; ca có thẻ không lia. */
+type Kieu = 'day' | 'lui' | 'lia';
+const TRAN = 1.15;
 const hat = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
+const kep = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+export const mayCa = (d: number, bn: Ben, kieu: Kieu): {from: CameraPose; to: CameraPose} => {
+  const dich = bn === 'l' ? 0.04 : bn === 'r' ? -0.04 : 0;
+  if (kieu === 'lia' && !bn) {
+    const tong = Math.min(0.06, 0.025 * d);
+    return {from: {scale: 1.08, x: tong / 2}, to: {scale: 1.08, x: -tong / 2}};
+  }
+  const s0 = bn ? 1.08 : 1.04;
+  const nhanh = kep(0.1 / d, 0.015, 0.03);
+  const s1 = Math.min(TRAN, s0 + nhanh * d, bn ? s0 + 0.07 : TRAN);
+  const [a, b] = kieu === 'lui' ? [s1, s0] : [s0, s1];
+  return {from: {scale: a, x: dich}, to: {scale: b, x: dich}};
+};
 
 export type Ca = {
   /** giây bắt đầu ca (ca đầu bỏ trống = đầu cảnh) */
   tu?: number;
   anh: string;
-  /** chọn mẫu máy 0..5, mặc định theo vị trí */
-  may?: number;
-  from?: CameraPose;
-  to?: CameraPose;
   /** ghi đè bên có thẻ của ca này (null = ảnh toàn khung, không phủ tối) */
   ben?: Ben;
+  /** lớp tối phía thẻ chỉ hiện từ mốc này (khi thẻ đến muộn trong một ca dài) */
+  phuTu?: number;
+  /** ca mở video: độ phóng 1,0 → 1,05, đẩy chậm */
+  dau?: boolean;
   dim?: number;
   blur?: number;
-  moDau?: boolean;
   glow?: CanhAnhProps['glow'];
   callouts?: CanhAnhProps['callouts'];
   flows?: CanhAnhProps['flows'];
@@ -48,28 +59,28 @@ export type Ca = {
   k?: ReactNode;
 };
 
-const Phu = ({b}: {b: 'l' | 'r'}) => (
-  <div
-    style={{
-      position: 'absolute',
-      inset: 0,
-      background:
-        b === 'l'
-          ? 'linear-gradient(90deg, rgba(20,4,9,0.9) 0%, rgba(20,4,9,0.86) 37%, rgba(20,4,9,0.4) 47%, rgba(20,4,9,0) 58%)'
-          : 'linear-gradient(270deg, rgba(20,4,9,0.9) 0%, rgba(20,4,9,0.86) 37%, rgba(20,4,9,0.4) 47%, rgba(20,4,9,0) 58%)',
-    }}
-  />
-);
-
-/** Chớp sáng ấm rất ngắn ngay sau mỗi lần cắt (≈0,2 giây) để lần đổi ảnh rõ ràng với người xem */
-const Choang = ({t, a, cuong}: {t: number; a: number; cuong: number}) => {
-  const o = Math.max(0, cuong * (1 - (t - a) / 0.2));
-  if (o <= 0) return null;
-  return <div style={{position: 'absolute', inset: 0, background: 'rgb(255,238,214)', opacity: o}} />;
+/** Lớp tối phía thẻ: 0,78 ở mép, 0,55 ở 30 % khung, về 0 ở 45 % */
+const Phu = ({b, tu, t}: {b: 'l' | 'r'; tu?: number; t: number}) => {
+  const hien = tu === undefined ? 1 : P(t, tu, 0.4);
+  if (hien <= 0) return null;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        opacity: hien,
+        background: `linear-gradient(${b === 'l' ? 90 : 270}deg, rgba(20,4,9,0.78) 0%, rgba(20,4,9,0.55) 30%, rgba(20,4,9,0) 45%)`,
+      }}
+    />
+  );
 };
 
-/** Một chuỗi ca từ đầu cảnh `id` tới hết cảnh `denId` (mặc định cùng cảnh). `the` là lớp thẻ đứng yên qua các lần cắt. */
-export const Chuoi = ({t, id, denId, ca, ben = null, nghiem = false, the}: {t: number; id: string; denId?: string; ca: Ca[]; ben?: Ben; nghiem?: boolean; the?: ReactNode}) => {
+/** Giây hoà tan khi vào chương mới (9 khung ở 30 fps) */
+const HOA_TAN = 0.3;
+
+/** Một chuỗi ca từ đầu cảnh `id` tới hết cảnh `denId` (mặc định cùng cảnh). `the` là lớp thẻ đứng yên qua các lần cắt.
+ *  Trong chương: cắt thẳng. Vào chương mới: `vao` cho ca đầu hoà tan 9 khung lên trên ca cuối của chương trước, ca cuối đó khai `keo` để còn ở dưới 9 khung. */
+export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, the}: {t: number; id: string; denId?: string; ca: Ca[]; ben?: Ben; vao?: boolean; keo?: boolean; the?: ReactNode}) => {
   const tu0 = C(id);
   const den = CE(denId ?? id);
   const bien = ca.map((c, i) => (i === 0 ? tu0 : (c.tu as number)));
@@ -78,24 +89,21 @@ export const Chuoi = ({t, id, denId, ca, ben = null, nghiem = false, the}: {t: n
       {ca.map((c, i) => {
         const a = bien[i];
         const b = i + 1 < ca.length ? bien[i + 1] : den;
-        if (t < a || t >= b) return null;
+        const duoi = keo && i === ca.length - 1 ? HOA_TAN : 0;
+        if (t < a || t >= b + duoi) return null;
         const bn = c.ben === undefined ? ben : c.ben;
-        const m = MAU_MAY[c.may ?? (i + hat(c.anh)) % MAU_MAY.length];
-        const he = nghiem ? 0.5 : 1;
-        const dich = bn === 'l' ? 0.1 : bn === 'r' ? -0.1 : 0;
-        const s0 = 1 + (m[0] - 1) * he;
-        const s1 = 1 + (m[1] - 1) * he;
-        const sMin = Math.max(Math.min(s0, s1), bn ? 1.2 : 1.1);
-        const k = sMin / Math.min(s0, s1);
-        const from: CameraPose = c.from ?? {scale: s0 * k, x: m[2] * he + dich, y: m[4] * he};
-        const to: CameraPose = c.to ?? {scale: s1 * k, x: m[3] * he + dich, y: m[5] * he};
+        const d = b - a;
+        const kieu: Kieu = bn ? ((i + hat(c.anh)) % 2 ? 'day' : 'lui') : (['day', 'lia', 'lui'] as const)[(i + hat(c.anh)) % 3];
+        const m = c.dau ? {from: {scale: 1.0, x: 0}, to: {scale: 1.05, x: 0}} : mayCa(d, bn, kieu);
+        const mo = vao && i === 0 ? kep((t - a) / HOA_TAN, 0, 1) : 1;
         return (
-          <Cat key={i} t={t} tu={a} den={b}>
-            <CanhAnh t={t} src={anh(c.anh)} coords="anh" aspect={3 / 2} start={a} end={b} from={from} to={to} parallax={nghiem ? 0.07 : 0.1} dim={c.dim} blur={c.blur} moDau={c.moDau} glow={c.glow} callouts={c.callouts} flows={c.flows}>
-              {c.k}
-            </CanhAnh>
-            {bn && <Phu b={bn} />}
-            <Choang t={t} a={a} cuong={nghiem ? 0.2 : 0.3} />
+          <Cat key={i} t={t} tu={a} den={b + duoi}>
+            <div style={{position: 'absolute', inset: 0, opacity: mo}}>
+              <CanhAnh t={t} src={anh(c.anh)} coords="anh" aspect={3 / 2} start={a} end={b} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
+                {c.k}
+              </CanhAnh>
+              {bn && <Phu b={bn} tu={c.phuTu} t={t} />}
+            </div>
           </Cat>
         );
       })}

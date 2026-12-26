@@ -86,44 +86,38 @@ export const Canh0 = ({t}: {t: number}) => {
   ];
   return (
     <>
-      {/* c0-1 NGHIÊM: lời chia buồn chỉ có hình, không chữ; mở đầu mạnh bằng chữ to 1,9 giây đầu */}
+      {/* c0-1: mở bằng ảnh sáng và rõ nhất (máu bình thường) ở độ phóng 1,0 → 1,05, tiêu đề đặt ở vùng nền yên phía dưới ảnh.
+          Ca cuối (hình nhẹ nhàng thay nến) bắt đầu ngay trước chữ "này" để dài đủ 2,5 giây. */}
       <Chuoi
         t={t}
         id="c0-1"
-        nghiem
         ca={[
           {
-            anh: IMG.tuy,
-            moDau: true,
-            from: {scale: 1.15, at: {x: 0.5, y: 0.45}},
-            to: {scale: 1.3, at: {x: 0.5, y: 0.45}},
-            glow: {x: 0.5, y: 0.45, radius: 0.34, color: HO_PHACH, from: 2.5, pulse: true},
-            callouts: [{text: 'Tủy xương: nơi tạo ra máu', at: {x: 0.5, y: 0.45}, box: {x: 0.74, y: 0.22}, t: Math.max(W('c0-1', 'ung'), 2.4), end: mw('c0-1', 'giật', 0, 0.35)}],
+            anh: IMG.mau,
+            dau: true,
             k: (
               <>
                 <Chuong t={t} id="c0-1" so={0} />
-                <MoDauManh t={t} text="Ung thư máu là gì?" />
+                <MoDauManh t={t} text="Ung thư máu là gì?" dai={3.4} top={700} />
               </>
             ),
           },
           {tu: mw('c0-1', 'giật', 0, 0.2), anh: N.tinTuc},
-          {tu: mw('c0-1', 'xin', 0, 0.1), anh: N.neTrang},
+          {tu: mw('c0-1', 'này', 0, -0.1), anh: N.tayDatVai},
         ]}
       />
 
-      {/* c0-2: bốn câu hỏi nhanh, mỗi câu một ảnh; rồi từng ý một ảnh */}
+      {/* c0-2: ba câu hỏi đầu mỗi câu một ảnh (chuỗi dồn duy nhất của chương, lời đang liệt kê), câu thứ tư và các ý sau gộp lại */}
       <Chuoi
         t={t}
         id="c0-2"
         ca={[
-          {anh: IMG.mau, ben: 'l'},
+          {anh: IMG.mauBenh, ben: 'l'},
           {tu: q[1], anh: IMG.metMoi, ben: 'l'},
-          {tu: q[2], anh: IMG.ongMau, ben: 'l'},
+          {tu: q[2], anh: N.ongMayPhai, ben: 'l'},
           {tu: q[3], anh: IMG.hoaTri, ben: 'l'},
-          {tu: tHieu, anh: IMG.banKham, ben: 'r'},
-          {tu: tNguon, anh: N.banHoSo, ben: 'r'},
+          {tu: tHieu, anh: N.layHoSo, ben: 'r'},
           {tu: tRieng, anh: N.cuaRiengTu, ben: 'r'},
-          {tu: tVi, anh: IMG.giaDinh, ben: 'r'},
         ]}
         the={
           <>
@@ -141,9 +135,10 @@ export const Canh0 = ({t}: {t: number}) => {
         t={t}
         id="c0-3"
         ben="l"
+        keo
         ca={[
-          {anh: IMG.metMoi},
-          {tu: mw('c0-3', 'phần'), anh: N.phoDong},
+          {anh: N.nguoiOmDauPhai},
+          {tu: mw('c0-3', 'phần'), anh: N.nguoiKhoeVuon},
           {tu: mw('c0-3', 'mục'), anh: IMG.binhMinh, ben: null},
         ]}
         the={
@@ -176,15 +171,14 @@ export const Canh1 = ({t}: {t: number}) => {
         id="c1-1"
         denId="c1-2"
         ben="r"
+        vao
         ca={[
-          {anh: IMG.mau, k: <Chuong t={t} id="c1-1" so={1} />},
-          {tu: mw('c1-1', 'chứ'), anh: N.balamKinh},
+          {anh: N.balamKinh, k: <Chuong t={t} id="c1-1" so={1} />},
           {tu: mw('c1-1', 'người'), anh: IMG.tuy},
-          {tu: C('c1-2'), anh: IMG.mau},
+          {tu: C('c1-2'), anh: N.manTinhRaiRac},
           {tu: mw('c1-2', 'u lympho'), anh: N.hachBachHuyet},
           {tu: mw('c1-2', 'đa u'), anh: IMG.chau},
-          {tu: mw('c1-2', 'mỗi'), anh: IMG.banKham},
-          {tu: mw('c1-2', 'tập'), anh: IMG.phet},
+          {tu: mw('c1-2', 'mỗi'), anh: IMG.phet},
         ]}
         the={
           <Xep
@@ -210,11 +204,9 @@ export const Canh1 = ({t}: {t: number}) => {
         denId="c1-4"
         ben="r"
         ca={[
-          {anh: IMG.mauBenh},
+          {anh: N.tuyChatDay},
           {tu: mw('c1-3', 'còn'), anh: N.manTinhRaiRac},
-          {tu: mw('c1-3', 'và'), anh: IMG.phet},
           {tu: mw('c1-3', 'thuộc'), anh: N.haiDongTeBao},
-          {tu: C('c1-4'), anh: IMG.ongMau},
           {tu: mw('c1-4', 'bạch', 0), anh: N.aml},
           {tu: mw('c1-4', 'bạch', 1), anh: N.all},
           {tu: mw('c1-4', 'bạch', 2), anh: N.cml},
@@ -233,11 +225,9 @@ export const Canh1 = ({t}: {t: number}) => {
         id="c1-5"
         ben="l"
         ca={[
-          {anh: N.giaDinhBaThe},
-          {tu: mw('c1-5', 'ở trẻ'), anh: N.treCamBut},
+          {anh: N.treCamBut},
           {tu: mw('c1-5', 'tính'), anh: N.phoDong},
-          {tu: mw('c1-5', 'theo'), anh: N.banHoSo},
-          {tu: mw('c1-5', 'tuổi trung'), anh: IMG.giaDinh},
+          {tu: mw('c1-5', 'tuổi trung'), anh: N.giaDinhBaThe},
         ]}
         the={
           <>
@@ -252,14 +242,13 @@ export const Canh1 = ({t}: {t: number}) => {
       <Chuoi
         t={t}
         id="c1-6"
-        nghiem
         ben="r"
+        keo
         ca={[
           {anh: N.quaDiaCau},
           {tu: mw('c1-6', 'thế giới'), anh: N.thanhPhoDem},
           {tu: mw('c1-6', 'ở việt'), anh: N.saiGonHoangHon},
           {tu: mw('c1-6', 'gần', 0, 0.15), anh: N.phongChoDongHo},
-          {tu: mw('c1-6', 'gồm'), anh: N.hachBachHuyet},
         ]}
         the={
           <>

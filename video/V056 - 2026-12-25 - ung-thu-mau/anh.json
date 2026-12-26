@@ -2,7 +2,7 @@
   "model": "gpt-image-2.6-sunburst",
   "size": "1536x1024",
   "quality": "medium",
-  "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition with empty dark space along the lower third for subtitles, reassuring tone, no gore, no blood splatter, no patient faces, no visible faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
+  "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition, keep the bottom 15% low-detail, reassuring tone, no gore, no blood splatter, no patient faces, no visible faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
   "items": [
     {
       "file": "01-tuy-xuong-mat-cat.png",
@@ -424,6 +424,116 @@
       "file": "84-hai-nguoi-xem-dien-thoai.png",
       "canh": "c7-3",
       "prompt": "Two people sitting close on a sofa seen from behind, an older and a younger one, looking at the same smartphone held between them in warm evening lamp light, no faces, the phone screen is not visible."
+    },
+    {
+      "file": "85-tay-dat-vai.png",
+      "canh": "c0-1",
+      "prompt": "A warm, gentle moment in a Vietnamese family home in the evening: one hand rests lightly on the shoulder of a seated relative, seen from behind, the relative wearing a soft cardigan. Warm lamp light, wooden furniture and a houseplant softly blurred in the background. No face visible, no text, no flowers, no candles. Composition: the main subject is centered, with calm low-detail dark wine-red surroundings."
+    },
+    {
+      "file": "86-nguoi-om-dau-phai.png",
+      "canh": "c0-3",
+      "prompt": "A young Vietnamese adult seated at a simple home desk, seen from behind and slightly from the side with no visible face, one hand pressed to the forehead as if tired and worried; a glass of water and a closed notebook on the desk, warm evening lamp light, shallow depth of field. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "87-mam-com-trai.png",
+      "canh": "c6-3",
+      "prompt": "A Vietnamese family meal seen from above at an angle: a round wooden table with a few home-cooked dishes, bowls of rice and chopsticks, several hands reaching to share food, no faces visible, warm light. The dishes and hands are gathered in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "88-phong-truyen-phai.png",
+      "canh": "c5-1",
+      "prompt": "A calm modern infusion therapy room: a reclining armchair with a folded blanket and an IV drip stand beside it with a clear bag, no patient in the chair, a soft window light, a small plant. The armchair and drip stand stand in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "89-bac-si-chi-ket-qua-phai.png",
+      "canh": "c7-3",
+      "prompt": "A doctor's hand in a white coat sleeve pointing with a pen at a printed blood test result sheet on a wooden desk; the sheet shows only blurred, unreadable bar graphs and curves with no legible text or numbers. Warm desk lamp, shallow depth of field. No face visible. The hand and sheet are in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "90-ky-thuat-vien-ong-vao-may-trai.png",
+      "canh": "c4-2",
+      "prompt": "A laboratory technician in blue gloves placing a tube of blood into the loading slot of a modern automated blood analyzer, close-up on the gloved hands and the machine, blue status glow, shallow depth of field, no face visible, no labels or writing on the tube. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "91-tay-lat-ho-so-trai.png",
+      "canh": "c0-2",
+      "prompt": "Two hands turning the page of an open medical folder on a wooden desk, the pages blank with only faint blurred shapes and no legible text, a pen and a stethoscope beside it, warm lamp light, shallow depth of field. The folder and hands are in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "92-bac-si-ghi-chep-trai.png",
+      "canh": "c3-1",
+      "prompt": "A doctor's hand writing with a pen on a plain notepad on a desk, white coat sleeve, a stethoscope beside the pad, warm lamp light, the notepad shows only blurred scribbled lines with no legible text. No face visible. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "93-do-huyet-ap-phai.png",
+      "canh": "c3-5",
+      "prompt": "A doctor's hands in a white coat wrapping a blood pressure cuff around a patient's upper arm in a warm consultation room, the patient seen only as an arm and shoulder, no faces, gauge device unreadable and blurred. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "94-bat-tay-bac-si-trai.png",
+      "canh": "c5-4",
+      "prompt": "A doctor in a white coat shaking hands with a patient across a wooden desk in a warm clinic, seen from the side at hand level, no faces visible (cropped at the shoulders), reassuring mood, soft lamp light. The handshake is in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "95-nguoi-tu-hoi-trai.png",
+      "canh": "c6-1",
+      "prompt": "A person seen from behind standing at a window in a dim Vietnamese apartment at dusk, hand holding a cup of tea, thoughtful mood, city lights softly blurred outside, no face visible. The person stands in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "96-nguoi-met-tua-vai-trai.png",
+      "canh": "c7-1",
+      "prompt": "A middle-aged Vietnamese person seen from behind sitting at a kitchen table late in the day, shoulders slumped, one hand propping the head, a mug and a phone face-down on the table, warm lamp light, no face visible. The person sits in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "97-xe-cap-cuu-trai.png",
+      "canh": "c3-6",
+      "prompt": "An ambulance with softly glowing red and blue lights parked on a wet night street in the rain, reflections on the asphalt, no people, no readable text or markings on the vehicle. The ambulance is in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "98-nguoi-om-dau-trai.png",
+      "canh": "c3-6",
+      "prompt": "A person seen from behind and slightly from the side with both hands pressed against the head in a dimly lit living room, a sofa and a lamp softly blurred, expressing severe headache, no face visible, no blood. The person is in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "99-ong-mau-trong-may-phai.png",
+      "canh": "c0-2",
+      "prompt": "Close-up of a gloved hand sliding a rack of blood tubes with coloured caps into a laboratory analyzer, the analyzer glowing softly, no readable labels on the tubes, shallow depth of field. The rack and gloved hand are in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "100-te-bao-goc-truyen-trai.png",
+      "canh": "c5-6",
+      "prompt": "A small clear bag of pale-pink liquid hanging on an IV stand with a tube running down to a patient's forearm resting on a hospital bed, seen at an angle without any face, soft hospital lighting, calm mood. The bag and arm are in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "101-phong-nuoi-cay-phai.png",
+      "canh": "c5-5",
+      "prompt": "Gloved hands holding a small culture flask above a laboratory bench with a pipette and a few culture dishes, inside a clean biosafety cabinet, soft blue-white light with deep wine-red ambient shadows, no faces, no labels or writing. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "102-may-xa-tri-phai.png",
+      "canh": "c6-2",
+      "prompt": "A modern radiotherapy treatment machine with an empty treatment couch in a quiet, softly lit hospital room, no patient and no staff, no readable text on the equipment. The machine is in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "103-nguoi-leo-cau-thang-trai.png",
+      "canh": "c3-1",
+      "prompt": "A person seen from behind pausing on a staircase of a Vietnamese home, one hand on the handrail and the other on the chest, as if tired and out of breath, warm light from a window, no face visible. The person is in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "104-nguoi-xem-dien-thoai-trai.png",
+      "canh": "c7-1",
+      "prompt": "A person seen from behind sitting on a sofa at night looking at a smartphone, the screen glow softly lighting the hand, the screen content not visible, no face visible, calm living room in dark wine-red tones. The person is in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "105-phong-cho-trai.png",
+      "canh": "c4-5",
+      "prompt": "A quiet clinic waiting room with a row of empty chairs, a small side table with a plant and a magazine rack, soft light from a window, no people, no readable text on anything. The chairs and table are in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "106-hai-ban-tay-nam-tay-phai.png",
+      "canh": "c5-7",
+      "prompt": "Two hands gently clasped together, a younger hand holding an older hand resting on a blanket on a hospital bed, warm soft light, shallow depth of field, no faces, no text. The hands are in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
     }
   ]
 }

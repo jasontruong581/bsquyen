@@ -17,17 +17,10 @@ export const Canh2 = ({t}: {t: number}) => {
       <Chuoi
         t={t}
         id="c2-1"
+        vao
         ca={[
           {anh: IMG.tuy, k: <Chuong t={t} id="c2-1" so={2} />},
-          {
-            tu: mw('c2-1', 'một'),
-            anh: IMG.chau,
-            glow: {x: 0.5, y: 0.45, radius: 0.28, color: DO_DIU, from: mw('c2-1', 'một') + 0.4, pulse: true},
-            callouts: [{text: 'Xương chậu', at: {x: 0.55, y: 0.42}, box: {x: 0.24, y: 0.3}, t: mw('c2-1', 'một') + 0.5}],
-          },
-          {tu: mw('c2-1', 'hồng'), anh: N.hongCau, ben: 'r'},
-          {tu: mw('c2-1', 'bạch'), anh: N.bachCauNuotVk, ben: 'r'},
-          {tu: mw('c2-1', 'tiểu'), anh: N.tieuCauBitVet, ben: 'r'},
+          {tu: mw('c2-1', 'hồng'), anh: IMG.mau, ben: 'r'},
         ]}
         the={
           <Xep
@@ -49,7 +42,6 @@ export const Canh2 = ({t}: {t: number}) => {
       <Chuoi
         t={t}
         id="c2-2"
-        nghiem
         ca={[
           {anh: N.teBaoNonBienDoi, glow: {x: 0.5, y: 0.5, radius: 0.22, color: DO_DIU, from: S('c2-2') + 1.2, pulse: true}},
           {
@@ -58,7 +50,6 @@ export const Canh2 = ({t}: {t: number}) => {
             glow: {x: 0.5, y: 0.5, radius: 0.3, color: DO_DIU, from: W('c2-2', 'những') + 0.3, pulse: true},
             callouts: [{text: 'Tế bào non bất thường', at: {x: 0.5, y: 0.5}, box: {x: 0.76, y: 0.22}, t: W('c2-2', 'những') + 0.4}],
           },
-          {tu: mw('c2-2', 'nên'), anh: N.khoeVaBatThuong},
         ]}
       />
 
@@ -66,13 +57,9 @@ export const Canh2 = ({t}: {t: number}) => {
       <Chuoi
         t={t}
         id="c2-3"
-        nghiem
         ca={[
-          {anh: N.tuyChatDay},
-          {tu: mw('c2-3', 'khiến'), anh: IMG.tuy},
           {
-            tu: mw('c2-3', 'và'),
-            anh: IMG.mauBenh,
+            anh: N.tuyChatDay,
             glow: {x: 0.5, y: 0.5, radius: 0.3, color: DO_DIU, from: mw('c2-3', 'và'), pulse: true},
             flows: [{from: {x: 0.5, y: 0.5}, to: {x: 0.9, y: 0.4}, t: W('c2-3', 'tràn') - 0.6, cong: 0.14, color: 'rgba(255,120,100,0.9)'}],
             callouts: [{text: 'Có thể tràn vào máu', at: {x: 0.88, y: 0.41}, box: {x: 0.66, y: 0.7}, t: W('c2-3', 'tràn')}],
@@ -85,11 +72,9 @@ export const Canh2 = ({t}: {t: number}) => {
         id="c2-4"
         ben="r"
         ca={[
-          {anh: IMG.mau},
-          {tu: mw('c2-4', 'thiếu hồng'), anh: N.tayXanhXao},
+          {anh: N.tayXanhXao},
           {tu: mw('c2-4', 'thiếu bạch'), anh: N.nguoiNamSot},
-          {tu: mw('c2-4', 'thiếu tiểu'), anh: IMG.bamTim},
-          {tu: mw('c2-4', 'đó'), anh: IMG.metMoi},
+          {tu: mw('c2-4', 'đó'), anh: N.phongNguDem},
         ]}
         the={
           <>
@@ -114,7 +99,8 @@ export const Canh2 = ({t}: {t: number}) => {
         t={t}
         id="c2-5"
         ben="l"
-        ca={[{anh: N.nguoiKhoeVuon}, {tu: mw('c2-5', 'và'), anh: IMG.ongMau}]}
+        keo
+        ca={[{anh: N.capGiaBenHo}, {tu: mw('c2-5', 'và'), anh: N.mayDemMau}]}
         the={
           <>
             <Xep t={t} b="l" y={200} muc={[{tu: W('c2-5', 'thể mạn'), den: mw('c2-5', 'và'), icon: 'dongHoCat', text: 'Thể mạn tính: tiến triển chậm, nhiều người chưa có triệu chứng', co: 38, sang: true}]} />
@@ -133,11 +119,10 @@ export const Canh3 = ({t}: {t: number}) => (
       t={t}
       id="c3-1"
       ben="r"
+      vao
       ca={[
-        {anh: IMG.banKham, k: <Chuong t={t} id="c3-1" so={3} />},
-        {tu: mw('c3-1', 'chia'), anh: IMG.mau},
-        {tu: mw('c3-1', 'do', 0, 0.15), anh: IMG.metMoi},
-        {tu: mw('c3-1', 'yếu'), anh: N.tayXanhXao},
+        {anh: N.ghiChep, k: <Chuong t={t} id="c3-1" so={3} />},
+        {tu: mw('c3-1', 'do', 0, 0.15), anh: N.leoCauThang},
       ]}
       the={
         <Xep
@@ -192,7 +177,6 @@ export const Canh3 = ({t}: {t: number}) => (
       ca={[
         {anh: N.dauGoi},
         {tu: mw('c3-3', 'bụng'), anh: N.hachBachHuyet},
-        {tu: mw('c3-3', 'đổ'), anh: N.phongNguDem},
       ]}
       the={
         <Xep
@@ -217,9 +201,8 @@ export const Canh3 = ({t}: {t: number}) => (
       id="c3-4"
       ben="r"
       ca={[
-        {anh: IMG.banKham},
-        {tu: mw('c3-4', 'chúng'), anh: N.vanPhongMet},
-        {tu: mw('c3-4', 'như'), anh: N.thucPhamSat},
+        {anh: N.vanPhongMet},
+        {tu: mw('c3-4', 'chúng'), anh: N.thucPhamSat},
         {tu: mw('c3-4', 'phần'), anh: N.phoDong},
       ]}
       the={
@@ -244,13 +227,10 @@ export const Canh3 = ({t}: {t: number}) => (
       id="c3-5"
       ben="l"
       ca={[
-        {anh: N.phongChoDongHo},
-        {tu: mw('c3-5', 'không'), anh: IMG.metMoi},
+        {anh: N.phongKhamDauNgo},
         {tu: mw('c3-5', 'nhiều'), anh: N.tayXanhXao},
-        {tu: mw('c3-5', 'dễ'), anh: IMG.bamTim},
-        {tu: mw('c3-5', 'bạn'), anh: N.phongKhamDauNgo},
-        {tu: mw('c3-5', 'bác', 1), anh: IMG.ongMau},
-        {tu: mw('c3-5', 'chuyển'), anh: N.giayChuyenKhoa},
+        {tu: mw('c3-5', 'bạn'), anh: N.doHuyetAp},
+        {tu: mw('c3-5', 'bác', 1), anh: N.banXetNghiem},
       ]}
       the={
         <>
@@ -288,7 +268,8 @@ export const Canh3 = ({t}: {t: number}) => (
       t={t}
       id="c3-6"
       ben="r"
-      ca={[{anh: N.xeCapCuu}, {tu: mw('c3-6', 'khó'), anh: N.matNaOxy}, {tu: mw('c3-6', 'đau'), anh: N.tayOmDau}]}
+      keo
+      ca={[{anh: N.xeCapCuuTrai}, {tu: mw('c3-6', 'đau'), anh: N.omDauTrai}]}
       the={
         <>
           <Xep
@@ -319,12 +300,11 @@ export const Canh4 = ({t}: {t: number}) => (
     <Chuoi
       t={t}
       id="c4-1"
+      vao
       ca={[
         {anh: N.layMau, k: <Chuong t={t} id="c4-1" so={4} />},
-        {tu: mw('c4-1', 'bằng'), anh: IMG.ongMau, callouts: [{text: 'Công thức máu', at: {x: 0.68, y: 0.47}, box: {x: 0.4, y: 0.2}, t: W('c4-1', 'bằng')}]},
         {tu: mw('c4-1', 'đếm'), anh: N.mayDemMau},
-        {tu: mw('c4-1', 'bác'), anh: IMG.phet, callouts: [{text: 'Phết máu ngoại vi', at: {x: 0.5, y: 0.55}, box: {x: 0.76, y: 0.3}, t: W('c4-1', 'bác') + 0.4}]},
-        {tu: mw('c4-1', 'có tế'), anh: IMG.mauBenh, ben: 'l'},
+        {tu: mw('c4-1', 'bác'), anh: IMG.phet, ben: 'l', phuTu: W('c4-1', 'có tế') - 0.3, callouts: [{text: 'Phết máu ngoại vi', at: {x: 0.5, y: 0.55}, box: {x: 0.76, y: 0.3}, t: W('c4-1', 'bác') + 0.4, end: W('c4-1', 'có tế') - 0.3}]},
       ]}
       the={<Xep t={t} b="l" y={400} muc={[{tu: W('c4-1', 'có tế'), icon: 'kinhHienVi', text: 'Xem hình dạng tế bào, có tế bào non bất thường không', co: 38, sang: true}]} />}
     />
@@ -334,10 +314,8 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-2"
       ben="r"
       ca={[
-        {anh: IMG.ongMau},
-        {tu: mw('c4-2', 'riêng'), anh: IMG.banKham},
-        {tu: mw('c4-2', 'vì'), anh: N.vanPhongMet},
-        {tu: mw('c4-2', 'khi'), anh: N.banXetNghiem},
+        {anh: N.ongVaoMay},
+        {tu: mw('c4-2', 'vì'), anh: N.banXetNghiem},
       ]}
       the={
         <>
@@ -372,8 +350,7 @@ export const Canh4 = ({t}: {t: number}) => (
           glow: {x: 0.5, y: 0.45, radius: 0.22, color: HO_PHACH, from: W('c4-3', 'thường'), pulse: true},
           callouts: [{text: 'Thường lấy ở phía sau xương chậu', at: {x: 0.5, y: 0.3}, box: {x: 0.27, y: 0.3}, t: W('c4-3', 'thường') + 0.2}],
         },
-        {tu: mw('c4-3', 'rồi'), anh: N.lamTuyKinh},
-        {tu: mw('c4-3', 'với'), anh: IMG.phet, ben: 'r'},
+        {tu: mw('c4-3', 'với'), anh: N.lamTuyKinh, ben: 'r'},
       ]}
       the={<Xep t={t} b="r" y={380} muc={[{tu: W('c4-3', 'với'), icon: 'hoSo', text: 'Bạch cầu cấp: thường cần xem mẫu tủy mới chẩn đoán', co: 38, sang: true}]} />}
     />
@@ -383,11 +360,9 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-4"
       ben="l"
       ca={[
-        {anh: IMG.diTruyen},
-        {tu: mw('c4-4', 'xét', 1), anh: N.adn},
+        {anh: N.adn},
         {tu: mw('c4-4', 'nhờ'), anh: N.haiDongTeBao},
         {tu: mw('c4-4', 'và', 1), anh: N.tuVanHaiNguoi},
-        {tu: mw('c4-4', 'vì'), anh: N.thuocNhieuDang},
       ]}
       the={
         <>
@@ -413,7 +388,8 @@ export const Canh4 = ({t}: {t: number}) => (
       t={t}
       id="c4-5"
       ben="r"
-      ca={[{anh: IMG.banKham}, {tu: mw('c4-5', 'giúp'), anh: N.phoDong}, {tu: mw('c4-5', 'cách'), anh: N.phongKhamDauNgo}]}
+      keo
+      ca={[{anh: N.phongChoTrai}, {tu: mw('c4-5', 'giúp'), anh: N.thanhPhoDem}, {tu: mw('c4-5', 'cách'), anh: N.phongKhamDauNgo}]}
       the={
         <>
           <Xep
