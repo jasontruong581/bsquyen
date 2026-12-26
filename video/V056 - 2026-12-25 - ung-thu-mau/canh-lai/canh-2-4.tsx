@@ -18,8 +18,9 @@ export const Canh2 = ({t}: {t: number}) => {
         t={t}
         id="c2-1"
         vao
+        ruyBang={<Chuong t={t} id="c2-1" so={2} />}
         ca={[
-          {anh: IMG.tuy, k: <Chuong t={t} id="c2-1" so={2} />},
+          {anh: IMG.tuy},
           {tu: mw('c2-1', 'hồng'), anh: IMG.mau, ben: 'r'},
         ]}
         the={
@@ -120,8 +121,9 @@ export const Canh3 = ({t}: {t: number}) => (
       id="c3-1"
       ben="r"
       vao
+      ruyBang={<Chuong t={t} id="c3-1" so={3} />}
       ca={[
-        {anh: N.ghiChep, k: <Chuong t={t} id="c3-1" so={3} />},
+        {anh: N.ghiChep},
         {tu: mw('c3-1', 'do', 0, 0.15), anh: N.leoCauThang},
       ]}
       the={
@@ -301,8 +303,9 @@ export const Canh4 = ({t}: {t: number}) => (
       t={t}
       id="c4-1"
       vao
+      ruyBang={<Chuong t={t} id="c4-1" so={4} />}
       ca={[
-        {anh: N.layMau, k: <Chuong t={t} id="c4-1" so={4} />},
+        {anh: N.layMau},
         {tu: mw('c4-1', 'đếm'), anh: N.mayDemMau},
         {tu: mw('c4-1', 'bác'), anh: IMG.phet, ben: 'l', phuTu: W('c4-1', 'có tế') - 0.3, callouts: [{text: 'Phết máu ngoại vi', at: {x: 0.5, y: 0.55}, box: {x: 0.76, y: 0.3}, t: W('c4-1', 'bác') + 0.4, end: W('c4-1', 'có tế') - 0.3}]},
       ]}

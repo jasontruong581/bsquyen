@@ -1,22 +1,23 @@
-/* Âm thanh của V056: giọng từng cảnh, nhạc theo chương (đổi bài 1,2 giây trước đầu chương, chéo dần 1,5 giây), SFX theo chữ.
+/* Âm thanh của V056: giọng từng cảnh, nhạc theo chương (đổi bài 0,6 giây trước lúc hình sang chương mới, giữa quãng lặng trước chương, chéo dần 1,5 giây), SFX theo chữ.
    Nhạc: toàn bộ CC0 có tệp trong repo, không ghi công trong caption. Chương 0–1 `budding-of-consciousness` (bài chính; V052 dùng cách đây 3 video), chương 2 `vaporware`,
    chương 3 `november-snow`, chương 4 `contemplation`, chương 5 `sirens-in-darkness` (ít giai điệu, đoạn bệnh nặng; không dùng bài chính của V055), chương 6 `another-august`, chương 7 `a-new-town` (62 giây, đúng cho bài kết).
    Vùng NGHIÊM (tế bào bất thường, số sống còn, CAR-T, ghép tủy): c0-1, c1-6, c2-2 đến c2-3, c5-5 đến c5-6, c5-8 đến c5-9: không SFX (đệm 2 giây hai phía; riêng c1-6 và c5-8 còn `thump-soft-01`),
    nhạc hạ ở các đoạn đó. SFX chỉ loại nhẹ: không dùng pop-01, hard-pop-01. Muốn đổi SFX nhớ kiểm lại vùng NGHIÊM. */
 import {MixChuong, type Dip, type Sfx} from '../../src/common/mix';
-import {E, S, tl, W} from './moc';
+import {C, E, GAP_CHUONG, S, tl, W} from './moc';
 import {tKet} from './canh-5-7';
 
-const VAO = 1.2; // bài mới vào trước đầu chương bấy nhiêu giây
+/* Bài mới vào dần (chéo 1,5 giây) quanh lúc hình đổi sang chương mới, tức giữa quãng lặng trước chương: nhạc nền vẫn chạy suốt quãng đó, không có giọng đè lên. */
+const VAO = 0.6; // bài mới bắt đầu vào trước lúc hình đổi bấy nhiêu giây
 
 const TRACKS = [
   {music: 'budding-of-consciousness', from: 0},
-  {music: 'vaporware', from: S('c2-1') - VAO},
-  {music: 'november-snow', from: S('c3-1') - VAO},
-  {music: 'contemplation', from: S('c4-1') - VAO},
-  {music: 'sirens-in-darkness', from: S('c5-1') - VAO},
-  {music: 'another-august', from: S('c6-1') - VAO},
-  {music: 'a-new-town', from: S('c7-1') - VAO},
+  {music: 'vaporware', from: C('c2-1') - VAO},
+  {music: 'november-snow', from: C('c3-1') - VAO},
+  {music: 'contemplation', from: C('c4-1') - VAO},
+  {music: 'sirens-in-darkness', from: C('c5-1') - VAO},
+  {music: 'another-august', from: C('c6-1') - VAO},
+  {music: 'a-new-town', from: C('c7-1') - VAO},
 ];
 const TRACK_LIST = TRACKS.map((b, i) => ({...b, to: TRACKS[i + 1]?.from ?? tl.total}));
 
@@ -28,12 +29,13 @@ const DIPS: Dip[] = [
   {from: S('c5-5') - 1, to: E('c5-9') + 1, db: -2.5},
 ];
 
+/* Cảnh nghiêm ở cuối chương (c1-6, c5-9): đệm sau tính thêm quãng lặng GAP_CHUONG để SFX đầu chương kế vẫn bị bỏ như trước khi có quãng lặng. */
 const NGHIEM: [number, number][] = [
   [S('c0-1') - 2, E('c0-1') + 2],
-  [S('c1-6') - 2, E('c1-6') + 2],
+  [S('c1-6') - 2, E('c1-6') + 2 + GAP_CHUONG],
   [S('c2-2') - 2, E('c2-3') + 2],
   [S('c5-5') - 2, E('c5-6') + 2],
-  [S('c5-8') - 2, E('c5-9') + 2],
+  [S('c5-8') - 2, E('c5-9') + 2 + GAP_CHUONG],
 ];
 /** Trong vùng NGHIÊM chỉ còn `thump-soft-01`, các SFX khác bị bỏ */
 const locNghiem = (list: Sfx[]) => list.filter((x) => x.src === 'thump-soft-01' || !NGHIEM.some(([a, b]) => x.t > a && x.t < b));

@@ -172,8 +172,9 @@ export const Canh1 = ({t}: {t: number}) => {
         denId="c1-2"
         ben="r"
         vao
+        ruyBang={<Chuong t={t} id="c1-1" so={1} />}
         ca={[
-          {anh: N.balamKinh, k: <Chuong t={t} id="c1-1" so={1} />},
+          {anh: N.balamKinh},
           {tu: mw('c1-1', 'người'), anh: IMG.tuy},
           {tu: C('c1-2'), anh: N.manTinhRaiRac},
           {tu: mw('c1-2', 'u lympho'), anh: N.hachBachHuyet},

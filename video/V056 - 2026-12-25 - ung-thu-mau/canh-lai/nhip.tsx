@@ -75,12 +75,12 @@ const Phu = ({b, tu, t}: {b: 'l' | 'r'; tu?: number; t: number}) => {
   );
 };
 
-/** Giây hoà tan khi vào chương mới (9 khung ở 30 fps) */
-const HOA_TAN = 0.3;
+/** Giây hoà tan khi vào chương mới (18 khung ở 30 fps) */
+const HOA_TAN = 0.6;
 
 /** Một chuỗi ca từ đầu cảnh `id` tới hết cảnh `denId` (mặc định cùng cảnh). `the` là lớp thẻ đứng yên qua các lần cắt.
- *  Trong chương: cắt thẳng. Vào chương mới: `vao` cho ca đầu hoà tan 9 khung lên trên ca cuối của chương trước, ca cuối đó khai `keo` để còn ở dưới 9 khung. */
-export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, the}: {t: number; id: string; denId?: string; ca: Ca[]; ben?: Ben; vao?: boolean; keo?: boolean; the?: ReactNode}) => {
+ *  Trong chương: cắt thẳng. Vào chương mới: `vao` cho ca đầu hoà tan 18 khung lên trên ca cuối của chương trước, ca cuối đó khai `keo` để còn ở dưới 18 khung (hình đổi sau lời chương cũ 0,4 giây, xem moc.ts). */
+export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, the, ruyBang}: {t: number; id: string; denId?: string; ca: Ca[]; ben?: Ben; vao?: boolean; keo?: boolean; the?: ReactNode; /** ruy băng tên chương: vẽ trên cùng, không bị lớp tối phía thẻ che */ ruyBang?: ReactNode}) => {
   const tu0 = C(id);
   const den = CE(denId ?? id);
   const bien = ca.map((c, i) => (i === 0 ? tu0 : (c.tu as number)));
@@ -92,14 +92,15 @@ export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, t
         const duoi = keo && i === ca.length - 1 ? HOA_TAN : 0;
         if (t < a || t >= b + duoi) return null;
         const bn = c.ben === undefined ? ben : c.ben;
-        const d = b - a;
+        // ca cuối của chương cũ: máy vẫn chạy tiếp trong lúc hoà tan nên hình không đứng lại
+        const d = b + duoi - a;
         const kieu: Kieu = bn ? ((i + hat(c.anh)) % 2 ? 'day' : 'lui') : (['day', 'lia', 'lui'] as const)[(i + hat(c.anh)) % 3];
         const m = c.dau ? {from: {scale: 1.0, x: 0}, to: {scale: 1.05, x: 0}} : mayCa(d, bn, kieu);
         const mo = vao && i === 0 ? kep((t - a) / HOA_TAN, 0, 1) : 1;
         return (
           <Cat key={i} t={t} tu={a} den={b + duoi}>
             <div style={{position: 'absolute', inset: 0, opacity: mo}}>
-              <CanhAnh t={t} src={anh(c.anh)} coords="anh" aspect={3 / 2} start={a} end={b} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
+              <CanhAnh t={t} src={anh(c.anh)} coords="anh" aspect={3 / 2} start={a} end={b + duoi} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
                 {c.k}
               </CanhAnh>
               {bn && <Phu b={bn} tu={c.phuTu} t={t} />}
@@ -112,6 +113,11 @@ export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, t
           <LopPhu t={t} den={den}>
             {the}
           </LopPhu>
+        </Cat>
+      )}
+      {ruyBang && (
+        <Cat t={t} tu={tu0} den={den}>
+          {ruyBang}
         </Cat>
       )}
     </>

@@ -22,8 +22,9 @@ export const Canh5 = ({t}: {t: number}) => {
         id="c5-1"
         ben="l"
         vao
+        ruyBang={<Chuong t={t} id="c5-1" so={5} />}
         ca={[
-          {anh: N.phongTruyen, k: <Chuong t={t} id="c5-1" so={5} />},
+          {anh: N.phongTruyen},
           {tu: mw('c5-1', 'mỗi'), anh: N.giaDinhBaThe},
           {tu: mw('c5-1', 'quyết'), anh: N.tuVanHaiNguoi},
         ]}
@@ -256,7 +257,8 @@ export const Canh6 = ({t}: {t: number}) => (
       id="c6-1"
       ben="r"
       vao
-      ca={[{anh: N.tuHoi, k: <Chuong t={t} id="c6-1" so={6} />}, {tu: mw('c6-1', 'câu'), anh: IMG.diTruyen}]}
+      ruyBang={<Chuong t={t} id="c6-1" so={6} />}
+      ca={[{anh: N.tuHoi}, {tu: mw('c6-1', 'câu'), anh: IMG.diTruyen}]}
       the={
         <>
           <Xep t={t} b="r" y={330} muc={[{tu: W('c6-1', 'câu'), icon: 'dauHoi', text: 'Đa số người bệnh: chưa rõ nguyên nhân', sang: true, co: 44, h: 190}]} />
@@ -371,8 +373,9 @@ export const Canh7 = ({t}: {t: number}) => (
       id="c7-1"
       ben="r"
       vao
+      ruyBang={<Chuong t={t} id="c7-1" so={7} />}
       ca={[
-        {anh: N.khoeVaBatThuong, k: <Chuong t={t} id="c7-1" so={7} />},
+        {anh: N.khoeVaBatThuong},
         {tu: mw('c7-1', 'mệt'), anh: N.metTuaVai},
         {tu: mw('c7-1', 'nên'), anh: N.xemDienThoai},
       ]}

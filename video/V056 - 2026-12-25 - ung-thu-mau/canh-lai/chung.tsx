@@ -105,7 +105,13 @@ export const Nen2D = ({t, id, denId, children}: {t: number; id: string; denId?: 
 
 /** Tên chương cho ruy băng (chương 0 "Mở đầu" cũng có) */
 export const TEN_CHUONG = ['Mở đầu', 'Ung thư máu là gì', 'Máu được tạo ra thế nào', 'Dấu hiệu cần để ý', 'Chẩn đoán', 'Điều trị ở mức tổng quát', 'Nguyên nhân và hiểu lầm', 'Lời kết'];
-export const Chuong = ({t, id, so}: {t: number; id: string; so: number}) => <RuyBangChuong t={t} tu={S(id) + 0.2} text={so === 0 ? TEN_CHUONG[0] : `Chương ${so} · ${TEN_CHUONG[so]}`} />;
+export const Chuong = ({t, id, so}: {t: number; id: string; so: number}) => {
+  const text = so === 0 ? TEN_CHUONG[0] : `Chương ${so} · ${TEN_CHUONG[so]}`;
+  // Chương 0 hiện cùng lời đầu. Từ chương 1: ruy băng hiện cùng lúc hình đổi (trong quãng lặng) và ở lại tới 1 giây sau khi lời bắt đầu.
+  if (so === 0) return <RuyBangChuong t={t} tu={S(id) + 0.2} text={text} />;
+  const tu = C(id) + 0.2;
+  return <RuyBangChuong t={t} tu={tu} dai={S(id) + 1 - tu} text={text} />;
+};
 
 /** Tên tệp ảnh (trong public/ung-thu-mau/anh/) */
 export const IMG = {
