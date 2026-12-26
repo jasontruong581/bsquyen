@@ -4,23 +4,426 @@
   "quality": "medium",
   "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition with empty dark space along the lower third for subtitles, reassuring tone, no gore, no blood splatter, no patient faces, no visible faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
   "items": [
-    {"file": "01-tuy-xuong-mat-cat.png", "canh": "c0-1, c0-2, c2-1", "prompt": "Anatomical cross-section of the upper end of a human long bone (femur) isolated in dark space, cut lengthwise. A thin pale hard outer shell (compact bone), inside it a lattice of fine spongy bone trabeculae, and the spaces between filled with soft deep-red bone marrow with a slightly wet glossy look. Clean schematic-realistic medical illustration, warm rim light along the cut edge, no blood pooling, not gory."},
-    {"file": "02-xuong-chau-tuy.png", "canh": "c2-1, c4-3", "prompt": "Front view of a translucent human lower torso and thighs, semi-transparent skin, showing the pelvis (both hip bones, sacrum) and the upper thigh bones glowing softly in deep red where bone marrow is found. Head, arms and lower legs are cropped out, no face. Anatomically correct pelvis shape, the red glow concentrated inside the hip bones, gentle depth of field."},
-    {"file": "03-mau-binh-thuong.png", "canh": "c1-2, c2-2", "prompt": "Microscopic scientific rendering inside a blood vessel: many smooth biconcave disc-shaped red blood cells flowing along, a few round white blood cells with a lobed nucleus among them, and a few tiny pale platelets. Orderly healthy flow, soft glow, shallow depth of field, a few cells sharply in focus in the foreground, the rest blurred. Calm scientific look."},
-    {"file": "04-mau-te-bao-non-chen-lan.png", "from": "03-mau-binh-thuong.png", "canh": "c2-2, c2-3, c2-4", "prompt": "Keep the same microscopic blood vessel composition, colors and camera. Replace most of the cells with many crowded, slightly larger, uniformly round immature-looking cells with big dark purple nuclei and thin pale cytoplasm, packed tightly together and pushing aside the red blood cells so only a few red discs remain at the edges. Calm, scientific look, not gory."},
-    {"file": "05-phet-mau-kinh-hien-vi.png", "canh": "c4-1", "prompt": "Close-up of a brass-and-black laboratory microscope in a dim lab, seen from a three-quarter angle, a glass slide with a thin pinkish smear of blood on the stage under the objective, the eyepiece in soft focus. Cool rim light against the dark wine-red room, no computer screen content, no text, no writing on the slide."},
-    {"file": "06-bam-tim-canh-tay.png", "canh": "c3-2", "prompt": "Close-up of a young adult's bare forearm resting on a plain wooden table in soft warm window light, with two or three faint purple-blue bruises of different ages on the skin and a few tiny red-purple pinpoint spots. Only the forearm and hand are visible, nothing above the elbow, no face. Natural Vietnamese skin tone, quiet and clinical, no blood, no wound."},
-    {"file": "07-chay-mau-chan-rang.png", "canh": "c3-2", "prompt": "Quiet still life in a small bathroom: a white sink with a toothbrush resting on its edge, and on the bristles and the rim a very faint pink tint, next to a folded paper tissue with one tiny pale pink spot. A mirror is blurred in the background showing nothing recognizable. Soft warm light, subtle hint only, no blood pooling, no gore, no people, no packaging text."},
-    {"file": "08-nguoi-tre-met-moi.png", "canh": "c3-1, c3-4", "prompt": "A young Vietnamese adult seen only from behind, sitting on the edge of a bed in a simple bedroom at dusk, shoulders slightly slumped, one hand resting on the neck, a glass of water and a phone face-down on the bedside table. Warm lamp glow against dark wine-red shadows, shallow depth of field. No face visible, no text on any object."},
-    {"file": "09-ong-mau-xet-nghiem.png", "canh": "c4-1, c4-2", "prompt": "Close-up of a gloved hand placing a small tube of blood into a rack holding several tubes with colored caps in a clean laboratory, a blurred automated analyzer glowing softly in the background, shallow depth of field, dark wine-red ambient tone. No labels or writing on the tubes."},
-    {"file": "10-ban-kham-huyet-hoc.png", "canh": "c3-5, c4-2, c7-3", "prompt": "Warm consultation scene on a wooden doctor's desk seen at a slight angle: a stethoscope coiled beside a plain clipboard holding blank paper, a pen, and a small plain model of a bone cross-section on a stand. In the soft-focus background two chairs face each other and a desk lamp glows. No people, no screens, no writing or text on the paper or the model, no diplomas, no logos."},
-    {"file": "11-chon-hut-tuy-xuong.png", "canh": "c4-3", "prompt": "Top-down view of a sterile procedure tray in a clinic: a bone marrow biopsy needle set with a hollow needle and handle, glass slides, gauze, a small bottle and a pair of folded blue surgical gloves, arranged neatly on a green sterile drape. No patient, no body, no hands, no blood. Calm clinical light, dark wine-red surroundings, no text on any item."},
-    {"file": "12-xet-nghiem-di-truyen.png", "canh": "c4-4", "prompt": "A modern laboratory instrument for genetic and cell analysis in a dim lab, a researcher in a white coat seen only from behind in the soft-focus background, a rack of tiny sample tubes glowing under cool blue light in the foreground. Rim light against dark wine-red surroundings, no screen with readable content, no text, no face."},
-    {"file": "13-thuoc-uong-hang-ngay.png", "canh": "c5-3", "prompt": "Close-up of an adult hand holding a few small capsules in the open palm above a glass of water on a kitchen table in warm morning light, a plain Vietnamese home setting softly blurred behind (a window, a bowl of fruit). Only the hand and glass visible, no face. No packaging, no blister pack text, no label on anything."},
-    {"file": "14-phong-hoa-tri.png", "canh": "c5-2, c5-8", "prompt": "A calm hospital infusion room seen from the end: several reclining chairs in a row beside a large window with soft daylight, an IV pole with a clear fluid bag and a drip chamber beside the nearest chair, a folded blanket on the seat. A nurse in a surgical cap seen only from behind in the distance. Dark wine-red tinted walls, no patient visible, no face, no signs, no text."},
-    {"file": "15-te-bao-t-car-t.png", "canh": "c5-5", "prompt": "Microscopic scientific rendering: several smooth round white blood cells (T cells) with small receptor proteins on their surface, drawn as tiny glowing spike-like structures, approaching and attaching to a larger irregular dark purple abnormal cell, which is starting to look dimmer and fragmented. Soft glow, shallow depth of field, calm scientific look, not violent, not gory."},
-    {"file": "16-ghep-te-bao-goc.png", "canh": "c5-6", "prompt": "A clear medical bag containing a small amount of pale pinkish-amber fluid (stem cell product) hanging from an IV pole beside a hospital bed with white sheets, a soft warm light from a bedside lamp. Only the bed, the pole and the bag are in frame, no patient, no hands, no face. Quiet and hopeful mood, dark wine-red surroundings, no label or text on the bag."},
-    {"file": "17-gia-dinh-dong-hanh.png", "canh": "c5-7, c7-2", "prompt": "Close-up of several hands of different ages (an older hand, an adult hand, a child's small hand) resting together over one another on a soft cream blanket on a hospital bed, warm lamp light, a window softly blurred behind. Only hands visible, no faces, no text. Tender and reassuring, Vietnamese family setting suggested by a simple woven mat at the bed's foot."},
-    {"file": "18-binh-minh-hy-vong.png", "canh": "c7-1, c7-3", "prompt": "Early morning in a Vietnamese city park: two people walking side by side on a tree-lined path, seen only from behind and far away, long soft shadows, sunlight breaking through large green tropical trees, light mist, warm golden tones fading into dark wine-red shadows at the edges. Hopeful and calm. No faces, no signs, no text."}
+    {
+      "file": "01-tuy-xuong-mat-cat.png",
+      "canh": "c0-1, c0-2, c2-1",
+      "prompt": "Anatomical cross-section of the upper end of a human long bone (femur) isolated in dark space, cut lengthwise. A thin pale hard outer shell (compact bone), inside it a lattice of fine spongy bone trabeculae, and the spaces between filled with soft deep-red bone marrow with a slightly wet glossy look. Clean schematic-realistic medical illustration, warm rim light along the cut edge, no blood pooling, not gory."
+    },
+    {
+      "file": "02-xuong-chau-tuy.png",
+      "canh": "c2-1, c4-3",
+      "prompt": "Front view of a translucent human lower torso and thighs, semi-transparent skin, showing the pelvis (both hip bones, sacrum) and the upper thigh bones glowing softly in deep red where bone marrow is found. Head, arms and lower legs are cropped out, no face. Anatomically correct pelvis shape, the red glow concentrated inside the hip bones, gentle depth of field."
+    },
+    {
+      "file": "03-mau-binh-thuong.png",
+      "canh": "c1-2, c2-2",
+      "prompt": "Microscopic scientific rendering inside a blood vessel: many smooth biconcave disc-shaped red blood cells flowing along, a few round white blood cells with a lobed nucleus among them, and a few tiny pale platelets. Orderly healthy flow, soft glow, shallow depth of field, a few cells sharply in focus in the foreground, the rest blurred. Calm scientific look."
+    },
+    {
+      "file": "04-mau-te-bao-non-chen-lan.png",
+      "from": "03-mau-binh-thuong.png",
+      "canh": "c2-2, c2-3, c2-4",
+      "prompt": "Keep the same microscopic blood vessel composition, colors and camera. Replace most of the cells with many crowded, slightly larger, uniformly round immature-looking cells with big dark purple nuclei and thin pale cytoplasm, packed tightly together and pushing aside the red blood cells so only a few red discs remain at the edges. Calm, scientific look, not gory."
+    },
+    {
+      "file": "05-phet-mau-kinh-hien-vi.png",
+      "canh": "c4-1",
+      "prompt": "Close-up of a brass-and-black laboratory microscope in a dim lab, seen from a three-quarter angle, a glass slide with a thin pinkish smear of blood on the stage under the objective, the eyepiece in soft focus. Cool rim light against the dark wine-red room, no computer screen content, no text, no writing on the slide."
+    },
+    {
+      "file": "06-bam-tim-canh-tay.png",
+      "canh": "c3-2",
+      "prompt": "Close-up of a young adult's bare forearm resting on a plain wooden table in soft warm window light, with two or three faint purple-blue bruises of different ages on the skin and a few tiny red-purple pinpoint spots. Only the forearm and hand are visible, nothing above the elbow, no face. Natural Vietnamese skin tone, quiet and clinical, no blood, no wound."
+    },
+    {
+      "file": "07-chay-mau-chan-rang.png",
+      "canh": "c3-2",
+      "prompt": "Quiet still life in a small bathroom: a white sink with a toothbrush resting on its edge, and on the bristles and the rim a very faint pink tint, next to a folded paper tissue with one tiny pale pink spot. A mirror is blurred in the background showing nothing recognizable. Soft warm light, subtle hint only, no blood pooling, no gore, no people, no packaging text."
+    },
+    {
+      "file": "08-nguoi-tre-met-moi.png",
+      "canh": "c3-1, c3-4",
+      "prompt": "A young Vietnamese adult seen only from behind, sitting on the edge of a bed in a simple bedroom at dusk, shoulders slightly slumped, one hand resting on the neck, a glass of water and a phone face-down on the bedside table. Warm lamp glow against dark wine-red shadows, shallow depth of field. No face visible, no text on any object."
+    },
+    {
+      "file": "09-ong-mau-xet-nghiem.png",
+      "canh": "c4-1, c4-2",
+      "prompt": "Close-up of a gloved hand placing a small tube of blood into a rack holding several tubes with colored caps in a clean laboratory, a blurred automated analyzer glowing softly in the background, shallow depth of field, dark wine-red ambient tone. No labels or writing on the tubes."
+    },
+    {
+      "file": "10-ban-kham-huyet-hoc.png",
+      "canh": "c3-5, c4-2, c7-3",
+      "prompt": "Warm consultation scene on a wooden doctor's desk seen at a slight angle: a stethoscope coiled beside a plain clipboard holding blank paper, a pen, and a small plain model of a bone cross-section on a stand. In the soft-focus background two chairs face each other and a desk lamp glows. No people, no screens, no writing or text on the paper or the model, no diplomas, no logos."
+    },
+    {
+      "file": "11-chon-hut-tuy-xuong.png",
+      "canh": "c4-3",
+      "prompt": "Top-down view of a sterile procedure tray in a clinic: a bone marrow biopsy needle set with a hollow needle and handle, glass slides, gauze, a small bottle and a pair of folded blue surgical gloves, arranged neatly on a green sterile drape. No patient, no body, no hands, no blood. Calm clinical light, dark wine-red surroundings, no text on any item."
+    },
+    {
+      "file": "12-xet-nghiem-di-truyen.png",
+      "canh": "c4-4",
+      "prompt": "A modern laboratory instrument for genetic and cell analysis in a dim lab, a researcher in a white coat seen only from behind in the soft-focus background, a rack of tiny sample tubes glowing under cool blue light in the foreground. Rim light against dark wine-red surroundings, no screen with readable content, no text, no face."
+    },
+    {
+      "file": "13-thuoc-uong-hang-ngay.png",
+      "canh": "c5-3",
+      "prompt": "Close-up of an adult hand holding a few small capsules in the open palm above a glass of water on a kitchen table in warm morning light, a plain Vietnamese home setting softly blurred behind (a window, a bowl of fruit). Only the hand and glass visible, no face. No packaging, no blister pack text, no label on anything."
+    },
+    {
+      "file": "14-phong-hoa-tri.png",
+      "canh": "c5-2, c5-8",
+      "prompt": "A calm hospital infusion room seen from the end: several reclining chairs in a row beside a large window with soft daylight, an IV pole with a clear fluid bag and a drip chamber beside the nearest chair, a folded blanket on the seat. A nurse in a surgical cap seen only from behind in the distance. Dark wine-red tinted walls, no patient visible, no face, no signs, no text."
+    },
+    {
+      "file": "15-te-bao-t-car-t.png",
+      "canh": "c5-5",
+      "prompt": "Microscopic scientific rendering: several smooth round white blood cells (T cells) with small receptor proteins on their surface, drawn as tiny glowing spike-like structures, approaching and attaching to a larger irregular dark purple abnormal cell, which is starting to look dimmer and fragmented. Soft glow, shallow depth of field, calm scientific look, not violent, not gory."
+    },
+    {
+      "file": "16-ghep-te-bao-goc.png",
+      "canh": "c5-6",
+      "prompt": "A clear medical bag containing a small amount of pale pinkish-amber fluid (stem cell product) hanging from an IV pole beside a hospital bed with white sheets, a soft warm light from a bedside lamp. Only the bed, the pole and the bag are in frame, no patient, no hands, no face. Quiet and hopeful mood, dark wine-red surroundings, no label or text on the bag."
+    },
+    {
+      "file": "17-gia-dinh-dong-hanh.png",
+      "canh": "c5-7, c7-2",
+      "prompt": "Close-up of several hands of different ages (an older hand, an adult hand, a child's small hand) resting together over one another on a soft cream blanket on a hospital bed, warm lamp light, a window softly blurred behind. Only hands visible, no faces, no text. Tender and reassuring, Vietnamese family setting suggested by a simple woven mat at the bed's foot."
+    },
+    {
+      "file": "18-binh-minh-hy-vong.png",
+      "canh": "c7-1, c7-3",
+      "prompt": "Early morning in a Vietnamese city park: two people walking side by side on a tree-lined path, seen only from behind and far away, long soft shadows, sunlight breaking through large green tropical trees, light mist, warm golden tones fading into dark wine-red shadows at the edges. Hopeful and calm. No faces, no signs, no text."
+    },
+    {
+      "file": "19-tin-tuc.png",
+      "canh": "c0-1",
+      "prompt": "A young Vietnamese adult seen only from behind, sitting on the edge of a bed in a dark bedroom at night, bluish glow from a phone held low lighting the hands and shoulders as they scroll; the phone screen is not visible. Dark wine-red shadows, shallow depth of field, quiet sad mood."
+    },
+    {
+      "file": "20-ne-trang.png",
+      "canh": "c0-1",
+      "prompt": "A single lit white candle and a small bunch of white chrysanthemums on a dark wooden table, soft flame glow, a thin wisp of smoke, quiet condolence mood, shallow depth of field, dark wine-red background, no photographs of people."
+    },
+    {
+      "file": "21-cua-rieng-tu.png",
+      "canh": "c0-2",
+      "prompt": "A closed old wooden door in a quiet hallway with a thin line of warm golden light spilling out underneath onto the floor, a small potted plant beside it, an intimate private mood, no signs, no numbers on the door."
+    },
+    {
+      "file": "22-pho-dong.png",
+      "canh": "c0-3, c3-4, c4-5",
+      "prompt": "Morning street in Vietnam seen from behind: ordinary people walking along a market street, some carrying shopping bags, motorbikes blurred, warm sunlight through tree leaves, backs only, no readable signs, dark wine-red toned shadows."
+    },
+    {
+      "file": "23-balam-kinh.png",
+      "canh": "c1-1",
+      "prompt": "Close view of a microscope stage with three separate glass slides lined up side by side, each with a thin smear tinted a different shade (pink, violet, amber), soft cool rim light, dark wine-red lab, nothing written on the slides."
+    },
+    {
+      "file": "24-hach-bach-huyet.png",
+      "canh": "c1-2, c3-3",
+      "prompt": "Translucent human upper torso without a head, front view, arms slightly away from the body, semi-transparent skin; the lymph nodes at the neck, armpits and groin glow softly in amber-gold, connected by faint lymphatic vessels. The head is cropped out at the neck, no face. Anatomically plausible calm medical illustration."
+    },
+    {
+      "file": "25-man-tinh-rai-rac.png",
+      "canh": "c1-3",
+      "prompt": "Microscopic scientific rendering of blood: mostly healthy biconcave red blood cells flowing calmly, with only a few scattered slightly larger purple immature cells among them, orderly slow flow, soft glow, shallow depth of field."
+    },
+    {
+      "file": "26-hai-dong-te-bao.png",
+      "canh": "c1-3, c4-4",
+      "prompt": "Microscopic rendering on a dark red field showing two kinds of white cells side by side: on the left a cell with a bent kidney-shaped nucleus and fine granules, on the right a smaller round cell with a big round dark nucleus and thin cytoplasm. Clear separation between the two, calm scientific look."
+    },
+    {
+      "file": "27-aml.png",
+      "canh": "c1-4",
+      "prompt": "Microscopic rendering of many large immature myeloid blast cells with fine granules and a few thin rod-like inclusions, rose-pink cytoplasm, large pale nuclei, crowded together in a blood field with few red cells, warm rose color palette, shallow depth of field."
+    },
+    {
+      "file": "28-all.png",
+      "canh": "c1-4, c5-5",
+      "prompt": "Microscopic rendering of a crowd of small round lymphoblast cells with a thin rim of cytoplasm and large dense round nuclei, uniform size, blue-violet color palette, tightly packed in a blood field with a few red cells at the edges."
+    },
+    {
+      "file": "29-cml.png",
+      "canh": "c1-4",
+      "prompt": "Microscopic rendering of many white cells at different stages of maturity with lobed nuclei and orange granules, plus a few platelets, amber-orange palette, crowded blood field, shallow depth of field."
+    },
+    {
+      "file": "30-cll.png",
+      "canh": "c1-4",
+      "prompt": "Microscopic rendering of numerous small mature-looking lymphocytes with dense round nuclei and one or two fragile smudged cells, teal-green palette, among red blood cells in a calm field."
+    },
+    {
+      "file": "31-gia-dinh-ba-the.png",
+      "canh": "c1-5, c5-1, c5-8",
+      "prompt": "Three generations of a Vietnamese family seen only from behind walking slowly in a park: a grandmother with a cane, a mother, and a small child holding hands, warm late-afternoon light through trees, wine-red tinted shadows, no faces."
+    },
+    {
+      "file": "32-tre-cam-but.png",
+      "canh": "c1-5, c5-9",
+      "prompt": "A child's small hand holding a colorful crayon and drawing on paper at a table in warm light, only the hand and arm visible, no face, the drawing is abstract scribbles with no letters or numbers, shallow depth of field."
+    },
+    {
+      "file": "33-ban-ho-so.png",
+      "canh": "c0-2, c1-5, c5-8",
+      "prompt": "A quiet office desk in lamp light with stacks of folders, a pair of reading glasses and a cup of tea, a closed laptop, seen at a slight angle, no people, nothing readable on the papers."
+    },
+    {
+      "file": "34-qua-dia-cau.png",
+      "canh": "c1-6",
+      "prompt": "A softly glowing Earth globe floating in dark space seen from a low angle, tiny golden light points scattered across the continents, deep wine-red space background."
+    },
+    {
+      "file": "35-thanh-pho-dem.png",
+      "canh": "c1-6",
+      "prompt": "Aerial night view of a very large dense city with thousands of warm lights and glowing roads, slight haze, dark wine-red sky, no readable signs."
+    },
+    {
+      "file": "36-sai-gon-hoang-hon.png",
+      "canh": "c1-6",
+      "prompt": "Aerial dusk view of Ho Chi Minh City in Vietnam: a river bend, many mid-rise buildings, a tall slim tower in the distance, warm sunset glow and dark wine-red shadows, no readable signs."
+    },
+    {
+      "file": "37-hong-cau.png",
+      "canh": "c2-1",
+      "prompt": "Macro scientific rendering of a stream of smooth biconcave red blood cells drifting through a blood vessel, a few glowing faintly with tiny oxygen bubbles, warm light, shallow depth of field."
+    },
+    {
+      "file": "38-bach-cau-nuot-vk.png",
+      "canh": "c2-1",
+      "prompt": "Microscopic rendering of a white blood cell with a lobed nucleus stretching out and engulfing a small cluster of rod-shaped bacteria, cool blue-white glow against a dark red field, scientific and calm."
+    },
+    {
+      "file": "39-tieu-cau-bit-vet.png",
+      "canh": "c2-1",
+      "prompt": "Microscopic rendering of tiny pale platelets clustering on the inner wall of a blood vessel to form a plug over a small tear, a net of fibrin threads catching some red blood cells, calm scientific look, not gory."
+    },
+    {
+      "file": "40-te-bao-non-bien-doi.png",
+      "canh": "c2-2",
+      "prompt": "Microscopic rendering of one large immature blood cell with a glowing, slightly distorted nucleus standing out in the center among normal cells in bone marrow, soft amber highlight around it, shallow depth of field."
+    },
+    {
+      "file": "41-khoe-va-bat-thuong.png",
+      "canh": "c2-2",
+      "prompt": "Microscopic rendering side by side: a healthy mature white blood cell with a crisp lobed nucleus glowing in clear blue on the left, and on the right several large dull gray-purple immature cells, round, smooth, crowded, with pale cytoplasm, dark red field."
+    },
+    {
+      "file": "42-tuy-chat-day.png",
+      "canh": "c2-3",
+      "prompt": "Cutaway view into a bone marrow cavity packed tightly with crowded round purple immature cells pushing aside the normal red marrow tissue, thin bone trabeculae visible at the frame edges, microscopic-scale rendering, calm, not gory."
+    },
+    {
+      "file": "43-tay-xanh-xao.png",
+      "canh": "c2-4, c3-1",
+      "prompt": "Close-up of a young adult's pale hand with pale fingertips and nail beds resting on a wooden table in cool soft window light, only the hand and wrist visible, no face, no blood, Vietnamese skin tone but noticeably pale."
+    },
+    {
+      "file": "44-nguoi-nam-sot.png",
+      "canh": "c2-4, c3-2",
+      "prompt": "A person lying under a blanket in a dim bedroom, seen from the foot of the bed so only the blanket, feet and a bedside table with a glass of water, a thermometer and tissues are visible; no face; evening lamp light, quiet tired mood."
+    },
+    {
+      "file": "45-nguoi-khoe-vuon.png",
+      "canh": "c2-5, c5-4, c6-2",
+      "prompt": "A middle-aged Vietnamese woman seen from behind watering plants in a small home garden in morning light, loose cotton clothes, looks healthy and active, no face, warm tones with wine-red shadows."
+    },
+    {
+      "file": "46-lay-mau.png",
+      "canh": "c4-1",
+      "prompt": "Close-up of a bare forearm resting on a padded armrest in a clinic while a nurse's gloved hands tie an elastic tourniquet and prepare a needle, a cotton swab beside; only the forearm and gloved hands are visible, no faces, no blood visible."
+    },
+    {
+      "file": "47-dau-goi.png",
+      "canh": "c3-3",
+      "prompt": "An older adult sitting on a wooden stool at home, seen from the side and below the chest, both hands gripping one knee as if aching, loose trousers, soft window light; no face visible."
+    },
+    {
+      "file": "48-phong-ngu-dem.png",
+      "canh": "c3-3",
+      "prompt": "A bedroom at night: rumpled sheets, a damp pillow, a small electric fan, moonlight through a window, a loose-fitting oversized shirt hung on a chair, quiet restless mood, no people."
+    },
+    {
+      "file": "49-van-phong-met.png",
+      "canh": "c3-4, c4-2",
+      "prompt": "An office worker seen from behind slumped at a desk late in the evening, laptop glow, a cold coffee cup, other desks empty, a window showing city lights, no face."
+    },
+    {
+      "file": "50-thuc-pham-sat.png",
+      "canh": "c3-4",
+      "prompt": "Top-down still life on a dark wooden table: raw lean red meat, a bowl of dark leafy greens, black beans, tofu, eggs and a few oysters, warm light, simple and appetizing, no packaging."
+    },
+    {
+      "file": "51-phong-cho-dong-ho.png",
+      "canh": "c3-5, c7-1",
+      "prompt": "A calm clinic waiting area seen from behind a person sitting on a bench, looking toward a plain round wall clock without numerals, other empty chairs, warm light, dark wine-red tinted walls, no signs."
+    },
+    {
+      "file": "52-phong-kham-dau-ngo.png",
+      "canh": "c3-5, c4-5, c6-4",
+      "prompt": "Front of a small neighborhood family clinic in Vietnam at dusk, glass door with warm light inside, a reception desk silhouette, a potted plant outside, no readable signs, wine-red twilight sky."
+    },
+    {
+      "file": "53-giay-chuyen-khoa.png",
+      "canh": "c3-5, c7-2",
+      "prompt": "A doctor's hands seen from the side handing a plain blank folder across a desk to another hand, a stethoscope beside, warm lamp light, no faces, nothing written on the folder."
+    },
+    {
+      "file": "54-xe-cap-cuu.png",
+      "canh": "c3-6",
+      "prompt": "A wet city street at night with the red and blue flashing lights of an ambulance reflecting on the asphalt, the ambulance blurred and seen from behind, rain mist, no readable text or plates."
+    },
+    {
+      "file": "55-mat-na-oxy.png",
+      "canh": "c3-6",
+      "prompt": "Close-up of a paramedic's gloved hand holding a clear oxygen mask next to a green oxygen tank in an emergency room, soft clinical light, blurred background, no person's face."
+    },
+    {
+      "file": "56-tay-om-dau.png",
+      "canh": "c3-6",
+      "prompt": "A person seen from behind in a dark room standing and pressing both hands to their head, a faint swirl of blurred red light behind them suggesting dizziness, no face."
+    },
+    {
+      "file": "57-may-dem-mau.png",
+      "canh": "c4-1",
+      "prompt": "A modern automated blood analyzer in a lab with a rack of capped blood tubes feeding in, cool blue indicator lights, a technician's gloved hand at the edge, soft focus background, no screen content."
+    },
+    {
+      "file": "58-ban-xet-nghiem.png",
+      "canh": "c4-2",
+      "prompt": "A laboratory bench with a rack of small test tubes holding clear fluid, a micropipette in a gloved hand dispensing a drop, blurred equipment behind, cool light against dark wine-red tones."
+    },
+    {
+      "file": "59-lam-tuy-kinh.png",
+      "canh": "c4-3",
+      "prompt": "Microscopic view of a bone marrow aspirate smear: many nucleated cells of various sizes, some large purple blast cells, scattered fat droplets, pink background, circular microscope field with dark edges."
+    },
+    {
+      "file": "60-adn.png",
+      "canh": "c4-4, c6-2",
+      "prompt": "A glowing double-helix DNA strand with a few highlighted rungs seen in macro against a dark wine-red background with faint floating chromosomes, cool cyan and amber glow."
+    },
+    {
+      "file": "61-tu-van-hai-nguoi.png",
+      "canh": "c4-4, c5-1",
+      "prompt": "Two people seated across a wooden desk in a warm consultation room, seen from behind and from the side, no faces; one wearing a white coat gesturing gently, a notebook on the desk; soft lamp light."
+    },
+    {
+      "file": "62-thuoc-nhieu-dang.png",
+      "canh": "c4-4, c7-2",
+      "prompt": "Neatly arranged on a clean white cloth: a few capsules, an infusion bag with clear fluid, a prefilled syringe and a tablet strip with no printing, calm clinical top-down view, wine-red shadows, no labels."
+    },
+    {
+      "file": "63-cua-so-chieu-toi.png",
+      "canh": "c5-1, c6-1, c6-4, c7-3",
+      "prompt": "A person seen from behind standing at a window at dusk, looking out at the rain-soaked city, a cup of tea in hand, introspective mood, wine-red twilight, no face."
+    },
+    {
+      "file": "64-tui-truyen.png",
+      "canh": "c5-2",
+      "prompt": "Close-up of an infusion bag with clear fluid hanging from an IV pole, drops forming in the drip chamber, a plastic tube leading down, hospital room softly blurred in warm light, no label, no patient."
+    },
+    {
+      "file": "65-chia-khoa.png",
+      "canh": "c5-3",
+      "prompt": "3D scientific illustration of a glowing amber key-shaped molecule fitting into a lock-shaped notch on a larger dark red protein, floating in dark space, cinematic and clean."
+    },
+    {
+      "file": "66-protein-bat-thuong.png",
+      "canh": "c5-3",
+      "prompt": "Scientific rendering of a cell surface with several abnormal bright red protein molecules twisted like glowing switches stuck on, the cell membrane behind them, small cells multiplying in the soft background, calm."
+    },
+    {
+      "file": "67-cap-gia-ben-ho.png",
+      "canh": "c5-3",
+      "prompt": "An elderly Vietnamese couple seen from behind sitting on a bench by a lake at sunset, her head resting on his shoulder, warm golden light, soft wine-red sky, no faces."
+    },
+    {
+      "file": "68-lay-te-bao-t.png",
+      "canh": "c5-5",
+      "prompt": "An arm resting on a clinic chair connected by clear tubing to a cell-separation machine with a spinning centrifuge, soft lights, only the arm and the machine, no face, no screen content."
+    },
+    {
+      "file": "69-phong-nuoi-cay.png",
+      "canh": "c5-5",
+      "prompt": "A cleanroom laboratory: a technician in a full white protective suit, hood and gloves seen from behind working at a glass biosafety cabinet with small culture flasks, cool light, no face."
+    },
+    {
+      "file": "70-truyen-te-bao.png",
+      "canh": "c5-5",
+      "prompt": "A small clear bag with a pale amber cell suspension hanging on an IV pole, a gloved hand adjusting the clamp on the tube, a patient's arm in the corner of the frame, warm light, no face, no label."
+    },
+    {
+      "file": "71-phong-cach-ly.png",
+      "canh": "c5-6",
+      "prompt": "A hospital isolation room with a plastic anteroom door and window, one made-up bed and a bedside table, an air purifier, quiet soft light and dark wine-red walls, no person."
+    },
+    {
+      "file": "72-te-bao-goc-vao-tuy.png",
+      "canh": "c5-6",
+      "prompt": "Microscopic rendering of healthy stem cells (round, bright blue-white) streaming into the cavity of bone marrow and settling among the bone trabeculae, a hopeful glow, dark red field, calm."
+    },
+    {
+      "file": "73-can-thang-bang.png",
+      "canh": "c5-6",
+      "prompt": "A classic brass balance scale with two equal pans on a dark wooden table, soft backlight from a window, bokeh, symbolic of weighing benefit and risk."
+    },
+    {
+      "file": "74-dieu-duong-chinh-goi.png",
+      "canh": "c5-7",
+      "prompt": "A nurse's hands adjusting a pillow behind the back of a patient resting in a hospital bed, a gentle caring gesture, soft warm light, no faces, only hands and the bed."
+    },
+    {
+      "file": "75-con-duong-ruong.png",
+      "canh": "c5-8, c5-9",
+      "prompt": "A winding country road through green rice fields at sunrise in Vietnam, faint mist, long shadows, warm golden light turning wine-red at the edges, no people."
+    },
+    {
+      "file": "76-mam-cay-non.png",
+      "canh": "c5-8",
+      "prompt": "Macro of a small green sprout with two fresh leaves emerging from dark soil, a drop of water on a leaf, soft golden backlight, shallow depth of field, hopeful."
+    },
+    {
+      "file": "77-tre-xep-khoi.png",
+      "canh": "c5-9",
+      "prompt": "A child's small hands stacking colorful wooden blocks on a table tray over a hospital bed, a stuffed toy beside, soft warm light, only the hands, no faces, no letters on the blocks."
+    },
+    {
+      "file": "78-phong-sang.png",
+      "canh": "c5-9",
+      "prompt": "A bright clean modern research laboratory: a scientist's gloved hands loading a multi-channel pipette over a plate, rows of racks, cool morning light through big windows, no face, no screen content."
+    },
+    {
+      "file": "79-thuoc-la-bop-nat.png",
+      "canh": "c6-2, c6-4",
+      "prompt": "A hand crushing a lit cigarette into an ashtray, thin smoke curling upward in the dark, close-up, no face, wine-red dark background, no brand text."
+    },
+    {
+      "file": "80-hoa-chat.png",
+      "canh": "c6-2, c6-4",
+      "prompt": "Industrial shelf with several unlabeled glass and metal chemical bottles and a small metal drum with a hazard-yellow stripe, safety goggles and gloves beside, dim light, no text, no symbols with letters."
+    },
+    {
+      "file": "81-may-xa-tri.png",
+      "canh": "c6-2",
+      "prompt": "A radiotherapy linear accelerator machine in a dim treatment room, a large white gantry arm and an empty treatment couch, a faint cross of light on the couch, no people."
+    },
+    {
+      "file": "82-bua-com-chung.png",
+      "canh": "c6-3",
+      "prompt": "A Vietnamese family meal seen from above: many hands of different ages reaching for shared dishes of rice, fish, greens and soup on one round table with bowls and chopsticks, warm light, no faces."
+    },
+    {
+      "file": "83-chao-cho-nguoi-than.png",
+      "canh": "c7-2",
+      "prompt": "A younger person's hands spooning warm porridge from a bowl toward an older person on a bed tray, steaming bowl, soft light, only hands, no faces."
+    },
+    {
+      "file": "84-hai-nguoi-xem-dien-thoai.png",
+      "canh": "c7-3",
+      "prompt": "Two people sitting close on a sofa seen from behind, an older and a younger one, looking at the same smartphone held between them in warm evening lamp light, no faces, the phone screen is not visible."
+    }
   ]
 }
