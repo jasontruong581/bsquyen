@@ -1,11 +1,11 @@
 /* V069, chương 2 (Nguyên nhân và yếu tố nguy cơ), chương 3 (Dấu hiệu cần để ý) và chương 4 (Tầm soát bằng CT liều thấp).
    Hình đổi theo nhịp trong nhip.ts; ở đây chỉ có lớp thẻ chữ (cột trái x 70, rộng 980; ảnh rõ bên phải).
    Cảnh NGHIÊM (không SFX, máy chậm): c2-1, c3-1, c3-6 (riêng c3-6 còn một tiếng chuông trầm ở thẻ cấp cứu). */
-import {DanhSachTick, Hien, MAU, Nguon} from '../../src/common/khuon-lai';
+import {Hien, MAU, Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
 import {S, W} from './moc';
 import {Canh, Chuong, CotThe, TheChu} from './chung';
-import {BieuDoCot} from './thanh-phan';
+import {BieuDoCot, DanhSachTick} from './thanh-phan';
 
 /* ---------- chương 2 ---------- */
 export const Canh2 = ({t}: {t: number}) => (
@@ -23,9 +23,9 @@ export const Canh2 = ({t}: {t: number}) => (
       <BieuDoCot
         t={t}
         x={110}
-        y={300}
+        y={340}
         w={820}
-        h={290}
+        h={230}
         max={50}
         cot={[
           {nhan: 'Nam giới', v: 45, hienThi: 'hơn 45%', t: W('c2-2', 'hơn'), sang: true},

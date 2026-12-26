@@ -1,10 +1,11 @@
 /* V069, chương 5 (Chẩn đoán), chương 6 (Điều trị) và chương 7 (Lời kết).
    Hình đổi theo nhịp trong nhip.ts; ở đây chỉ có lớp thẻ chữ (cột trái x 70, rộng 980; ảnh rõ bên phải).
    Cảnh NGHIÊM: c5-6, c5-7 (số sống còn: không SFX), c6-1, c6-6, c7-* giọng trầm. */
-import {DanhSachTick, Hien, LuoiThe, Nguon} from '../../src/common/khuon-lai';
+import {Hien, LuoiThe, Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
 import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {S, W} from './moc';
+import {DanhSachTick} from './thanh-phan';
 import {Canh, Chuong, CotThe, TheChu} from './chung';
 
 /** Mốc bắt đầu màn kết (câu "Follow ..."); phụ đề tắt từ mốc này (xem video.tsx) */

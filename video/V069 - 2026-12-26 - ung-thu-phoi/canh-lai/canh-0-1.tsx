@@ -1,9 +1,10 @@
 /* V069, chương 0 (Mở đầu) và chương 1 (Ung thư phổi là gì, và con số). Chủ đề ung thư: giọng điệu nghiêm, SFX nhẹ, không SFX ở cảnh số liệu.
    Hình đổi theo nhịp trong nhip.ts; ở đây chỉ có lớp thẻ chữ (cột trái, ảnh rõ bên phải). Cảnh NGHIÊM (không SFX, máy chậm): c0-1, c1-1, c1-2, c1-4, c1-5. */
-import {DanhSachTick, Nguon} from '../../src/common/khuon-lai';
+import {Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {S, W} from './moc';
+import {DanhSachTick} from './thanh-phan';
 import {Canh, Chuong, CotThe, TheChu} from './chung';
 
 /** Lớp riêng có thể tắt nếu bác sĩ muốn đổi số Việt Nam (c1-5) */

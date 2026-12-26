@@ -1,5 +1,8 @@
 /* Thành phần riêng của V068: hàng số (bảng ngưỡng mg/dL) và biểu đồ cột ba mốc. Nền kính nhẹ như TheChu, chữ trắng, chữ ≥ 34 px. */
-import {Hien, MAU} from '../../src/common/khuon-lai';
+import {Hien, MAU, The} from '../../src/common/khuon-lai';
+import type {DongTick} from '../../src/common/khuon-lai';
+import {BieuTuong} from '../../src/common/bieu-tuong';
+import {FONT} from '../../src/common/overlays';
 import {TheNhe} from '../../src/common/khuon-lai-them';
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {P} from '../../src/timeline';
@@ -28,8 +31,8 @@ export const BieuDoCot = ({t, x, y, w, h, cot, max}: {t: number; x: number; y: n
   const gap = 70;
   const cw = (w - gap * (n - 1)) / n;
   return (
-    <div style={{position: 'absolute', left: x, top: y, width: w, height: h + 100}}>
-      <div style={{position: 'absolute', left: 0, top: h, width: w, height: 4, background: 'rgba(255,255,255,0.5)'}} />
+    <div style={{position: 'absolute', left: x, top: y, width: w, height: h + 100, fontFamily: FONT}}>
+      <div style={{position: 'absolute', left: 0, top: h, width: w, height: 4, background: 'rgba(255,255,255,0.5)', opacity: P(t, cot[0].t, 0.5)}} />
       {cot.map((c, i) => {
         const vao = P(t, c.t, 1.2);
         const ch = (c.v / max) * h * vao;
@@ -45,6 +48,36 @@ export const BieuDoCot = ({t, x, y, w, h, cot, max}: {t: number; x: number; y: n
           </div>
         );
       })}
+    </div>
+  );
+};
+
+/** Danh sách tick như `DanhSachTick` của khuôn, nhưng khung chỉ hiện cùng mục đầu tiên và cao dần theo số mục đã hiện (không vẽ khung rỗng). */
+export const DanhSachTick = ({t, tieuDe, dong, x = 70, y = 150, w = 980, mau = 'ham', co = 44, nhe = false}: {t: number; nhe?: boolean; tieuDe: string; dong: DongTick[]; x?: number; y?: number; w?: number; mau?: 'ham' | 'do'; co?: number}) => {
+  const m = mau === 'do' ? MAU.do : MAU.ham;
+  const cc = useCoChu();
+  co = cc(co);
+  const dau = dong[0].t;
+  if (t < dau) return null;
+  const vaoKhung = P(t, dau, 0.35);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: vaoKhung, transform: `translateY(${(1 - vaoKhung) * 22}px)`}}>
+      <The nhe={nhe} style={{padding: '30px 44px', borderColor: m}}>
+        <Chu style={{fontWeight: 900, fontSize: co + 8, color: m, marginBottom: 18, lineHeight: 1.2}}>{tieuDe}</Chu>
+        {dong.map((d, i) => {
+          if (t < d.t) return null;
+          const hien = P(t, d.t, 0.35);
+          const sang = i === dong.length - 1 || t < dong[i + 1].t;
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: '12px 0', opacity: hien * (sang ? 1 : 0.7), transform: `translateX(${(1 - hien) * 40}px)`, borderTop: i ? '2px solid rgba(255,255,255,0.1)' : 'none'}}>
+              <div style={{width: 58, height: 58, borderRadius: '50%', border: `3px solid ${m}`, background: sang ? m : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+                {d.bieuTuong ? <BieuTuong ten={d.bieuTuong} size={34} color={sang ? '#2a0810' : m} /> : <BieuTuong ten="tick" size={34} color={sang ? '#2a0810' : m} width={6} />}
+              </div>
+              <Chu style={{fontWeight: 700, fontSize: co, lineHeight: 1.25}}>{d.text}</Chu>
+            </div>
+          );
+        })}
+      </The>
     </div>
   );
 };
