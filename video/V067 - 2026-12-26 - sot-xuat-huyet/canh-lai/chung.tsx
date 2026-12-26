@@ -6,7 +6,8 @@ import type {ReactNode} from 'react';
 import {CanhAnh} from '../../src/common/canh-anh';
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
-import {Cat, Hien, MAU, RuyBangChuong} from '../../src/common/khuon-lai';
+import {Cat, Hien, MAU, RuyBangChuong, The, type DongTick} from '../../src/common/khuon-lai';
+import {P} from '../../src/timeline';
 import {LopPhu} from '../../src/common/khuon-lai-dong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
 import {anh, C, CE, S} from './moc';
@@ -118,3 +119,34 @@ export const MuiXuong = ({t, tu, size = 56}: {t: number; tu: number; size?: numb
 /** Tên chương cho ruy băng (chương 0 "Mở đầu" cũng có) */
 export const TEN_CHUONG = ['Mở đầu', 'Sốt xuất huyết là gì', 'Ba giai đoạn của bệnh', 'Dấu hiệu cảnh báo', 'Chăm sóc tại nhà', 'Khi nào cần vào viện', 'Vắc-xin và phòng bệnh', 'Lời kết'];
 export const Chuong = ({t, id, so}: {t: number; id: string; so: number}) => <RuyBangChuong t={t} tu={S(id) + 0.2} text={so === 0 ? TEN_CHUONG[0] : `Chương ${so} · ${TEN_CHUONG[so]}`} />;
+
+/** Thẻ danh sách của V067: thẻ chỉ hiện cùng mục đầu tiên và chỉ vẽ các mục đã được đọc, nên khung cao dần theo số mục
+ *  (không bao giờ có khung lớn mà bên trong trống). Cùng dáng với DanhSachTick của khuon-lai. */
+export const DanhSachTick = ({t, tieuDe, dong, x = 70, y = 170, w = 860, mau = 'ham', co = 38, nhe = false}: {t: number; nhe?: boolean; tieuDe: string; dong: DongTick[]; x?: number; y?: number; w?: number; mau?: 'ham' | 'do'; co?: number}) => {
+  const m = mau === 'do' ? MAU.do : MAU.ham;
+  const cc = useCoChu();
+  const c = cc(co);
+  const tu = dong[0].t;
+  if (t < tu) return null;
+  const vao = P(t, tu, 0.35);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, opacity: vao, transform: `translateY(${(1 - vao) * 24}px)`}}>
+      <The nhe={nhe} style={{padding: '30px 44px', borderColor: m}}>
+        <Chu style={{fontWeight: 900, fontSize: c + 8, color: m, marginBottom: 18, lineHeight: 1.2}}>{tieuDe}</Chu>
+        {dong.map((d, i) => {
+          if (t < d.t) return null;
+          const hien = P(t, d.t, 0.35);
+          const sang = i === dong.length - 1 || t < dong[i + 1].t;
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: '12px 0', opacity: hien * (sang ? 1 : 0.7), transform: `translateX(${(1 - hien) * 40}px)`, borderTop: i ? '2px solid rgba(255,255,255,0.1)' : 'none'}}>
+              <div style={{width: 58, height: 58, borderRadius: '50%', border: `3px solid ${m}`, background: sang ? m : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+                <BieuTuong ten={d.bieuTuong ?? 'tick'} size={34} color={sang ? '#2a0810' : m} width={d.bieuTuong ? undefined : 6} />
+              </div>
+              <Chu style={{fontWeight: 700, fontSize: c, lineHeight: 1.25}}>{d.text}</Chu>
+            </div>
+          );
+        })}
+      </The>
+    </div>
+  );
+};

@@ -1,12 +1,12 @@
 /* V067, chương 2 (Ba giai đoạn), chương 3 (Dấu hiệu cảnh báo) và chương 4 (Chăm sóc tại nhà).
    Cảnh NGHIÊM (không SFX, máy chậm): c2-4, c3-4, c3-6. Hình: nhip.ts. Thẻ chữ đặt thành cột bên trái (x 70–910), pixel khung 1920x1080. */
-import {DanhSachTick, Hien, LuoiThe, MAU, Nguon} from '../../src/common/khuon-lai';
+import {Hien, LuoiThe, MAU, Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
 import {Chu} from '../../src/common/chu-the';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
 import {S, W} from './moc';
-import {Anh, Chuong, Cot, The1} from './chung';
+import {Anh, Chuong, Cot, DanhSachTick, The1} from './chung';
 
 /** Thanh ngày 1..10: đoạn `a`..`b` (ngày) tô màu, có nhãn; hiện lúc `tu` */
 const ThanhNgay = ({t, tu, a, b, nhan, mau = MAU.ham, y = 720, x0 = 180, w = 730}: {t: number; tu: number; a: number; b: number; nhan: string; mau?: string; y?: number; x0?: number; w?: number}) => {

@@ -141,7 +141,7 @@ export const NHIP: Record<string, Khung[]> = {
     k('anhTrang', w('c1-3', 'và chúng'), {x: 0.3, y: 0.45, s0: 1.6, s1: 1.75}),
   ],
   'c1-4': [k('virus'), k('khangThe', w('c1-4', 'mắc'), {x: 0.35, y: 0.5, s0: 1.85, s1: 2}), k('virus', w('c1-4', 'nhưng'), {x: 0.45, y: 0.5, s0: 1.12, s1: 1.28}), k('nguoiSot', w('c1-4', 'nên'), {x: 0.6, y: 0.45, s0: 1.5, s1: 1.6})],
-  'c1-5': [k('diaCau'), k('dayGiuong', w('c1-5', 'năm')), k('diaCau', w('c1-5', 'với'), {x: 0.62, y: 0.55})],
+  'c1-5': [k('diaCau', undefined, {x: 0.3, y: 0.4, s0: 0.95, s1: 1.05}), k('dayGiuong', w('c1-5', 'năm')), k('diaCau', w('c1-5', 'với'), {x: 0.3, y: 0.4, s0: 1.05, s1: 0.95})],
   'c1-6': [k('maiNha'), k('dayGiuong', w('c1-6', 'khu vực'), {x: 0.55}), k('hanhLang', w('c1-6', 'và ba')), k('giuongCot', w('c1-6', 'trong đó')), k('khangThe', w('c1-6', 'năm nay', 1), {x: 0.35, y: 0.5, s0: 1.7, s1: 1.55})],
   'c1-7': [k('binhMinh'), k('ongNghe', w('c1-7', 'thấp')), k('phongKhach', w('c1-7', 'nhưng'))],
   /* chương 2 */

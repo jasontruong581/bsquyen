@@ -103,7 +103,7 @@ export const Canh1 = ({t}: {t: number}) => {
 
       {/* c1-5: số ca toàn cầu */}
       <Anh t={t} id="c1-5">
-        <SoLon t={t} tu={W('c1-5', 'với')} so="hơn 14 triệu" moTa="ca sốt xuất huyết được báo cáo trên toàn cầu" phu="năm 2024, năm nhiều ca nhất từ trước tới nay" x={70} y={200} w={860} co={96} />
+        <SoLon t={t} tu={W('c1-5', 'với') - 0.15} so="hơn 14 triệu" moTa="ca sốt xuất huyết được báo cáo trên toàn cầu" phu="năm 2024, năm nhiều ca nhất từ trước tới nay" x={70} y={200} w={860} co={96} />
         <Nguon t={t} tu={W('c1-5', 'với')} text="Tổ chức Y tế Thế giới (WHO)" />
       </Anh>
 

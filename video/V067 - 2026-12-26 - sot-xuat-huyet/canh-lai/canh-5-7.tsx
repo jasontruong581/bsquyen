@@ -1,11 +1,11 @@
 /* V067, chương 5 (Khi nào cần vào viện), chương 6 (Vắc-xin và phòng bệnh) và chương 7 (Lời kết).
    Cảnh NGHIÊM (không SFX, máy chậm): c5-4. Hình: nhip.ts. Thẻ chữ đặt thành cột bên trái, pixel khung 1920x1080. */
-import {DanhSachTick, LuoiThe, Nguon} from '../../src/common/khuon-lai';
+import {LuoiThe, Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
 import {ManKetRuou} from '../../src/common/khuon-lai-dong';
 import {S, W} from './moc';
 import {tKet} from './nhip';
-import {Anh, Chuong, Cot, The1} from './chung';
+import {Anh, Chuong, Cot, DanhSachTick, The1} from './chung';
 
 export {tKet};
 
