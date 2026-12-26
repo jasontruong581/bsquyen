@@ -147,3 +147,56 @@ Kiểm tra trước khi chốt: bài chính của video đăng liền trước (
 | 18-vac-xin-ong-tiem.png | c6-4, c6-5 | tạo mới |
 
 Ước tính chi phí ảnh: 17 ảnh tạo mới × 0,0174 + 1 ảnh sửa × 0,0236 ≈ 0,32 USD (batch, chất lượng medium, 1536x1024; `node scripts/tao-anh.mjs V067 --dry-run` cho giá chính xác theo `video/gia-anh.json`), trần 2 USD. Ảnh sửa phải chờ ảnh gốc xong. Sau khi có ảnh: `scripts/tao-do-sau.py` để tạo `.sau.png` (parallax). **Chưa vẽ ảnh nào**: việc vẽ do phiên điều phối giữ khoá API.
+
+## Nhịp cảnh bản 2 (dựng lại phần hình cho nhịp nhanh)
+
+Giọng, lời, mốc thời gian và nhạc giữ nguyên. Mỗi cảnh cắt thành nhiều khung ảnh cắt thẳng theo từng câu hoặc ý (157 khung, trung vị 2,9 giây, ngắn nhất 1,1 giây, dài nhất 5,3 giây). Thẻ chữ, số liệu và dòng nguồn đặt ở cột trái (x 70–910), ảnh sáng rõ ở bên phải; ảnh đổi sau mỗi 1–5 giây nên thẻ không nằm trên một ảnh mờ quá 5 giây. Mốc đổi ảnh bám theo từ trong `timeline.json` qua `W(id, tiền tố, lần)` trong `canh-lai/nhip.ts` (dữ liệu thuần), dựng bằng `Anh` trong `canh-lai/chung.tsx`.
+
+Ảnh mới 19–76 (58 ảnh, một batch duy nhất) nằm cuối `anh.json`; ảnh 01–18 giữ nguyên.
+
+| Cảnh | Khung (ảnh theo thứ tự, giây) |
+|---|---|
+| c0-1 | muoi (4,2) → pho (3,5) → sanNha (2,7) |
+| c0-2 | virus (1,8) → nguoiSot (1,8) → chamXH (1,6) → banTayThuoc (3,1) → hanhLang (1,4) → sach (4,3) |
+| c0-3 | phongSang (4,5) → nhietKe (3,3) → giuongMan (2,7) |
+| c1-1 | ongMau (3,2) → virus (1,8) → muoi (4,3) |
+| c1-2 | muoiHut (4,8) → tayNguoiNha (3,8) → giuongMan (3,7) |
+| c1-3 | langQuang (4,3) → chumVai (1,6) → lopXe (2,1) → nongNong (3,3) → anhTrang (2,2) |
+| c1-4 | virus (1,9) → khangThe (3,0) → virus (2,8) → nguoiSot (3,3) |
+| c1-5 | diaCau (2,8) → dayGiuong (4,7) → diaCau (3,0) |
+| c1-6 | maiNha (4,6) → dayGiuong (2,9) → hanhLang (3,7) → virus (4,3) |
+| c1-7 | binhMinh (5,0) → ongNghe (2,3) → phongKhach (4,2) |
+| c2-1 | nhietKe (2,8) → anBung (1,1) → phongSang (1,3) → nguoiSot (4,1) |
+| c2-2 | nhietKe (2,8) → omDau (2,8) → bopTay (2,1) → chamXH (1,3) → chao (1,9) |
+| c2-3 | remNang (4,4) → nhietKe (3,3) → anBung (2,1) |
+| c2-4 | machBt (3,6) → roRi (2,4) → dongHoHA (2,8) → dongHoCat (3,1) → truyenDich (3,5) |
+| c2-5 | batMach (2,9) → phongSang (2,1) → sach (3,4) → truyenDich (5,2) |
+| c2-6 | remNang (1,8) → roRi (4,0) → machBt (2,8) → nguoiSot (2,9) → phongKhach (2,6) |
+| c3-1 | hanhLang (4,2) → dongHoCat (4,9) → nguoiSot (2,2) |
+| c3-2 | anBung (3,8) → gan (2,3) → chauNhua (4,2) |
+| c3-3 | giayAn (1,9) → cuaTam (2,8) → nguoiSot (3,3) |
+| c3-4 | tayLanh (1,9) → cocTrong (1,6) → giuongDay (3,1) |
+| c3-5 | anhTrang (4,5) → dienThoai (2,2) → hanhLang (2,9) |
+| c3-6 | xeCapCuu (3,3) → cuaCapCuu (4,1) |
+| c4-1 | phongAm (2,9) → doHA (2,8) → oresol (4,3) → rotNuoc (2,2) |
+| c4-2 | banTayThuoc (4,0) → quayThuoc (2,5) → thuocDo (2,0) → gan (2,8) |
+| c4-3 | haiThuoc (2,6) → keThuoc (5,3) → roRi (4,3) → giuongMan (2,5) |
+| c4-4 | hopThuoc (4,2) → oresol (3,1) → hopThuoc (2,9) → truyenDich (3,9) |
+| c4-5 | rotNuoc (2,1) → oresol (1,8) → nuocCam (2,7) → rotNuoc (3,7) |
+| c4-6 | giuongMan (3,0) → batMach (4,0) → nguoiSot (3,1) |
+| c5-1 | giuongCot (3,3) → manHinh (2,4) → bungBau (1,1) → tayTreGia (1,6) → banDau (2,9) |
+| c5-2 | kyVB (3,3) → tayCuGia (4,3) → tayTreGia (1,2) → phongAm (2,0) → doHA (2,6) |
+| c5-3 | truyenDich (3,9) → chao (2,7) → buongNho (2,4) → ongMau (2,7) |
+| c5-4 | manHinh (2,0) → giuongCot (3,5) → batMach (1,9) → dongHoCat (2,4) |
+| c5-5 | hlSang (2,0) → truyenDich (3,9) |
+| c6-1 | giuongMan (2,6) → langQuang (2,2) → sanNha (4,4) |
+| c6-2 | luNuoc (4,7) → xoUp (1,9) → luNuoc (2,0) → lopXe (3,3) |
+| c6-3 | giuongMan (3,4) → xitMuoi (3,2) → luoiCuaSo (2,8) |
+| c6-4 | vacXin (2,6) → kyVB (3,7) → tayTreGia (2,0) → bongCon (1,8) → kyVB (3,8) |
+| c6-5 | vacXin (2,7) → sanNha (3,6) → tuVan (1,7) → hlSang (4,4) |
+| c6-6 | doNuoc (4,2) → nguoiSot (2,6) |
+| c7-1 | virus (3,1) → muoiHut (2,8) → anBung (2,4) → nguoiSot (2,4) |
+| c7-2 | oresol (2,3) → banTayThuoc (4,5) → hanhLang (2,6) → doNuoc (2,4) |
+| c7-3 | nhietKe (2,8) → hlSang (3,2) → chiaSe (3,1) → sach (4,1) → muoi (4,8) |
+
+Ảnh dùng nhiều nhất: nguoiSot 25,6 giây (5,4%), truyenDich 20,3 giây (4,3%), giuongMan 17,8 giây (3,8%), virus 15,6 giây (3,3%), nhietKe 15,0 giây (3,2%), hanhLang 14,9 giây (3,1%), muoi 13,4 giây (2,8%), sach 11,7 giây (2,5%). Tổng 76 ảnh khác nhau, không ảnh nào quá 6% thời lượng.
