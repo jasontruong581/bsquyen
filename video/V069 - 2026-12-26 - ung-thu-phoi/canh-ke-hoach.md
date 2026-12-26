@@ -144,3 +144,54 @@ Kiểm tra trước khi chốt: bài chính của video đăng liền trước (
 | 18-cua-so-gat-tan-sach.png | c0-3, c2-6, c6-1, c7-1 | tạo mới |
 
 Ước tính chi phí ảnh: 17 ảnh tạo mới × 0,0174 + 1 ảnh sửa × 0,0236 ≈ 0,32 USD (batch, chất lượng medium, 1536x1024; `node scripts/tao-anh.mjs V069 --dry-run` cho giá chính xác theo `video/gia-anh.json`), trần 2 USD. Ảnh sửa phải chờ ảnh gốc xong. Sau khi có ảnh: `scripts/tao-do-sau.py` để tạo `.sau.png` (parallax). **Chưa vẽ ảnh nào**: việc vẽ do phiên điều phối giữ khoá API.
+
+
+## Nhịp cảnh bản 2
+
+Bản đầu chỉ có 18 ảnh cho 39 cảnh (ảnh trung bình giữ 18 giây, ffmpeg đo được 26 lần đổi hình, cú dài nhất 55 giây). Bản 2 giữ nguyên lời đọc, mốc thời gian và nhạc, chỉ làm lại lớp hình: mỗi câu (hoặc mỗi ý nếu câu dài) một ảnh riêng, cắt thẳng ở đầu chữ (lùi 0,12 giây), đẩy vào/lùi ra nhẹ xen kẽ. Thẻ chữ xếp thành cột bên trái (x 70, rộng 980, kết thúc trước dòng phụ đề), ảnh rõ ở bên phải; ảnh chủ thể ở giữa được đẩy sang phải 0,17 để chừa chỗ cho thẻ. Các thẻ nhiều dòng đổi ảnh nền mỗi 3–5 giây. Cảnh con số sống còn vẫn không có SFX.
+
+Dữ liệu cắt hình ở `canh-lai/nhip.ts` (mỗi cảnh là danh sách cú cắt: ảnh, thời điểm, chuyển động), vẽ ở `canh-lai/chung.tsx`. Ảnh mới `19-…` đến `80-…` (62 ảnh) ghi trong `anh.json`, tất cả cùng chuỗi `style`; 6 ảnh vẽ lại một lượt vì sai chủ thể (28, 29, 39, 42, 44, 58).
+
+Tổng 159 cú hình, trung vị 3.10 giây, dài nhất 5.74 giây (kế hoạch, trước khi đo trên video đã dựng).
+
+| Cảnh | Số cú | Danh sách ảnh (thời lượng) |
+|---|---|---|
+| c0-1 | 6 | 01-phoi-trong-long-nguc.png (3.5s) → 27-trai-dat-ban-dem.png (4.9s) → 18-cua-so-gat-tan-sach.png (3.3s) → 19-hand-be-dieu-thuoc.png (1.0s) → 09-may-chup-ct.png (2.1s) → 16-may-xa-tri.png (1.9s) |
+| c0-2 | 6 | 02-cay-phe-quan.png (1.9s) → 20-nguoi-dung-ban-cong.png (1.2s) → 08-nguoi-ho-dem.png (1.8s) → 09-may-chup-ct.png (1.5s) → 12-mau-mo-lam-kinh.png (2.2s) → 21-mo-hinh-phoi-tren-ban.png (4.1s) |
+| c0-3 | 3 | 22-ong-nghe-tren-ban.png (2.5s) → 08-nguoi-ho-dem.png (5.3s) → 18-cua-so-gat-tan-sach.png (2.7s) |
+| c1-1 | 2 | 02-cay-phe-quan.png (3.9s) → 03-not-trong-phe-quan.png (2.6s) |
+| c1-2 | 4 | 23-te-bao-khong-nho.png (5.4s) → 24-te-bao-nho-dac.png (3.1s) → 25-te-bao-dang-tuyen.png (3.5s) → 26-phu-nu-di-bo-cong-vien.png (2.4s) |
+| c1-4 | 4 | 01-phoi-trong-long-nguc.png (2.9s) → 28-dong-nguoi-nhin-tu-tren.png (3.2s) → 29-hanh-lang-benh-vien-vang.png (2.5s) → 27-trai-dat-ban-dem.png (2.4s) |
+| c1-5 | 4 | 30-pho-xe-may-luc-hoang-hon.png (2.3s) → 31-day-ghe-cho-trong.png (5.1s) → 29-hanh-lang-benh-vien-vang.png (3.2s) → 20-nguoi-dung-ban-cong.png (3.0s) |
+| c1-7 | 4 | 18-cua-so-gat-tan-sach.png (2.0s) → 32-nha-ngoai-o-hoa-ky.png (5.5s) → 33-tay-vut-bao-thuoc.png (1.4s) → 09-may-chup-ct.png (2.1s) |
+| c2-1 | 3 | 05-khoi-thuoc-la.png (3.5s) → 34-gat-tan-day-dau-loc.png (4.4s) → 35-khoi-trong-lo-thuy-tinh.png (2.5s) |
+| c2-2 | 3 | 36-goc-ca-phe-via-he.png (4.8s) → 05-khoi-thuoc-la.png (3.9s) → 37-phong-khach-do-choi-khoi.png (2.3s) |
+| c2-3 | 4 | 38-nen-ham-co-vet-nut.png (5.0s) → 32-nha-ngoai-o-hoa-ky.png (3.0s) → 39-xuong-bui-cong-nghiep.png (4.1s) → 40-ong-xa-xe-tai-diesel.png (1.5s) |
+| c2-4 | 6 | 07-thanh-pho-suong-bui.png (3.9s) → 41-ong-khoi-nha-may-hoang-hon.png (3.7s) → 42-ban-tap-chi-khoa-hoc.png (2.7s) → 06-bep-than-nha-chat.png (3.3s) → 44-phong-khach-binh-yen.png (2.9s) → 43-ba-cu-tuoi-cay-tu-sau.png (2.3s) |
+| c2-6 | 4 | 19-hand-be-dieu-thuoc.png (3.2s) → 33-tay-vut-bao-thuoc.png (1.4s) → 37-phong-khach-do-choi-khoi.png (1.8s) → 18-cua-so-gat-tan-sach.png (3.6s) |
+| c3-1 | 3 | 03-not-trong-phe-quan.png (2.9s) → 44-phong-khach-binh-yen.png (3.4s) → 10-bac-si-xem-phim-ct.png (3.3s) |
+| c3-2 | 3 | 08-nguoi-ho-dem.png (3.4s) → 45-nguc-dau-vung-dau-nhoi.png (3.6s) → 46-nguoi-dung-nghi-tren-cau-thang.png (3.2s) |
+| c3-3 | 4 | 02-cay-phe-quan.png (3.1s) → 47-ao-rong-treo-tren-ghe.png (3.4s) → 48-bo-xuong-song-lung.png (4.2s) → 49-tay-bac-si-so-co.png (2.1s) |
+| c3-5 | 3 | 08-nguoi-ho-dem.png (3.0s) → 02-cay-phe-quan.png (2.5s) → 01-phoi-trong-long-nguc.png (3.2s) |
+| c3-6 | 4 | 50-cua-phong-kham-mo-he.png (3.3s) → 51-bac-si-va-benh-nhan-ban-tu-van.png (3.4s) → 34-gat-tan-day-dau-loc.png (4.1s) → 52-loi-vao-cap-cuu-ban-dem.png (3.3s) |
+| c4-1 | 4 | 01-phoi-trong-long-nguc.png (2.8s) → 09-may-chup-ct.png (4.6s) → 53-benh-nhan-nam-tren-ban-ct.png (2.0s) → 54-phim-x-quang-tren-hop-den.png (1.8s) |
+| c4-2 | 5 | 55-hai-cuon-huong-dan.png (1.7s) → 56-cap-vo-chong-di-bo.png (2.9s) → 05-khoi-thuoc-la.png (4.4s) → 60-ban-tu-van-hai-tach-tra.png (3.3s) → 34-gat-tan-day-dau-loc.png (3.1s) |
+| c4-3 | 4 | 10-bac-si-xem-phim-ct.png (1.8s) → 55-hai-cuon-huong-dan.png (4.6s) → 42-ban-tap-chi-khoa-hoc.png (4.1s) → 51-bac-si-va-benh-nhan-ban-tu-van.png (2.3s) |
+| c4-4 | 3 | 09-may-chup-ct.png (1.5s) → 17-tay-nam-tay-cham-soc.png (5.0s) → 57-kho-ho-so-luu-tru.png (3.7s) |
+| c4-5 | 5 | 58-can-dia-dong-thau.png (4.2s) → 04-te-bao-bat-thuong.png (2.3s) → 09-may-chup-ct.png (2.3s) → 59-phoi-co-not-nho-lanh-tinh.png (4.4s) → 60-ban-tu-van-hai-tach-tra.png (3.2s) |
+| c4-7 | 4 | 61-mat-ngoai-benh-vien-hien-dai.png (2.8s) → 09-may-chup-ct.png (5.2s) → 31-day-ghe-cho-trong.png (1.9s) → 10-bac-si-xem-phim-ct.png (3.0s) |
+| c5-1 | 4 | 54-phim-x-quang-tren-hop-den.png (2.7s) → 09-may-chup-ct.png (3.2s) → 62-tay-cam-phim-chup-doi-sang.png (3.1s) → 12-mau-mo-lam-kinh.png (4.8s) |
+| c5-2 | 3 | 63-khay-kim-sinh-thiet.png (1.9s) → 11-noi-soi-phe-quan.png (3.7s) → 10-bac-si-xem-phim-ct.png (4.7s) |
+| c5-3 | 6 | 12-mau-mo-lam-kinh.png (3.2s) → 64-xoan-adn-phat-sang.png (3.2s) → 13-thuoc-nham-trung-dich.png (4.3s) → 14-te-bao-mien-dich-nhan-ra.png (2.4s) → 65-tay-lay-mau-xet-nghiem.png (1.4s) → 65-tay-lay-mau-xet-nghiem.png (4.7s) |
+| c5-4 | 4 | 66-phong-may-pet-ct-sang.png (4.9s) → 67-may-mri-trong-phong-toi.png (1.6s) → 68-bon-bac-thang-phat-sang.png (2.4s) → 69-te-bao-tach-khoi-khoi-u.png (3.1s) |
+| c5-6 | 5 | 18-cua-so-gat-tan-sach.png (3.7s) → 42-ban-tap-chi-khoa-hoc.png (5.7s) → 03-not-trong-phe-quan.png (1.9s) → 70-mam-cay-tren-cua-so.png (3.1s) → 69-te-bao-tach-khoi-khoi-u.png (2.4s) |
+| c5-7 | 4 | 03-not-trong-phe-quan.png (3.6s) → 69-te-bao-tach-khoi-khoi-u.png (2.5s) → 28-dong-nguoi-nhin-tu-tren.png (2.1s) → 71-nguoi-dung-mot-minh-canh-cua-so.png (2.4s) |
+| c6-1 | 4 | 18-cua-so-gat-tan-sach.png (3.9s) → 72-dong-nguoi-tren-san-ga.png (3.4s) → 73-ban-tron-nhieu-ban-tay.png (2.9s) → 71-nguoi-dung-mot-minh-canh-cua-so.png (2.0s) |
+| c6-2 | 3 | 68-bon-bac-thang-phat-sang.png (2.6s) → 04-te-bao-bat-thuong.png (4.3s) → 16-may-xa-tri.png (1.7s) |
+| c6-3 | 4 | 15-phong-mo-trong.png (4.2s) → 74-tay-bac-si-phau-thuat.png (2.4s) → 16-may-xa-tri.png (3.4s) → 16-may-xa-tri.png (3.0s) |
+| c6-4 | 5 | 75-giot-dich-truyen.png (3.2s) → 13-thuoc-nham-trung-dich.png (2.8s) → 64-xoan-adn-phat-sang.png (4.0s) → 14-te-bao-mien-dich-nhan-ra.png (2.7s) → 76-te-bao-mien-dich-vay-khoi-u.png (3.0s) |
+| c6-6 | 5 | 17-tay-nam-tay-cham-soc.png (2.2s) → 77-ba-cu-ngoi-canh-cua-so.png (3.2s) → 78-tay-ca-nha-quanh-tach-tra.png (3.8s) → 18-cua-so-gat-tan-sach.png (4.3s) → 17-tay-nam-tay-cham-soc.png (1.4s) |
+| c6-7 | 4 | 70-mam-cay-tren-cua-so.png (3.4s) → 14-te-bao-mien-dich-nhan-ra.png (2.5s) → 17-tay-nam-tay-cham-soc.png (2.3s) → 10-bac-si-xem-phim-ct.png (2.0s) |
+| c7-1 | 3 | 01-phoi-trong-long-nguc.png (3.7s) → 05-khoi-thuoc-la.png (2.8s) → 26-phu-nu-di-bo-cong-vien.png (2.0s) |
+| c7-2 | 4 | 08-nguoi-ho-dem.png (2.5s) → 47-ao-rong-treo-tren-ghe.png (3.1s) → 56-cap-vo-chong-di-bo.png (3.2s) → 09-may-chup-ct.png (2.2s) |
+| c7-3 | 6 | 33-tay-vut-bao-thuoc.png (3.2s) → 79-tay-bac-si-dua-coc-nuoc.png (3.7s) → 17-tay-nam-tay-cham-soc.png (3.5s) → 80-tay-cam-dien-thoai-sang.png (2.3s) → 22-ong-nghe-tren-ban.png (4.1s) → 17-tay-nam-tay-cham-soc.png (4.8s) |
