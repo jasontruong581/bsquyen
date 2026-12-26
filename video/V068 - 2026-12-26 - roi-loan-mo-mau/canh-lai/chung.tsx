@@ -1,111 +1,17 @@
-/* Phần dùng chung của các cảnh V068: <Phan> = một cảnh ảnh AI (CanhAnh theo mốc cắt của cảnh) kèm lớp phủ 2D; <PhanCheo> = hai ảnh chéo dần trong một cảnh;
-   <Nen2D> = cảnh sơ đồ nền đỏ rượu không ảnh; ruy băng chương, thẻ chữ, khối ảnh cắt, ba thẻ lớn, bảng bốn loại bệnh bạch cầu.
-   Toạ độ nhãn theo ảnh gốc 1536x1024 (coords="anh", aspect 3/2). Ảnh: xem IMG. */
+/* Phần dùng chung của các cảnh V068 (bản nhịp nhanh): hình là một CHUỖI KHUNG liên tục, mỗi khung = một ảnh AI + máy riêng, cắt thẳng sang khung kế.
+   Khung nối nhau trên một trục giờ chung (không theo ranh giới cảnh lời đọc), mốc cắt lấy theo chữ trong timeline (`cut`).
+   Bố cục: ảnh rõ nằm bên phải (máy đẩy chủ thể sang phải `lech`), thẻ chữ nằm cột trái (`Cot`, `Cs`). Thẻ thuộc khung nào thì tự mờ hết trước khi khung đó cắt.
+   Toạ độ nhãn (callouts) theo ảnh gốc 1536x1024 (coords="anh", aspect 3/2). Ảnh: xem IMG. */
 import type {ReactNode} from 'react';
-import {AbsoluteFill} from 'remotion';
-import {P} from '../../src/timeline';
-import {CanhAnh, type CameraPose, type CanhAnhProps} from '../../src/common/canh-anh';
+import {Cat, Hien, MAU, RuyBangChuong} from '../../src/common/khuon-lai';
+import {CanhAnh, type Callout, type CameraPose, type Glow} from '../../src/common/canh-anh';
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
-import {Cat, Hien, MAU, RuyBangChuong} from '../../src/common/khuon-lai';
-import {LopPhu} from '../../src/common/khuon-lai-dong';
-import {Mini, TheNhe} from '../../src/common/khuon-lai-them';
-import {FONT} from '../../src/common/overlays';
-import {anh, C, CE, S} from './moc';
+import {TheNhe} from '../../src/common/khuon-lai-them';
+import {tl, W, S, anh} from './moc';
 
-/* Máy chạy mạnh hơn: mỗi cảnh ảnh đẩy/lùi ít nhất toiThieu (đổi hướng nếu chạm trần/sàn) và lia ngang/dọc nhẹ theo mã cảnh;
-   cảnh nghiêm (NGHIEM) chạy chậm hơn. Toạ độ nhãn tự theo máy nên vẫn trỏ đúng. */
-const NGHIEM = new Set(['c0-1', 'c3-3', 'c3-4']);
-const hatCanh = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 3);
-const kep = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
-export const manhHoa = (id: string, from?: CameraPose, to?: CameraPose): {from?: CameraPose; to?: CameraPose; parallax: number} => {
-  const nghiem = NGHIEM.has(id);
-  const parallax = nghiem ? 0.1 : 0.16;
-  if (!from) return {from, to, parallax};
-  const toiThieu = nghiem ? 0.34 : 0.6;
-  const h = hatCanh(id);
-  const s0 = from.scale ?? 1;
-  const doi = to ?? from;
-  let s1 = doi.scale ?? s0;
-  if (Math.abs(s1 - s0) < toiThieu) s1 = s1 >= s0 ? s0 + toiThieu : s0 - toiThieu;
-  if (s1 > 1.75) s1 = s0 - toiThieu;
-  if (s1 < 1.05) s1 = s0 + toiThieu;
-  let at = doi.at;
-  if (at && from.at && Math.abs(at.x - from.at.x) < 0.03 && Math.abs(at.y - from.at.y) < 0.03) {
-    const dx = (h % 2 ? 1 : -1) * (nghiem ? 0.06 : 0.16);
-    const dy = ((h >> 1) % 2 ? 1 : -1) * (nghiem ? 0.04 : 0.08);
-    at = {x: kep(at.x + dx, 0.3, 0.7), y: kep(at.y + dy, 0.35, 0.65)};
-  }
-  return {from, to: {...doi, scale: s1, at}, parallax};
-};
-
-export type PhanProps = Partial<Omit<CanhAnhProps, 'src' | 't'>> & {t: number; id: string; src: string; /** đến hết cảnh `denId` (mặc định cùng cảnh `id`) */ denId?: string; children?: ReactNode};
-
-/** Một cảnh ảnh AI: dựng trong [C(id), CE(denId ?? id)), máy chạy suốt khoảng đó, `children` là lớp phủ 2D vẽ trên ảnh (nằm trong CanhAnh nên tự mờ hết trước khi cảnh cắt) */
-export const Phan = ({t, id, src, denId, children, from: f0, to: t0, parallax, ...p}: PhanProps) => {
-  const den = CE(denId ?? id);
-  const m = manhHoa(id, f0, t0);
-  return (
-    <Cat t={t} tu={C(id)} den={den}>
-      <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={den} from={m.from} to={m.to} parallax={parallax ?? m.parallax} {...p}>
-        {children}
-      </CanhAnh>
-    </Cat>
-  );
-};
-
-/** Hai ảnh trong một cảnh: ảnh `src` từ đầu cảnh, ảnh `src2` chéo dần (`dai` giây) từ mốc `tCheo`. Mỗi ảnh có máy, nhãn và lớp phủ riêng:
- *  nhãn/thẻ của ảnh đầu mờ hết trước khi chéo, của ảnh sau chỉ hiện sau khi chéo xong. Chỉ hai canvas WebGL cùng lúc trong `dai` giây. */
-export const PhanCheo = ({t, id, src, src2, tCheo, dai = 1.5, p1 = {}, p2 = {}, kids1, kids2, denId}: {t: number; id: string; src: string; src2: string; tCheo: number; dai?: number; p1?: Partial<Omit<CanhAnhProps, 'src' | 't'>>; p2?: Partial<Omit<CanhAnhProps, 'src' | 't'>>; kids1?: ReactNode; kids2?: ReactNode; denId?: string}) => {
-  const den = CE(denId ?? id);
-  const vao = P(t, tCheo, dai);
-  const m1 = manhHoa(id, p1.from, p1.to);
-  const m2 = manhHoa(id, p2.from, p2.to);
-  return (
-    <>
-      <Cat t={t} tu={C(id)} den={tCheo + dai + 0.05}>
-        <CanhAnh t={t} src={anh(src)} coords="anh" aspect={3 / 2} start={C(id)} end={tCheo + dai} hetCanh={tCheo + 0.25} {...p1} from={m1.from} to={m1.to} parallax={p1.parallax ?? m1.parallax}>
-          {kids1}
-        </CanhAnh>
-      </Cat>
-      <Cat t={t} tu={tCheo} den={den}>
-        <div style={{position: 'absolute', inset: 0, opacity: vao}}>
-          <CanhAnh t={t} src={anh(src2)} coords="anh" aspect={3 / 2} start={tCheo} end={den} {...p2} from={m2.from} to={m2.to} parallax={p2.parallax ?? m2.parallax}>
-            {kids2}
-          </CanhAnh>
-        </div>
-      </Cat>
-    </>
-  );
-};
-
-/** Nền đỏ rượu cho cảnh sơ đồ (không ảnh AI): hai quầng sáng trôi chậm + chấm mờ, không đứng yên. Thẻ con tự mờ hết trước khi cảnh cắt (LopPhu). */
-export const Nen2D = ({t, id, denId, children}: {t: number; id: string; denId?: string; children?: ReactNode}) => {
-  const tu = C(id);
-  const den = CE(denId ?? id);
-  const a = 0.5 + 0.5 * Math.sin(t * 0.35);
-  const b = 0.5 + 0.5 * Math.sin(t * 0.27 + 1.7);
-  return (
-    <Cat t={t} tu={tu} den={den}>
-      <AbsoluteFill style={{background: `radial-gradient(ellipse at ${28 + 18 * a}% ${34 + 14 * b}%, #5a1630 0%, #2a0813 46%, #14040a 100%)`}}>
-        <AbsoluteFill style={{background: `radial-gradient(circle at ${76 - 16 * b}% ${72 - 12 * a}%, rgba(214,92,64,0.16) 0%, rgba(214,92,64,0) 42%)`}} />
-        {Array.from({length: 26}, (_, i) => {
-          const x = (i * 331) % 1920;
-          const y0 = (i * 197) % 1080;
-          const y = (y0 - t * (6 + (i % 5) * 3) + 1080 * 4) % 1080;
-          return <div key={i} style={{position: 'absolute', left: x, top: y, width: 6 + (i % 4) * 3, height: 6 + (i % 4) * 3, borderRadius: '50%', background: 'rgba(255,196,150,0.10)'}} />;
-        })}
-        <LopPhu t={t} den={den}>
-          {children}
-        </LopPhu>
-      </AbsoluteFill>
-    </Cat>
-  );
-};
-
-/** Tên chương cho ruy băng (chương 0 "Mở đầu" cũng có) */
-export const TEN_CHUONG = ['Mở đầu', 'Mỡ máu là gì', 'LDL, HDL và triglyceride', 'Mỡ máu và xơ vữa động mạch', 'Khi nào cần xét nghiệm', 'Vì sao mỡ máu tăng', 'Thuốc statin', 'Lời kết'];
-export const Chuong = ({t, id, so}: {t: number; id: string; so: number}) => <RuyBangChuong t={t} tu={S(id) + 0.2} text={so === 0 ? TEN_CHUONG[0] : `Chương ${so} · ${TEN_CHUONG[so]}`} />;
+/** Mốc cắt theo chữ: giây của chữ `word` (lần thứ `nth`) trong cảnh `id`, sớm hơn `off` giây để hình đổi ngay trước khi chữ được đọc */
+export const cut = (id: string, word: string, nth = 0, off = -0.12) => W(id, word, nth) + off;
 
 /** Tên tệp ảnh (trong public/roi-loan-mo-mau/anh/) */
 export const IMG = {
@@ -127,96 +33,245 @@ export const IMG = {
   lyTam: '16-ong-mau-ly-tam.png',
   theHen: '17-the-hen-kham-ban-lam-viec.png',
   cuaSo: '18-cua-so-bang-trai-cay-sang.png',
+  gioCat: '19-gio-cat.png',
+  dauNoi: '20-dau-noi-tren-nuoc.png',
+  ghe: '21-ghe-cho-kham.png',
+  sachYk: '22-sach-y-khoa.png',
+  diBo: '23-di-bo-nhanh.png',
+  tra: '24-tach-tra-am.png',
+  tinhThe: '25-tinh-the-giot-dau.png',
+  ongDuc: '26-ong-huyet-tuong-duc.png',
+  teBao: '27-te-bao.png',
+  gan: '28-gan.png',
+  trungThit: '29-trung-thit-pho-mai.png',
+  com: '30-bat-com-nong.png',
+  duongXe: '31-con-duong-hoang-hon.png',
+  xeTai: '32-xe-tai-cho-thung.png',
+  xeUn: '33-xe-un-u-ven-duong.png',
+  xeThu: '34-xe-thu-gom.png',
+  manhGhep: '35-manh-ghep.png',
+  pipet: '36-pipet-xet-nghiem.png',
+  tuongTrong: '37-ong-huyet-tuong-trong.png',
+  tuongHoi: '38-ong-huyet-tuong-hoi-duc.png',
+  toGiay: '39-tay-cam-to-giay.png',
+  kinhLup: '40-kinh-lup-to-giay-trang.png',
+  tayBs: '41-tay-bac-si.png',
+  mayHa: '42-may-huyet-ap-may-duong.png',
+  machHep: '43-mach-hep-vong-xo.png',
+  adn: '44-chuoi-adn.png',
+  quaDat: '45-qua-dia-cau.png',
+  treEm: '46-tre-em-di-hoc.png',
+  hocSinh: '47-hoc-sinh-ban-hoc.png',
+  xeDap: '48-xe-dap-sang-som.png',
+  gianCo: '49-gian-co-buoi-sang.png',
+  mayPt: '50-may-phan-tich-mau.png',
+  diaTrong: '51-dia-trong-nhin-an.png',
+  soTay: '52-nam-cuon-so.png',
+  capDoi: '53-cap-doi-cong-vien.png',
+  mayDuong: '54-may-do-duong-huyet.png',
+  ongTra: '55-ong-ngoi-ban-tra.png',
+  baVuon: '56-ba-cham-vuon.png',
+  pho: '57-pho-xe-may-hoang-hon.png',
+  quanNuong: '58-quan-nuong-via-he.png',
+  lyBia: '59-ly-bia-gat-tan.png',
+  thanGan: '60-than-va-gan.png',
+  olive: '61-dau-olive-bo.png',
+  moHeo: '62-mo-heo-thit-ba-chi.png',
+  caThu: '63-ca-thu-ca-hoi.png',
+  duongSinh: '64-tap-duong-sinh.png',
+  dauDau: '65-nguoi-dau-dau.png',
+  dauGiuong: '66-dau-giuong-ban-dem.png',
+  xoaBop: '67-xoa-bop-bap-chan.png',
+  buoi: '68-buoi-nua-qua.png',
+  duocSi: '69-tay-duoc-si.png',
+  bau: '70-bung-bau-tay-om.png',
+  loThuoc: '71-lo-thuoc-tron.png',
+  tpcn: '72-ke-thuc-pham-chuc-nang.png',
+  dienThoai: '73-chuyen-dien-thoai.png',
+  ghiChep: '74-tay-bac-si-ghi-chep.png',
 } as const;
 
-/** Thẻ kính nhẹ một dòng: biểu tượng + chữ (+ dòng phụ), hiện lúc `tu`. gach = gạch chéo lên biểu tượng. mau = MAU.do cho viền đỏ. */
-export const TheChu = ({t, tu, den, x, y, w, icon, mau = MAU.ham, text, phu, co: co0 = 44, sang = false, gach = false, dac = true}: {t: number; tu: number; den?: number; x: number; y: number; w: number; icon?: string; mau?: string; text: string; phu?: string; co?: number; sang?: boolean; gach?: boolean; /** nền đặc hơn (khi đứng trên ảnh sáng hoặc cảnh sơ đồ) */ dac?: boolean}) => {
+/** Vị trí chủ thể chính trên ảnh gốc (phân số x, y): máy lấy điểm này làm tâm rồi đẩy sang phải để chừa cột chữ bên trái */
+export const CHU_THE: Record<string, [number, number]> = {
+  [IMG.machCat]: [0.62, 0.28],
+  [IMG.xoVua]: [0.62, 0.3],
+  [IMG.lipo]: [0.5, 0.25],
+  [IMG.chien]: [0.5, 0.35],
+  [IMG.caRau]: [0.5, 0.4],
+  [IMG.ongMau]: [0.7, 0.35],
+  [IMG.giay]: [0.55, 0.4],
+  [IMG.tim]: [0.5, 0.4],
+  [IMG.nao]: [0.5, 0.35],
+  [IMG.vienThuoc]: [0.35, 0.3],
+  [IMG.hopThuoc]: [0.5, 0.28],
+  [IMG.buaCom]: [0.5, 0.25],
+  [IMG.thuocBe]: [0.45, 0.4],
+  [IMG.can]: [0.55, 0.4],
+  [IMG.nuocNgot]: [0.55, 0.4],
+  [IMG.lyTam]: [0.5, 0.4],
+  [IMG.theHen]: [0.5, 0.4],
+  [IMG.cuaSo]: [0.62, 0.3],
+  [IMG.gioCat]: [0.74, 0.4],
+  [IMG.dauNoi]: [0.74, 0.42],
+  [IMG.ghe]: [0.74, 0.45],
+  [IMG.sachYk]: [0.63, 0.4],
+  [IMG.diBo]: [0.78, 0.36],
+  [IMG.tra]: [0.74, 0.3],
+  [IMG.tinhThe]: [0.7, 0.33],
+  [IMG.ongDuc]: [0.75, 0.4],
+  [IMG.teBao]: [0.68, 0.36],
+  [IMG.gan]: [0.68, 0.38],
+  [IMG.trungThit]: [0.68, 0.35],
+  [IMG.com]: [0.72, 0.3],
+  [IMG.duongXe]: [0.62, 0.4],
+  [IMG.xeTai]: [0.72, 0.42],
+  [IMG.xeUn]: [0.68, 0.35],
+  [IMG.xeThu]: [0.58, 0.4],
+  [IMG.manhGhep]: [0.68, 0.35],
+  [IMG.pipet]: [0.72, 0.4],
+  [IMG.tuongTrong]: [0.73, 0.42],
+  [IMG.tuongHoi]: [0.74, 0.42],
+  [IMG.toGiay]: [0.72, 0.35],
+  [IMG.kinhLup]: [0.68, 0.45],
+  [IMG.tayBs]: [0.68, 0.38],
+  [IMG.mayHa]: [0.68, 0.35],
+  [IMG.machHep]: [0.62, 0.37],
+  [IMG.adn]: [0.68, 0.32],
+  [IMG.quaDat]: [0.68, 0.36],
+  [IMG.treEm]: [0.7, 0.4],
+  [IMG.hocSinh]: [0.71, 0.4],
+  [IMG.xeDap]: [0.78, 0.42],
+  [IMG.gianCo]: [0.71, 0.4],
+  [IMG.mayPt]: [0.72, 0.42],
+  [IMG.diaTrong]: [0.68, 0.4],
+  [IMG.soTay]: [0.69, 0.4],
+  [IMG.capDoi]: [0.72, 0.42],
+  [IMG.mayDuong]: [0.66, 0.42],
+  [IMG.ongTra]: [0.7, 0.35],
+  [IMG.baVuon]: [0.64, 0.38],
+  [IMG.pho]: [0.7, 0.3],
+  [IMG.quanNuong]: [0.62, 0.38],
+  [IMG.lyBia]: [0.7, 0.38],
+  [IMG.thanGan]: [0.68, 0.38],
+  [IMG.olive]: [0.68, 0.38],
+  [IMG.moHeo]: [0.68, 0.4],
+  [IMG.caThu]: [0.62, 0.4],
+  [IMG.duongSinh]: [0.62, 0.4],
+  [IMG.dauDau]: [0.69, 0.4],
+  [IMG.dauGiuong]: [0.65, 0.35],
+  [IMG.xoaBop]: [0.6, 0.45],
+  [IMG.buoi]: [0.65, 0.38],
+  [IMG.duocSi]: [0.7, 0.4],
+  [IMG.bau]: [0.7, 0.4],
+  [IMG.loThuoc]: [0.67, 0.42],
+  [IMG.tpcn]: [0.7, 0.4],
+  [IMG.dienThoai]: [0.62, 0.4],
+  [IMG.ghiChep]: [0.66, 0.4],
+};
+
+export type Khung = {
+  /** giây bắt đầu khung (khung kết thúc khi khung kế bắt đầu) */
+  tu: number;
+  src: string;
+  /** phóng đầu, phóng cuối */
+  z: [number, number];
+  /** tâm ngắm đầu / cuối (phân số ảnh gốc); mặc định chủ thể của ảnh */
+  a?: [number, number];
+  b?: [number, number];
+  /** mức đẩy chủ thể sang phải, phân số bề rộng khung (0 = giữa khung) */
+  lech?: number;
+  parallax?: number;
+  moDau?: boolean;
+  callouts?: Callout[];
+  glow?: Glow;
+  /** lớp phủ 2D (thẻ chữ, nguồn, số liệu) của riêng khung này */
+  ve?: (t: number) => ReactNode;
+};
+
+const poseTu = (s: number, p: [number, number], lech: number): CameraPose => ({scale: s, at: {x: p[0] - lech / s, y: p[1]}});
+
+/** Dựng khung đang chạy ở giây `t` trong dãy `ds` (đã xếp theo `tu` tăng dần). Mỗi lần chỉ có một khung trên màn hình. */
+export const Chuoi = ({t, ds}: {t: number; ds: Khung[]}) => {
+  let i = -1;
+  for (let k = 0; k < ds.length; k++) if (ds[k].tu <= t) i = k;
+  if (i < 0) return null;
+  const k = ds[i];
+  const den = ds[i + 1]?.tu ?? tl.total;
+  const p0 = k.a ?? CHU_THE[k.src] ?? [0.6, 0.35];
+  const lech = k.lech ?? Math.max(0, Math.min(0.2, 0.66 - p0[0]));
+  const p1 = k.b ?? p0;
+  return (
+    <Cat t={t} tu={k.tu} den={den}>
+      <CanhAnh
+        key={i}
+        t={t}
+        src={anh(k.src)}
+        coords="anh"
+        aspect={3 / 2}
+        start={k.tu}
+        end={den}
+        hetCanh={den}
+        from={poseTu(k.z[0], p0, lech)}
+        to={poseTu(k.z[1], p1, lech)}
+        parallax={k.parallax ?? 0.15}
+        moDau={k.moDau}
+        callouts={k.callouts}
+        glow={k.glow}
+      >
+        {k.ve?.(t)}
+      </CanhAnh>
+    </Cat>
+  );
+};
+
+/** Kiểm tra dãy khung: đúng thứ tự thời gian (gọi một lần khi nạp) */
+export const xepKhung = (ds: Khung[]): Khung[] => {
+  for (let i = 1; i < ds.length; i++) if (!(ds[i].tu > ds[i - 1].tu)) throw new Error(`Khung ${i} (${ds[i].src}) bắt đầu ${ds[i].tu.toFixed(2)} không sau khung trước ${ds[i - 1].tu.toFixed(2)}`);
+  return ds;
+};
+
+/* ---------- thẻ chữ cột trái ---------- */
+
+/** Cột thẻ xếp dọc tự giãn: thẻ hiện lần lượt theo lời, thẻ sau nằm dưới thẻ trước (không cần toạ độ riêng) */
+export const Cot = ({x = 60, y = 160, w = 800, children}: {x?: number; y?: number; w?: number; children: ReactNode}) => (
+  <div style={{position: 'absolute', left: x, top: y, width: w, display: 'flex', flexDirection: 'column', gap: 18}}>{children}</div>
+);
+
+export type ChOpt = {mau?: string; phu?: string; co?: number; sang?: boolean; gach?: boolean; /** giây mờ hẳn (mặc định tới hết khung) */ den?: number};
+/** Thẻ kính một mục: biểu tượng + chữ (+ dòng phụ). Đặt trong <Cot>. */
+export const Ch = ({t, tu, icon, text, mau = MAU.ham, phu, co: co0 = 40, sang = false, gach = false, den}: {t: number; tu: number; icon?: string; text: string} & ChOpt) => {
   const cc = useCoChu();
   const co = cc(co0);
   return (
-    <Hien t={t} tu={tu} den={den} dy={0} style={{position: 'absolute', left: x, top: y, width: w}}>
-      <TheNhe sang={sang} style={{padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 24, borderColor: mau === MAU.do ? MAU.do : undefined, background: dac ? 'rgba(26,5,10,0.78)' : undefined}}>
+    <Hien t={t} tu={tu} den={den} dy={0}>
+      <TheNhe sang={sang} style={{padding: '18px 26px', display: 'flex', alignItems: 'center', gap: 22, borderColor: mau === MAU.do ? MAU.do : undefined, background: 'rgba(26,5,10,0.8)'}}>
         {icon && (
-          <div style={{position: 'relative', width: co + 40, height: co + 40, flexShrink: 0}}>
-            <BieuTuong ten={icon} size={co + 40} color={mau} />
-            {gach && <GachCheo size={co + 40} />}
+          <div style={{position: 'relative', width: co + 34, height: co + 34, flexShrink: 0}}>
+            <BieuTuong ten={icon} size={co + 34} color={mau} />
+            {gach && <GachCheo size={co + 34} />}
           </div>
         )}
         <div>
           <Chu style={{fontWeight: 800, fontSize: co, lineHeight: 1.2}}>{text}</Chu>
-          {phu && <Chu style={{fontWeight: 500, fontSize: cc(Math.round(co * 0.7)), marginTop: 4, color: 'rgba(255,255,255,0.88)'}}>{phu}</Chu>}
+          {phu && <Chu style={{fontWeight: 500, fontSize: cc(Math.round(co * 0.72)), marginTop: 4, color: 'rgba(255,255,255,0.88)'}}>{phu}</Chu>}
         </div>
       </TheNhe>
     </Hien>
   );
 };
 
-/** Khối ảnh cắt có băng chữ ở đáy, hiện lúc `tu` */
-export const Khoi = ({t, tu, x, y, w, h, src, pos = '50% 50%', zoom = 1.4, nhan, icon, sang = false, co: co0 = 40}: {t: number; tu: number; x: number; y: number; w: number; h: number; src: string; pos?: string; zoom?: number; nhan: string; icon?: string; sang?: boolean; co?: number}) => {
-  const co = useCoChu()(co0);
-  return (
-    <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: x, top: y, width: w, height: h}}>
-      <Mini src={src} pos={pos} zoom={zoom} t={t} tu={tu} troi={0.012} style={{width: '100%', height: '100%', borderRadius: 26, border: `4px solid ${sang ? MAU.ham : 'rgba(255,255,255,0.4)'}`, boxShadow: sang ? '0 0 34px rgba(255,179,71,0.35), 0 12px 34px rgba(0,0,0,0.5)' : '0 12px 34px rgba(0,0,0,0.5)'}}>
-        <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '14px 22px 16px', background: 'linear-gradient(to top, rgba(20,3,8,0.92) 55%, rgba(20,3,8,0))', color: '#fff', fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 14}}>
-          {icon && <BieuTuong ten={icon} size={co + 18} color={sang ? MAU.ham : '#ffd9c2'} />}
-          <Chu style={{fontWeight: 800, fontSize: co, lineHeight: 1.15}}>{nhan}</Chu>
-        </div>
-      </Mini>
-    </Hien>
-  );
-};
-
-/** Mũi tên nối hai khối (hiện lúc `tu`) */
-export const Mui = ({t, tu, x, y, size = 90}: {t: number; tu: number; x: number; y: number; size?: number}) => (
-  <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: x, top: y}}>
-    <BieuTuong ten="nutChiSe" size={size} color="#fff" width={5} />
-  </Hien>
+/** Mục rút gọn: [giây hiện, biểu tượng, chữ, tuỳ chọn] */
+export type ChMuc = [number, string, string, ChOpt?];
+/** Cột thẻ từ danh sách mục: các thẻ hiện lần lượt theo giây của từng mục */
+export const Cs = ({t, m, x, y, w}: {t: number; m: ChMuc[]; x?: number; y?: number; w?: number}) => (
+  <Cot x={x} y={y} w={w}>
+    {m.map(([tu, icon, text, o], i) => (
+      <Ch key={i} t={t} tu={tu} icon={icon} text={text} {...o} />
+    ))}
+  </Cot>
 );
 
-/** Bước: thẻ cao có biểu tượng lớn, chữ và dòng phụ (chuỗi 3 bước) */
-export const BuocThe = ({t, tu, x, y, w, icon, text, phu, sang = false, co: co0 = 38}: {t: number; tu: number; x: number; y: number; w: number; icon: string; text: string; phu?: string; sang?: boolean; co?: number}) => {
-  const cc = useCoChu();
-  const co = cc(co0);
-  return (
-    <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: x, top: y, width: w}}>
-      <TheNhe sang={sang} style={{padding: '22px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, textAlign: 'center', background: 'rgba(26,5,10,0.72)'}}>
-        <BieuTuong ten={icon} size={96} color={MAU.ham} />
-        <Chu style={{fontWeight: 800, fontSize: co, lineHeight: 1.2}}>{text}</Chu>
-        {phu && <Chu style={{fontWeight: 500, fontSize: cc(Math.round(co * 0.75)), color: 'rgba(255,255,255,0.88)'}}>{phu}</Chu>}
-      </TheNhe>
-    </Hien>
-  );
-};
-
-/** Hàng thẻ lớn (2 đến 4 thẻ cạnh nhau): mỗi thẻ có biểu tượng, tiêu đề, dòng phụ hiện muộn hơn (`tPhu`). `tapTrung` = giây từ đó thẻ số 0 sáng, các thẻ khác mờ 40 %. */
-export type TheLon = {icon: string; text: string; phu?: string; t: number; tPhu?: number};
-export const HangTheLon = ({t, muc, x, y, w, h, tapTrung, co: co0 = 52}: {t: number; muc: TheLon[]; x: number; y: number; w: number; h: number; tapTrung?: number; co?: number}) => {
-  const cc = useCoChu();
-  const co = cc(co0);
-  const gap = 40;
-  const cw = (w - gap * (muc.length - 1)) / muc.length;
-  const tt = tapTrung !== undefined && t >= tapTrung;
-  return (
-    <>
-      {muc.map((m, i) => {
-        const vao = P(t, m.t, 0.4);
-        if (t < m.t) return null;
-        const sang = tt ? i === 0 : t < (muc[i + 1]?.t ?? Infinity);
-        const mo = tt && i > 0 ? 0.4 : 1;
-        return (
-          <div key={i} style={{position: 'absolute', left: x + i * (cw + gap), top: y, width: cw, height: h, opacity: vao * mo, transform: `translateY(${(1 - vao) * 26}px) scale(${sang ? 1.03 : 1})`}}>
-            <TheNhe sang={sang} style={{height: '100%', boxSizing: 'border-box', padding: '0 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', background: 'rgba(26,5,10,0.74)'}}>
-              <BieuTuong ten={m.icon} size={112} color={sang ? MAU.ham : '#ffd9c2'} />
-              <Chu style={{fontWeight: 900, fontSize: co, lineHeight: 1.15}}>{m.text}</Chu>
-              {m.phu && m.tPhu !== undefined && (
-                <div style={{opacity: P(t, m.tPhu, 0.4)}}>
-                  <Chu style={{fontWeight: 600, fontSize: cc(Math.round(co * 0.6)), lineHeight: 1.25, color: 'rgba(255,255,255,0.9)'}}>{m.phu}</Chu>
-                </div>
-              )}
-            </TheNhe>
-          </div>
-        );
-      })}
-    </>
-  );
-};
+/** Tên chương cho ruy băng (chương 0 "Mở đầu" cũng có) */
+export const TEN_CHUONG = ['Mở đầu', 'Mỡ máu là gì', 'LDL, HDL và triglyceride', 'Mỡ máu và xơ vữa động mạch', 'Khi nào cần xét nghiệm', 'Vì sao mỡ máu tăng', 'Thuốc statin', 'Lời kết'];
+/** Ruy băng chương: vẽ ở lớp ngoài chuỗi khung nên không bị cắt khi khung đổi */
+export const Chuong = ({t, id, so}: {t: number; id: string; so: number}) => <RuyBangChuong t={t} tu={S(id) + 0.2} text={so === 0 ? TEN_CHUONG[0] : `Chương ${so} · ${TEN_CHUONG[so]}`} />;

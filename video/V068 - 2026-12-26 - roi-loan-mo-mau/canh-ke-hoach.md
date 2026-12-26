@@ -146,3 +146,156 @@ Kiểm tra trước khi chốt: bài chính của video đăng liền trước (
 | 18-cua-so-bang-trai-cay-sang.png | c0-3, c3-6, c7-1 | tạo mới |
 
 Ước tính chi phí ảnh: 17 ảnh tạo mới × 0,0174 + 1 ảnh sửa × 0,0236 ≈ 0,32 USD (batch, chất lượng medium, 1536x1024; `node scripts/tao-anh.mjs V068 --dry-run` cho giá chính xác theo `video/gia-anh.json`), trần 2 USD. Ảnh sửa phải chờ ảnh gốc xong. Sau khi có ảnh: `scripts/tao-do-sau.py` để tạo `.sau.png` (parallax). **Chưa vẽ ảnh nào**: việc vẽ do phiên điều phối giữ khoá API.
+
+
+## Nhịp cảnh bản 2
+
+Lý do: chủ kênh phản hồi video dài nhịp chậm, ít hình. Bản 2 giữ nguyên giọng, kịch bản, mốc thời gian và nhạc; chỉ dựng lại hình.
+
+- Cảnh không còn gắn với ranh giới đoạn lời: toàn bộ video là một dãy 138 khung hình cắt theo mốc từ (`cut(id, từ, lần)` trong `canh-lai/chung.tsx`), mỗi khung một ảnh riêng ứng với câu hoặc ý đang nói.
+- Trung vị 3,7 giây một khung, khung dài nhất 7,0 giây (trừ khung cuối có màn kết 8,7 giây). Ảnh chiếm nhiều nhất là ảnh 08 (25 giây, 5,0% thời lượng).
+- Mỗi khung: ảnh rõ nét một phía (chủ thể lệch phải), thẻ chữ ở cột trái. Nhiều thẻ trong một câu thì ảnh phía sau đổi theo từng ý (4–5 giây). Ảnh chuyển động bằng đẩy máy, xoay nhẹ và thị sai theo bản đồ sâu.
+- Giữ nguyên toàn bộ chữ, con số và dòng nguồn của bản 1. "Nam 45–65, nữ 55–65" tách thành hai thẻ.
+- Ảnh mới: 56 ảnh (19–74), vẽ một mẻ; ảnh 64 vẽ lại một lần vì lộ mặt nghiêng. Không dùng ảnh `from`. Chi phí ảnh mới 0,9886 USD, tổng V068 1,3074 USD.
+- Bảng khung (số thứ tự, giây bắt đầu, độ dài giây, ảnh):
+
+| # | Bắt đầu | Dài | Ảnh |
+|---|---|---|---|
+| 0 | 0.00 | 3.13 | 01-mach-mau-cat-ngang.png |
+| 1 | 3.13 | 2.37 | 19-gio-cat.png |
+| 2 | 5.50 | 3.06 | 06-ong-mau-xet-nghiem.png |
+| 3 | 8.56 | 1.36 | 16-ong-mau-ly-tam.png |
+| 4 | 9.92 | 4.01 | 03-hat-lipoprotein.png |
+| 5 | 13.93 | 3.65 | 08-tim-dong-mach-vanh.png |
+| 6 | 17.58 | 2.09 | 21-ghe-cho-kham.png |
+| 7 | 19.67 | 1.96 | 10-vien-thuoc-ly-nuoc.png |
+| 8 | 21.63 | 4.09 | 22-sach-y-khoa.png |
+| 9 | 25.72 | 4.92 | 18-cua-so-bang-trai-cay-sang.png |
+| 10 | 30.64 | 2.47 | 23-di-bo-nhanh.png |
+| 11 | 33.11 | 2.75 | 24-tach-tra-am.png |
+| 12 | 35.86 | 3.71 | 16-ong-mau-ly-tam.png |
+| 13 | 39.57 | 3.25 | 25-tinh-the-giot-dau.png |
+| 14 | 42.82 | 3.62 | 26-ong-huyet-tuong-duc.png |
+| 15 | 46.44 | 5.85 | 27-te-bao.png |
+| 16 | 52.29 | 3.85 | 18-cua-so-bang-trai-cay-sang.png |
+| 17 | 56.14 | 3.14 | 28-gan.png |
+| 18 | 59.28 | 5.18 | 29-trung-thit-pho-mai.png |
+| 19 | 64.46 | 4.33 | 30-bat-com-nong.png |
+| 20 | 68.79 | 3.66 | 15-nuoc-ngot-duong.png |
+| 21 | 72.45 | 2.29 | 15-nuoc-ngot-duong.png |
+| 22 | 74.74 | 2.01 | 20-dau-noi-tren-nuoc.png |
+| 23 | 76.75 | 5.19 | 03-hat-lipoprotein.png |
+| 24 | 81.94 | 3.10 | 03-hat-lipoprotein.png |
+| 25 | 85.04 | 2.05 | 31-con-duong-hoang-hon.png |
+| 26 | 87.09 | 3.94 | 32-xe-tai-cho-thung.png |
+| 27 | 91.03 | 5.10 | 33-xe-un-u-ven-duong.png |
+| 28 | 96.13 | 3.90 | 02-mang-xo-vua.png |
+| 29 | 100.03 | 3.23 | 34-xe-thu-gom.png |
+| 30 | 103.27 | 4.75 | 28-gan.png |
+| 31 | 108.01 | 5.27 | 08-tim-dong-mach-vanh.png |
+| 32 | 113.28 | 2.25 | 35-manh-ghep.png |
+| 33 | 115.53 | 5.33 | 06-ong-mau-xet-nghiem.png |
+| 34 | 120.86 | 5.65 | 36-pipet-xet-nghiem.png |
+| 35 | 126.51 | 5.72 | 16-ong-mau-ly-tam.png |
+| 36 | 132.23 | 3.55 | 37-ong-huyet-tuong-trong.png |
+| 37 | 135.78 | 3.45 | 38-ong-huyet-tuong-hoi-duc.png |
+| 38 | 139.23 | 3.99 | 26-ong-huyet-tuong-duc.png |
+| 39 | 143.22 | 5.19 | 39-tay-cam-to-giay.png |
+| 40 | 148.41 | 3.76 | 40-kinh-lup-to-giay-trang.png |
+| 41 | 152.17 | 3.90 | 41-tay-bac-si.png |
+| 42 | 156.07 | 4.25 | 17-the-hen-kham-ban-lam-viec.png |
+| 43 | 160.32 | 1.72 | 42-may-huyet-ap-may-duong.png |
+| 44 | 162.04 | 3.37 | 13-dieu-thuoc-gay-doi.png |
+| 45 | 165.41 | 2.76 | 01-mach-mau-cat-ngang.png |
+| 46 | 168.17 | 4.57 | 02-mang-xo-vua.png |
+| 47 | 172.74 | 3.80 | 25-tinh-the-giot-dau.png |
+| 48 | 176.54 | 3.10 | 43-mach-hep-vong-xo.png |
+| 49 | 179.64 | 4.48 | 02-mang-xo-vua.png |
+| 50 | 184.12 | 5.21 | 26-ong-huyet-tuong-duc.png |
+| 51 | 189.33 | 2.74 | 12-bua-com-gia-dinh.png |
+| 52 | 192.07 | 5.68 | 08-tim-dong-mach-vanh.png |
+| 53 | 197.75 | 1.95 | 08-tim-dong-mach-vanh.png |
+| 54 | 199.70 | 4.59 | 09-mach-mau-nao.png |
+| 55 | 204.29 | 4.43 | 45-qua-dia-cau.png |
+| 56 | 208.72 | 4.40 | 08-tim-dong-mach-vanh.png |
+| 57 | 213.12 | 2.49 | 19-gio-cat.png |
+| 58 | 215.61 | 2.69 | 46-tre-em-di-hoc.png |
+| 59 | 218.30 | 4.70 | 06-ong-mau-xet-nghiem.png |
+| 60 | 223.00 | 5.38 | 48-xe-dap-sang-som.png |
+| 61 | 228.38 | 4.12 | 11-hop-chia-thuoc-tuan.png |
+| 62 | 232.50 | 2.45 | 49-gian-co-buoi-sang.png |
+| 63 | 234.95 | 3.76 | 16-ong-mau-ly-tam.png |
+| 64 | 238.71 | 3.34 | 49-gian-co-buoi-sang.png |
+| 65 | 242.05 | 3.15 | 06-ong-mau-xet-nghiem.png |
+| 66 | 245.20 | 5.11 | 50-may-phan-tich-mau.png |
+| 67 | 250.31 | 5.58 | 51-dia-trong-nhin-an.png |
+| 68 | 255.89 | 2.70 | 17-the-hen-kham-ban-lam-viec.png |
+| 69 | 258.59 | 4.82 | 52-nam-cuon-so.png |
+| 70 | 263.41 | 5.09 | 53-cap-doi-cong-vien.png |
+| 71 | 268.50 | 3.49 | 54-may-do-duong-huyet.png |
+| 72 | 271.99 | 5.60 | 42-may-huyet-ap-may-duong.png |
+| 73 | 277.59 | 2.33 | 55-ong-ngoi-ban-tra.png |
+| 74 | 279.92 | 4.48 | 56-ba-cham-vuon.png |
+| 75 | 284.40 | 5.05 | 46-tre-em-di-hoc.png |
+| 76 | 289.45 | 2.86 | 47-hoc-sinh-ban-hoc.png |
+| 77 | 292.31 | 3.94 | 44-chuoi-adn.png |
+| 78 | 296.25 | 5.00 | 57-pho-xe-may-hoang-hon.png |
+| 79 | 301.25 | 6.98 | 58-quan-nuong-via-he.png |
+| 80 | 308.23 | 3.25 | 71-lo-thuoc-tron.png |
+| 81 | 311.48 | 2.82 | 04-thuc-an-chien-ran-mo.png |
+| 82 | 314.30 | 6.13 | 12-bua-com-gia-dinh.png |
+| 83 | 320.43 | 1.01 | 04-thuc-an-chien-ran-mo.png |
+| 84 | 321.44 | 1.49 | 14-can-suc-khoe-thuoc-day.png |
+| 85 | 322.93 | 1.90 | 59-ly-bia-gat-tan.png |
+| 86 | 324.83 | 2.48 | 44-chuoi-adn.png |
+| 87 | 327.31 | 4.18 | 05-ca-rau-hat-ngu-coc.png |
+| 88 | 331.49 | 2.95 | 54-may-do-duong-huyet.png |
+| 89 | 334.44 | 4.11 | 60-than-va-gan.png |
+| 90 | 338.55 | 5.06 | 14-can-suc-khoe-thuoc-day.png |
+| 91 | 343.61 | 3.88 | 15-nuoc-ngot-duong.png |
+| 92 | 347.49 | 3.16 | 61-dau-olive-bo.png |
+| 93 | 350.65 | 3.78 | 62-mo-heo-thit-ba-chi.png |
+| 94 | 354.43 | 3.91 | 04-thuc-an-chien-ran-mo.png |
+| 95 | 358.34 | 2.17 | 63-ca-thu-ca-hoi.png |
+| 96 | 360.51 | 3.74 | 05-ca-rau-hat-ngu-coc.png |
+| 97 | 364.25 | 4.66 | 07-giay-the-duc-buoi-sang.png |
+| 98 | 368.91 | 1.26 | 23-di-bo-nhanh.png |
+| 99 | 370.17 | 1.73 | 48-xe-dap-sang-som.png |
+| 100 | 371.90 | 3.53 | 64-tap-duong-sinh.png |
+| 101 | 375.43 | 0.94 | 13-dieu-thuoc-gay-doi.png |
+| 102 | 376.37 | 1.31 | 59-ly-bia-gat-tan.png |
+| 103 | 377.68 | 5.23 | 14-can-suc-khoe-thuoc-day.png |
+| 104 | 382.91 | 2.96 | 17-the-hen-kham-ban-lam-viec.png |
+| 105 | 385.87 | 3.57 | 74-tay-bac-si-ghi-chep.png |
+| 106 | 389.44 | 2.65 | 10-vien-thuoc-ly-nuoc.png |
+| 107 | 392.09 | 4.51 | 71-lo-thuoc-tron.png |
+| 108 | 396.60 | 3.47 | 28-gan.png |
+| 109 | 400.07 | 2.79 | 01-mach-mau-cat-ngang.png |
+| 110 | 402.86 | 4.46 | 10-vien-thuoc-ly-nuoc.png |
+| 111 | 407.32 | 4.02 | 54-may-do-duong-huyet.png |
+| 112 | 411.34 | 2.21 | 60-than-va-gan.png |
+| 113 | 413.55 | 4.42 | 08-tim-dong-mach-vanh.png |
+| 114 | 417.97 | 3.36 | 35-manh-ghep.png |
+| 115 | 421.33 | 3.30 | 65-nguoi-dau-dau.png |
+| 116 | 424.63 | 3.70 | 66-dau-giuong-ban-dem.png |
+| 117 | 428.33 | 4.13 | 41-tay-bac-si.png |
+| 118 | 432.46 | 2.31 | 67-xoa-bop-bap-chan.png |
+| 119 | 434.77 | 5.58 | 68-buoi-nua-qua.png |
+| 120 | 440.35 | 2.10 | 69-tay-duoc-si.png |
+| 121 | 442.45 | 5.08 | 70-bung-bau-tay-om.png |
+| 122 | 447.53 | 4.50 | 11-hop-chia-thuoc-tuan.png |
+| 123 | 452.03 | 2.92 | 49-gian-co-buoi-sang.png |
+| 124 | 454.95 | 6.45 | 69-tay-duoc-si.png |
+| 125 | 461.40 | 4.25 | 71-lo-thuoc-tron.png |
+| 126 | 465.65 | 3.03 | 72-ke-thuc-pham-chuc-nang.png |
+| 127 | 468.68 | 5.07 | 64-tap-duong-sinh.png |
+| 128 | 473.75 | 3.56 | 02-mang-xo-vua.png |
+| 129 | 477.32 | 3.77 | 03-hat-lipoprotein.png |
+| 130 | 481.09 | 2.44 | 25-tinh-the-giot-dau.png |
+| 131 | 483.53 | 2.54 | 06-ong-mau-xet-nghiem.png |
+| 132 | 486.07 | 3.59 | 05-ca-rau-hat-ngu-coc.png |
+| 133 | 489.66 | 3.06 | 11-hop-chia-thuoc-tuan.png |
+| 134 | 492.72 | 3.40 | 21-ghe-cho-kham.png |
+| 135 | 496.12 | 2.40 | 17-the-hen-kham-ban-lam-viec.png |
+| 136 | 498.52 | 3.44 | 73-chuyen-dien-thoai.png |
+| 137 | 501.96 | 8.72 | 41-tay-bac-si.png |

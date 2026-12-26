@@ -1,262 +1,360 @@
-/* V068, chương 5 (Vì sao mỡ máu tăng, và lối sống), chương 6 (Thuốc statin) và chương 7 (Lời kết).
-   Toạ độ at/glow là phân số ảnh gốc, box là phân số khung, x/y/w là pixel khung 1920x1080. */
-import {DanhSachTick, LuoiThe, MAU, Nguon} from '../../src/common/khuon-lai';
+/* V068, khung hình của chương 5 (Vì sao mỡ máu tăng, và lối sống), chương 6 (Thuốc statin) và chương 7 (Lời kết).
+   Toạ độ at là phân số ảnh gốc, x/y/w là pixel khung 1920x1080 (phụ đề nằm ở đáy, từ y ≈ 940). */
+import {Nguon} from '../../src/common/khuon-lai';
 import {SoLon} from '../../src/common/khuon-lai-them';
-import {ManKetRuou} from '../../src/common/khuon-lai-dong';
-import {S, W} from './moc';
-import {BuocThe, Chuong, IMG, Mui, Phan, PhanCheo, TheChu} from './chung';
+import {C, S, W} from './moc';
+import {Cs, cut, IMG, xepKhung, type Khung} from './chung';
 
 /** Mốc bắt đầu màn kết (câu "Follow ..."); phụ đề tắt từ mốc này (xem video.tsx) */
 export const tKet = () => W('c7-3', 'follow') - 0.3;
 
-/* ---------- chương 5 ---------- */
-export const Canh5 = ({t}: {t: number}) => {
-  const tc6 = W('c5-6', 'giữ') - 0.3;
-  return (
-    <>
-      <Phan t={t} id="c5-1" src={IMG.chien} dim={0.5} blur={4} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.5, y: 0.45}}}>
-        <Chuong t={t} id="c5-1" so={5} />
-        <LuoiThe
-          t={t}
-          cot={5}
-          nhe
-          co={34}
-          vung={{x: 70, y: 170, w: 1780, h: 340}}
-          muc={[
-            {bieuTuong: 'giot', tieuDe: 'Chất béo bão hoà', t: W('c5-1', 'chất')},
-            {bieuTuong: 'nguoiLeoDoc', tieuDe: 'Ít vận động', t: W('c5-1', 'ít')},
-            {bieuTuong: 'canNang', tieuDe: 'Thừa cân', t: W('c5-1', 'thừa')},
-            {bieuTuong: 'thuocLa', tieuDe: 'Hút thuốc', t: W('c5-1', 'hút')},
-            {bieuTuong: 'ly', tieuDe: 'Rượu bia', t: W('c5-1', 'rượu')},
-          ]}
-        />
-        <TheChu t={t} tu={W('c5-1', 'và yếu')} x={70} y={580} w={1300} icon="nha" text="Yếu tố gia đình cũng có vai trò" co={40} sang dac />
-        <Nguon t={t} tu={W('c5-1', 'theo')} text="NHS (Anh); MedlinePlus" />
-      </Phan>
+const DO = '#ff6b5e';
 
-      <Phan t={t} id="c5-2" src={IMG.can} from={{scale: 1.5, at: {x: 0.5, y: 0.45}}} to={{scale: 1.1, at: {x: 0.5, y: 0.5}}}>
-        <TheChu t={t} tu={W('c5-2', 'có')} x={90} y={170} w={1500} icon="diTruyen" text="Di truyền: cholesterol có thể cao dù ăn lành mạnh" co={38} sang dac />
-        <LuoiThe
-          t={t}
-          cot={5}
-          nhe
-          co={34}
-          vung={{x: 70, y: 380, w: 1780, h: 340}}
-          muc={[
-            {bieuTuong: 'daDuong', tieuDe: 'Tiểu đường kiểm soát kém', t: W('c5-2', 'tiểu')},
-            {bieuTuong: 'canhBao', tieuDe: 'Bệnh tuyến giáp', t: W('c5-2', 'bệnh tuyến')},
-            {bieuTuong: 'gan', tieuDe: 'Bệnh gan', t: W('c5-2', 'bệnh gan')},
-            {bieuTuong: 'than', tieuDe: 'Bệnh thận', t: W('c5-2', 'bệnh thận')},
-            {bieuTuong: 'thuoc', tieuDe: 'Một số loại thuốc', t: W('c5-2', 'một số', 1)},
-          ]}
-        />
-      </Phan>
+export const K57: Khung[] = xepKhung([
+  /* ---------- chương 5 ---------- */
+  // c5-1: nhiều lý do cùng lúc
+  {
+    tu: C('c5-1'),
+    src: IMG.buaCom,
+    z: [1.1, 1.4],
+    ve: (t) => <Nguon t={t} tu={W('c5-1', 'theo')} text="NHS (Anh); MedlinePlus" />,
+  },
+  {
+    tu: cut('c5-1', 'chất'),
+    src: IMG.chien,
+    z: [1.1, 1.4],
+    ve: (t) => <Cs t={t} m={[[W('c5-1', 'chất'), 'giot', 'Chất béo bão hoà']]} />,
+  },
+  {
+    tu: cut('c5-1', 'ít'),
+    src: IMG.can,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c5-1', 'ít'), 'nguoiLeoDoc', 'Ít vận động'],
+          [W('c5-1', 'thừa'), 'canNang', 'Thừa cân'],
+        ]}
+      />
+    ),
+  },
+  {
+    tu: cut('c5-1', 'hút'),
+    src: IMG.lyBia,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c5-1', 'hút'), 'thuocLa', 'Hút thuốc'],
+          [W('c5-1', 'rượu'), 'ly', 'Rượu bia'],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c5-1', 'và yếu'), src: IMG.adn, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-1', 'và yếu'), 'nha', 'Yếu tố gia đình cũng có vai trò', {sang: true}]]} />},
 
-      <Phan t={t} id="c5-3" src={IMG.nuocNgot} dim={0.5} blur={4} from={{scale: 1.4, at: {x: 0.55, y: 0.5}}} to={{scale: 1.1, at: {x: 0.45, y: 0.5}}}>
-        <DanhSachTick
-          t={t}
-          nhe
-          x={70}
-          y={170}
-          w={1350}
-          co={38}
-          tieuDe="Với triglyceride, hay giúp ích"
-          dong={[
-            {text: 'Kiểm soát cân nặng', t: W('c5-3', 'kiểm'), bieuTuong: 'canNang'},
-            {text: 'Vận động đều', t: W('c5-3', 'vận'), bieuTuong: 'nguoiLeoDoc'},
-            {text: 'Không hút thuốc', t: W('c5-3', 'không'), bieuTuong: 'thuocLa'},
-            {text: 'Hạn chế đường, đồ tinh chế, rượu bia', t: W('c5-3', 'hạn'), bieuTuong: 'ly'},
-            {text: 'Thay chất béo bão hoà bằng chất béo lành mạnh', t: W('c5-3', 'và thay'), bieuTuong: 'giot'},
-          ]}
-        />
-      </Phan>
+  // c5-2: di truyền, bệnh nền, thuốc
+  {tu: C('c5-2'), src: IMG.caRau, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-2', 'có'), 'diTruyen', 'Di truyền: cholesterol có thể cao dù ăn lành mạnh', {sang: true, co: 38}]]} />},
+  {tu: cut('c5-2', 'một'), src: IMG.mayDuong, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-2', 'tiểu'), 'daDuong', 'Tiểu đường kiểm soát kém']]} />},
+  {
+    tu: cut('c5-2', 'bệnh tuyến'),
+    src: IMG.thanGan,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c5-2', 'bệnh tuyến'), 'canhBao', 'Bệnh tuyến giáp', {co: 36}],
+          [W('c5-2', 'bệnh gan'), 'gan', 'Bệnh gan', {co: 36}],
+          [W('c5-2', 'bệnh thận'), 'than', 'Bệnh thận', {co: 36}],
+          [W('c5-2', 'một số', 1), 'thuoc', 'Một số loại thuốc', {co: 36}],
+        ]}
+      />
+    ),
+  },
 
-      <Phan t={t} id="c5-4" src={IMG.caRau} dim={0.55} blur={4} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.55, y: 0.45}}}>
-        <DanhSachTick
-          t={t}
-          nhe
-          mau="do"
-          x={50}
-          y={150}
-          w={900}
-          co={34}
-          tieuDe="Giảm"
-          dong={[
-            {text: 'Mỡ động vật, bơ, phô mai, kem', t: W('c5-4', 'mỡ'), bieuTuong: 'bot'},
-            {text: 'Bánh ngọt, đồ chiên rán', t: W('c5-4', 'bánh'), bieuTuong: 'bot'},
-            {text: 'Dầu cọ, dầu dừa', t: W('c5-4', 'dầu'), bieuTuong: 'bot'},
-          ]}
-        />
-        <DanhSachTick
-          t={t}
-          nhe
-          x={980}
-          y={150}
-          w={900}
-          co={34}
-          tieuDe="Tăng"
-          dong={[
-            {text: 'Cá béo: cá thu, cá hồi', t: W('c5-4', 'cá'), bieuTuong: 'ca'},
-            {text: 'Rau, trái cây', t: W('c5-4', 'rau'), bieuTuong: 'rau'},
-            {text: 'Các loại hạt', t: W('c5-4', 'các'), bieuTuong: 'hat'},
-            {text: 'Gạo lứt, ngũ cốc nguyên hạt', t: W('c5-4', 'gạo'), bieuTuong: 'hat'},
-          ]}
-        />
-      </Phan>
+  // c5-3: thay đổi giúp triglyceride
+  {
+    tu: C('c5-3'),
+    src: IMG.can,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [S('c5-3') + 0.2, 'giot', 'Với triglyceride, hay giúp ích', {sang: true, co: 38}],
+          [W('c5-3', 'kiểm'), 'canNang', 'Kiểm soát cân nặng'],
+          [W('c5-3', 'vận'), 'nguoiLeoDoc', 'Vận động đều'],
+        ]}
+      />
+    ),
+  },
+  {
+    tu: cut('c5-3', 'không'),
+    src: IMG.nuocNgot,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c5-3', 'không'), 'thuocLa', 'Không hút thuốc'],
+          [W('c5-3', 'hạn'), 'ly', 'Hạn chế đường, đồ tinh chế, rượu bia', {co: 38}],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c5-3', 'và thay'), src: IMG.olive, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-3', 'và thay'), 'giot', 'Thay chất béo bão hoà bằng chất béo lành mạnh', {co: 38}]]} />},
 
-      <Phan t={t} id="c5-5" src={IMG.giay} dim={0.4} blur={2} from={{scale: 1.5, at: {x: 0.5, y: 0.45}}} to={{scale: 1.1, at: {x: 0.5, y: 0.5}}}>
-        <SoLon t={t} tu={W('c5-5', 'ít')} so="150 phút" moTa="mỗi tuần, ở mức vừa phải" phu="chia ra nhiều ngày" x={90} y={160} w={1000} co={120} />
-        <LuoiThe
-          t={t}
-          cot={3}
-          nhe
-          co={34}
-          vung={{x: 90, y: 560, w: 1000, h: 300}}
-          muc={[
-            {bieuTuong: 'nguoiLeoDoc', tieuDe: 'Đi bộ nhanh', t: W('c5-5', 'đi')},
-            {bieuTuong: 'giot', tieuDe: 'Bơi', t: W('c5-5', 'bơi')},
-            {bieuTuong: 'xeMay', tieuDe: 'Đạp xe', t: W('c5-5', 'đạp')},
-          ]}
-        />
-        <TheChu t={t} tu={W('c5-5', 'hãy')} x={1130} y={170} w={720} icon="tick" text="Chọn môn bạn thích, duy trì lâu dài" co={38} sang dac />
+  // c5-4: giảm / tăng trong ăn uống
+  {tu: C('c5-4'), src: IMG.moHeo, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-4', 'hãy'), 'bot', 'Giảm chất béo bão hoà', {mau: DO, sang: true}]]} />},
+  {
+    tu: cut('c5-4', 'bơ'),
+    src: IMG.chien,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [cut('c5-4', 'bơ'), 'bot', 'Mỡ động vật, bơ, phô mai, kem', {mau: DO, co: 38}],
+          [W('c5-4', 'bánh'), 'bot', 'Bánh ngọt, đồ chiên rán', {mau: DO, co: 38}],
+          [W('c5-4', 'dầu'), 'bot', 'Dầu cọ, dầu dừa', {mau: DO, co: 38}],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c5-4', 'ăn', 1), src: IMG.caThu, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-4', 'ăn', 1), 'ca', 'Tăng: cá béo, cá thu, cá hồi', {sang: true, co: 38}]]} />},
+  {
+    tu: cut('c5-4', 'rau'),
+    src: IMG.caRau,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c5-4', 'rau'), 'rau', 'Rau, trái cây', {co: 38}],
+          [W('c5-4', 'các'), 'hat', 'Các loại hạt', {co: 38}],
+          [W('c5-4', 'gạo'), 'hat', 'Gạo lứt, ngũ cốc nguyên hạt', {co: 38}],
+        ]}
+      />
+    ),
+  },
+
+  // c5-5: vận động
+  {
+    tu: C('c5-5'),
+    src: IMG.giay,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <>
+        <SoLon t={t} tu={W('c5-5', 'ít')} so="150 phút" moTa="mỗi tuần, ở mức vừa phải" phu="chia ra nhiều ngày" x={60} y={200} w={880} co={104} />
         <Nguon t={t} tu={S('c5-5') + 1} text="NHS (Anh)" />
-      </Phan>
-
-      <PhanCheo
+      </>
+    ),
+  },
+  {
+    tu: cut('c5-5', 'đi'),
+    src: IMG.diBo,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
         t={t}
-        id="c5-6"
-        src={IMG.thuocBe}
-        src2={IMG.can}
-        tCheo={tc6}
-        dai={1.5}
-        p1={{from: {scale: 1.1, at: {x: 0.5, y: 0.5}}, to: {scale: 1.5, at: {x: 0.5, y: 0.45}}}}
-        p2={{from: {scale: 1.5, at: {x: 0.5, y: 0.45}}, to: {scale: 1.1, at: {x: 0.5, y: 0.5}}}}
-        kids1={
-          <>
-            <TheChu t={t} tu={W('c5-6', 'bỏ')} x={90} y={170} w={900} icon="thuocLa" gach text="Bỏ thuốc lá" co={40} sang dac />
-            <TheChu t={t} tu={W('c5-6', 'hạn')} x={90} y={330} w={900} icon="ly" text="Hạn chế rượu bia" co={40} dac />
-          </>
-        }
-        kids2={
-          <>
-            <TheChu t={t} tu={tc6 + 1.6} x={90} y={170} w={1000} icon="canNang" text="Giữ cân nặng hợp lý" co={40} sang dac />
-            <TheChu t={t} tu={W('c5-6', 'thay')} x={90} y={340} w={1500} icon="dongHoCat" text="Cần thời gian: kiểm tra lại theo lịch bác sĩ hẹn" co={38} dac />
-          </>
-        }
-      />
-    </>
-  );
-};
-
-/* ---------- chương 6 ---------- */
-export const Canh6 = ({t}: {t: number}) => (
-  <>
-    <Phan t={t} id="c6-1" src={IMG.vienThuoc} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.45, y: 0.45}}}>
-      <Chuong t={t} id="c6-1" so={6} />
-      <TheChu t={t} tu={W('c6-1', 'nếu')} x={90} y={170} w={1300} icon="bacSi" text="Lối sống chưa đủ: bác sĩ có thể kê thuốc" co={38} dac />
-      <TheChu t={t} tu={W('c6-1', 'nhóm')} x={90} y={340} w={1300} icon="thuoc" text="Statin: nhóm thuốc phổ biến nhất" co={42} sang dac />
-      <TheChu t={t} tu={W('c6-1', 'video')} x={90} y={510} w={1300} icon="hoSo" text="Không nêu tên thuốc: bác sĩ chọn thuốc và liều" co={38} dac />
-    </Phan>
-
-    <Phan t={t} id="c6-2" src={IMG.vienThuoc} from={{scale: 1.5, at: {x: 0.45, y: 0.45}}} to={{scale: 1.1, at: {x: 0.5, y: 0.5}}}>
-      <BuocThe t={t} tu={W('c6-2', 'statin')} x={90} y={170} w={540} icon="gan" text="Gan làm ra ít cholesterol hơn" co={34} />
-      <Mui t={t} tu={W('c6-2', 'giúp')} x={650} y={300} size={70} />
-      <BuocThe t={t} tu={W('c6-2', 'giúp')} x={750} y={170} w={540} icon="tim" text="Ít tích tụ ở thành mạch" co={34} sang />
-      <TheChu t={t} tu={W('c6-2', 'theo')} x={90} y={540} w={1400} icon="thuoc" text="Thường một viên mỗi ngày, dùng lâu dài" co={40} dac />
-      <Nguon t={t} tu={W('c6-2', 'theo')} text="NHS (Anh)" />
-    </Phan>
-
-    <Phan t={t} id="c6-3" src={IMG.tim} dim={0.6} blur={5} from={{scale: 1.15, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.5, y: 0.5}}}>
-      <LuoiThe
-        t={t}
-        cot={4}
-        co={40}
-        vung={{x: 120, y: 160, w: 1680, h: 380}}
-        muc={[
-          {bieuTuong: 'daDuong', tieuDe: 'Tiểu đường', t: W('c6-3', 'tiểu')},
-          {bieuTuong: 'than', tieuDe: 'Bệnh thận mạn', t: W('c6-3', 'bệnh thận')},
-          {bieuTuong: 'diTruyen', tieuDe: 'Mỡ máu cao di truyền', t: W('c6-3', 'mỡ')},
-          {bieuTuong: 'tim', tieuDe: 'Đã từng bệnh tim mạch', t: W('c6-3', 'đã')},
+        m={[
+          [W('c5-5', 'đi'), 'nguoiLeoDoc', 'Đi bộ nhanh'],
+          [W('c5-5', 'bơi'), 'giot', 'Bơi'],
         ]}
       />
-      <TheChu t={t} tu={W('c6-3', 'quyết')} x={120} y={640} w={1680} icon="canhBao" text="Quyết định theo nguy cơ tổng thể, không chỉ một con số" co={40} sang dac />
-    </Phan>
+    ),
+  },
+  {tu: cut('c5-5', 'đạp'), src: IMG.xeDap, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-5', 'đạp'), 'xeMay', 'Đạp xe']]} />},
+  {tu: cut('c5-5', 'hãy'), src: IMG.duongSinh, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-5', 'hãy'), 'tick', 'Chọn môn bạn thích, duy trì lâu dài', {sang: true, co: 38}]]} />},
 
-    <Phan t={t} id="c6-4" src={IMG.vienThuoc} dim={0.5} blur={4} from={{scale: 1.3, at: {x: 0.5, y: 0.5}}} to={{scale: 1.05, at: {x: 0.5, y: 0.5}}}>
-      <LuoiThe
+  // c5-6: bỏ thuốc, hạn chế rượu bia, giữ cân, kiên nhẫn
+  {tu: C('c5-6'), src: IMG.thuocBe, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-6', 'bỏ'), 'thuocLa', 'Bỏ thuốc lá', {gach: true, sang: true}]]} />},
+  {tu: cut('c5-6', 'hạn'), src: IMG.lyBia, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c5-6', 'hạn'), 'ly', 'Hạn chế rượu bia']]} />},
+  {
+    tu: cut('c5-6', 'giữ'),
+    src: IMG.can,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
         t={t}
-        cot={4}
-        nhe
-        co={34}
-        vung={{x: 90, y: 160, w: 1740, h: 440}}
-        muc={[
-          {bieuTuong: 'canhBao', tieuDe: 'Đau đầu', t: W('c6-4', 'đau')},
-          {bieuTuong: 'canhBao', tieuDe: 'Chóng mặt', t: W('c6-4', 'chóng')},
-          {bieuTuong: 'bung', tieuDe: 'Buồn nôn', t: W('c6-4', 'buồn')},
-          {bieuTuong: 'nguoi', tieuDe: 'Mệt', t: W('c6-4', 'mệt')},
-          {bieuTuong: 'bung', tieuDe: 'Đầy hơi', t: W('c6-4', 'đầy')},
-          {bieuTuong: 'bung', tieuDe: 'Táo bón hoặc tiêu chảy', t: W('c6-4', 'táo')},
-          {bieuTuong: 'xuong', tieuDe: 'Đau cơ', t: W('c6-4', 'đau', 1)},
-          {bieuTuong: 'dongHoCat', tieuDe: 'Khó ngủ', t: W('c6-4', 'khó')},
+        m={[
+          [W('c5-6', 'giữ'), 'canNang', 'Giữ cân nặng hợp lý', {sang: true}],
+          [W('c5-6', 'thay'), 'dongHoCat', 'Cần thời gian: kiểm tra lại theo lịch bác sĩ hẹn', {co: 38}],
         ]}
       />
-      <TheChu t={t} tu={W('c6-4', 'nếu')} x={90} y={670} w={1740} icon="bacSi" text="Thấy phiền: báo bác sĩ, có thể đổi thuốc hoặc liều" co={38} dac />
-      <TheChu t={t} tu={W('c6-4', 'đau', 2)} x={90} y={800} w={1740} icon="canhBao" text="Đau cơ nhiều bất thường: báo sớm" co={38} sang dac />
-    </Phan>
+    ),
+  },
+  {tu: cut('c5-6', 'nên'), src: IMG.theHen, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c5-6', 'nên'), 'dongHoCat', 'Cần thời gian: kiểm tra lại theo lịch bác sĩ hẹn', {co: 38}]]} />},
 
-    <Phan t={t} id="c6-5" src={IMG.caRau} dim={0.6} blur={6} from={{scale: 1.5, at: {x: 0.5, y: 0.45}}} to={{scale: 1.15, at: {x: 0.5, y: 0.5}}}>
-      <TheChu t={t} tu={W('c6-5', 'bưởi')} x={210} y={250} w={1500} icon="canhBao" text="Bưởi, nước ép bưởi: hỏi bác sĩ hoặc dược sĩ" co={42} dac />
-      <TheChu t={t} tu={W('c6-5', 'phụ')} x={210} y={450} w={1500} icon="canhBao" mau={MAU.do} text="Mang thai hoặc dự định mang thai: không dùng, báo bác sĩ" co={40} sang dac />
-    </Phan>
+  /* ---------- chương 6 ---------- */
+  // c6-1: bác sĩ kê thuốc, statin, không nêu tên thuốc
+  {tu: C('c6-1'), src: IMG.ghiChep, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-1', 'nếu'), 'bacSi', 'Lối sống chưa đủ: bác sĩ có thể kê thuốc', {co: 38}]]} />},
+  {tu: cut('c6-1', 'nhóm'), src: IMG.vienThuoc, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-1', 'nhóm'), 'thuoc', 'Statin: nhóm thuốc phổ biến nhất', {sang: true, co: 42}]]} />},
+  {tu: cut('c6-1', 'video'), src: IMG.loThuoc, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-1', 'video'), 'hoSo', 'Không nêu tên thuốc: bác sĩ chọn thuốc và liều', {co: 38}]]} />},
 
-    <Phan t={t} id="c6-6" src={IMG.hopThuoc} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.5, y: 0.45}}}>
-      <TheChu t={t} tu={W('c6-6', 'đừng')} x={90} y={170} w={1200} icon="thuoc" mau={MAU.do} gach text="Không tự ngưng thuốc" co={42} dac />
-      <TheChu t={t} tu={W('c6-6', 'đừng', 1)} x={90} y={330} w={1200} icon="thuoc" mau={MAU.do} gach text="Không tự tăng giảm liều" co={42} dac />
-      <TheChu t={t} tu={W('c6-6', 'kể')} x={90} y={490} w={1200} icon="tick" text="Dù thấy khoẻ hoặc xét nghiệm đã đẹp" co={38} dac />
-      <TheChu t={t} tu={W('c6-6', 'theo')} x={90} y={650} w={1500} icon="bacSi" text="Hỏi bác sĩ hoặc dược sĩ trước khi dừng" co={40} sang dac />
-      <Nguon t={t} tu={W('c6-6', 'theo')} text="NHS (Anh)" />
-    </Phan>
+  // c6-2: statin làm gì
+  {tu: C('c6-2'), src: IMG.gan, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-2', 'statin'), 'gan', 'Gan làm ra ít cholesterol hơn']]} />},
+  {tu: cut('c6-2', 'giúp'), src: IMG.machCat, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-2', 'giúp'), 'tim', 'Ít tích tụ ở thành mạch', {sang: true}]]} />},
+  {
+    tu: cut('c6-2', 'theo'),
+    src: IMG.vienThuoc,
+    z: [1.5, 1.2],
+    a: [0.4, 0.3],
+    ve: (t) => (
+      <>
+        <Cs t={t} m={[[W('c6-2', 'theo'), 'thuoc', 'Thường một viên mỗi ngày, dùng lâu dài']]} />
+        <Nguon t={t} tu={W('c6-2', 'theo')} text="NHS (Anh)" />
+      </>
+    ),
+  },
 
-    <Phan t={t} id="c6-7" src={IMG.hopThuoc} from={{scale: 1.5, at: {x: 0.5, y: 0.45}}} to={{scale: 1.15, at: {x: 0.5, y: 0.5}}}>
-      <TheChu t={t} tu={W('c6-7', 'ngoài')} x={90} y={170} w={1300} icon="thuoc" text="Có thể phối hợp thuốc khác, tuỳ từng người" co={38} dac />
-      <TheChu t={t} tu={W('c6-7', 'đừng')} x={90} y={340} w={1300} icon="canhBao" text="Không thay thuốc đã kê bằng sản phẩm quảng cáo" co={38} sang dac />
-      <TheChu t={t} tu={W('c6-7', 'khi')} x={90} y={510} w={1300} icon="tick" text="Vẫn giữ lối sống lành mạnh" co={40} dac />
-    </Phan>
-  </>
-);
-
-/* ---------- chương 7 ---------- */
-export const Canh7 = ({t}: {t: number}) => (
-  <>
-    <Phan t={t} id="c7-1" src={IMG.cuaSo} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.5, at: {x: 0.5, y: 0.45}}}>
-      <Chuong t={t} id="c7-1" so={7} />
-      <TheChu t={t} tu={W('c7-1', 'mỡ')} x={90} y={170} w={1300} icon="canhBao" text="Không triệu chứng, nhưng tăng nguy cơ xơ vữa" co={38} dac />
-      <TheChu t={t} tu={W('c7-1', 'ldl')} x={90} y={330} w={1300} icon="giot" text="LDL cao: cần hạ" co={40} dac />
-      <TheChu t={t} tu={W('c7-1', 'hdl')} x={90} y={480} w={1300} icon="giot" text="HDL cao: có lợi" co={40} dac />
-      <TheChu t={t} tu={W('c7-1', 'triglyceride')} x={90} y={630} w={1300} icon="giot" text="Triglyceride cao: nên kiểm soát" co={40} sang dac />
-    </Phan>
-
-    <Phan t={t} id="c7-2" src={IMG.giay} from={{scale: 1.5, at: {x: 0.45, y: 0.45}}} to={{scale: 1.1, at: {x: 0.5, y: 0.5}}}>
-      <DanhSachTick
+  // c6-3: ai được cân nhắc dùng thuốc
+  {tu: C('c6-3'), src: IMG.mayDuong, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-3', 'tiểu'), 'daDuong', 'Tiểu đường']]} />},
+  {
+    tu: cut('c6-3', 'bệnh thận'),
+    src: IMG.thanGan,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
         t={t}
-        nhe
-        x={70}
-        y={170}
-        w={1300}
-        co={38}
-        tieuDe="Điều cần nhớ"
-        dong={[
-          {text: 'Xét nghiệm máu: cách duy nhất để biết', t: W('c7-2', 'cách'), bieuTuong: 'ongNghiem'},
-          {text: 'Ăn uống, vận động, bỏ thuốc lá', t: W('c7-2', 'ăn'), bieuTuong: 'nguoiLeoDoc'},
-          {text: 'Thuốc: dùng đúng, đều, không tự ngưng', t: W('c7-2', 'khi'), bieuTuong: 'thuoc'},
+        m={[
+          [W('c6-3', 'bệnh thận'), 'than', 'Bệnh thận mạn'],
+          [W('c6-3', 'mỡ'), 'diTruyen', 'Mỡ máu cao di truyền'],
         ]}
       />
-    </Phan>
+    ),
+  },
+  {tu: cut('c6-3', 'và'), src: IMG.tim, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-3', 'đã'), 'tim', 'Đã từng bệnh tim mạch']]} />},
+  {tu: cut('c6-3', 'quyết'), src: IMG.manhGhep, z: [1.1, 1.35], ve: (t) => <Cs t={t} m={[[W('c6-3', 'quyết'), 'canhBao', 'Quyết định theo nguy cơ tổng thể, không chỉ một con số', {sang: true, co: 38}]]} />},
 
-    <Phan t={t} id="c7-3" src={IMG.theHen} dim={0.35} blur={3} from={{scale: 1.1, at: {x: 0.5, y: 0.5}}} to={{scale: 1.4, at: {x: 0.5, y: 0.5}}}>
-      <TheChu t={t} tu={W('c7-3', 'nếu')} den={tKet()} x={190} y={190} w={1540} icon="lich" text="Chưa xét nghiệm hoặc đã lâu: hẹn một buổi khám" co={42} sang dac />
-      <TheChu t={t} tu={W('c7-3', 'hãy')} den={tKet()} x={190} y={380} w={1540} icon="chiaSe" text="Chia sẻ video này cho người thân đã lâu chưa kiểm tra" co={42} dac />
-      <ManKetRuou t={t} tu={tKet()} />
-    </Phan>
-  </>
-);
+  // c6-4: tác dụng phụ
+  {
+    tu: C('c6-4'),
+    src: IMG.dauDau,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c6-4', 'đau'), 'canhBao', 'Đau đầu', {co: 36}],
+          [W('c6-4', 'chóng'), 'canhBao', 'Chóng mặt', {co: 36}],
+          [W('c6-4', 'buồn'), 'bung', 'Buồn nôn', {co: 36}],
+        ]}
+      />
+    ),
+  },
+  {
+    tu: cut('c6-4', 'mệt'),
+    src: IMG.dauGiuong,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c6-4', 'mệt'), 'nguoi', 'Mệt', {co: 34}],
+          [W('c6-4', 'đầy'), 'bung', 'Đầy hơi', {co: 34}],
+          [W('c6-4', 'táo'), 'bung', 'Táo bón hoặc tiêu chảy', {co: 34}],
+          [W('c6-4', 'đau', 1), 'xuong', 'Đau cơ', {co: 34}],
+          [W('c6-4', 'khó'), 'dongHoCat', 'Khó ngủ', {co: 34}],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c6-4', 'nếu'), src: IMG.tayBs, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-4', 'nếu'), 'bacSi', 'Thấy phiền: báo bác sĩ, có thể đổi thuốc hoặc liều', {co: 38}]]} />},
+  {tu: cut('c6-4', 'đau', 2), src: IMG.xoaBop, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-4', 'đau', 2), 'canhBao', 'Đau cơ nhiều bất thường: báo sớm', {sang: true, co: 38}]]} />},
+
+  // c6-5: bưởi, mang thai
+  {tu: C('c6-5'), src: IMG.buoi, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-5', 'bưởi'), 'canhBao', 'Bưởi, nước ép bưởi: hỏi bác sĩ hoặc dược sĩ', {co: 38}]]} />},
+  {tu: cut('c6-5', 'nên'), src: IMG.duocSi, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c6-5', 'nên'), 'canhBao', 'Bưởi, nước ép bưởi: hỏi bác sĩ hoặc dược sĩ', {co: 38}]]} />},
+  {tu: cut('c6-5', 'phụ', 1), src: IMG.bau, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-5', 'phụ', 1), 'canhBao', 'Mang thai hoặc dự định mang thai: không dùng, báo bác sĩ', {mau: DO, sang: true, co: 38}]]} />},
+
+  // c6-6: đừng tự ngưng thuốc
+  {
+    tu: C('c6-6'),
+    src: IMG.hopThuoc,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c6-6', 'đừng'), 'thuoc', 'Không tự ngưng thuốc', {mau: DO, gach: true, co: 42}],
+          [W('c6-6', 'đừng', 1), 'thuoc', 'Không tự tăng giảm liều', {mau: DO, gach: true, co: 42}],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c6-6', 'kể'), src: IMG.gianCo, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-6', 'kể'), 'tick', 'Dù thấy khoẻ hoặc xét nghiệm đã đẹp']]} />},
+  {
+    tu: cut('c6-6', 'theo'),
+    src: IMG.duocSi,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <>
+        <Cs t={t} m={[[W('c6-6', 'theo'), 'bacSi', 'Hỏi bác sĩ hoặc dược sĩ trước khi dừng', {sang: true}]]} />
+        <Nguon t={t} tu={W('c6-6', 'theo')} text="NHS (Anh)" />
+      </>
+    ),
+  },
+
+  // c6-7: thuốc khác, sản phẩm quảng cáo, giữ lối sống (khung cuối kéo sang đầu chương 7)
+  {tu: C('c6-7'), src: IMG.loThuoc, z: [1.4, 1.1], a: [0.4, 0.45], ve: (t) => <Cs t={t} m={[[W('c6-7', 'ngoài'), 'thuoc', 'Có thể phối hợp thuốc khác, tuỳ từng người', {co: 38}]]} />},
+  {tu: cut('c6-7', 'đừng'), src: IMG.tpcn, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c6-7', 'đừng'), 'canhBao', 'Không thay thuốc đã kê bằng sản phẩm quảng cáo', {sang: true, co: 38}]]} />},
+  {
+    tu: cut('c6-7', 'khi'),
+    src: IMG.duongSinh,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c6-7', 'khi'), 'tick', 'Vẫn giữ lối sống lành mạnh', {co: 38}],
+        ]}
+      />
+    ),
+  },
+
+  /* ---------- chương 7 ---------- */
+  {tu: cut('c7-1', 'nhưng'), src: IMG.xoVua, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c7-1', 'nhưng'), 'canhBao', 'Không triệu chứng, nhưng tăng nguy cơ xơ vữa', {co: 38}]]} />},
+  {
+    tu: cut('c7-1', 'ldl'),
+    src: IMG.lipo,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [W('c7-1', 'ldl'), 'giot', 'LDL cao: cần hạ'],
+          [W('c7-1', 'hdl'), 'giot', 'HDL cao: có lợi'],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c7-1', 'triglyceride'), src: IMG.tinhThe, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-1', 'triglyceride'), 'giot', 'Triglyceride cao: nên kiểm soát', {sang: true}]]} />},
+
+  // c7-2: điều cần nhớ
+  {
+    tu: C('c7-2'),
+    src: IMG.ongMau,
+    z: [1.1, 1.4],
+    ve: (t) => (
+      <Cs
+        t={t}
+        m={[
+          [S('c7-2') + 0.2, 'sach', 'Điều cần nhớ', {sang: true, co: 36}],
+          [W('c7-2', 'cách'), 'ongNghiem', 'Xét nghiệm máu: cách duy nhất để biết', {co: 38}],
+        ]}
+      />
+    ),
+  },
+  {tu: cut('c7-2', 'ăn'), src: IMG.caRau, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-2', 'ăn'), 'nguoiLeoDoc', 'Ăn uống, vận động, bỏ thuốc lá', {co: 38}]]} />},
+  {tu: cut('c7-2', 'khi'), src: IMG.hopThuoc, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-2', 'khi'), 'thuoc', 'Thuốc: dùng đúng, đều, không tự ngưng', {co: 38}]]} />},
+
+  // c7-3: hẹn khám, chia sẻ; màn kết phủ từ tKet()
+  {tu: C('c7-3'), src: IMG.ghe, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-3', 'nếu'), 'lich', 'Chưa xét nghiệm hoặc đã lâu: hẹn một buổi khám', {sang: true, co: 40}]]} />},
+  {tu: cut('c7-3', 'đây'), src: IMG.theHen, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c7-3', 'đây'), 'lich', 'Chưa xét nghiệm hoặc đã lâu: hẹn một buổi khám', {sang: true, co: 40}]]} />},
+  {tu: cut('c7-3', 'hãy'), src: IMG.dienThoai, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-3', 'hãy'), 'chiaSe', 'Chia sẻ video này cho người thân đã lâu chưa kiểm tra', {co: 40}]]} />},
+  {tu: cut('c7-3', 'thông'), src: IMG.tayBs, z: [1.1, 1.3]},
+]);
