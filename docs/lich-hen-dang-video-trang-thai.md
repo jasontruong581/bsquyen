@@ -17,6 +17,8 @@ Máy NUC ghi tệp này trên nhánh `ops/nuc-trang-thai` (không PR). Máy rend
 | V021 | lap-qua-than | 22/12/2026 20:05 | thật | 51064895556 | ĐÃ HẸN: video_id 1961540334809985, tự đăng 17:30 19/01/2027 |
 | V023 | viem-gan-b | 26/12/2026 20:05 | dry-run | 51951825178 | Khớp: 17:30 23/01/2027 |
 | V023 | viem-gan-b | 26/12/2026 20:05 | thật | 51951920373 | ĐÃ HẸN: video_id 2184452432162710, tự đăng 17:30 23/01/2027 |
+| V025 | hp-va-ung-thu-da-day | 28/12/2026 20:05 | dry-run | 52301018137 | Khớp: 17:30 25/01/2027 |
+| V025 | hp-va-ung-thu-da-day | 28/12/2026 20:05 | thật | 52301096627 | ĐÃ HẸN: video_id 1870654447377319, tự đăng 17:30 25/01/2027 |
 
 ## Ghi chú
 
