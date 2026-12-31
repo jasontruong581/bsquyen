@@ -9,6 +9,7 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Trang WHO (`who.in
 | WHO-CC | WHO, Cervical cancer (fact sheet, bản 02/12/2025) | https://www.who.int/news-room/fact-sheets/detail/cervical-cancer |
 | WHO-HPV | WHO, Human papillomavirus and cancer | https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer |
 | CDC | CDC, Cervical cancer screening | https://www.cdc.gov/cervical-cancer/screening/index.html |
+| USPSTF | U.S. Preventive Services Task Force, Cervical Cancer: Screening (khuyến cáo 21/08/2018, đang được cập nhật; mở ngày 31/12/2026) | https://uspstf.ahrq.gov/uspstf/recommendation/cervical-cancer-screening |
 | NCI | Viện Ung thư Quốc gia Hoa Kỳ, Cervical cancer screening | https://www.cancer.gov/types/cervical/screening |
 | NHS-C | NHS (Anh), Cervical cancer: causes | https://www.nhs.uk/conditions/cervical-cancer/causes/ |
 | NHS-S | NHS, Cervical cancer: symptoms | https://www.nhs.uk/conditions/cervical-cancer/symptoms/ |
@@ -24,8 +25,9 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Trang WHO (`who.in
 | s3 | Virus ở lại lâu, tế bào dần biến đổi thành tổn thương tiền ung thư | CDC; NCI | CDC: "When there are cervical cells that look abnormal but are not yet cancerous, it is called cervical precancer." ; NCI: mục đích tầm soát là tìm "precancerous cervical cell changes" |
 | s3 | Quá trình này thường mất 15 đến 20 năm | WHO (qua tóm tắt tìm kiếm) | Thường mất 15 đến 20 năm từ lúc nhiễm HPV đến ung thư; nhanh hơn (khoảng 5 đến 10 năm) ở người suy giảm miễn dịch |
 | s4 | Pap tìm tế bào bất thường; xét nghiệm HPV tìm virus | CDC; NCI | CDC: Pap "looks for precancers, cell changes on the cervix that might become cervical cancer" ; "The HPV test looks for the virus" ; NCI: HPV test tìm "infection with high-risk HPV types" |
-| s5 | WHO: bắt đầu từ 30 tuổi, hoặc 25 tuổi nếu có HIV | WHO (qua tóm tắt tìm kiếm) | "WHO recommends screening from the age of 30 (25 years in women living with HIV)." |
-| s5 | Kết quả bình thường thì vài năm mới làm lại | CDC | Pap đơn: có thể chờ 3 năm; xét nghiệm HPV đơn hoặc kết hợp (từ 30 tuổi): có thể chờ 5 năm. Video chỉ nói "vài năm" |
+| s5 | Hoa Kỳ: 21 đến 29 tuổi, Pap 3 năm một lần | USPSTF (mở 31/12/2026); CDC khớp | "every 3 years with cervical cytology alone" |
+| s5 | Hoa Kỳ: 30 đến 65 tuổi, HPV mỗi 5 năm hoặc Pap mỗi 3 năm (trên màn hình thêm: cả hai mỗi 5 năm) | USPSTF; CDC khớp | "every 5 years with hrHPV testing alone" ; cytology every 3 years ; "every 5 years with hrHPV testing in combination with cytology" |
+| s5 | WHO: xét nghiệm HPV từ 30 tuổi, 5 đến 10 năm một lần; trên màn hình: có HIV từ 25 tuổi, 3 đến 5 năm một lần | WHO (qua kết quả tìm kiếm trên who.int và tóm tắt PMC11248180; trang WHO trả 403) | "women from the general population undergo screening every five to ten years, starting at the age of 30" ; "Women living with HIV are advised to get screened every three to five years, starting at the age of 25" |
 | s6 | Vắc xin HPV phòng ngừa rất tốt nhưng người đã tiêm vẫn nên tầm soát | NCI; NHS-V; WHO | NCI: "HPV vaccination does not prevent infection with all high-risk HPV types," so vaccinated people "should follow cervical cancer screening recommendations." ; NHS-V: vẫn nên đi tầm soát sau khi tiêm ; WHO: vắc xin là cách tốt nhất để phòng nhiễm HPV (qua tóm tắt) |
 | s7 | Phát hiện sớm tổn thương tiền ung thư có thể điều trị trước khi thành ung thư | NCI | Tầm soát tìm các thay đổi tiền ung thư "when treatment can prevent cervical cancer from developing." |
 | s7 | Kết quả bất thường chưa có nghĩa là ung thư | CDC; NCI | CDC: thay đổi bất thường ở cổ tử cung "likely caused by HPV" ; NCI: Pap cũng phát hiện tình trạng không phải ung thư như nhiễm trùng, viêm |
@@ -33,8 +35,8 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Trang WHO (`who.in
 
 ## Bác sĩ cần xem
 
-- **Bộ Y tế**: chưa xác nhận được văn bản. Kết quả tìm kiếm chỉ ra Quyết định 358/QĐ-BYT (ung thư vú, cổ tử cung là ưu tiên 2026 đến 2035) và một tệp của Cục Bà mẹ Trẻ em nêu nhóm 21 đến 65 tuổi, ưu tiên 30 đến 49 tuổi, chưa đọc được toàn văn (PDF nén). Vì vậy lời đọc chỉ dẫn WHO ("từ 30 tuổi", "25 tuổi nếu có HIV") và nói "bác sĩ sẽ tư vấn lịch riêng". Bác sĩ cho biết có muốn dẫn hướng dẫn Bộ Y tế hoặc Hội Ung thư Việt Nam để thay.
-- s5: CDC khuyến cáo Pap từ 21 tuổi, WHO từ 30 tuổi; hai nguồn khác nhau, video chọn WHO (phù hợp với nước thu nhập trung bình) và không nêu khoảng cách cụ thể.
+- **Bộ Y tế**: chưa xác nhận được văn bản. Kết quả tìm kiếm chỉ ra Quyết định 358/QĐ-BYT (ung thư vú, cổ tử cung là ưu tiên 2026 đến 2035) và một tệp của Cục Bà mẹ Trẻ em nêu nhóm 21 đến 65 tuổi, ưu tiên 30 đến 49 tuổi, chưa đọc được toàn văn (PDF nén). Vì vậy lời đọc dẫn hướng dẫn của Hoa Kỳ (USPSTF) và WHO, và nói "bác sĩ sẽ chọn lịch hợp với bạn". Bác sĩ cho biết có muốn dẫn hướng dẫn Bộ Y tế hoặc Hội Ung thư Việt Nam để thay.
+- s5: theo ghi chú của chủ kênh, video nêu rõ độ tuổi, xét nghiệm và khoảng cách theo USPSTF và WHO, giống bài đã đăng `kien-thuc/tam-soat-ung-thu-co-tu-cung.md`. Các khoảng cách chỉ áp dụng khi kết quả bình thường. USPSTF không áp dụng cho người suy giảm miễn dịch hoặc từng có tổn thương tiền ung thư mức độ cao; khuyến cáo đang được cập nhật. Trên 65 tuổi video không nêu.
 - s3: "15 đến 20 năm" là số WHO đọc qua tóm tắt; video không nêu mốc 5 đến 10 năm ở người suy giảm miễn dịch (có thể thêm nếu bác sĩ muốn).
 - s7, "chưa có nghĩa là ung thư": diễn giải chung; không có câu nguyên văn đúng chữ. Giọng trấn an nhưng không đảm bảo, vì video không nói về mức độ bất thường (HSIL...). Bác sĩ xem có cần thêm "tùy mức độ, bác sĩ sẽ tư vấn".
 - Số liệu toàn cầu (660.000 ca mới, 350.000 ca tử vong năm 2022 theo WHO/IARC) và số Việt Nam (báo chí ghi 4.132 hoặc 4.612 ca mới, thiếu thống nhất) **không dùng** trong video vì nguồn chưa chắc.

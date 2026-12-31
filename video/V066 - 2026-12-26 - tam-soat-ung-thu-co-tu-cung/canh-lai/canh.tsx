@@ -4,15 +4,17 @@
    Vùng an toàn Reels: SAFE trong src/common/layout.ts (hình y 250–1150, phụ đề từ 1150).
    Chủ đề ung thư: giọng trấn an, không hiệu ứng vui quanh chữ "ung thư" (xem am-thanh.tsx). */
 import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
-import {Cat, MAU, Nguon} from '../../src/common/khuon-lai';
+import {Cat, Hien, MAU, Nguon, The} from '../../src/common/khuon-lai';
+import {FONT} from '../../src/common/overlays';
+import type {ReactNode} from 'react';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {anh, C, CE, E, S, W} from './moc';
 import {Chip, TheNgang} from './chung';
 
 const AM = 'rgba(255,170,60,0.7)';
 
-/** Parallax mạnh hơn mặc định (0,055) cho cảnh có bố cục tĩnh */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.1} {...p} />;
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc {...p} parallax={false} tuyenTinh sangDeu={1.45} />;
 
 /** Danh sách xếp dọc: thẻ mới sáng đúng chữ, thẻ cũ mờ đi; đặt trong y 300–1130 */
 type Dong = {bt: string; text: string; tu: number; mau?: string};
@@ -68,7 +70,7 @@ const Canh2 = ({t}: {t: number}) => {
           start={C(2)}
           end={cat}
           from={{scale: 1.05, at: {x: 0.55, y: 0.3}}}
-          to={{scale: 1.4, at: {x: 0.65, y: 0.3}}}
+          to={{scale: 1.3, at: {x: 0.62, y: 0.3}}}
           glow={{x: 0.67, y: 0.16, radius: 0.18, color: 'rgba(255,150,150,0.5)', from: W(2, 'HPV'), pulse: true}}
           callouts={[{text: 'Virus HPV', at: {x: 0.67, y: 0.16}, box: {x: 0.3, y: 0.45}, t: W(2, 'HPV'), end: lay - 0.1}]}
         >
@@ -85,7 +87,7 @@ const Canh2 = ({t}: {t: number}) => {
           start={cat}
           end={CE(2)}
           from={{scale: 1.05, at: {x: 0.5, y: 0.3}}}
-          to={{scale: 1.4, at: {x: 0.35, y: 0.33}}}
+          to={{scale: 1.25, at: {x: 0.4, y: 0.33}}}
           glow={{x: 0.28, y: 0.33, radius: 0.2, color: 'rgba(200,170,255,0.45)', from: duoc, pulse: true}}
           callouts={[{text: 'Tế bào miễn dịch', at: {x: 0.28, y: 0.33}, box: {x: 0.55, y: 0.45}, t: duoc, end: E(2) + 0.1}]}
         >
@@ -115,8 +117,8 @@ const Canh3 = ({t}: {t: number}) => {
           coords="anh"
           start={C(3)}
           end={cat}
-          from={{scale: 1.3, at: {x: 0.3, y: 0.4}}}
-          to={{scale: 1.3, at: {x: 0.72, y: 0.4}}}
+          from={{scale: 1.3, at: {x: 0.4, y: 0.4}}}
+          to={{scale: 1.3, at: {x: 0.62, y: 0.4}}}
           callouts={[
             {text: 'Tế bào cổ tử cung', at: {x: 0.2, y: 0.4}, box: {x: 0.3, y: 0.3}, t: te, end: dan - 0.05},
             {text: 'Dần biến đổi', at: {x: 0.8, y: 0.4}, box: {x: 0.45, y: 0.3}, t: dan, end: ton - 0.05},
@@ -134,7 +136,7 @@ const Canh3 = ({t}: {t: number}) => {
           start={cat}
           end={CE(3)}
           from={{scale: 1.05, at: {x: 0.5, y: 0.45}}}
-          to={{scale: 1.4, at: {x: 0.7, y: 0.3}}}
+          to={{scale: 1.25, at: {x: 0.64, y: 0.3}}}
           glow={{x: 0.74, y: 0.27, radius: 0.25, color: AM, from: cat, pulse: true}}
         >
           <TheNgang t={t} tu={W(3, 'Quá')} den={muoi - 0.1} y={960} bieuTuong="dongHoCat" text="QUÁ TRÌNH THƯỜNG RẤT CHẬM" />
@@ -165,7 +167,7 @@ const Canh4 = ({t}: {t: number}) => {
           end={cat}
           from={{scale: 1.15, at: {x: 0.45, y: 0.48}}}
           to={{scale: 1.3, at: {x: 0.4, y: 0.5}}}
-          callouts={[{text: 'Xét nghiệm Pap', at: {x: 0.14, y: 0.54}, box: {x: 0.4, y: 0.25}, t: pap, end: cat - 0.05}]}
+          callouts={[{text: 'Xét nghiệm Pap', at: {x: 0.56, y: 0.475}, box: {x: 0.4, y: 0.25}, t: pap, end: cat - 0.05}]}
         >
           <TheNgang t={t} tu={S(4) + 0.05} den={pap - 0.1} y={960} bieuTuong="toDanhSach" text="CÓ HAI XÉT NGHIỆM CHÍNH" />
           <TheNgang t={t} tu={pap} den={cat} y={960} bieuTuong="ongNghiem" text="PAP: TÌM TẾ BÀO BẤT THƯỜNG" mau={MAU.vang} co={44} />
@@ -179,7 +181,7 @@ const Canh4 = ({t}: {t: number}) => {
           start={cat}
           end={CE(4)}
           from={{scale: 1.05, at: {x: 0.4, y: 0.4}}}
-          to={{scale: 1.45, at: {x: 0.42, y: 0.46}}}
+          to={{scale: 1.32, at: {x: 0.42, y: 0.46}}}
           glow={{x: 0.43, y: 0.47, radius: 0.16, color: 'rgba(255,200,130,0.5)', from: cat, pulse: true}}
           callouts={[{text: 'Xét nghiệm HPV', at: {x: 0.43, y: 0.47}, box: {x: 0.55, y: 0.25}, t: hpv, end: ca - 0.1}]}
         >
@@ -191,11 +193,34 @@ const Canh4 = ({t}: {t: number}) => {
   );
 };
 
-/* ---------- s5: làm khi nào (WHO) ---------- */
+/* ---------- s5: bao lâu làm một lần (USPSTF, WHO) ---------- */
+/** Một dòng của bảng lịch: độ tuổi bên trái, xét nghiệm và khoảng cách bên phải; hiện đúng lúc nói */
+const DongLich = ({t, tu, tuoi, lich, mau}: {t: number; tu: number; tuoi: string; lich: string[]; mau: string}) => (
+  <Hien t={t} tu={tu} dy={12}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '8px 0', borderTop: '2px solid rgba(255,255,255,0.18)'}}>
+      <div style={{width: 290, flexShrink: 0, fontWeight: 900, fontSize: 50, lineHeight: 1.1}}>{tuoi}</div>
+      <div style={{flex: 1, fontWeight: 800, fontSize: 46, lineHeight: 1.22, color: mau, whiteSpace: 'nowrap'}}>
+        {lich.map((dong) => <div key={dong}>{dong}</div>)}
+      </div>
+    </div>
+  </Hien>
+);
+
+const BangLich = ({t, tu, y, ten, sang, children}: {t: number; tu: number; y: number; ten: string; sang: boolean; children: ReactNode}) => (
+  <Hien t={t} tu={tu} style={{position: 'absolute', left: 50, width: 870, top: y}}>
+    <The sang={sang} style={{padding: '12px 34px 4px'}}>
+      <div style={{fontWeight: 900, fontSize: 40, color: MAU.ham, letterSpacing: 1, paddingBottom: 6}}>{ten}</div>
+      {children}
+    </The>
+  </Hien>
+);
+
 const Canh5 = ({t}: {t: number}) => {
-  const ba = W(5, '30');
-  const hoac = W(5, 'hoặc');
-  const neu = W(5, 'Nếu', 1);
+  const day = W(5, 'Đây');
+  const theo = W(5, 'Theo');
+  const haiMot = W(5, '21') - 0.2;
+  const baMuoi = W(5, '30') - 0.2;
+  const who = W(5, 'WHO') - 0.2;
   const bac = W(5, 'Bác');
   return (
     <Cat t={t} tu={C(5)} den={CE(5)}>
@@ -205,16 +230,24 @@ const Canh5 = ({t}: {t: number}) => {
         coords="anh"
         start={C(5)}
         end={CE(5)}
-        from={{scale: 1.05, at: {x: 0.5, y: 0.45}}}
-        to={{scale: 1.3, at: {x: 0.42, y: 0.5}}}
-        glow={{x: 0.92, y: 0.1, radius: 0.2, color: 'rgba(255,200,150,0.5)', from: S(5), pulse: true}}
+        from={{scale: 1.12, at: {x: 0.5, y: 0.45}}}
+        to={{scale: 1.34, at: {x: 0.44, y: 0.48}}}
+        dim={0.55}
+        blur={4}
       >
-        <Chip t={t} tu={S(5) - 0.05} den={neu - 0.1} text="KHI NÀO TẦM SOÁT?" />
-        <TheNgang t={t} tu={ba} den={hoac - 0.1} y={960} bieuTuong="lich" text="TỪ 30 TUỔI" mau={MAU.xanh} />
-        <TheNgang t={t} tu={hoac} den={neu - 0.1} y={960} bieuTuong="virus" text="25 TUỔI NẾU CÓ HIV" mau={MAU.vang} />
-        <Nguon t={t} tu={W(5, 'WHO')} den={neu - 0.1} text="WHO" />
-        <TheNgang t={t} tu={neu} den={bac - 0.1} y={960} bieuTuong="dongHoCat" text="KẾT QUẢ BÌNH THƯỜNG: VÀI NĂM LÀM LẠI" co={44} />
-        <TheNgang t={t} tu={bac} den={E(5) + 0.2} y={960} bieuTuong="bacSi" text="BÁC SĨ TƯ VẤN LỊCH RIÊNG" mau={MAU.xanh} />
+        <Chip t={t} tu={S(5) - 0.05} den={CE(5)} text="BAO LÂU LÀM MỘT LẦN?" />
+        <Hien t={t} tu={day} style={{position: 'absolute', left: 0, right: 0, top: 385, display: 'flex', justifyContent: 'center'}}>
+          <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, color: '#3a0a12', background: MAU.vang, borderRadius: 999, padding: '6px 30px'}}>Khi kết quả bình thường</div>
+        </Hien>
+        <BangLich t={t} tu={theo} y={442} ten="HOA KỲ (USPSTF)" sang={t < who}>
+          <DongLich t={t} tu={haiMot} tuoi="21–29 tuổi" lich={['Pap: 3 năm/lần']} mau={MAU.vang} />
+          <DongLich t={t} tu={baMuoi} tuoi="30–65 tuổi" lich={['HPV: 5 năm/lần', 'hoặc Pap: 3 năm', 'hoặc cả hai: 5 năm']} mau={MAU.xanh} />
+        </BangLich>
+        <BangLich t={t} tu={who} y={838} ten="WHO · XÉT NGHIỆM HPV" sang={t >= who && t < bac}>
+          <DongLich t={t} tu={who} tuoi="Từ 30 tuổi" lich={['5–10 năm/lần']} mau={MAU.xanh} />
+          <DongLich t={t} tu={W(5, '10') - 0.3} tuoi="Có HIV" lich={['từ 25, 3–5 năm/lần']} mau={MAU.vang} />
+        </BangLich>
+        <Nguon t={t} tu={theo} text="USPSTF (Hoa Kỳ), WHO" />
       </CanhAnh>
     </Cat>
   );
@@ -287,8 +320,8 @@ const Canh8 = ({t}: {t: number}) => {
         coords="anh"
         start={C(8)}
         end={CE(8)}
-        from={{scale: 1.4, at: {x: 0.35, y: 0.4}}}
-        to={{scale: 1.4, at: {x: 0.65, y: 0.45}}}
+        from={{scale: 1.4, at: {x: 0.4, y: 0.4}}}
+        to={{scale: 1.4, at: {x: 0.6, y: 0.45}}}
       >
         <Chip t={t} tu={S(8) - 0.05} den={E(8) + 0.2} text="DÙ ĐÃ TẦM SOÁT" />
         <DanhSach t={t} dong={dong} den={E(8) + 0.2} y0={400} w={880} buoc={130} cao={110} co={42} />
