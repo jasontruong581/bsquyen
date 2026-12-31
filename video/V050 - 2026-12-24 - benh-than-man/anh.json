@@ -2,24 +2,339 @@
   "model": "gpt-image-2.6-sunburst",
   "size": "1536x1024",
   "quality": "medium",
-  "style": "Photorealistic medical illustration in a 16:9 landscape frame, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, calm and reassuring mood, clean uncluttered composition with empty dark space on the lower third for subtitles, no text, no letters, no numbers, no labels, no logos, no watermark, no gore, no visible faces.",
+  "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition, keep the bottom 15% low-detail, reassuring tone, no gore, no blood splatter, no patient faces, no visible faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
   "items": [
-    {"file": "01-hai-qua-than.png", "prompt": "View from behind a semi-transparent human torso silhouette: the spine in the centre, and the two bean-shaped kidneys lying one on each side of the spine, below the lower ribs, the right kidney slightly lower than the left. Each kidney has a renal artery and renal vein running to the aorta and the inferior vena cava in front of the spine, and a thin ureter running down toward the pelvis. Only the kidneys and their vessels are softly glowing; the rest of the body is faint and dark."},
-    {"file": "02-than-cat-doc.png", "prompt": "A single human kidney cut open lengthwise (coronal section), seen from the front. Show the outer layer (cortex) in a deeper red, the inner cone-shaped renal pyramids (medulla) in a darker red-brown arranged in a ring, the funnel-shaped renal pelvis in the centre draining into the ureter at the bottom, and the renal artery and renal vein entering at the hilum. Smooth fibrous capsule around the outside. Centered, close-up, one organ only."},
-    {"file": "03-cau-than-bo-loc.png", "prompt": "Microscopic close-up of one glomerulus, the kidney's tiny filter: a round tuft of looping capillaries inside a thin cup-shaped Bowman's capsule. One afferent arteriole brings blood in, one efferent arteriole carries blood out, and a single renal tubule begins from the capsule and leaves toward the side. A few biconcave red blood cells flow through the capillaries. Clean, schematic but realistic, one glomerulus only."},
-    {"file": "04-than-khoe-va-than-yeu.png", "prompt": "Two human kidneys side by side on a dark surface, the same viewing angle. On the left a healthy kidney: smooth, bean-shaped, uniformly rich red-brown. On the right a chronically damaged kidney: visibly smaller, with an uneven, finely scarred and pitted surface and a duller, paler colour. Both with the same renal vessels and ureter. No cuts, no blood, no gore."},
-    {"file": "05-duong-huyet-cao.png", "prompt": "Interior of a tiny kidney capillary inside a glomerulus: the lumen crowded with many small glittering translucent golden sugar-crystal-like particles among red blood cells, and the thin capillary wall slightly thickened and rough on the inside. Warm amber glow from the particles against the dark red background. One capillary segment, close-up, tubular perspective."},
-    {"file": "06-mach-mau-ap-luc-cao.png", "prompt": "A small artery shown in longitudinal section and cross-section together: the wall has three layers (thin inner lining, muscular middle layer, outer connective layer); the wall is visibly thickened and the lumen narrowed, with red blood cells squeezed through and soft pressure waves suggested by faint concentric glow rings. Realistic medical render, close-up, one vessel only."},
-    {"file": "07-albumin-ro-ri.png", "prompt": "Cross-section of a glomerular filter membrane: on the upper side a capillary lumen with red blood cells that stay inside; at the filter wall a few small gaps where small glowing pale-yellow spherical protein molecules slip through into the urine space below, while most protein spheres stay in the blood. Schematic but realistic, microscopic, calm colours, one filter segment only."},
-    {"file": "08-phu-chan.png", "prompt": "Close-up of the bare ankles and feet of an older adult sitting on the edge of a sofa in a softly lit home, the ankle and top of the foot mildly swollen, with a gentle fingertip pressing on the shin leaving a shallow dent in the skin. Only legs, ankles and feet are in frame, no face, calm warm home lighting with dark red tones."},
-    {"file": "09-mau-xet-nghiem.png", "prompt": "A clean laboratory tray holding two blood collection tubes with dark red blood and one sealed clear specimen cup with pale yellow urine, a gloved hand of a nurse placing a tube into a rack. Blurred modern clinic laboratory in the background in dark wine-red tones. No labels or writing on any tube or cup, no faces."},
-    {"file": "10-do-huyet-ap.png", "prompt": "Close-up of the upper arm of a seated adult wearing a blood pressure cuff, the other hand resting on a table next to a digital blood pressure monitor with a blank dark screen. Calm clinic or home setting, warm side lighting, no face, no readable display."},
-    {"file": "11-bua-an-can-bang.png", "prompt": "A balanced home-cooked meal on a wooden table seen from above at a slight angle: a small bowl of rice, steamed fish, a plate of green vegetables, a few slices of fruit and a glass of water, with a closed notebook and a pen beside the plate. Soft warm light, dark red tablecloth tones, no text, no packaging with labels."},
-    {"file": "12-may-loc-mau.png", "prompt": "A modern hemodialysis machine in a quiet, clean and calm dialysis clinic room, with its dialyser cartridge and clear tubing neatly arranged, next to an empty reclining treatment chair with a folded blanket. No patient and no staff in the scene. Soft warm lighting, dark wine-red tones, reassuring atmosphere, no readable screens."},
-    {"file": "13-bac-si-tu-van.png", "prompt": "Over-the-shoulder view from behind of a doctor in a white coat and a patient sitting across a desk in a quiet consultation room, the doctor gesturing gently while explaining. Papers on the desk are blank. Both seen from behind or in deep shadow so no faces are visible. Warm lamp light, dark wine-red tones, reassuring mood."},
-    {"file": "14-nuoc-tieu-co-bot.png", "canh": "c3-2, c6-2", "prompt": "Close-up of a clear plastic specimen cup standing on a clean laboratory counter, half filled with pale yellow urine that carries a visible layer of fine white foam on its surface, soft side light passing through the cup, the lid placed beside it. One cup only, blurred clinic background in dark wine-red tones. The cup has no label, no markings, no writing. No hands, no faces."},
-    {"file": "15-cua-cap-cuu-benh-vien.png", "canh": "c6-4, c6-5", "prompt": "Night-time view of a hospital emergency entrance: wide sliding glass doors glowing with warm light, a single empty wheeled stretcher with a folded white blanket waiting just inside, a wet pavement in the foreground reflecting the light. Calm, ready, reassuring mood, dark wine-red night tones. No people, no vehicles, no signs, no writing, no symbols, no red cross, no logos."},
-    {"file": "16-ban-tay-nang-than.png", "canh": "c5-2, c5-11, c7-3", "prompt": "Two open, cupped adult hands holding a single smooth, healthy human kidney, bean-shaped and deep red-brown with a short renal artery, vein and ureter attached, a soft warm golden glow rising from the kidney as if it is being protected. Hands and wrists only, no face, no body, no blood, not gory, dark wine-red background, centered, calm and reassuring."},
-    {"file": "17-thuoc-va-thuc-pham-bo-sung.png", "canh": "c5-5, c5-6, c6-3", "prompt": "A wooden table seen from above at a slight angle with a small neat collection of items: a blister strip of plain white tablets, two plain unlabeled amber and white pill bottles, a few loose capsules, a small unlabeled jar of vitamins, and a blank sheet of paper with a pen beside it, as if someone is preparing a list for the doctor. Soft warm light, dark red tablecloth tones. No printed labels, no writing, no brand names, no text on any packaging."}
+    {
+      "file": "01-hai-qua-than.png",
+      "prompt": "View from behind a semi-transparent human torso silhouette: the spine in the centre, and the two bean-shaped kidneys lying one on each side of the spine, below the lower ribs, the right kidney slightly lower than the left. Each kidney has a renal artery and renal vein running to the aorta and the inferior vena cava in front of the spine, and a thin ureter running down toward the pelvis. Only the kidneys and their vessels are softly glowing; the rest of the body is faint and dark."
+    },
+    {
+      "file": "02-than-cat-doc.png",
+      "prompt": "A single human kidney cut open lengthwise (coronal section), seen from the front. Show the outer layer (cortex) in a deeper red, the inner cone-shaped renal pyramids (medulla) in a darker red-brown arranged in a ring, the funnel-shaped renal pelvis in the centre draining into the ureter at the bottom, and the renal artery and renal vein entering at the hilum. Smooth fibrous capsule around the outside. Centered, close-up, one organ only."
+    },
+    {
+      "file": "03-cau-than-bo-loc.png",
+      "prompt": "Microscopic close-up of one glomerulus, the kidney's tiny filter: a round tuft of looping capillaries inside a thin cup-shaped Bowman's capsule. One afferent arteriole brings blood in, one efferent arteriole carries blood out, and a single renal tubule begins from the capsule and leaves toward the side. A few biconcave red blood cells flow through the capillaries. Clean, schematic but realistic, one glomerulus only."
+    },
+    {
+      "file": "04-than-khoe-va-than-yeu.png",
+      "prompt": "Two human kidneys side by side on a dark surface, the same viewing angle. On the left a healthy kidney: smooth, bean-shaped, uniformly rich red-brown. On the right a chronically damaged kidney: visibly smaller, with an uneven, finely scarred and pitted surface and a duller, paler colour. Both with the same renal vessels and ureter. No cuts, no blood, no gore."
+    },
+    {
+      "file": "05-duong-huyet-cao.png",
+      "prompt": "Interior of a tiny kidney capillary inside a glomerulus: the lumen crowded with many small glittering translucent golden sugar-crystal-like particles among red blood cells, and the thin capillary wall slightly thickened and rough on the inside. Warm amber glow from the particles against the dark red background. One capillary segment, close-up, tubular perspective."
+    },
+    {
+      "file": "06-mach-mau-ap-luc-cao.png",
+      "prompt": "A small artery shown in longitudinal section and cross-section together: the wall has three layers (thin inner lining, muscular middle layer, outer connective layer); the wall is visibly thickened and the lumen narrowed, with red blood cells squeezed through and soft pressure waves suggested by faint concentric glow rings. Realistic medical render, close-up, one vessel only."
+    },
+    {
+      "file": "07-albumin-ro-ri.png",
+      "prompt": "Cross-section of a glomerular filter membrane: on the upper side a capillary lumen with red blood cells that stay inside; at the filter wall a few small gaps where small glowing pale-yellow spherical protein molecules slip through into the urine space below, while most protein spheres stay in the blood. Schematic but realistic, microscopic, calm colours, one filter segment only."
+    },
+    {
+      "file": "08-phu-chan.png",
+      "prompt": "Close-up of the bare ankles and feet of an older adult sitting on the edge of a sofa in a softly lit home, the ankle and top of the foot mildly swollen, with a gentle fingertip pressing on the shin leaving a shallow dent in the skin. Only legs, ankles and feet are in frame, no face, calm warm home lighting with dark red tones."
+    },
+    {
+      "file": "09-mau-xet-nghiem.png",
+      "prompt": "A clean laboratory tray holding two blood collection tubes with dark red blood and one sealed clear specimen cup with pale yellow urine, a gloved hand of a nurse placing a tube into a rack. Blurred modern clinic laboratory in the background in dark wine-red tones. No labels or writing on any tube or cup, no faces."
+    },
+    {
+      "file": "10-do-huyet-ap.png",
+      "prompt": "Close-up of the upper arm of a seated adult wearing a blood pressure cuff, the other hand resting on a table next to a digital blood pressure monitor with a blank dark screen. Calm clinic or home setting, warm side lighting, no face, no readable display."
+    },
+    {
+      "file": "11-bua-an-can-bang.png",
+      "prompt": "A balanced home-cooked meal on a wooden table seen from above at a slight angle: a small bowl of rice, steamed fish, a plate of green vegetables, a few slices of fruit and a glass of water, with a closed notebook and a pen beside the plate. Soft warm light, dark red tablecloth tones, no text, no packaging with labels."
+    },
+    {
+      "file": "12-may-loc-mau.png",
+      "prompt": "A modern hemodialysis machine in a quiet, clean and calm dialysis clinic room, with its dialyser cartridge and clear tubing neatly arranged, next to an empty reclining treatment chair with a folded blanket. No patient and no staff in the scene. Soft warm lighting, dark wine-red tones, reassuring atmosphere, no readable screens."
+    },
+    {
+      "file": "13-bac-si-tu-van.png",
+      "prompt": "Over-the-shoulder view from behind of a doctor in a white coat and a patient sitting across a desk in a quiet consultation room, the doctor gesturing gently while explaining. Papers on the desk are blank. Both seen from behind or in deep shadow so no faces are visible. Warm lamp light, dark wine-red tones, reassuring mood."
+    },
+    {
+      "file": "14-nuoc-tieu-co-bot.png",
+      "canh": "c3-2, c6-2",
+      "prompt": "Close-up of a clear plastic specimen cup standing on a clean laboratory counter, half filled with pale yellow urine that carries a visible layer of fine white foam on its surface, soft side light passing through the cup, the lid placed beside it. One cup only, blurred clinic background in dark wine-red tones. The cup has no label, no markings, no writing. No hands, no faces."
+    },
+    {
+      "file": "15-cua-cap-cuu-benh-vien.png",
+      "canh": "c6-4, c6-5",
+      "prompt": "Night-time view of a hospital emergency entrance: wide sliding glass doors glowing with warm light, a single empty wheeled stretcher with a folded white blanket waiting just inside, a wet pavement in the foreground reflecting the light. Calm, ready, reassuring mood, dark wine-red night tones. No people, no vehicles, no signs, no writing, no symbols, no red cross, no logos."
+    },
+    {
+      "file": "16-ban-tay-nang-than.png",
+      "canh": "c5-2, c5-11, c7-3",
+      "prompt": "Two open, cupped adult hands holding a single smooth, healthy human kidney, bean-shaped and deep red-brown with a short renal artery, vein and ureter attached, a soft warm golden glow rising from the kidney as if it is being protected. Hands and wrists only, no face, no body, no blood, not gory, dark wine-red background, centered, calm and reassuring."
+    },
+    {
+      "file": "17-thuoc-va-thuc-pham-bo-sung.png",
+      "canh": "c5-5, c5-6, c6-3",
+      "prompt": "A wooden table seen from above at a slight angle with a small neat collection of items: a blister strip of plain white tablets, two plain unlabeled amber and white pill bottles, a few loose capsules, a small unlabeled jar of vitamins, and a blank sheet of paper with a pen beside it, as if someone is preparing a list for the doctor. Soft warm light, dark red tablecloth tones. No printed labels, no writing, no brand names, no text on any packaging."
+    },
+    {
+      "file": "18-than-sang-giua.png",
+      "prompt": "Two healthy human kidneys seen from the front, close together, softly glowing with warm rim light, each bean-shaped with renal artery, renal vein and a thin ureter leaving the hilum, the hilum of each kidney facing the midline. Large, bright and crisp subject in the upper middle of the frame."
+    },
+    {
+      "file": "19-lam-viec-trai.png",
+      "prompt": "A person seen from behind working late at a desk with a laptop, looking calm and unaware of any illness, warm desk lamp light, laptop screen content not visible. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "20-mo-ho-trai.png",
+      "prompt": "A single human kidney rendered faint and translucent, half hidden in soft dark mist, very quiet and still, barely glowing. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "21-di-bo-phai.png",
+      "prompt": "A middle-aged person seen from behind walking calmly along a tree-lined path in soft morning light. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "22-kinh-lup-trai.png",
+      "prompt": "An anatomical teaching model of a kidney cut lengthwise on a wooden desk, with a magnifying glass held by a hand over it. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "23-bac-si-mo-hinh-trai.png",
+      "prompt": "A doctor in a white coat, cropped at the shoulders so no face is visible, holding an anatomical kidney model and pointing at it with a pen. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "24-ghi-chep-trai.png",
+      "prompt": "Close-up of two hands writing in a blank notebook with a pen on a wooden table beside a cup of tea, pages show no writing. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "25-than-ton-thuong-phai.png",
+      "prompt": "A single chronically damaged kidney: smaller than normal, pale dull brown, finely scarred pitted uneven surface, renal artery, vein and ureter attached at the hilum. No cut, no blood. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "26-to-lich-phai.png",
+      "prompt": "A desk flip calendar with completely blank pages turning, a few pages in soft motion blur, on a wooden table, no numbers or writing anywhere. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "27-ong-va-lich-trai.png",
+      "prompt": "A rack with one blood collection tube in front of a blank desk calendar on a clinic table, no labels or writing. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "28-mot-ong-trai.png",
+      "prompt": "One single blood collection tube with dark red blood standing alone in a small rack on a clean laboratory counter, no label. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "29-lay-mau-phai.png",
+      "prompt": "A nurse gloved hands drawing blood from the inner elbow vein of an adult arm with a vacuum tube, tourniquet on the upper arm, calm clinic, only arms and hands visible. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "30-dia-cau-trai.png",
+      "prompt": "A softly glowing globe of the Earth on a desk, landmasses without any names or labels. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "31-pho-dong-trai.png",
+      "prompt": "A crowd of many adults seen from behind walking on a city street at dusk, softly blurred, no faces, no signs. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "32-bua-com-gia-dinh-phai.png",
+      "prompt": "A Vietnamese family of adults sharing a home dinner, seen from behind and from the shoulders down, rice bowls and dishes on a round table, warm light. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "33-loi-di-phai.png",
+      "prompt": "A quiet garden path with stepping stones leading toward soft sunrise light, calm and hopeful, no people. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "34-do-duong-trai.png",
+      "prompt": "Close-up of hands checking blood sugar at home: a small glucose meter with a blank screen and a test strip touching a tiny drop on a fingertip. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "35-nghi-ngoi-phai.png",
+      "prompt": "An adult seen from behind relaxing on a sofa with a cup of tea, looking comfortable and well, evening light. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "36-xem-dien-thoai-trai.png",
+      "prompt": "Hands holding a smartphone on a sofa in the evening, the screen glowing softly with no readable content. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "37-cau-than-viem-trai.png",
+      "prompt": "Microscopic close-up of one inflamed glomerulus: a swollen reddened tuft of capillaries inside its Bowman capsule with an afferent and an efferent arteriole and the start of one tubule, a few small immune cells around. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "38-da-nang-trai.png",
+      "prompt": "A polycystic kidney: an enlarged kidney covered with many smooth round fluid-filled cysts of different sizes, with renal vessels and ureter at the hilum, no cut, no blood. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "39-soi-than-trai.png",
+      "prompt": "A kidney cut lengthwise showing cortex, renal pyramids and the renal pelvis, with a few small rough brown stones sitting inside the renal pelvis and a calyx near the start of the ureter. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "40-gan-tim-trai.png",
+      "prompt": "Anatomical render of a human liver and a human heart with great vessels side by side, softly lit, educational model style. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "41-mo-hinh-tim-trai.png",
+      "prompt": "An anatomical heart model on a doctor desk next to a stethoscope. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "42-ba-the-he-trai.png",
+      "prompt": "Three generations of a family sitting together on a sofa seen from behind: grandparent, parent and child, warm lamp light. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "43-tap-the-duc-phai.png",
+      "prompt": "An older adult seen from behind doing gentle morning exercise with arms raised in a green park, looking healthy. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "44-mat-ngu-phai.png",
+      "prompt": "A person lying awake in bed at night seen from behind, tired, resting one forearm over the forehead, bedside lamp dim, face not visible. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "45-chuot-rut-phai.png",
+      "prompt": "Hands holding and massaging a cramping calf muscle of a person sitting on the edge of a bed, only leg and hands visible. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "46-met-cau-thang-phai.png",
+      "prompt": "A person seen from behind pausing on a staircase of a home, one hand on the handrail and the other on the chest, slightly out of breath. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "47-ngua-phai.png",
+      "prompt": "Close-up of a hand gently scratching the forearm with dry skin, warm soft light, no wounds. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "48-dem-phong-ngu-phai.png",
+      "prompt": "A dim bedroom at night, a person seen from behind getting out of bed and reaching toward a lit bathroom doorway. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "49-tu-hoi-trai.png",
+      "prompt": "An adult seen from behind standing at a window at dusk in a thoughtful pose, hand resting on the chin. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "50-ong-trong-may-trai.png",
+      "prompt": "A gloved hand placing a rack of blood tubes into a laboratory analyzer that glows softly, no readable labels or screens. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "51-hong-cau-phai.png",
+      "prompt": "A blood vessel interior with noticeably few red blood cells floating sparsely in pale plasma, suggesting anemia, biconcave discs. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "52-xuong-xop-phai.png",
+      "prompt": "Cross-section of the end of a long bone showing thinned porous spongy trabecular bone, clean medical render, no blood. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "53-tim-mach-phai.png",
+      "prompt": "A human heart with coronary arteries and great vessels, softly glowing, with the carotid arteries rising upward, clean anatomical render. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "54-tim-va-than-phai.png",
+      "prompt": "A human heart and one kidney side by side as anatomical models, connected by a gentle glowing arc of light. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "55-phong-xn-trai.png",
+      "prompt": "A quiet modern clinical laboratory bench with a microscope, sample racks and an analyzer, no people, no readable labels. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "56-cau-than-gan-trai.png",
+      "prompt": "Very close microscopic view of the looping capillaries of one glomerulus with red blood cells flowing through, thin capsule around. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "57-than-teo-trai.png",
+      "prompt": "A severely shrunken end-stage kidney, very small with a rough granular scarred surface and narrow vessels, no cut, no blood. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "58-coc-tren-ban-trai.png",
+      "prompt": "A closed clear urine specimen cup with pale yellow urine on a laboratory tray next to a pair of gloves, no label. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "59-bac-si-xem-phai.png",
+      "prompt": "A doctor in a white coat seen from behind and the side, face not visible, studying blank report sheets and a tablet with a dark screen at a desk. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "60-sieu-am-trai.png",
+      "prompt": "A kidney ultrasound examination: a gloved hand holding an ultrasound probe against the side flank below the ribs of a patient lying on one side, ultrasound machine screen blurred and unreadable. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "61-tu-van-gia-dinh-phai.png",
+      "prompt": "A doctor talking with an older patient and a family member at a desk, all seen from behind or cropped so no faces are visible. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "62-do-ha-nha-phai.png",
+      "prompt": "An older adult measuring blood pressure at home at a dining table with a cuff on the upper arm and a small monitor with a blank screen, no face. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "63-may-do-ha-trai.png",
+      "prompt": "Close-up of a digital blood pressure monitor with a blank dark screen and a coiled cuff on a wooden table. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "64-ho-so-trai.png",
+      "prompt": "Hands holding several sheets of blank medical report paper with a paperclip over a desk, no writing. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "65-bao-ve-than-phai.png",
+      "prompt": "A single healthy kidney with vessels and ureter enclosed in a soft translucent protective glowing bubble. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "66-duong-ban-an-phai.png",
+      "prompt": "A glucose meter with a blank screen and lancet device on a dining table beside a small healthy meal. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "67-tui-thuoc-phai.png",
+      "prompt": "An open cloth bag on a table with plain unlabeled pill boxes, blister strips and bottles being gathered to bring to a doctor, no printed text. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "68-duoc-si-phai.png",
+      "prompt": "A pharmacist in a white coat behind a pharmacy counter handing a small plain box to a customer, cropped so no faces are visible, shelves softly blurred with no readable text. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "69-giam-dau-phai.png",
+      "prompt": "A blister strip of plain white tablets, a few capsules and a glass of water on a table beside a crumpled tissue, no printed text. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "70-dieu-thuoc-phai.png",
+      "prompt": "A single cigarette broken in half lying on a wooden table beside an empty pushed-away ashtray. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "71-nau-an-phai.png",
+      "prompt": "Hands preparing a fresh home meal in a warm kitchen, chopping vegetables on a wooden board, a piece of fish on a plate. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "72-muoi-phai.png",
+      "prompt": "A small bowl of salt with a tiny spoon and a bottle of fish sauce without any label on a kitchen table. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "73-rau-qua-phai.png",
+      "prompt": "Fresh vegetables and fruits, bananas, leafy greens, tomatoes and potatoes, arranged on a wooden table. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "74-chuyen-vien-phai.png",
+      "prompt": "A dietitian hands pointing at a plate with a balanced small meal while talking to a patient across a table, no faces visible. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "75-mang-bung-trai.png",
+      "prompt": "A peritoneal dialysis fluid bag hanging on a simple stand with clear tubing, in a calm bedroom, bag without any printing, no patient. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "76-phau-thuat-trai.png",
+      "prompt": "An operating theatre with large glowing surgical lights and a draped table, surgeons only as gowned backs, calm, no open body, no blood. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "77-gia-dinh-ban-trai.png",
+      "prompt": "A patient and two family members seen from behind sitting with a doctor around a table discussing calmly, no faces. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "78-goi-lich-trai.png",
+      "prompt": "Hands holding a telephone while marking a blank appointment notebook on a desk. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "79-xe-cap-cuu-trai.png",
+      "prompt": "An ambulance with softly glowing lights parked at night on a wet street, rear doors closed, no people, no readable text or markings. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "80-hanh-lang-cc-trai.png",
+      "prompt": "An empty emergency room corridor with a waiting wheeled stretcher and monitors with dark screens, warm calm light, no people, no signs. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "81-tay-mo-hinh-trai.png",
+      "prompt": "Two cupped hands gently holding an anatomical kidney teaching model, warm light. Subject in the left third of the frame. Composition: the main subject sits entirely in the LEFT third of the frame; the right two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "82-chia-se-phai.png",
+      "prompt": "Two adults of different ages seen from behind sitting together on a sofa looking at one smartphone, warm light, screen content not readable. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    }
   ]
 }

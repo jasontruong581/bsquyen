@@ -1,18 +1,18 @@
-/* Âm thanh của V050: giọng từng cảnh, nhạc theo chương (đổi bài 1,2 giây trước đầu chương, chéo dần 1,5 giây), SFX theo chữ.
+/* Âm thanh của V050: giọng từng cảnh, nhạc theo chương (đổi bài 0,6 giây trước lúc hình sang chương mới, giữa quãng lặng trước chương, chéo dần 1,5 giây), SFX theo chữ.
    Nhạc: chương 0–1 `silver-blue-light` (CC BY, ghi công trong caption), chương 2 `windswept` (CC BY, ghi công), chương 3–6 `handel-la-paix` (CC0, 160 giây nên lặp một lần),
    chương 7 `mountains` (Mixkit, chỉ bản cục bộ trong public/audio-local, không cần ghi công).
    Vùng NGHIÊM: c3-6 (tim, đột quỵ), c5-10 (suy thận nặng), c6-4 và c6-5 (cấp cứu), c7-3 ("chưa chữa khỏi"): không SFX, đệm 2 giây hai phía (riêng c6-4/c6-5 còn
    `thump-soft-01`); nhạc hạ 2,5 dB ở c5-10, c6-4, c6-5. */
 import {MixChuong, type Dip, type Sfx} from '../../src/common/mix';
-import {E, S, tl, W} from './moc';
+import {C, E, GAP_CHUONG, S, tl, W} from './moc';
 
-const VAO = 1.2; // bài mới vào trước đầu chương bấy nhiêu giây
+const VAO = 0.6; // bài mới bắt đầu vào trước lúc hình đổi bấy nhiêu giây
 
 const TRACKS = [
   {music: 'silver-blue-light', from: 0},
-  {music: 'windswept', from: S('c2-1') - VAO},
-  {music: 'handel-la-paix', from: S('c3-1') - VAO},
-  {music: 'mountains', from: S('c7-1') - VAO},
+  {music: 'windswept', from: C('c2-1') - VAO},
+  {music: 'handel-la-paix', from: C('c3-1') - VAO},
+  {music: 'mountains', from: C('c7-1') - VAO},
 ];
 const TRACK_LIST = TRACKS.map((b, i) => ({...b, to: TRACKS[i + 1]?.from ?? tl.total}));
 
@@ -22,9 +22,9 @@ const DIPS: Dip[] = [
 ];
 
 const NGHIEM: [number, number][] = [
-  [S('c3-6') - 2, E('c3-6') + 2],
+  [S('c3-6') - 2, E('c3-6') + 2 + GAP_CHUONG],
   [S('c5-10') - 2, E('c5-10') + 2],
-  [S('c6-4') - 2, E('c6-5') + 2],
+  [S('c6-4') - 2, E('c6-5') + 2 + GAP_CHUONG],
   [S('c7-3') - 2, E('c7-3') + 2],
 ];
 /** Trong vùng NGHIÊM chỉ còn `thump-soft-01`, các SFX khác bị bỏ */
