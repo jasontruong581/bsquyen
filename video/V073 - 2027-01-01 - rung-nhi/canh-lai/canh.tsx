@@ -109,7 +109,7 @@ const Canh23 = ({t}: {t: number}) => {
       )}
       {t >= T_NAO && (
         <>
-          <Nhan t={t} tu={T_NAO + 0.15} den={T_DOTQUY - 0.1} text="Cục máu đông" hop={{x: 270, y: 640}} neo={[chieu(c, mn)]} />
+          <Nhan t={t} tu={T_NAO + 0.15} den={T_CHAN + 0.2} text="Cục máu đông" hop={{x: 270, y: 640}} neo={[chieu(c, mn)]} />
           <Nhan t={t} tu={T_CHAN + 0.3} den={CE(3)} text="Mạch não bị chặn" hop={{x: 640, y: 780}} neo={[chieu(DIEM_TAC, mn)]} />
           <Hien t={t} tu={T_DOTQUY} den={CE(3)} style={{position: 'absolute', left: 60, width: 860, top: 880, display: 'flex', justifyContent: 'center'}}>
             <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 90, color: '#fff', background: '#b3202c', borderRadius: 30, padding: '2px 60px'}}>ĐỘT QUỴ</div>

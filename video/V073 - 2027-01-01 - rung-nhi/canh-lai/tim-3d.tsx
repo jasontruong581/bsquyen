@@ -337,6 +337,20 @@ const TheGioiNao = ({t}: {t: number}) => {
     g.computeVertexNormals();
     return g;
   }, []);
+  // vùng não thiếu máu sau chỗ tắc: chính bề mặt não xám dần, mép mờ
+  const goc = useMemo(() => (vo.getAttribute('color').array as Float32Array).slice(), [vo]);
+  useLayoutEffect(() => {
+    const p = vo.getAttribute('position') as THREE.BufferAttribute;
+    const col = vo.getAttribute('color') as THREE.BufferAttribute;
+    const toi = new THREE.Color('#4d4452');
+    const c = new THREE.Color();
+    for (let i = 0; i < p.count; i++) {
+      const d = Math.hypot((p.getX(i) * 3.55 - 1.85) / 1.25, (p.getY(i) * 2.45 + 4.4 - 5.0) / 1.05);
+      const k = p.getZ(i) > 0 ? Math.max(0, Math.min(1, (1.15 - d) / 0.55)) * 0.85 * tac : 0;
+      c.fromArray(goc, i * 3).lerp(toi, k).toArray(col.array, i * 3);
+    }
+    col.needsUpdate = true;
+  }, [vo, goc, tac]);
   const hat: Hat[] = [];
   const thoi = (c: THREE.CatmullRomCurve3, n: number, seed: string, toc: number, dungTu?: number) => {
     const r = taoNgauNhien(seed);
@@ -362,13 +376,6 @@ const TheGioiNao = ({t}: {t: number}) => {
       <mesh geometry={vo} position={[0, 4.4, -0.9]} scale={[3.55, 2.45, 1.25]}>
         <meshStandardMaterial vertexColors roughness={0.7} />
       </mesh>
-      {/* vùng não thiếu máu sau chỗ tắc: xám dần */}
-      {tac > 0 && (
-        <mesh position={[1.85, 5.0, 0.35]} scale={[1.25, 1.05, 0.35]}>
-          <sphereGeometry args={[1, 40, 28]} />
-          <meshBasicMaterial color="#2b2630" transparent opacity={0.66 * tac} depthWrite={false} />
-        </mesh>
-      )}
       <DamHat hat={hat} />
       <CucMau x={cuc.x} y={cuc.y} k={0.85} z={cuc.z + 0.1} />
       <OngTrong c={THAN} r={0.5} />
