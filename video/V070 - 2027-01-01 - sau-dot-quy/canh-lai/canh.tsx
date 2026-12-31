@@ -474,7 +474,7 @@ const Chuong5 = ({t}: {t: number}) => (
     <Canh
       t={t}
       id="c4-4"
-      ca={[{anh: 'ngoi-thang-an'}, {tu: w('c4-4', 'ăn', 1) - 0.1, anh: 'muong-nho'}, {tu: S('c4-4') + 5.3, anh: 'do-dac-thuc-an'}]}
+      ca={[{anh: 'ngoi-thang-an'}, {tu: S('c4-4') + 2.7, anh: 'muong-nho'}, {tu: S('c4-4') + 5.6, anh: 'do-dac-thuc-an'}]}
       y={140}
       co={42}
       muc={[
@@ -607,7 +607,7 @@ const Chuong7 = ({t}: {t: number}) => (
       co={46}
       muc={[
         {tu: w('c6-4', 'người'), icon: 'tim', text: 'Người chăm sóc cũng cần được chăm sóc', sang: true},
-        {tu: w('c6-4', 'chia'), icon: 'tick', text: 'Chia ca, nhờ người thay'},
+        {tu: w('c6-4', 'thay'), icon: 'tick', text: 'Thay phiên nhau, nhờ người thay'},
         {tu: w('c6-4', 'ngủ'), icon: 'tick', text: 'Ngủ đủ'},
         {tu: w('c6-4', 'hỏi'), icon: 'nha', text: 'Hỏi về phục hồi tại cộng đồng', phu: 'ở cơ sở y tế'},
       ]}
@@ -673,7 +673,7 @@ const Chuong8 = ({t}: {t: number}) => (
       y={230}
       co={46}
       muc={[
-        {tu: w('c7-3', 'các'), icon: 'hoSo', text: 'Các mốc sau: Hội Tim mạch Hoa Kỳ'},
+        {tu: w('c7-3', 'những'), icon: 'hoSo', text: 'Mục tiêu theo Hội Tim mạch Hoa Kỳ'},
         {tu: w('c7-3', 'do'), icon: 'giot', text: 'Dành cho tắc mạch (nhồi máu não)', phu: 'hoặc cơn thiếu máu não thoáng qua', phuTu: w('c7-3', 'cơn'), sang: true},
         {tu: w('c7-3', 'nếu'), icon: 'bacSi', text: 'Xuất huyết não: bác sĩ đặt mục tiêu riêng', do: true},
       ]}
