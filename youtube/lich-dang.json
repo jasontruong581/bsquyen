@@ -278,6 +278,7 @@
       "id": "V015",
       "slug": "lap-bo-nao",
       "ngay_fb": "2027-01-07",
+      "ngay_yt": "2027-01-09",
       "loai": "shorts",
       "tieu_de": "Khi bạn ngủ, bộ não có tắt đi không? Lắp não từ đầu",
       "mo_ta": "Khi bạn ngủ, bộ não có tắt đi không? Hôm nay mình lắp một bộ não từ hộp sọ, đại não, tiểu não đến thân não, rồi xem nó làm gì ban đêm: các giai đoạn ngủ, trí nhớ, và vì sao ngủ không phải là lãng phí. Bạn hay đi ngủ lúc mấy giờ, và có mẹo nào giúp mình ngủ ngon hơn không? Kể mình nghe nhé!",
@@ -833,6 +834,62 @@
       ],
       "ghi_cong": "Nhạc: \"Mystery Bazaar\" – Kevin MacLeod (incompetech.com) – CC BY 4.0 (creativecommons.org/licenses/by/4.0/)\nMô hình 3D: BodyParts3D © DBCLS, CC BY 4.0",
       "duoc_chay": true
+    },
+    {
+      "id": "V056",
+      "slug": "ung-thu-mau",
+      "ngay_fb": "2027-01-05",
+      "ngay_yt": "2027-01-05",
+      "loai": "dai",
+      "tieu_de": "Ung thư máu: dấu hiệu nào nên đi khám?",
+      "mo_ta": "Ung thư máu là cách gọi quen thuộc cho ba nhóm bệnh: bệnh bạch cầu, u lympho và đa u tủy. Video tập trung vào bệnh bạch cầu: máu được tạo ra ở tủy xương thế nào, những dấu hiệu cần để ý (mệt, xanh xao, sốt, nhiễm trùng, bầm tím, chảy máu), khi nào nên đi khám và khi nào cần cấp cứu, cách chẩn đoán từ công thức máu đến chọc hút và sinh thiết tủy xương, các hướng điều trị ở mức tổng quát, và những hiểu lầm hay gặp.\n\nCác dấu hiệu này rất giống nhiều bệnh thông thường, và phần lớn người có chúng không bị ung thư máu. Mỗi loại bệnh và mỗi người một khác, mọi quyết định điều trị do bác sĩ và người bệnh cùng bàn.\n\nNguồn: Hội Ung thư Hoa Kỳ (ACS); Viện Ung thư Quốc gia Hoa Kỳ (NCI, SEER); NHS (Anh); Cancer Research UK; GLOBOCAN 2022 và 2024, IARC (WHO).",
+      "the": [
+        "ung thư máu",
+        "bệnh bạch cầu",
+        "leukemia",
+        "tủy xương",
+        "huyết học"
+      ],
+      "bia": [
+        "UNG THƯ MÁU",
+        "DẤU HIỆU CẦN BIẾT"
+      ],
+      "chuong": [
+        [
+          "00:00",
+          "Mở đầu"
+        ],
+        [
+          "00:34",
+          "Ung thư máu là gì"
+        ],
+        [
+          "01:55",
+          "Máu được tạo ra thế nào"
+        ],
+        [
+          "02:41",
+          "Dấu hiệu cần để ý"
+        ],
+        [
+          "03:49",
+          "Chẩn đoán"
+        ],
+        [
+          "04:49",
+          "Điều trị ở mức tổng quát"
+        ],
+        [
+          "06:50",
+          "Nguyên nhân và hiểu lầm"
+        ],
+        [
+          "07:41",
+          "Lời kết"
+        ]
+      ],
+      "ghi_cong": "Hình minh họa do AI tạo, không phải ảnh chụp người thật.\nNhạc (CC0, OpenGameArt): Yoiyami, cynicmusic, Joth.",
+      "duoc_chay": false
     }
   ]
 }
