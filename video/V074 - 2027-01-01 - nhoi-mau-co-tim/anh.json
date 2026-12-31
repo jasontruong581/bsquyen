@@ -1,0 +1,52 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic, calm, caring and reassuring mood, soft cinematic light with deep warm wine-red shadows, shallow depth of field, vertical composition with the main subject in the upper two thirds of the frame and quiet darker space at the bottom. People are generic Vietnamese adults whose faces are NOT visible (seen from behind, turned fully away, or framed below the chin / hands only). No pain grimaces, no injury, no blood. No text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {
+      "file": "s1-mam-com.png",
+      "prompt": "A Vietnamese family dinner table in the evening with rice bowls and dishes; an older man at the table, framed from the chin down, stops eating and places his hand over the centre of his chest; warm lamp light."
+    },
+    {
+      "file": "s3-tay-len-nguc.png",
+      "prompt": "Torso of an older man in a plain light shirt standing, framed from chin to waist, his open hand resting on the centre-left of his chest, dark wine-red background."
+    },
+    {
+      "file": "s4-than-nguoi.png",
+      "prompt": "Medical illustration: a semi-translucent adult human figure in exact front view from the top of the head to the hips, blank featureless face, arms slightly away from the body with hands visible, a softly glowing anatomical heart inside the chest, figure centred and fully inside the frame with margin around, deep dark wine-red background."
+    },
+    {
+      "file": "s5-phu-nu-met.png",
+      "prompt": "A middle-aged woman seen from behind, sitting down heavily on a chair to rest in the middle of housework, a laundry basket beside her, afternoon window light."
+    },
+    {
+      "file": "s5-ong-dung-lai.png",
+      "prompt": "An elderly man seen from behind, stopping during a walk in a quiet alley, one hand against a wall, catching his breath, soft evening light."
+    },
+    {
+      "file": "s6-goi-dien.png",
+      "prompt": "In a living room, an elderly man sits upright in an armchair with his shirt collar loosened, framed below the chin, while an adult child kneels beside him holding a phone to their ear, seen from behind."
+    },
+    {
+      "file": "s6-xe-cap-cuu.png",
+      "prompt": "A white ambulance with softly glowing blue and red lights on a city street at night, rear three-quarter view, no writing on the vehicle."
+    },
+    {
+      "file": "s7-tu-thuoc.png",
+      "prompt": "A hand gently closing the glass door of a home medicine cabinet containing several unlabeled bottles and blister packs, warm light."
+    },
+    {
+      "file": "s8-ep-tim.png",
+      "prompt": "First aid training view: two hands stacked and interlocked, heel of the lower hand on the centre of the chest of a person lying flat on the floor wearing a t-shirt, arms straight, the rescuer and the person framed so that no faces are visible, clear calm light."
+    },
+    {
+      "file": "s8-may-aed.png",
+      "prompt": "An open automated external defibrillator with two pads and cables lying on a clean floor, soft light, no text on the device."
+    },
+    {
+      "file": "s9-gia-dinh.png",
+      "prompt": "A family of three generations sitting close together on a sofa at home, seen from behind, warm evening light."
+    }
+  ]
+}
