@@ -3,13 +3,16 @@
    hộp nhãn `box` là phân số khung. Thẻ và nhãn là `children` của CanhAnh nên tự tắt hẳn trước khi cảnh cắt.
    Vùng an toàn Reels: SAFE trong src/common/layout.ts (hình y 250–1150, phụ đề từ 1150).
    Bốn bước (CHỨA, BÁO ĐẦY, GIỮ CỔNG, XẢ) có thanh bước ở mép trên; s9 (không tiểu được: cấp cứu) giọng trầm, không pop vui. */
-import {CanhAnh} from '../../src/common/canh-anh';
+import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
 import {Cat, Hien, MAU, Nguon, TheChu} from '../../src/common/khuon-lai';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {FONT} from '../../src/common/overlays';
 import {SAFE} from '../../src/common/layout';
 import {anh, C, CE, E, S, W} from './moc';
 import {Bt, Chip, TheNgang, TheVuong} from './chung';
+
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc sangDeu={1.45} {...p} parallax={false} tuyenTinh />;
 
 const CAM = 'rgba(255,150,40,0.7)';
 const DO = 'rgba(255,70,50,0.6)';
@@ -77,7 +80,7 @@ const Canh2 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(2)} den={CE(2)}>
     <CanhAnh
       t={t}
-      src={anh('02-he-tiet-nieu.png')}
+      src={anh('02-he-tiet-nieu.png')} sangDeu={0.95}
       coords="anh"
       start={C(2)}
       end={CE(2)}
@@ -104,7 +107,7 @@ const Canh3 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(3)} den={cat}>
-        <CanhAnh t={t} src={anh('09-nuoc-tieu-xuong-bang-quang.png')} coords="anh" start={C(3)} end={cat} from={{scale: 1.05, at: {x: 0.6, y: 0.4}}} to={{scale: 1.2, at: {x: 0.55, y: 0.5}}} callouts={[{text: 'Nước tiểu từ ống dẫn xuống', at: {x: 0.39, y: 0.61}, box: {x: 0.5, y: 0.3}, t: W(3, 'chứa'), end: cat - 0.05}]}>
+        <CanhAnh t={t} src={anh('09-nuoc-tieu-xuong-bang-quang.png')} sangDeu={0.8} coords="anh" start={C(3)} end={cat} from={{scale: 1.05, at: {x: 0.6, y: 0.4}}} to={{scale: 1.11, at: {x: 0.55, y: 0.5}}} callouts={[{text: 'Nước tiểu từ ống dẫn xuống', at: {x: 0.39, y: 0.61}, box: {x: 0.5, y: 0.3}, t: W(3, 'chứa'), end: cat - 0.05}]}>
           <TheNgang t={t} tu={W(3, 'Bước')} den={cat} y={960} bieuTuong="bangQuang" text="CHỨA NƯỚC TIỂU" mau={MAU.ham} />
           <ThanhBuoc t={t} tu={C(3)} den={cat} />
         </CanhAnh>
@@ -112,7 +115,7 @@ const Canh3 = ({t}: {t: number}) => {
       <Cat t={t} tu={cat} den={CE(3)}>
         <CanhAnh
           t={t}
-          src={anh('03-thanh-bang-quang-gian.png')}
+          src={anh('03-thanh-bang-quang-gian.png')} sangDeu={1.2}
           coords="anh"
           start={cat}
           end={CE(3)}
@@ -139,12 +142,12 @@ const Canh4 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(4)} den={CE(4)}>
     <CanhAnh
       t={t}
-      src={anh('04-tin-hieu-len-nao.png')}
+      src={anh('04-tin-hieu-len-nao.png')} sangDeu={2.3}
       coords="anh"
       start={C(4)}
       end={CE(4)}
-      from={{scale: 1.7, at: {x: 0.47, y: 0.78}}}
-      to={{scale: 1.6, at: {x: 0.47, y: 0.22}}}
+      from={{scale: 1.35, at: {x: 0.47, y: 0.78}}}
+      to={{scale: 1.35, at: {x: 0.47, y: 0.22}}}
       glow={{x: 0.52, y: 0.52, radius: 0.18, color: CAM, from: W(4, 'tín'), pulse: true}}
       flows={[{from: {x: 0.5, y: 0.78}, to: {x: 0.47, y: 0.14}, t: W(4, 'tín'), color: VANG, cong: 0.04, dai: 1.2}]}
       callouts={[
@@ -164,7 +167,7 @@ const Canh5 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(5)} den={CE(5)}>
     <CanhAnh
       t={t}
-      src={anh('05-co-that-dong.png')}
+      src={anh('05-co-that-dong.png')} sangDeu={0.95}
       coords="anh"
       start={C(5)}
       end={CE(5)}
@@ -190,7 +193,7 @@ const Canh6 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(6)} den={CE(6)}>
     <CanhAnh
       t={t}
-      src={anh('05-co-that-dong.png')}
+      src={anh('05-co-that-dong.png')} sangDeu={1.15}
       coords="anh"
       start={C(6)}
       end={CE(6)}
@@ -212,7 +215,7 @@ const Canh7 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(7)} den={CE(7)}>
     <CanhAnh
       t={t}
-      src={anh('06-co-that-mo-xa.png')}
+      src={anh('06-co-that-mo-xa.png')} sangDeu={1.15}
       coords="anh"
       start={C(7)}
       end={CE(7)}
@@ -244,7 +247,7 @@ const Canh8 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(8)} den={cat}>
         <CanhAnh
           t={t}
-          src={anh('02-he-tiet-nieu.png')}
+          src={anh('02-he-tiet-nieu.png')} sangDeu={0.9}
           coords="anh"
           start={C(8)}
           end={cat}
@@ -263,7 +266,7 @@ const Canh8 = ({t}: {t: number}) => {
       <Cat t={t} tu={cat} den={CE(8)}>
         <CanhAnh
           t={t}
-          src={anh('07-bang-quang-qua-cang.png')}
+          src={anh('07-bang-quang-qua-cang.png')} sangDeu={1.2}
           coords="anh"
           start={cat}
           end={CE(8)}
@@ -288,7 +291,7 @@ const Canh9 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(9)} den={CE(9)}>
     <CanhAnh
       t={t}
-      src={anh('08-dau-bung-duoi.png')}
+      src={anh('08-dau-bung-duoi.png')} sangDeu={0.75}
       coords="anh"
       start={C(9)}
       end={CE(9)}
