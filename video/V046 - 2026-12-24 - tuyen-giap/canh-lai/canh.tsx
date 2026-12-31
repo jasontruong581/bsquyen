@@ -17,8 +17,8 @@ const AM = 'rgba(255,170,60,0.7)';
 const DO = 'rgba(255,70,50,0.65)';
 const VANG = '#FFB347';
 
-/** Cảnh ảnh với parallax mạnh hơn mặc định (0,08): nhiều cảnh có bố cục tĩnh, thẻ 2D chiếm phần lớn khung */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.08} {...p} />;
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc sangDeu={1.45} {...p} parallax={false} tuyenTinh />;
 
 /** Danh sách triệu chứng xếp dọc: thẻ mới hiện đúng chữ, thẻ cũ mờ dần; đặt trong y 450–1130 */
 type Dong = {bt: string; text: string; tu: number; mau?: string};
@@ -73,8 +73,8 @@ const Canh2 = ({t}: {t: number}) => {
           coords="anh"
           start={C(2)}
           end={cat}
-          from={{scale: 1.05, at: {x: 0.5, y: 0.25}}}
-          to={{scale: 1.3, at: {x: 0.5, y: 0.45}}}
+          from={{scale: 1.12, at: {x: 0.5, y: 0.25}}}
+          to={{scale: 1.25, at: {x: 0.5, y: 0.45}}}
           glow={{x: 0.5, y: 0.26, radius: 0.3, color: AM, from: W(2, 'nằm'), end: cat}}
           callouts={[
             {text: 'Tuyến giáp', at: {x: 0.22, y: 0.28}, box: {x: 0.3, y: 0.2}, t: W(2, 'Nó'), end: W(2, 'khí') - 0.1},
@@ -171,7 +171,7 @@ const Canh4 = ({t}: {t: number}) => {
         </div>
       </Cat>
       <Cat t={t} tu={cat} den={CE(4)}>
-        <CanhAnh t={t} src={anh('s4-mo-hoi.png')} coords="anh" start={cat} end={CE(4)} from={{scale: 1.1, at: {x: 0.3, y: 0.3}}} to={{scale: 1.35, at: {x: 0.3, y: 0.28}}} dim={0.2} glow={{x: 0.3, y: 0.3, radius: 0.2, color: 'rgba(255,190,120,0.35)', from: cat + 0.3}} />
+        <CanhAnh t={t} src={anh('s4-mo-hoi.png')} coords="anh" start={cat} end={CE(4)} from={{scale: 1.1, at: {x: 0.3, y: 0.3}}} to={{scale: 1.27, at: {x: 0.3, y: 0.28}}} dim={0.2} glow={{x: 0.3, y: 0.3, radius: 0.2, color: 'rgba(255,190,120,0.35)', from: cat + 0.3}} />
       </Cat>
       <LopPhu t={t} den={CE(4)}>
         <Chip t={t} tu={S(4) - 0.05} den={W(4, 'gọi') - 0.1} text="TUYẾN LÀM VIỆC QUÁ MẠNH" />
@@ -200,7 +200,7 @@ const Canh5 = ({t}: {t: number}) => {
         start={C(5)}
         end={CE(5)}
         from={{scale: 1.05, at: {x: 0.6, y: 0.45}}}
-        to={{scale: 1.1, at: {x: 0.6, y: 0.5}}}
+        to={{scale: 1.2, at: {x: 0.6, y: 0.5}}}
         glow={{x: 0.5, y: 0.2, radius: 0.26, color: 'rgba(120,170,255,0.6)', from: S(5), pulse: true}}
         callouts={[{text: 'Tuyến giáp', at: {x: 0.5, y: 0.22}, box: {x: 0.28, y: 0.3}, t: W(5, 'nó'), end: W(5, 'gọi') - 0.1}]}
         flows={[{from: {x: 0.5, y: 0.3}, to: {x: 0.48, y: 0.74}, t: W(5, 'mệt') - 0.2, color: '#7fb4ff', cong: 0.1}]}
@@ -230,12 +230,12 @@ const Canh6 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(6)} den={cat}>
         <CanhAnh
           t={t}
-          src={anh('s6-dong-ho-cat.png')}
+          src={anh('s6-dong-ho-cat.png')} sangDeu={0.95}
           coords="anh"
           start={C(6)}
           end={cat}
-          from={{scale: 1.05, at: {x: 0.47, y: 0.35}}}
-          to={{scale: 1.3, at: {x: 0.47, y: 0.42}}}
+          from={{scale: 1.14, at: {x: 0.47, y: 0.35}}}
+          to={{scale: 1.41, at: {x: 0.47, y: 0.42}}}
           glow={{x: 0.5, y: 0.5, radius: 0.3, color: 'rgba(255,200,110,0.4)', from: W(6, 'đến'), end: cat}}
           callouts={[{text: 'Tuyến giáp', at: {x: 0.47, y: 0.28}, box: {x: 0.22, y: 0.22}, t: W(6, 'suy'), end: W(6, 'đến') - 0.1}]}
           flows={[{from: {x: 0.5, y: 0.45}, to: {x: 0.5, y: 0.74}, t: W(6, 'đến'), end: cat - 0.05, color: '#f2d9a0', cong: 0, day: 9}]}
@@ -247,7 +247,7 @@ const Canh6 = ({t}: {t: number}) => {
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(6)}>
-        <CanhAnh t={t} src={anh('s6-dong-ho-cat.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.3, at: {x: 0.47, y: 0.42}}} to={{scale: 1.1, at: {x: 0.5, y: 0.4}}} dim={0.65} blur={5}>
+        <CanhAnh t={t} src={anh('s6-dong-ho-cat.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.41, at: {x: 0.47, y: 0.42}}} to={{scale: 1.14, at: {x: 0.5, y: 0.46}}} dim={0.65} blur={5}>
           <Chip t={t} tu={cat} den={CE(6)} text="Ở MỸ, TỪ 12 TUỔI TRỞ LÊN" />
           <Hien t={t} tu={W(6, 'phần')} den={CE(6)} style={{position: 'absolute', left: 70, right: SAFE.rightMargin - 30, top: 372, textAlign: 'center'}}>
             <Chu style={{fontFamily: FONT, fontWeight: 800, fontSize: cc(40), color: '#fff', textShadow: '0 4px 18px rgba(0,0,0,0.7)'}}>Phần lớn suy giáp là nhẹ</Chu>
