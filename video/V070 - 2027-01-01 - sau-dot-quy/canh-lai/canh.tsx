@@ -750,14 +750,14 @@ const Chuong8 = ({t}: {t: number}) => (
       id="c7-8"
       ben="r"
       ca={[{anh: 'bat-mach'}, {tu: w('c7-8', 'và') - 0.2, anh: 'do-dien-tim'}]}
-      y={210}
-      co={44}
+      y={150}
+      co={40}
       muc={[
         {tu: w('c7-8', 'kiểm'), icon: 'nhipTim', text: '5 · Kiểm tra nhịp tim', sang: true},
         {tu: w('c7-8', 'rung'), icon: 'canhBao', text: 'Rung nhĩ: loạn nhịp dễ sinh cục máu đông'},
         {tu: w('c7-8', 'cách'), icon: 'thuoc', text: 'Cách phòng khác người không rung nhĩ'},
       ]}
-      them={<DaiDienTim t={t} tu={w('c7-8', 'rung')} x={1100} y={700} w={754} />}
+      them={<DaiDienTim t={t} tu={w('c7-8', 'rung')} x={1100} y={625} w={754} />}
       nguon={AHA}
     />
   </>
@@ -784,8 +784,8 @@ const Chuong9 = ({t}: {t: number}) => (
       t={t}
       id="c8-2"
       ca={[{anh: 'duoc-si-giai-thich'}, {tu: w('c8-2', 'loại') - 0.1, anh: 'doc-don-thuoc'}]}
-      y={150}
-      co={40}
+      y={100}
+      co={35}
       muc={[
         {tu: S('c8-2') + 0.1, icon: 'thuoc', text: 'Thuốc chống kết tập tiểu cầu'},
         {tu: w('c8-2', 'thuốc', 1), icon: 'thuoc', text: 'Thuốc chống đông'},
@@ -863,8 +863,8 @@ const Chuong10 = ({t}: {t: number}) => (
       id="c9-3"
       ben="r"
       ca={[{anh: 'ca-nha-di-dao'}, {tu: S('c9-3') + 4.9, anh: 'ca-nha-di-dao', at: {x: 0.66, y: 0.45}, z: 1.25}]}
-      y={130}
-      co={40}
+      y={100}
+      co={36}
       muc={[
         {tu: w('c9-3', 'tập'), icon: 'tick', text: 'Tập sớm và đều'},
         {tu: w('c9-3', 'phòng'), icon: 'tick', text: 'Phòng sặc, phòng ngã'},
