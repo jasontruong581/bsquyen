@@ -1,0 +1,152 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "40": "bốn mươi",
+    "64": "sáu mươi tư",
+    "65": "sáu mươi lăm",
+    "5": "năm",
+    "6": "sáu",
+    "33": "ba mươi ba",
+    "29": "hai mươi chín",
+    "45": "bốn mươi lăm",
+    "50": "năm mươi",
+    "PSA": "pi ét ây",
+    "Follow": "phô lô",
+    "2": "hai",
+    "69": "sáu mươi chín"
+  },
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đêm nào cũng dậy đi tiểu mấy lần, các ông hay lo: phì đại, hay là ung thư?",
+      "tu_khoa": [
+        {
+          "at": "phì",
+          "text": "PHÌ ĐẠI HAY UNG THƯ?"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Tuyến tiền liệt nằm dưới bàng quang, ôm quanh ống dẫn nước tiểu. Khi nó to ra, ống bị chèn, nên tia yếu, khó đi, tiểu không hết, phải đi nhiều lần, cả ban đêm. Tuổi càng cao càng dễ gặp.",
+      "tu_khoa": [],
+      "labels": [
+        {
+          "at": "Tuyến",
+          "text": "Tuyến tiền liệt"
+        },
+        {
+          "at": "bàng",
+          "text": "Bàng quang"
+        },
+        {
+          "at": "ống",
+          "text": "Niệu đạo"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Phì đại lành tính rất hay gặp: ở Mỹ, khoảng 5 đến 6 phần trăm nam từ 40 đến 64 tuổi, và 29 đến 33 phần trăm từ 65 tuổi. Nó không phải ung thư, cũng không làm tăng nguy cơ ung thư.",
+      "tu_khoa": [
+        {
+          "at": "29",
+          "text": "TỪ 65 TUỔI: 29–33% (MỸ)"
+        },
+        {
+          "at": "không",
+          "text": "PHÌ ĐẠI KHÔNG LÀ UNG THƯ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Nhưng ung thư giai đoạn sớm thường không có triệu chứng, và một người có thể có cả hai. Nên triệu chứng không tự phân biệt được, cần đi khám.",
+      "tu_khoa": [
+        {
+          "at": "sớm",
+          "text": "UNG THƯ SỚM THƯỜNG IM LẶNG"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Tiểu đêm còn có thể do uống nhiều buổi tối, cà phê, rượu bia, thuốc lợi tiểu, tiểu đường, bệnh tim, bệnh thận hay ngủ ngáy ngưng thở.",
+      "tu_khoa": [
+        {
+          "at": "còn",
+          "text": "TIỂU ĐÊM CÒN NHIỀU NGUYÊN NHÂN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Trước khi khám, ghi ba ngày: uống gì, lúc nào, đi tiểu mấy lần. Giảm nước sát giờ ngủ, bớt rượu và cà phê, nhưng ban ngày vẫn uống đủ.",
+      "tu_khoa": [
+        {
+          "at": "ba",
+          "text": "GHI NHẬT KÝ 3 NGÀY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Xét nghiệm máu PSA tăng chưa chắc là ung thư, vì phì đại hay viêm cũng làm tăng. Người không triệu chứng muốn tầm soát thì bàn với bác sĩ: Hội Ung thư Hoa Kỳ khuyên từ 50 tuổi, 2 năm một lần, đến 69 tuổi; có cha hay anh em ruột mắc bệnh thì bắt đầu từ 45.",
+      "tu_khoa": [
+        {
+          "at": "chưa",
+          "text": "PSA TĂNG CHƯA CHẮC LÀ UNG THƯ"
+        },
+        {
+          "at": "50",
+          "text": "BÀN VỀ TẦM SOÁT: TỪ 50 TUỔI"
+        },
+        {
+          "at": "2",
+          "text": "2 NĂM MỘT LẦN, ĐẾN 69 TUỔI"
+        },
+        {
+          "at": "45",
+          "text": "CÓ NGƯỜI RUỘT THỊT MẮC: TỪ 45"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Bí tiểu hoàn toàn thì đến bệnh viện ngay. Tiểu ra máu, hoặc tiểu đau kèm sốt, cũng phải khám ngay. Đau lưng dưới, sụt cân không rõ lý do cũng nên đi sớm.",
+      "tu_khoa": [
+        {
+          "at": "ngay",
+          "text": "BÍ TIỂU: ĐẾN BỆNH VIỆN NGAY"
+        },
+        {
+          "at": "máu,",
+          "text": "TIỂU MÁU, TIỂU ĐAU KÈM SỐT: KHÁM NGAY"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Đừng ngại, chuyện này bác sĩ nghe hằng ngày. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "Đừng",
+          "text": "ĐỪNG NGẠI ĐI KHÁM"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}

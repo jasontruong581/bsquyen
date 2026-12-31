@@ -1,0 +1,52 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic, calm, caring and reassuring mood, soft cinematic light with deep warm wine-red shadows, shallow depth of field, vertical composition with the main subject in the upper two thirds of the frame and quiet darker space at the bottom. People are generic Vietnamese adults whose faces are NOT visible (seen from behind, turned fully away, or framed below the chin / hands only). No pain grimaces, no injury, no blood. No text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {
+      "file": "s1-phong-ngu-dem.png",
+      "prompt": "A dim bedroom in the middle of the night, an elderly man seen from behind sitting up on the edge of the bed, a small alarm clock without numerals and a soft night light, moonlight through the curtain."
+    },
+    {
+      "file": "s2-giai-phau.png",
+      "prompt": "Anatomical cut-away front view of the male lower urinary tract: a rounded urinary bladder at the top, directly below it a walnut-sized prostate gland surrounding the urethra, the urethra tube continuing straight downward through the middle of the gland, clean medical illustration, semi-translucent warm tissue, deep dark wine-red background. No other organs."
+    },
+    {
+      "file": "s3-ghe-da.png",
+      "prompt": "Two elderly men sitting on a park bench chatting, seen from behind, soft golden afternoon light, calm."
+    },
+    {
+      "file": "s4-phong-kham.png",
+      "prompt": "In a calm clinic consultation room a doctor and an elderly male patient sit across a desk talking, framed from the shoulders down, only torsos and hands visible, warm light."
+    },
+    {
+      "file": "s5-do-uong-toi.png",
+      "prompt": "On a bedside table at night: a cup of tea, a cup of black coffee and a glass of beer, soft lamp light."
+    },
+    {
+      "file": "s5-thuoc-duong.png",
+      "prompt": "A weekly pill organiser and a small blood glucose meter with a blank screen on a table, soft light."
+    },
+    {
+      "file": "s6-so-tay.png",
+      "prompt": "An elderly man's hand writing in a small open notebook with blank lined pages beside a glass of water on a wooden table, warm morning light."
+    },
+    {
+      "file": "s7-ong-mau.png",
+      "prompt": "A gloved hand of a laboratory technician holding a blood sample tube without any label, blurred laboratory behind, soft light."
+    },
+    {
+      "file": "s7-bac-si-giai-thich.png",
+      "prompt": "A doctor's hands pointing at a blank sheet on a clipboard while explaining to an elderly man across the desk, only hands, arms and torsos visible, warm light."
+    },
+    {
+      "file": "s8-cap-cuu.png",
+      "prompt": "A bright calm hospital emergency reception at night, an adult accompanying an elderly man to the counter, both seen from behind, no signs."
+    },
+    {
+      "file": "s9-di-bo.png",
+      "prompt": "An elderly man and his adult son walking side by side on a park path in bright morning light, seen from behind."
+    }
+  ]
+}
