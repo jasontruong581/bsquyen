@@ -136,7 +136,7 @@ Ngày truy cập tất cả nguồn: **25/12/2026**. Khuôn theo `NGUON.md` củ
 9. **Ghép tế bào gốc** (c5-6): câu "biến chứng nghiêm trọng", không nêu tỷ lệ.
 10. **Chăm sóc giảm nhẹ** (c5-7): vế "bớt khó chịu, bớt lo lắng, hỗ trợ cả gia đình" là lời dẫn; bác sĩ ung bướu và giảm nhẹ thay bằng câu của mình nếu cần.
 11. **Tên thuốc**: lời đọc không nêu tên thuốc nào. Giữ nguyên hay có tên chung (ví dụ nhóm ức chế men tyrosine kinase) trên thẻ hình?
-12. **Ngày đăng** `2027-04-01` là ngày tiếp nối V055 (30/03/2027), chưa tính thời sự. Chủ kênh có thể kéo video lên sớm hơn (job YouTube cần bản dựng xong trước ngày đăng − 17).
+12. **Ngày đăng**: chủ kênh duyệt hình ngày 31/12/2026 và đồng ý đăng Facebook và YouTube lúc 17:30 ngày 05/01/2027, **với điều kiện** bác sĩ xác nhận trước các số liệu ở chương 1 và các mục trong phần này. Tính đến 31/12/2026 chưa có xác nhận, nên chưa đăng và chưa hẹn.
 
 ## Phương án caption có nêu tên
 
