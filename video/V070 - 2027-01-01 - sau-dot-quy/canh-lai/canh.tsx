@@ -565,7 +565,7 @@ const Chuong7 = ({t}: {t: number}) => (
         <>
           <Chuong t={t} id="c6-1" so={7} />
           <SoLon t={t} tu={w('c6-1', 'một phần')} x={60} y={260} w={760} co={200} so="1/3" moTa="người sau đột quỵ bị trầm cảm" phu="và trầm cảm làm hồi phục chậm lại" />
-          <Xep t={t} b="l" y={200} co={46} muc={[{tu: w('c6-1', 'vết'), den: w('c6-1', 'một phần'), icon: 'mat', text: 'Vết thương không thấy được: trầm cảm', sang: true}]} />
+          <Xep t={t} b="l" y={200} co={46} muc={[{tu: w('c6-1', 'nỗi'), den: w('c6-1', 'một phần'), icon: 'mat', text: 'Nỗi đau không thấy được: trầm cảm', sang: true}]} />
         </>
       }
       nguon={BYT}
@@ -669,14 +669,14 @@ const Chuong8 = ({t}: {t: number}) => (
       ben="r"
       ca={[
         {ve: mach(t, 'tac', {x: 0, y: 3, z: 40, tx: 7, ty: 0})},
-        {tu: w('c7-3', 'nếu') - 0.1, ve: mach(t, 'vo', {x: 0, y: 3, z: 40, tx: 7, ty: 0})},
+        {tu: w('c7-3', 'riêng') - 0.1, ve: mach(t, 'vo', {x: 0, y: 3, z: 40, tx: 7, ty: 0})},
       ]}
       y={230}
       co={46}
       muc={[
-        {tu: w('c7-3', 'những'), icon: 'hoSo', text: 'Mục tiêu theo Hội Tim mạch Hoa Kỳ'},
-        {tu: w('c7-3', 'do'), icon: 'giot', text: 'Dành cho tắc mạch (nhồi máu não)', phu: 'hoặc cơn thiếu máu não thoáng qua', phuTu: w('c7-3', 'cơn'), sang: true},
-        {tu: w('c7-3', 'nếu'), icon: 'bacSi', text: 'Xuất huyết não: bác sĩ đặt mục tiêu riêng', do: true},
+        {tu: w('c7-3', 'sau'), icon: 'hoSo', text: 'Mục tiêu theo Hội Tim mạch Hoa Kỳ'},
+        {tu: w('c7-3', 'đột'), icon: 'giot', text: 'Dành cho tắc mạch (nhồi máu não)', phu: 'hoặc cơn thiếu máu não thoáng qua', phuTu: w('c7-3', 'cơn'), sang: true},
+        {tu: w('c7-3', 'riêng'), icon: 'bacSi', text: 'Xuất huyết não: bác sĩ đặt mục tiêu riêng', do: true},
       ]}
       nguon={AHA}
     />

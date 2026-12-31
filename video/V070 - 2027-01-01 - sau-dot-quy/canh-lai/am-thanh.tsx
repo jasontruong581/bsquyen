@@ -51,7 +51,7 @@ const sfx = (): Sfx[] =>
     {t: S('c5-1') + 0.4, src: 'window-open-01', v: 0.2},
     ...nhe('c5-2', [['dọn'], ['gắn'], ['thắp']]),
     {t: S('c8-1') + 0.4, src: 'window-open-01', v: 0.2},
-    ...nhe('c7-3', [['do'], ['nếu']]),
+    ...nhe('c7-3', [['đột'], ['riêng']]),
     {t: W('c7-4', 'huyết'), src: 'tick-core-01'},
     {t: W('c7-5', 'mỡ'), src: 'tick-core-01'},
     {t: W('c7-6', 'đường'), src: 'tick-core-01'},
