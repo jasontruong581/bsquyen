@@ -1,0 +1,142 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "100": "một trăm",
+    "4": "bốn",
+    "15": "mười lăm",
+    "19": "mười chín",
+    "68": "sáu mươi tám",
+    "1": "một",
+    "12": "mười hai",
+    "24": "hai mươi bốn",
+    "TSH": "ti ét hát",
+    "Follow": "phô lô"
+  },
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đi siêu âm tổng quát, cầm kết quả ghi có nhân tuyến giáp, tim thót một cái. Có phải ung thư không?",
+      "tu_khoa": [
+        {
+          "at": "nhân",
+          "text": "CÓ NHÂN GIÁP: CÓ PHẢI UNG THƯ?"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Bình tĩnh nhé. Nhân giáp rất phổ biến: siêu âm ngẫu nhiên có thể thấy ở 19 đến 68 trong 100 người, gặp nhiều hơn ở phụ nữ và người lớn tuổi. Đa số không gây khó chịu gì, chỉ tình cờ phát hiện.",
+      "tu_khoa": [
+        {
+          "at": "19",
+          "text": "NHÂN GIÁP RẤT PHỔ BIẾN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Phần lớn là lành tính. Tùy nghiên cứu, trong 100 nhân chỉ khoảng 4 đến 15 nhân là ung thư.",
+      "tu_khoa": [
+        {
+          "at": "Phần",
+          "text": "PHẦN LỚN LÀNH TÍNH"
+        },
+        {
+          "at": "4",
+          "text": "KHOẢNG 4–15 TRONG 100 NHÂN LÀ UNG THƯ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Bác sĩ thường thử máu TSH để xem tuyến giáp làm việc ra sao, và siêu âm để xem hình dạng nhân. Thử máu bình thường chưa loại được ung thư. Nếu tuyến giáp đang hoạt động quá mạnh, bác sĩ có thể làm thêm xạ hình.",
+      "tu_khoa": [
+        {
+          "at": "TSH",
+          "text": "THỬ MÁU TSH + SIÊU ÂM"
+        }
+      ],
+      "labels": [
+        {
+          "at": "siêu",
+          "text": "Siêu âm cổ"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "text": "Có chọc hút bằng kim nhỏ hay không tùy hình siêu âm và kích thước. Nhân trông đáng ngờ thường được cân nhắc chọc từ 1 xăng ti mét; nhân ít đáng ngờ thì ngưỡng lớn hơn.",
+      "tu_khoa": [
+        {
+          "at": "1",
+          "text": "ĐÁNG NGỜ: CÂN NHẮC CHỌC TỪ 1 CM"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Chọc ra lành tính thì theo dõi: nhân rất đáng ngờ trên siêu âm làm lại trong 12 tháng; đáng ngờ ít đến vừa thì sau 12 đến 24 tháng.",
+      "tu_khoa": [
+        {
+          "at": "12",
+          "text": "RẤT ĐÁNG NGỜ: TRONG 12 THÁNG"
+        },
+        {
+          "at": "24",
+          "text": "ÍT ĐẾN VỪA: 12–24 THÁNG"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Đi khám sớm nếu cục to nhanh hay cứng, khàn tiếng không hết, nuốt vướng tăng dần, có người thân ruột thịt bị ung thư giáp, hoặc từng xạ trị vùng cổ. Khó thở thì đi cấp cứu.",
+      "tu_khoa": [
+        {
+          "at": "khàn",
+          "text": "KHÀN TIẾNG, NUỐT VƯỚNG, CỤC TO NHANH"
+        },
+        {
+          "at": "thở",
+          "text": "KHÓ THỞ: CẤP CỨU"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Còn người chưa phát hiện nhân giáp, không triệu chứng, không nguy cơ, thì một cơ quan y tế Hoa Kỳ khuyên không nên tầm soát ung thư giáp đại trà, để tránh can thiệp thừa. Đã có nhân thì vẫn theo dõi như trên.",
+      "tu_khoa": [
+        {
+          "at": "không",
+          "text": "CHƯA CÓ NHÂN, KHÔNG NGUY CƠ: KHÔNG TẦM SOÁT ĐẠI TRÀ"
+        },
+        {
+          "at": "Đã",
+          "text": "ĐÃ CÓ NHÂN: VẪN THEO DÕI"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Có nhân giáp, hãy mang kết quả đến bác sĩ, đừng tự uống thuốc hay đắp lá. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "đừng",
+          "text": "ĐỪNG TỰ UỐNG THUỐC, ĐẮP LÁ"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}
