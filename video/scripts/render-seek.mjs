@@ -15,12 +15,12 @@ import {parseArgs} from 'node:util';
 import {findVideo, VIDEO_ROOT} from './tim-video.mjs';
 
 const SEEK2MP4 = 'seek2mp4@0.2.9';
-const USAGE = 'Dùng: npm run render:seek -- <slug hoặc id> [--ban 3d|2d] [--entry <tệp> --comp <id> --name <tên>] [--scale n] [--qp n] [--seconds n]';
+const USAGE = 'Dùng: npm run render:seek -- <slug hoặc id> [--ban 3d|2d] [--entry <tệp> --comp <id> --name <tên>] [--scale n] [--qp n] [--seconds n] [--load-timeout ms]';
 
 const fail = (msg) => { throw new Error(msg); };
 const {values: opt, positionals} = parseArgs({
   allowPositionals: true,
-  options: Object.fromEntries(['ban', 'entry', 'comp', 'name', 'scale', 'qp', 'seconds', 'out-dir', 'bundle'].map((k) => [k, {type: 'string'}])),
+  options: Object.fromEntries(['ban', 'entry', 'comp', 'name', 'scale', 'qp', 'seconds', 'out-dir', 'bundle', 'load-timeout'].map((k) => [k, {type: 'string'}])),
 });
 // Bundle có sẵn có thể thuộc video chưa có trên nhánh này: khi đó chỉ cần --comp và --out-dir
 const {slug, dir} = !positionals[0] && opt.bundle && opt.comp && opt['out-dir']
@@ -127,6 +127,8 @@ try {
     '--workers', '1', '--qp', qp, '--stats',
     // Chromium ghép lớp transform thì chữ bị phóng từ ảnh nhỏ, nên tắt khi phóng khung
     ...(scale !== 1 ? ['--no-composite-transforms'] : []),
+    // Máy đang bận thì trang nạp quá 30 giây mặc định của seek2mp4
+    ...(opt['load-timeout'] ? ['--load-timeout', opt['load-timeout']] : []),
   ]);
   lap('Dựng hình');
 
