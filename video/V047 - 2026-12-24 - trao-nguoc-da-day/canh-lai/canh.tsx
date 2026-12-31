@@ -17,8 +17,8 @@ const CAM = 'rgba(255,150,40,0.7)';
 const DO = 'rgba(255,70,50,0.6)';
 const VANG = '#FFB347';
 
-/** Cảnh ảnh với parallax mạnh hơn mặc định (0,08): nhiều cảnh có bố cục tĩnh, thẻ 2D chiếm phần lớn khung */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.08} {...p} />;
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc sangDeu={1.45} {...p} parallax={false} tuyenTinh />;
 
 type Dong = {bt: string; text: string; tu: number; mau?: string};
 /** Danh sách xếp dọc: thẻ mới hiện đúng chữ (sáng), thẻ cũ mờ bớt */
@@ -63,7 +63,7 @@ const Canh2 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(2)} den={CE(2)}>
     <CanhAnh
       t={t}
-      src={anh('s2-thuc-quan-da-day.png')}
+      src={anh('s2-thuc-quan-da-day.png')} sangDeu={0.95}
       coords="anh"
       start={C(2)}
       end={CE(2)}
@@ -170,7 +170,7 @@ const Canh5 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(5)} den={cat}>
-        <CanhAnh t={t} src={anh('s5-thoat-vi-hoanh.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.2, at: {x: 0.35, y: 0.45}}} to={{scale: 1.2, at: {x: 0.6, y: 0.45}}} dim={0.5} blur={4}>
+        <CanhAnh t={t} src={anh('s5-thoat-vi-hoanh.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.2, at: {x: 0.454, y: 0.45}}} to={{scale: 1.2, at: {x: 0.546, y: 0.45}}} dim={0.5} blur={4}>
           <DanhSach t={t} dong={dong} den={cat} x={110} w={800} y0={440} buoc={190} cao={160} co={56} />
         </CanhAnh>
       </Cat>
@@ -181,8 +181,8 @@ const Canh5 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(5)}
-          from={{scale: 1.05, at: {x: 0.5, y: 0.4}}}
-          to={{scale: 1.4, at: {x: 0.5, y: 0.35}}}
+          from={{scale: 1.15, at: {x: 0.5, y: 0.4}}}
+          to={{scale: 1.34, at: {x: 0.5, y: 0.35}}}
           glow={{x: 0.52, y: 0.31, radius: 0.2, color: CAM, from: cat, pulse: true}}
           callouts={[{text: 'Dạ dày chui lên ngực', at: {x: 0.52, y: 0.28}, box: {x: 0.5, y: 0.2}, t: W(5, 'thoát') + 0.2, end: W(5, 'đều') - 0.1}]}
         >
@@ -218,7 +218,7 @@ const Canh6 = ({t}: {t: number}) => {
           start={C(6)}
           end={cat}
           from={{scale: 1.1, at: {x: 0.62, y: 0.6}}}
-          to={{scale: 1.3, at: {x: 0.62, y: 0.35}}}
+          to={{scale: 1.3, at: {x: 0.58, y: 0.41}}}
           glow={{x: 0.61, y: 0.55, radius: 0.22, color: CAM, from: W(6, 'nước'), pulse: true}}
           callouts={[{text: 'Dịch chua', at: {x: 0.61, y: 0.5}, box: {x: 0.8, y: 0.62}, t: W(6, 'trào'), end: cat - 0.1}]}
           flows={[{from: {x: 0.6, y: 0.78}, to: {x: 0.6, y: 0.3}, t: W(6, 'nước') - 0.2, end: cat - 0.05, color: '#ff9a3c', cong: 0.06}]}
@@ -228,7 +228,7 @@ const Canh6 = ({t}: {t: number}) => {
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(6)}>
-        <CanhAnh t={t} src={anh('s6-nuoc-chua-len-hong.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.3, at: {x: 0.6, y: 0.4}}} to={{scale: 1.1, at: {x: 0.55, y: 0.45}}} dim={0.68} blur={5}>
+        <CanhAnh t={t} src={anh('s6-nuoc-chua-len-hong.png')} coords="anh" start={cat} end={CE(6)} from={{scale: 1.3, at: {x: 0.58, y: 0.41}}} to={{scale: 1.14, at: {x: 0.535, y: 0.46}}} dim={0.68} blur={5}>
           <Chip t={t} tu={cat} den={CE(6)} text="Ở MỸ" />
           <Hien t={t} tu={so} den={CE(6)} dy={20} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 30, top: 400, textAlign: 'center'}}>
             <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 230, color: MAU.ham, lineHeight: 1, textShadow: '0 6px 24px rgba(0,0,0,0.7)'}}>~20%</div>
@@ -262,12 +262,12 @@ const Canh7 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(7)} den={cat}>
-        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={C(7)} end={cat} from={{scale: 1.05, at: {x: 0.4, y: 0.3}}} to={{scale: 1.3, at: {x: 0.38, y: 0.28}}} glow={{x: 0.38, y: 0.32, radius: 0.16, color: 'rgba(255,60,50,0.45)', from: W(7, 'có'), end: cat}}>
+        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={C(7)} end={cat} from={{scale: 1.05, at: {x: 0.4, y: 0.3}}} to={{scale: 1.16, at: {x: 0.38, y: 0.28}}} glow={{x: 0.38, y: 0.32, radius: 0.16, color: 'rgba(255,60,50,0.45)', from: W(7, 'có'), end: cat}}>
           <TheNgang t={t} tu={W(7, 'có')} den={cat} y={960} bieuTuong="khien" text="KHÔNG ĐƯỢC CHỦ QUAN" mau={MAU.vang} />
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(7)}>
-        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={cat} end={CE(7)} from={{scale: 1.3, at: {x: 0.5, y: 0.35}}} to={{scale: 1.15, at: {x: 0.5, y: 0.4}}} dim={0.55} blur={3} glow={{x: 0.38, y: 0.32, radius: 0.18, color: 'rgba(255,60,50,0.4)', from: cat}}>
+        <CanhAnh t={t} src={anh('s7-dau-hieu-bao-dong.png')} coords="anh" start={cat} end={CE(7)} from={{scale: 1.3, at: {x: 0.5, y: 0.41}}} to={{scale: 1.15, at: {x: 0.5, y: 0.455}}} dim={0.55} blur={3} glow={{x: 0.38, y: 0.32, radius: 0.18, color: 'rgba(255,60,50,0.4)', from: cat}}>
           <DanhSach t={t} dong={dong} den={CE(7)} x={70} w={880} y0={420} buoc={140} cao={125} co={44} />
         </CanhAnh>
       </Cat>
