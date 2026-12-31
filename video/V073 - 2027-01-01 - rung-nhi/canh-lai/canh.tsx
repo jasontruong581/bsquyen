@@ -1,7 +1,7 @@
 /* Các cảnh của V073 "Rung nhĩ" (khuôn lai dọc 1080x1920): ảnh AI + thẻ 2D, cảnh 2 và 3 là 3D (tim-3d.tsx).
    Mỗi cảnh bọc trong <Cat> theo mốc cắt của moc.ts. Máy đi đều một chiều, không parallax, không quay vòng.
    Vùng an toàn: hình y 250–1150, phụ đề từ 1150; dòng nguồn ngay trên phụ đề nên thẻ có nguồn đặt ở y 900. */
-import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
+import {anhSangKhung, CanhAnh as CanhAnhGoc, project, type CanhAnhProps} from '../../src/common/canh-anh';
 import {Cat, Hien, HangNguoi, MAU, Nguon, The} from '../../src/common/khuon-lai';
 import {ChamNhan, DuongNhan, MoDauManh} from '../../src/common/khuon-lai-dong';
 import {FONT, NAVY} from '../../src/common/overlays';
@@ -93,14 +93,14 @@ const Canh23 = ({t}: {t: number}) => {
       {t < CE(2) && (
         <>
           <Chip t={t} tu={S(2) - 0.05} den={hai - 0.1} text="TIM CÓ 4 BUỒNG" />
-          <Nhan t={t} tu={hai} den={CE(2)} text="Hai tâm nhĩ rung" hop={{x: 500, y: 330}} neo={[chieu(RA, m), chieu(LA, m)]} />
-          <DienTim t={t} y={1000} nhip={NHIP} loanTu={T_RUNG} tieuDe={t < T_RUNG ? 'Điện tim: nhịp đều' : t < nhipTu ? 'Điện tim' : 'Nhịp không đều'} />
+          <Nhan t={t} tu={hai} den={CE(2)} text="Hai tâm nhĩ rung" hop={{x: 540, y: 390}} neo={[chieu(RA, m), chieu(LA, m)]} />
+          <DienTim t={t} y={1390} nhip={NHIP} loanTu={T_RUNG} tieuDe={t < T_RUNG ? 'Điện tim: nhịp đều' : t < nhipTu ? 'Điện tim' : 'Nhịp không đều'} />
         </>
       )}
       {t >= CE(2) && t < T_NAO && (
         <>
-          <Nhan t={t} tu={cuc < T_NAO - 0.4 ? cuc : T_DONG + 0.5} den={T_NAO} text="Cục máu đông" hop={{x: 640, y: 350}} neo={[chieu(TUI, m)]} />
-          <Hien t={t} tu={S(3)} den={T_DONG - 0.05} style={{position: 'absolute', left: 60, width: 860, top: 960}}>
+          <Nhan t={t} tu={cuc < T_NAO - 0.4 ? cuc : T_DONG + 0.5} den={T_NAO} text="Cục máu đông" hop={{x: 620, y: 430}} neo={[chieu(TUI, m)]} />
+          <Hien t={t} tu={S(3)} den={T_DONG - 0.05} style={{position: 'absolute', left: 60, width: 860, top: 1390}}>
             <The style={{padding: '18px 30px', textAlign: 'center'}}>
               <div style={{fontWeight: 900, fontSize: 48}}>MÁU Ứ LẠI TRONG TIM</div>
             </The>
@@ -109,15 +109,16 @@ const Canh23 = ({t}: {t: number}) => {
       )}
       {t >= T_NAO && (
         <>
-          <Nhan t={t} tu={T_NAO + 0.15} den={T_CHAN + 0.2} text="Cục máu đông" hop={{x: 270, y: 640}} neo={[chieu(c, mn)]} />
-          <Nhan t={t} tu={T_CHAN + 0.3} den={CE(3)} text="Mạch não bị chặn" hop={{x: 640, y: 780}} neo={[chieu(DIEM_TAC, mn)]} />
-          <Hien t={t} tu={T_DOTQUY} den={CE(3)} style={{position: 'absolute', left: 60, width: 860, top: 880, display: 'flex', justifyContent: 'center'}}>
+          <Nhan t={t} tu={T_NAO + 0.15} den={T_CHAN + 0.2} text="Cục máu đông" hop={{x: 260, y: 440}} neo={[chieu(c, mn)]} />
+          <Nhan t={t} tu={T_CHAN + 0.3} den={CE(3)} text="Mạch não bị chặn" hop={{x: 720, y: 1070}} neo={[chieu(DIEM_TAC, mn)]} />
+          <Hien t={t} tu={T_DOTQUY} den={CE(3)} style={{position: 'absolute', left: 60, width: 860, top: 1370, display: 'flex', justifyContent: 'center'}}>
             <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 90, color: '#fff', background: '#b3202c', borderRadius: 30, padding: '2px 60px'}}>ĐỘT QUỴ</div>
           </Hien>
         </>
       )}
-      <ChuoiChip t={t} y={1030} den={CE(3)} x={60} muc={[{text: 'MÁU Ứ', tu: T_DONG}, {text: 'CỤC MÁU ĐÔNG', tu: T_DONG + 0.5}, {text: 'LÊN NÃO', tu: T_NAO + 0.2}]} />
+      <ChuoiChip t={t} y={310} den={CE(3)} x={60} muc={[{text: 'MÁU Ứ', tu: T_DONG}, {text: 'CỤC MÁU ĐÔNG', tu: T_DONG + 0.5}, {text: 'LÊN NÃO', tu: T_NAO + 0.2}]} />
       <HinhMinhHoa />
+      {t >= T_NAO && <div style={{position: 'absolute', top: 232, left: 340, fontFamily: FONT, fontWeight: 600, fontSize: 24, color: 'rgba(255,255,255,0.7)'}}>Mô hình não: BodyParts3D © DBCLS, CC BY 4.0</div>}
     </Cat>
   );
 };
@@ -153,7 +154,7 @@ const Canh5 = ({t}: {t: number}) => {
     <>
       {muc.map((m, i) => (
         <Hien key={m.text} t={t} tu={m.tu - 0.05} dy={14} style={{position: 'absolute', left: 60 + (i % 2) * 440, top: y + Math.floor(i / 2) * 104, width: rong}}>
-          <The sang={t < (muc[i + 1]?.tu ?? Infinity)} style={{height: 88, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <The sang={t < (muc[i + 1]?.tu ?? Infinity)} style={{height: 88, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(26,5,10,0.94)', border: `3px solid ${t < (muc[i + 1]?.tu ?? Infinity) ? MAU.vang : MAU.ham}`}}>
             <div style={{fontWeight: 900, fontSize: 42, whiteSpace: 'nowrap'}}>{m.text}</div>
           </The>
         </Hien>
@@ -165,8 +166,8 @@ const Canh5 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(5)} den={cat}>
         <CanhAnh t={t} src={anh('s5-cau-thang.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.25, at: {x: 0.5, y: 0.42}}} to={{scale: 1.08, at: {x: 0.5, y: 0.45}}}>
           <Chip t={t} tu={S(5) - 0.05} den={cat} text="CÓ THỂ THẤY" />
-          {t < coNguoi && chips([{text: 'HỒI HỘP', tu: W(5, 'hồi')}, {text: 'MỆT', tu: W(5, 'mệt')}, {text: 'KHÓ THỞ', tu: W(5, 'khó')}, {text: 'CHOÁNG VÁNG', tu: W(5, 'choáng')}], 920)}
-          <TheNgang t={t} tu={coNguoi} den={cat} x={60} w={860} y={950} bieuTuong="dauHoi" text="CÓ NGƯỜI KHÔNG THẤY GÌ" mau={MAU.vang} co={50} />
+          {chips([{text: 'HỒI HỘP', tu: W(5, 'hồi') - 0.25}, {text: 'MỆT', tu: W(5, 'mệt')}, {text: 'KHÓ THỞ', tu: W(5, 'khó')}, {text: 'CHOÁNG VÁNG', tu: W(5, 'choáng')}], 760)}
+          <TheNgang t={t} tu={coNguoi} den={cat} x={60} w={860} y={980} bieuTuong="dauHoi" text="CÓ NGƯỜI KHÔNG THẤY GÌ" mau={MAU.vang} co={50} />
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(5)}>
@@ -281,6 +282,35 @@ const Canh8 = ({t}: {t: number}) => {
 };
 
 /* ---------- s9: cấp cứu, kết ---------- */
+/** Màn hình quay số vẽ đè lên điện thoại trống của ảnh s9: tính theo đúng phép phóng của máy để dính vào ảnh.
+    Góc màn hình đo trên ảnh gốc (phân số ảnh): trên trái, trên phải, dưới trái. */
+const MAN_HINH = {tl: {x: 0.59, y: 0.137}, tr: {x: 0.874, y: 0.16}, bl: {x: 0.441, y: 0.537}};
+const May115 = ({t, tu, den, from, to}: {t: number; tu: number; den: number; from: {scale: number; at: {x: number; y: number}}; to: {scale: number; at: {x: number; y: number}}}) => {
+  const p = Math.max(0, Math.min(1, (t - tu) / (den - tu)));
+  const pose = (q: typeof from) => {
+    const c = anhSangKhung(q.at, 2 / 3, 1080, 1920);
+    const lim = (q.scale - 1) / 2;
+    const kep = (v: number) => Math.max(-lim, Math.min(lim, v));
+    return {scale: q.scale, x: kep((0.5 - c.x) * q.scale), y: kep((0.5 - c.y) * q.scale), rot: 0};
+  };
+  const a = pose(from);
+  const b = pose(to);
+  const cam = {scale: a.scale + (b.scale - a.scale) * p, x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, rot: 0};
+  const [tl, tr, bl] = [MAN_HINH.tl, MAN_HINH.tr, MAN_HINH.bl].map((q) => project(anhSangKhung(q, 2 / 3, 1080, 1920), cam, 1080, 1920));
+  const [w, h] = [400, 780];
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `matrix(${(tr.x - tl.x) / w}, ${(tr.y - tl.y) / w}, ${(bl.x - tl.x) / h}, ${(bl.y - tl.y) / h}, ${tl.x}, ${tl.y})`, borderRadius: 44, background: '#f6f6f8', display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: FONT}}>
+      <div style={{marginTop: 120, fontWeight: 900, fontSize: 190, color: '#14181f', letterSpacing: 4, lineHeight: 1}}>115</div>
+      <div style={{marginTop: 14, fontWeight: 700, fontSize: 42, color: '#5b6270'}}>Cấp cứu</div>
+      <div style={{marginTop: 56, width: 150, height: 150, borderRadius: '50%', background: '#1fa855', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.06 * Math.sin(t * 7)})`}}>
+        <svg width={84} height={84} viewBox="0 0 24 24" fill="#fff">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
+        </svg>
+      </div>
+    </div>
+  );
+};
+
 const Canh9 = ({t}: {t: number}) => {
   const goi = W(9, 'gọi') - 0.1;
   const cat = W(9, 'Follow') - 0.25;
@@ -296,6 +326,7 @@ const Canh9 = ({t}: {t: number}) => {
     <>
       <Cat t={t} tu={C(9)} den={cat}>
         <CanhAnh t={t} src={anh('s9-goi-cap-cuu.png')} coords="anh" start={C(9)} end={cat} from={{scale: 1.05, at: {x: 0.5, y: 0.45}}} to={{scale: 1.22, at: {x: 0.55, y: 0.45}}} dim={0.28}>
+          <May115 t={t} tu={C(9)} den={cat} from={{scale: 1.05, at: {x: 0.5, y: 0.45}}} to={{scale: 1.22, at: {x: 0.55, y: 0.45}}} />
           <Chip t={t} tu={S(9) - 0.05} den={cat} text="TIM LOẠN NHỊP KÈM" />
           {dau.map((m, i) => (
             <Hien key={m.text} t={t} tu={m.tu - 0.05} dy={14} style={{position: 'absolute', left: 60, top: 390 + i * 90, width: 380}}>

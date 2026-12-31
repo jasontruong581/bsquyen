@@ -24,3 +24,8 @@
 - 'Thuốc cũng làm dễ chảy máu' chưa có trang đã mở; bác sĩ xác nhận.
 - 'Cao khoảng 5 lần' là trung bình; nguy cơ từng người khác nhau (thang CHA2DS2-VA), video không nêu.
 
+
+## Mô hình 3D
+
+- Não (bán cầu phải), thân não và đường tâm động mạch đốt sống, thân nền, nhánh sau: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). Tệp `video/public/mo-hinh/co-mach-nao-day-du.glb` và `canh-lai/duong-mach.json` lấy từ V035; chi tiết chỉnh sửa ở `video/public/mo-hinh/GHI-CONG.txt`. Trong V073: chỉ dùng một bán cầu nhìn từ mặt trong, tô màu lúc dựng, ống mạch phóng to. Ghi công trên hình và trong caption.
+- Quả tim, hồng cầu, cục máu, vùng não thiếu máu: vẽ bằng mã, chỉ là hình minh họa.
