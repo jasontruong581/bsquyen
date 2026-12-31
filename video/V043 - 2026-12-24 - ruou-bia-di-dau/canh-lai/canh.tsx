@@ -3,7 +3,7 @@
    Thẻ và nhãn của cảnh là `children` của CanhAnh (tự mờ hết trước mốc cắt, nhãn cũ tắt trước nhãn mới); thẻ trải qua nhiều cảnh bọc bằng LopPhu.
    Toạ độ nhãn/glow/flows (coords="anh") đọc thẳng trên file ảnh 1024x1536: x, y là phân số của ảnh; hộp nhãn `box` là phân số khung. Vùng an toàn: SAFE trong src/common/layout.ts. */
 import {BieuTuong} from '../../src/common/bieu-tuong';
-import {CanhAnh} from '../../src/common/canh-anh';
+import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {Cat, Hien, MAU, The, TheChu, Vien} from '../../src/common/khuon-lai';
 import {LopPhu, MoDauManh} from '../../src/common/khuon-lai-dong';
@@ -11,6 +11,9 @@ import {FONT} from '../../src/common/overlays';
 import {SAFE} from '../../src/common/layout';
 import {P} from '../../src/timeline';
 import {anh, C, CE, E, S, W} from './moc';
+
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc {...p} parallax={false} tuyenTinh />;
 
 const HOHPHACH = 'rgba(255,170,40,0.7)';
 const VANG = '#FFB347';
@@ -54,7 +57,7 @@ const Canh2 = ({t}: {t: number}) => {
           coords="anh"
           start={C(2)}
           end={cat}
-          from={{scale: 1.3, at: {x: 0.42, y: 0.12}}}
+          from={{scale: 1.26, at: {x: 0.45, y: 0.42}}}
           to={{scale: 1.18, at: {x: 0.5, y: 0.5}}}
           callouts={[
             {text: 'Dạ dày', at: {x: 0.66, y: 0.5}, box: {x: 0.3, y: 0.33}, t: W(2, 'dạ'), end: W(2, 'ruột') - 0.1},
@@ -70,8 +73,8 @@ const Canh2 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(2)}
-          from={{scale: 1.05, at: {x: 0.5, y: 0.45}}}
-          to={{scale: 1.3, at: {x: 0.55, y: 0.5}}}
+          from={{scale: 1.08, at: {x: 0.5, y: 0.45}}}
+          to={{scale: 1.24, at: {x: 0.55, y: 0.5}}}
           glow={{x: 0.6, y: 0.64, radius: 0.22, color: HOHPHACH, from: cat + 0.5}}
           callouts={[{text: 'Vào máu', at: {x: 0.47, y: 0.42}, box: {x: 0.76, y: 0.3}, t: W(2, 'máu')}]}
           flows={[{from: {x: 0.36, y: 0.1}, to: {x: 0.55, y: 0.6}, t: cat + 0.3, color: VANG, cong: -0.15}]}
@@ -94,8 +97,8 @@ const Canh3 = ({t}: {t: number}) => (
       coords="anh"
       start={C(3)}
       end={CE(3)}
-      from={{scale: 1.08, rot: 1, at: {x: 0.5, y: 0.4}}}
-      to={{scale: 1.32, rot: -2, at: {x: 0.5, y: 0.42}}}
+      from={{scale: 1.08, at: {x: 0.5, y: 0.4}}}
+      to={{scale: 1.32, at: {x: 0.5, y: 0.42}}}
       glow={{x: 0.55, y: 0.5, radius: 0.24, color: HOHPHACH, from: C(3) + 0.8, pulse: true}}
       callouts={[{text: 'Não', at: {x: 0.42, y: 0.22}, box: {x: 0.3, y: 0.3}, t: W(3, 'não'), end: W(3, 'làm') - 0.1}]}
       flows={[{from: {x: 0.56, y: 0.66}, to: {x: 0.52, y: 0.36}, t: C(3) + 0.5, color: VANG, cong: 0.12}]}
@@ -129,7 +132,7 @@ const Canh4 = ({t}: {t: number}) => {
           start={cat}
           end={CE(4)}
           from={{scale: 1.05, at: {x: 0.5, y: 0.4}}}
-          to={{scale: 1.35, at: {x: 0.5, y: 0.32}}}
+          to={{scale: 1.28, at: {x: 0.5, y: 0.32}}}
           callouts={[{text: 'Enzyme ADH', at: {x: 0.5, y: 0.3}, box: {x: 0.76, y: 0.42}, t: W(4, 'ADH') - 0.3}]}
           flows={[{from: {x: 0.2, y: 0.13}, to: {x: 0.46, y: 0.29}, t: cat + 0.2, color: VANG, cong: -0.2}]}
         />
@@ -157,7 +160,7 @@ const Canh5 = ({t}: {t: number}) => {
   const gap = 50;
   return (
     <Cat t={t} tu={C(5)} den={CE(5)}>
-      <CanhAnh t={t} src={anh('s4-te-bao-gan.png')} coords="anh" start={C(5)} end={CE(5)} from={{scale: 1.3, at: {x: 0.3, y: 0.4}}} to={{scale: 1.3, at: {x: 0.7, y: 0.4}}} dim={0.55} blur={5}>
+      <CanhAnh t={t} src={anh('s4-te-bao-gan.png')} coords="anh" start={C(5)} end={CE(5)} from={{scale: 1.3, at: {x: 0.42, y: 0.4}}} to={{scale: 1.3, at: {x: 0.58, y: 0.4}}} dim={0.55} blur={5}>
         {buoc.map((b, i) => {
           const y = top + i * (cao + gap);
           const dang = t >= b.t && (i === buoc.length - 1 || t < buoc[i + 1].t);
@@ -193,8 +196,8 @@ const Canh6 = ({t}: {t: number}) => (
       coords="anh"
       start={C(6)}
       end={CE(6)}
-      from={{scale: 1.45, at: {x: 0.3, y: 0.4}}}
-      to={{scale: 1.45, at: {x: 0.72, y: 0.44}}}
+      from={{scale: 1.45, at: {x: 0.4, y: 0.4}}}
+      to={{scale: 1.45, at: {x: 0.62, y: 0.44}}}
       glow={{x: 0.6, y: 0.4, radius: 0.3, color: HOHPHACH, from: S(6) + 3.5}}
       flows={[
         {from: {x: 0.2, y: 0.4}, to: {x: 0.72, y: 0.62}, t: W(6, 'chạy') - 0.2, color: VANG, cong: -0.18},
@@ -229,7 +232,7 @@ const Canh7 = ({t}: {t: number}) => {
         </div>
         {p > 0 && (
           <div style={{position: 'absolute', inset: 0, transform: `translateX(${(1 - p) * 1080}px)`}}>
-            <CanhAnh t={t} src={anh('s7-xo-gan.png')} coords="anh" start={doi} end={CE(7)} from={{scale: 1.12, at: {x: 0.5, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.4}}} glow={{x: 0.5, y: 0.42, radius: 0.28, color: 'rgba(255,60,50,0.5)', from: W(7, 'xơ') - 0.1}} />
+            <CanhAnh t={t} src={anh('s7-xo-gan.png')} coords="anh" start={doi} end={CE(7)} from={{scale: 1.14, at: {x: 0.5, y: 0.4}}} to={{scale: 1.22, at: {x: 0.5, y: 0.4}}} glow={{x: 0.5, y: 0.42, radius: 0.28, color: 'rgba(255,60,50,0.5)', from: W(7, 'xơ') - 0.1}} />
           </div>
         )}
       </div>
@@ -290,8 +293,8 @@ const Canh9 = ({t}: {t: number}) => {
         />
       </Cat>
       <Cat t={t} tu={the} den={CE(9)}>
-        <CanhAnh t={t} src={anh('s9-tim.png')} coords="anh" start={the} end={CE(9)} from={{scale: 1.3, at: {x: 0.5, y: 0.42}}} to={{scale: 1.34, at: {x: 0.5, y: 0.42}}} dim={0.9} blur={10}>
-          <Hien t={t} tu={the} dy={0} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 40, top: 300}}>
+        <CanhAnh t={t} src={anh('s9-tim.png')} coords="anh" start={the} end={CE(9)} from={{scale: 1.24, at: {x: 0.5, y: 0.42}}} to={{scale: 1.36, at: {x: 0.5, y: 0.42}}} dim={0.9} blur={10}>
+          <Hien t={t} tu={the} dy={0} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 40, top: 300, transform: `scale(${1 + 0.035 * P(t, the, CE(9) - the, (x) => x)})`}}>
             <The style={{padding: '56px 48px', textAlign: 'center', borderColor: 'rgba(255,255,255,0.3)', background: 'rgba(14,2,6,0.9)'}}>
               <div style={{fontWeight: 800, fontSize: 52, color: MAU.ham, letterSpacing: 2}}>RƯỢU BIA</div>
               <Chu style={{fontWeight: 900, fontSize: 84, lineHeight: 1.18, marginTop: 18}}>CHẤT GÂY UNG THƯ ĐÃ BIẾT Ở NGƯỜI</Chu>
@@ -340,7 +343,7 @@ const Canh10 = ({t}: {t: number}) => {
 /* ---------- s11: đóng vòng về ly bia ---------- */
 const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
-    <CanhAnh t={t} src={anh('s1-ly-bia.png')} coords="anh" start={C(11)} end={E(11)} hetCanh={CE(11) + 1} from={{scale: 1.28, at: {x: 0.55, y: 0.36}}} to={{scale: 1.05, at: {x: 0.5, y: 0.45}}} glow={{x: 0.5, y: 0.36, radius: 0.34, color: HOHPHACH, from: C(11)}} />
+    <CanhAnh t={t} src={anh('s1-ly-bia.png')} coords="anh" start={C(11)} end={CE(11)} hetCanh={CE(11) + 1} from={{scale: 1.28, at: {x: 0.55, y: 0.36}}} to={{scale: 1.05, at: {x: 0.5, y: 0.45}}} glow={{x: 0.5, y: 0.36, radius: 0.34, color: HOHPHACH, from: C(11)}} />
   </Cat>
 );
 

@@ -57,6 +57,8 @@ export type CanhAnhProps = {
   parallax?: boolean | number;
   /** Cảnh mở video: khung cận 0,55 giây rồi cắt sang khung rộng và lùi ra (số = số giây lùi ra, mặc định 1,5) */
   moDau?: boolean | number;
+  /** Máy chạy đều (tuyến tính) từ đầu tới cuối khoảng start..end, không tăng tốc giữa chừng. Mặc định false = easeInOut như cũ. */
+  tuyenTinh?: boolean;
   /** Giây cuối cùng của cảnh (mặc định = `end`): nhãn, thẻ và chấm mờ hẳn trước mốc này 0,05 giây để không dính sang cảnh sau */
   hetCanh?: number;
   /** Lớp phủ 2D vẽ trên ảnh; tự mờ hết ở cuối cảnh cùng nhãn */
@@ -97,7 +99,7 @@ const PHONG_THEM = 1.09;
 const CAN_MO_DAU = 0.55;
 const bamChuoi = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
-export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, moDau = false, hetCanh, children}: CanhAnhProps) => {
+export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, moDau = false, tuyenTinh = false, hetCanh, children}: CanhAnhProps) => {
   const frame = useCurrentFrame();
   const {width: w, height: h, durationInFrames} = useVideoConfig();
   const asp = aspect ?? (h > w ? 2 / 3 : 3 / 2);
@@ -108,7 +110,8 @@ export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: 
   const now = t ?? frame / FPS;
   const stop = end ?? durationInFrames / FPS;
   const ketThuc = hetCanh ?? stop;
-  const p = easeInOut(interpolate(now, [start, Math.max(stop, start + 0.001)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const tho = interpolate(now, [start, Math.max(stop, start + 0.001)], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const p = tuyenTinh ? tho : easeInOut(tho);
 
   const bat = parallax !== false;
   const kq = useAnhVaDoSau(src, bat);
