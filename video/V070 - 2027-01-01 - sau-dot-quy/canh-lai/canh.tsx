@@ -100,7 +100,6 @@ const MoDau = ({t}: {t: number}) => (
 );
 
 /* ---------- chương 1: não học lại ---------- */
-const GOC_PHAI = {...GOC.toan, lech: 0.3} as GocNao;
 const Chuong1 = ({t}: {t: number}) => {
   const tTon = w('c1-1', 'tổn') - 0.4;
   const tKetNoi = w('c1-2', 'thêm');
@@ -112,8 +111,9 @@ const Chuong1 = ({t}: {t: number}) => {
         id="c1-1"
         vao
         ca={[
-          {ve: nao(t, GOC_PHAI, {ton: P(t, tTon, 1.4), moc: 0})},
-          {tu: w('c1-1', 'tế'), ve: nao(t, {...GOC.ton, lech: 0.3}, {ton: 1, moc: 0})},
+          {ve: nao(t, {...GOC.toan, xa: 40, lech: 0.42}, {ton: P(t, tTon, 1.4), moc: 0})},
+          {tu: S('c1-1') + 2.35, ve: nao(t, GOC.canTon, {ton: 1, moc: 0})},
+          {tu: S('c1-1') + 4.9, ve: nao(t, {...GOC.tren, xa: 42, lech: 0.44}, {ton: 1, moc: 0})},
         ]}
         y={250}
         co={48}
@@ -128,8 +128,8 @@ const Chuong1 = ({t}: {t: number}) => {
         t={t}
         id="c1-2"
         ca={[
-          {ve: nao(t, {...GOC.vong, lech: 0.3}, {ton: 1, moc: P(t, tKetNoi - 0.8, 3.2)})},
-          {tu: w('c1-2', 'có'), ve: nao(t, {...GOC.tren, lech: 0.3}, {ton: 1, moc: P(t, tKetNoi - 0.8, 3.2), sang: 0.5})},
+          {ve: nao(t, GOC.canMoi, {ton: 1, moc: P(t, tKetNoi - 0.8, 3.2)})},
+          {tu: S('c1-2') + 4.2, ve: nao(t, {...GOC.vong, lech: 0.34}, {ton: 1, moc: P(t, tKetNoi - 0.8, 3.2), sang: 0.5})},
         ]}
         y={260}
         co={50}
@@ -144,8 +144,8 @@ const Chuong1 = ({t}: {t: number}) => {
         t={t}
         id="c1-3"
         ca={[
-          {ve: nao(t, {...GOC.toan, lech: 0.3}, {ton: 1, moc: 1, sang: P(t, S('c1-3'), 2.5)})},
-          {tu: w('c1-3', 'nghiên'), ve: nao(t, {...GOC.ton, lech: 0.3}, {ton: 1, moc: 1, sang: 1})},
+          {ve: nao(t, {...GOC.toan, xa: 40, lech: 0.42}, {ton: 1, moc: 1, sang: P(t, S('c1-3'), 2.5)})},
+          {tu: S('c1-3') + 3.3, ve: nao(t, GOC.canXung, {ton: 1, moc: 1, sang: 1})},
         ]}
         y={240}
         co={48}
@@ -160,8 +160,8 @@ const Chuong1 = ({t}: {t: number}) => {
         id="c1-4"
         ca={[
           {anh: 'cam-muong'},
-          {tu: S('c1-4') + 2.6, anh: 'buoc-chan'},
-          {tu: S('c1-4') + 5.0, anh: 'goi-ten-do-vat'},
+          {tu: S('c1-4') + 2.5, anh: 'buoc-chan'},
+          {tu: S('c1-4') + 5.1, anh: 'goi-ten-do-vat'},
         ]}
         y={240}
         co={48}
@@ -305,7 +305,7 @@ const Chuong3 = ({t}: {t: number}) => (
             muc={[
               {src: src('thanh-song-song'), pos: '30% 55%', zoom: 1.15, tieuDe: 'Vật lý trị liệu', phu: 'vận động và thăng bằng', t: w('c3-3', 'vật')},
               {src: src('hoat-dong-tri-lieu'), pos: '50% 55%', zoom: 1.2, tieuDe: 'Hoạt động trị liệu', phu: 'việc hằng ngày', t: w('c3-3', 'hoạt')},
-              {src: src('tap-noi-the-hinh'), pos: '68% 50%', zoom: 1.15, tieuDe: 'Ngôn ngữ trị liệu', phu: 'nói và nuốt', t: w('c3-3', 'ngôn')},
+              {src: src('tap-noi-the-hinh'), pos: '68% 50%', zoom: 1.15, tieuDe: 'Ngôn ngữ trị liệu', phu: 'nói và nuốt', t: w('c3-3', 'ngôn') - 0.65},
             ]}
           />
         </>
@@ -341,7 +341,7 @@ const Chuong3 = ({t}: {t: number}) => (
     <Canh
       t={t}
       id="c3-6"
-      ca={[{anh: 'do-than-minh'}, {tu: w('c3-6', 'và'), anh: 'tu-chai-toc'}, {tu: S('c3-6') + 6.9, anh: 'do-than-minh', at: {x: 0.68, y: 0.42}, z: 1.25}]}
+      ca={[{anh: 'do-than-minh'}, {tu: w('c3-6', 'và') - 0.15, anh: 'tu-chai-toc'}, {tu: S('c3-6') + 6.8, anh: 'do-than-minh', at: {x: 0.68, y: 0.42}, z: 1.25}]}
       y={220}
       co={48}
       muc={[
@@ -399,8 +399,8 @@ const Chuong4 = ({t}: {t: number}) => (
       id="c3a-2"
       ben="r"
       ca={[{anh: 'tat-tivi'}, {tu: S('c3a-2') + 2.7, anh: 'chi-vao-tranh'}, {tu: w('c3a-2', 'chỉ'), anh: 've-de-noi'}]}
-      y={190}
-      co={46}
+      y={110}
+      co={40}
       muc={[
         {tu: w('c3a-2', 'nói'), icon: 'tick', text: 'Nói câu ngắn'},
         {tu: w('c3a-2', 'tắt'), icon: 'tick', text: 'Tắt bớt tivi'},
@@ -525,7 +525,7 @@ const Chuong6 = ({t}: {t: number}) => (
       t={t}
       id="c5-2"
       ben="r"
-      ca={[{anh: 'don-loi-di'}, {tu: S('c5-2') + 2.3, anh: 'nha-tam-tay-vin'}, {tu: S('c5-2') + 4.5, anh: 'cau-thang-tay-vin'}, {tu: S('c5-2') + 6.6, anh: 'den-ngu-loi-di'}]}
+      ca={[{anh: 'don-loi-di'}, {tu: S('c5-2') + 2.4, anh: 'nha-tam-tay-vin'}, {tu: S('c5-2') + 5.9, anh: 'den-ngu-loi-di'}]}
       y={190}
       co={44}
       muc={[
@@ -669,6 +669,7 @@ const Chuong8 = ({t}: {t: number}) => (
       ben="r"
       ca={[
         {ve: mach(t, 'tac', {x: 0, y: 3, z: 40, tx: 7, ty: 0})},
+        {tu: S('c7-3') + 3.9, ve: mach(t, 'tac', {x: -3, y: 2, z: 29, tx: 6, ty: 0})},
         {tu: w('c7-3', 'riêng') - 0.1, ve: mach(t, 'vo', {x: 0, y: 3, z: 40, tx: 7, ty: 0})},
       ]}
       y={230}

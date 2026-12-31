@@ -2,13 +2,15 @@
    Trên mặt vỏ não có "đường nối" vẽ bằng mã (chỉ là minh hoạ): vùng tổn thương tối đi và đứt đường, đường nối mới mọc vòng quanh.
    Mọi thứ là hàm thuần của t (giây). Máy quay chỉ đẩy/lùi chậm, không chạy vòng; đổi góc bằng cắt thẳng giữa các ca. */
 import {useEffect, useMemo, useState} from 'react';
-import {continueRender, delayRender, staticFile} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, Img, staticFile} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import * as THREE from 'three';
-import {NenMo, taoNgauNhien, useMoiTruong} from '../../src/common/giai-phau';
+import {taoNgauNhien, useMoiTruong} from '../../src/common/giai-phau';
+import {anh} from './moc';
+import {tep} from './nhip';
 
 const TAM = new THREE.Vector3(0, 43.8, 1.2);
 /** Máy quay nhìn từ bên trái của người bệnh (+x). `tam` = điểm nhìn, `xa` = khoảng cách */
@@ -20,6 +22,11 @@ export const GOC = {
   vong: {tam: [3, 1.2, -0.2], xa: 39, lech: -0.12} as GocNao,
   tren: {tam: [1, 1.0, 0.5], xa: 42, nhac: 0.34} as GocNao,
   ngonNgu: {tam: [3, -0.6, 1.6], xa: 42, lech: 0.18} as GocNao,
+  /** cận vùng tổn thương */
+  canTon: {tam: [6, 3.0, 1.0], xa: 20, lech: 0.44, nhac: 0.14} as GocNao,
+  /** cận đường nối mới mọc quanh vùng tổn thương */
+  canMoi: {tam: [6, 3.0, 1.0], xa: 26, lech: 0.4, nhac: 0.22} as GocNao,
+  canXung: {tam: [6, 2.6, 0.2], xa: 24, lech: 0.44, nhac: 0.02} as GocNao,
 };
 export const VUNG_TON = new THREE.Vector3(6, 3.6, 1.0);
 const R_TON = 2.5;
@@ -299,7 +306,6 @@ const Canh = ({t, nao, giu, goc, p, tt}: {t: number; nao: Nao; giu: number | nul
   };
   return (
     <>
-      <NenMo t={t} xa={90} so={60} hat={120} tren="#40242c" giua="#2b1720" duoi="#160b12" mau={['#8a4a52', '#a8665c', '#5c2c3c']} hatGiong="v070-nao" />
       <hemisphereLight args={['#ffe2d2', '#2a1018', 0.55]} />
       <directionalLight position={[60, 40, 30]} intensity={1.5} color="#fff0e2" />
       <directionalLight position={[20, -10, -60]} intensity={0.9} color="#9fc4ff" />
@@ -335,5 +341,13 @@ const Canh = ({t, nao, giu, goc, p, tt}: {t: number; nao: Nao; giu: number | nul
 /** Lớp 3D não phủ kín khung. `p` = 0..1 tiến độ đẩy máy trong ca */
 export const Nao3D = ({t, goc, p, tt}: {t: number; goc: GocNao; p: number; tt: TrangThaiNao}) => {
   const {nao, giu} = useNao();
-  return <ThreeCanvas width={1920} height={1080} camera={{fov: 32, position: [50, 0, 0]}}>{nao && <Canh t={t} nao={nao} giu={giu} goc={goc} p={p} tt={tt} />}</ThreeCanvas>;
+  return (
+    <AbsoluteFill style={{background: '#1d0f15', overflow: 'hidden'}}>
+      {/* nền: ảnh phòng khách mờ và tối, để khung không trơ một màu */}
+      <Img src={staticFile(anh(tep('tap-di')))} style={{width: '100%', height: '100%', objectFit: 'cover', filter: 'blur(22px) brightness(0.36) saturate(0.85)', transform: 'scale(1.08)'}} />
+      <AbsoluteFill>
+        <ThreeCanvas width={1920} height={1080} camera={{fov: 32, position: [50, 0, 0]}}>{nao && <Canh t={t} nao={nao} giu={giu} goc={goc} p={p} tt={tt} />}</ThreeCanvas>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
 };
