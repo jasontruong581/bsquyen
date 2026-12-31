@@ -55,7 +55,7 @@ const sfx = (): Sfx[] =>
     {t: W('c7-4', 'huyết'), src: 'tick-core-01'},
     {t: W('c7-5', 'mỡ'), src: 'tick-core-01'},
     {t: W('c7-6', 'đường'), src: 'tick-core-01'},
-    ...nhe('c7-7', [['bỏ'], ['ăn'], ['vận']]),
+    ...nhe('c7-7', [['ngừng'], ['ăn'], ['vận']]),
     ...nhe('c8-4', [['đột'], ['nguyên'], ['mục'], ['và']]),
     {t: tKet() + 0.1, src: 'chime-soft-01'},
     {t: tKet() + 0.3, src: 'swell-heaven-01', v: 0.25},

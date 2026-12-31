@@ -251,7 +251,7 @@ export const DauHieu115 = ({t, moc, t115}: {t: number; moc: number[]; t115: numb
     {icon: 'mieng', ten: 'Méo miệng'},
     {icon: 'tay', ten: 'Yếu, tê một bên tay chân'},
     {icon: 'noi', ten: 'Nói ngọng'},
-    {icon: 'mat', ten: 'Mờ mắt'},
+    {icon: 'mat', ten: 'Nhìn mờ'},
     {icon: 'canBang', ten: 'Mất thăng bằng'},
     {icon: 'dau', ten: 'Đau đầu dữ dội'},
   ];

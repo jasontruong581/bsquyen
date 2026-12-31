@@ -513,7 +513,7 @@ const Chuong6 = ({t}: {t: number}) => (
       y={190}
       co={46}
       muc={[
-        {tu: w('c5-1', 'té'), icon: 'canhBao', text: 'Té ngã rất hay gặp sau đột quỵ', sang: true},
+        {tu: w('c5-1', 'người'), icon: 'canhBao', text: 'Ngã rất hay gặp sau đột quỵ', sang: true},
         {tu: w('c5-1', 'chân'), icon: 'dauHoi', text: 'Chân yếu, thăng bằng kém'},
         {tu: w('c5-1', 'mắt'), icon: 'mat', text: 'Mắt có khi không nhìn trọn một bên'},
         {tu: w('c5-1', 'rồi') - 0.1, icon: 'dauHoi', text: 'Ngã một lần là sợ, rồi ít dám tập'},
@@ -607,7 +607,7 @@ const Chuong7 = ({t}: {t: number}) => (
       co={46}
       muc={[
         {tu: w('c6-4', 'người'), icon: 'tim', text: 'Người chăm sóc cũng cần được chăm sóc', sang: true},
-        {tu: w('c6-4', 'thay'), icon: 'tick', text: 'Thay phiên nhau, nhờ người thay'},
+        {tu: w('c6-4', 'thay'), icon: 'tick', text: 'Thay nhau trông nom, nhờ thêm người phụ'},
         {tu: w('c6-4', 'ngủ'), icon: 'tick', text: 'Ngủ đủ'},
         {tu: w('c6-4', 'hỏi'), icon: 'nha', text: 'Hỏi về phục hồi tại cộng đồng', phu: 'ở cơ sở y tế'},
       ]}
@@ -638,6 +638,7 @@ const Chuong8 = ({t}: {t: number}) => (
     <Canh
       t={t}
       id="c7-2"
+      ben="r"
       ca={[{anh: 'lich-treo-tuong'}, {tu: w('c7-2', 'điều') - 0.1, anh: 'di-gay-phong-khach'}]}
       y={240}
       co={48}
@@ -735,7 +736,7 @@ const Chuong8 = ({t}: {t: number}) => (
             vung={{x: 90, y: 280, w: 1740, h: 560}}
             co={40}
             muc={[
-              {src: src('bo-thuoc-la'), pos: '68% 50%', zoom: 1.15, tieuDe: 'Bỏ thuốc lá', phu: 'hạn chế rượu bia', t: w('c7-7', 'bỏ')},
+              {src: src('bo-thuoc-la'), pos: '68% 50%', zoom: 1.15, tieuDe: 'Ngừng hút thuốc lá', phu: 'hạn chế rượu bia', t: w('c7-7', 'ngừng')},
               {src: src('com-nhieu-rau'), pos: '50% 55%', zoom: 1.15, tieuDe: 'Ăn bớt mặn', phu: 'nhiều rau', t: w('c7-7', 'ăn')},
               {src: src('di-bo-hem'), pos: '68% 50%', zoom: 1.15, tieuDe: 'Vận động vừa phải', phu: 'ít nhất 10 phút, 4 lần/tuần, rồi tăng dần', t: w('c7-7', 'vận') - 0.6},
             ]}
