@@ -1,7 +1,7 @@
 {
   "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
   "gap": 0.25,
-  "phat_am": {"HPV": "hát pê vê", "Pap": "pấp", "WHO": "vê kép hát ô", "15": "mười lăm", "20": "hai mươi", "30": "ba mươi", "21": "hai mươi mốt", "29": "hai mươi chín", "65": "sáu mươi lăm", "3": "ba", "5": "năm", "10": "mười", "Follow": "phô lô"},
+  "phat_am": {"HPV": "hát pê vê", "Pap": "páp", "WHO": "vê kép hát ô", "15": "mười lăm", "20": "hai mươi", "30": "ba mươi", "21": "hai mươi mốt", "29": "hai mươi chín", "65": "sáu mươi lăm", "3": "ba", "5": "năm", "10": "mười", "Follow": "phô lô"},
   "khuon": "lai-anh-ai",
   "scenes": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "id": "s5",
-      "text": "Làm khi nào, bao lâu một lần? Đây là lịch khi kết quả bình thường. Theo hướng dẫn của Hoa Kỳ: từ 21 đến 29 tuổi, làm Pap 3 năm một lần. Từ 30 đến 65 tuổi, làm xét nghiệm HPV mỗi 5 năm, hoặc làm Pap mỗi 3 năm. Còn WHO khuyên làm xét nghiệm HPV từ 30 tuổi, 5 đến 10 năm một lần. Bác sĩ sẽ chọn lịch hợp với bạn.",
+      "text": "Làm khi nào, bao lâu một lần? Đây là lịch khi kết quả bình thường. Theo hướng dẫn của Hoa Kỳ: từ 21 đến 29 tuổi, làm Pap cứ 3 năm một lần. Từ 30 đến 65 tuổi, xét nghiệm HPV cứ 5 năm, một lần, hoặc Pap cứ 3 năm một lần. Còn WHO khuyên làm xét nghiệm HPV từ 30 tuổi, cứ 5 đến 10 năm một lần. Bác sĩ sẽ chọn lịch hợp với bạn.",
       "tu_khoa": [{"at": "21", "text": "21–29 TUỔI: PAP 3 NĂM"}, {"at": "65", "text": "30–65 TUỔI: HPV 5 NĂM HOẶC PAP 3 NĂM"}],
       "labels": []
     },

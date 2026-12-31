@@ -1,6 +1,6 @@
 # V066 "Tầm soát ung thư cổ tử cung" (khuôn lai ảnh AI, dọc 9:16): kế hoạch cảnh
 
-Sửa 31/12/2026: viết lại s5 (tổng mới 96,4 giây, trên 90 giây nên đăng qua /videos); các mốc sau s4 trong bảng dưới là mốc cũ, lệch khoảng +10 giây.
+Sửa 31/12/2026: viết lại s5 (tổng mới 97,3 giây, trên 90 giây nên đăng qua /videos); các mốc sau s4 trong bảng dưới là mốc cũ, lệch khoảng +10 giây.
 
 Giọng đã tạo 26/12/2026 (Ngọc Linh): tổng 86,19 giây (lời đọc đến 83,79 giây + 2,4 giây màn kết), dưới 90 giây nên đi qua API Reels. Mốc ở `video/public/tam-soat-ung-thu-co-tu-cung/timeline.json` (file này không commit).
 Chưa dựng code cảnh. Ảnh vẽ vào `video/public/tam-soat-ung-thu-co-tu-cung/anh/` (xem `anh.json`, 10 ảnh, ước tính 0,18 USD (dry-run), trần 2 USD; chạy `npm run anh -- V066` khi có khoá). Mọi cảnh ảnh dùng `CanhAnh` (thẻ "Ảnh minh họa" tự hiện), cảnh đầu dùng `moDau` + `MoDauManh`, màn kết `ManKetRuou`. Phụ đề y 1150 đến 1300, nhãn và thẻ trong y 250 đến 1150, từ y 1450 trở xuống chỉ nền; thẻ chữ lớn tối đa 2, còn lại là huy hiệu nhỏ.
