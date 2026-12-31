@@ -55,6 +55,8 @@ export type CanhAnhProps = {
   blur?: number;
   /** Parallax 2.5D theo bản độ sâu: mặc định bật. `false` tắt; số = biên độ (mặc định 0,03 = 3 % bề rộng ảnh ở độ sâu xa nhất/gần nhất) */
   parallax?: boolean | number;
+  /** Sáng đều khi tắt parallax: thay đèn quét của lớp 2.5D bằng mức trung bình của nó, đứng yên, không "thở". 0 (mặc định) = không tăng; 1 = bằng trung bình của bản parallax */
+  sangDeu?: number;
   /** Cảnh mở video: khung cận 0,55 giây rồi cắt sang khung rộng và lùi ra (số = số giây lùi ra, mặc định 1,5) */
   moDau?: boolean | number;
   /** Máy chạy đều (tuyến tính) từ đầu tới cuối khoảng start..end, không tăng tốc giữa chừng. Mặc định false = easeInOut như cũ. */
@@ -97,9 +99,35 @@ const BIEN_DO_MAC_DINH = 0.055;
 const PHONG_THEM = 1.09;
 /** Mở đầu: 0,55 giây đầu là khung CẬN (phóng ×1,9), cắt cứng sang khung rộng hơn rồi lùi dần về cỡ thường */
 const CAN_MO_DAU = 0.55;
+/** Bản đồ hệ số sáng = trung bình theo thời gian của đèn quét trong lop-sau.tsx, mã hoá thành lớp xám color-dodge (ra = vào / (1 − xám), đúng phép nhân) */
+const boNhoSang = new Map<string, string>();
+const lopSangDeu = (manh: number, tiLe: number) => {
+  const khoa = `${manh}/${tiLe}`;
+  let url = boNhoSang.get(khoa);
+  if (!url) {
+    const [cw, ch, n] = [36, 64, 48];
+    const tb = (u: number, tam: number, bien: number, k: number) =>
+      Array.from({length: n}, (_, i) => Math.exp(-(((u - tam - bien * Math.sin(((i + 0.5) / n) * 2 * Math.PI)) * k) ** 2) / 0.16)).reduce((a, b) => a + b) / n;
+    const cv = document.createElement('canvas');
+    cv.width = cw;
+    cv.height = ch;
+    const g = cv.getContext('2d')!;
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const gain = 1 + 0.5 * manh * tb((x + 0.5) / cw, 0.5, 0.38, tiLe) * tb((y + 0.5) / ch, 0.42, 0.26, 1);
+        const v = Math.round(255 * (1 - 1 / gain));
+        g.fillStyle = `rgb(${v},${v},${v})`;
+        g.fillRect(x, y, 1, 1);
+      }
+    }
+    url = cv.toDataURL();
+    boNhoSang.set(khoa, url);
+  }
+  return url;
+};
 const bamChuoi = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
-export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, moDau = false, tuyenTinh = false, hetCanh, children}: CanhAnhProps) => {
+export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, sangDeu = 0, moDau = false, tuyenTinh = false, hetCanh, children}: CanhAnhProps) => {
   const frame = useCurrentFrame();
   const {width: w, height: h, durationInFrames} = useVideoConfig();
   const asp = aspect ?? (h > w ? 2 / 3 : 3 / 2);
@@ -178,6 +206,7 @@ export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: 
           <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: blur ? `blur(${blur}px)` : undefined}} />
         </div>
       )}
+      {!dungSau && sangDeu > 0 && <div style={{position: 'absolute', inset: 0, backgroundImage: `url(${lopSangDeu(sangDeu, w / h)})`, backgroundSize: '100% 100%', mixBlendMode: 'color-dodge'}} />}
       {dim > 0 && <div style={{position: 'absolute', inset: 0, background: `rgba(18,3,7,${dim})`}} />}
 
       <div style={{position: 'absolute', inset: 0, opacity: mo}}>

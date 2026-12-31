@@ -12,8 +12,8 @@ import {SAFE} from '../../src/common/layout';
 import {P} from '../../src/timeline';
 import {anh, C, CE, E, S, W} from './moc';
 
-/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc {...p} parallax={false} tuyenTinh />;
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc {...p} parallax={false} tuyenTinh sangDeu={1.45} />;
 
 const HOHPHACH = 'rgba(255,170,40,0.7)';
 const VANG = '#FFB347';
