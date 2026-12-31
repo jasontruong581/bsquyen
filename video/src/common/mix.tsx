@@ -39,8 +39,26 @@ const resolveSfx = (x: Sfx) => {
 
 const db = (g: number) => Math.pow(10, g / 20);
 
+/** Đoạn hạ nhạc: từ `from` đến `to` (giây trong video) nhạc nhỏ đi `db` dB (âm), xuống và lên trong 0,5 giây */
+export type Dip = {from: number; to: number; db: number};
+const dipFactor = (frame: number, dips: Dip[]) =>
+  dips.reduce((k, d) => k * db(d.db * interpolate(frame / FPS, [d.from - 0.5, d.from, d.to, d.to + 0.5], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})), 1);
+
+const voiceEls = (tl: Timeline) =>
+  tl.scenes.map((s) => (
+    <Sequence key={s.id} from={Math.round(s.start * FPS)}>
+      <Audio src={staticFile(s.audio)} />
+    </Sequence>
+  ));
+const sfxEls = (sfx: Sfx[]) =>
+  sfx.map(resolveSfx).map((x, i) => (
+    <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} durationInFrames={FPS * 2}>
+      <Audio src={staticFile(x.src)} volume={x.v} />
+    </Sequence>
+  ));
+
 /** Một bài nhạc từ khung `from` đến `to` (khung tuyệt đối của video), vào dần và ra dần; ngắn hơn đoạn cần thì lặp thủ công. */
-const Bed = ({src, durationSec, from, to, gain, fadeIn, fadeOut}: {src: string; durationSec: number; from: number; to: number; gain: number; fadeIn: number; fadeOut: number}) => {
+const Bed = ({src, durationSec, from, to, gain, fadeIn, fadeOut, dips = []}: {src: string; durationSec: number; from: number; to: number; gain: number; fadeIn: number; fadeOut: number; dips?: Dip[]}) => {
   const len = Math.max(1, Math.floor(durationSec * FPS));
   const repeats = Math.ceil((to - from) / len);
   const env = (g: number) => interpolate(g, [from, from + fadeIn, to - fadeOut, to], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -50,7 +68,7 @@ const Bed = ({src, durationSec, from, to, gain, fadeIn, fadeOut}: {src: string; 
         const start = from + i * len;
         return (
           <Sequence key={i} from={start} durationInFrames={Math.min(len, to - start)}>
-            <Audio src={staticFile(src)} volume={(f) => gain * env(start + f)} />
+            <Audio src={staticFile(src)} volume={(f) => gain * env(start + f) * dipFactor(start + f, dips)} />
           </Sequence>
         );
       })}
@@ -79,23 +97,15 @@ export const Mix = ({
 }) => {
   const main = resolveMusic(music);
   const end = musicEnd ? resolveMusic(musicEnd) : null;
-  const voice = tl.scenes.map((s) => (
-    <Sequence key={s.id} from={Math.round(s.start * FPS)}>
-      <Audio src={staticFile(s.audio)} />
-    </Sequence>
-  ));
-  const sfxEls = sfx.map(resolveSfx).map((x, i) => (
-    <Sequence key={i} from={Math.max(0, Math.round(x.t * FPS))} durationInFrames={FPS * 2}>
-      <Audio src={staticFile(x.src)} volume={x.v} />
-    </Sequence>
-  ));
+  const voice = voiceEls(tl);
+  const sfxList = sfxEls(sfx);
 
   // Đường cũ (hope-piano hoặc đường dẫn ngoài catalog, không đổi bài): giữ nguyên cách phát để video đã dựng không đổi.
   if (!end && main.durationSec === 0) {
     return (
       <>
         {voice}
-        {sfxEls}
+        {sfxList}
         <Audio
           src={staticFile(main.src)}
           loop
@@ -112,9 +122,31 @@ export const Mix = ({
   return (
     <>
       {voice}
-      {sfxEls}
+      {sfxList}
       <Bed src={main.src} durationSec={main.durationSec || tl.total} from={0} to={end ? switchAt + xf : total} gain={volume * db(main.gainDb)} fadeIn={20} fadeOut={end ? xf : 45} />
       {end ? <Bed src={end.src} durationSec={end.durationSec || tl.total} from={switchAt} to={total} gain={volume * db(end.gainDb)} fadeIn={xf} fadeOut={45} /> : null}
+    </>
+  );
+};
+
+/** Một bài trong MixChuong: phát từ giây `from` đến `to` (giây trong video), `gainDb` chỉnh riêng bài này */
+export type Bai = {music: string; from: number; to: number; gainDb?: number};
+
+/** Trộn cho video dài đổi nhạc theo chương: mỗi bài vào dần ở `from` và chéo dần với bài kế (`to` của bài này nên bằng `from` của bài kế
+   cộng thời gian chéo; hàm tự nối bài i với bài i+1 và kéo dài bài i thêm 1,5 giây). `dips`: hạ nhạc dưới đoạn nghiêm túc. Quy tắc: docs/video-nhac-sfx.md */
+export const MixChuong = ({tl, sfx, tracks, dips = [], musicGainDb = 0}: {tl: Timeline; sfx: Sfx[]; tracks: Bai[]; dips?: Dip[]; musicGainDb?: number}) => {
+  const total = Math.round(tl.total * FPS);
+  const xf = Math.round(CROSSFADE_SECONDS * FPS);
+  return (
+    <>
+      {voiceEls(tl)}
+      {sfxEls(sfx)}
+      {tracks.map((b, i) => {
+        const m = resolveMusic(b.music);
+        const from = i === 0 ? 0 : Math.round(b.from * FPS);
+        const to = i === tracks.length - 1 ? total : Math.min(total, Math.round(tracks[i + 1].from * FPS) + xf);
+        return <Bed key={b.music + i} src={m.src} durationSec={m.durationSec || tl.total} from={from} to={to} gain={MUSIC_VOLUME * db(musicGainDb + m.gainDb + (b.gainDb ?? 0))} fadeIn={i === 0 ? 20 : xf} fadeOut={i === tracks.length - 1 ? 45 : xf} dips={dips} />;
+      })}
     </>
   );
 };
