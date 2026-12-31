@@ -12,8 +12,8 @@ import {P} from '../../src/timeline';
 import {anh, C, CE, E, S, W} from './moc';
 import {Bt, Chip, TheNgang, TheVuong} from './chung';
 
-/** Cảnh ảnh của V044 với parallax mạnh hơn mặc định (0,08) vì nhiều cảnh đứng yên theo bố cục */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.08} {...p} />;
+/** Mọi cảnh: tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc sangDeu={1.45} {...p} parallax={false} tuyenTinh />;
 
 const DO_NHAT = 'rgba(255,70,50,0.7)';
 const DO_AM = 'rgba(255,90,60,0.75)';
@@ -59,8 +59,8 @@ const Canh2 = ({t}: {t: number}) => {
           coords="anh"
           start={C(2)}
           end={cat}
-          from={{scale: 1.08, at: {x: 0.5, y: 0.35}}}
-          to={{scale: 1.4, at: {x: 0.5, y: 0.4}}}
+          from={{scale: 1.2, at: {x: 0.5, y: 0.35}}}
+          to={{scale: 1.36, at: {x: 0.5, y: 0.4}}}
           glow={{x: 0.45, y: 0.4, radius: 0.2, color: DO_NHAT, from: W(2, 'lọc') - 0.1, end: cat}}
           callouts={[
             {text: 'Thận', at: {x: 0.74, y: 0.27}, box: {x: 0.72, y: 0.22}, t: W(2, 'thận'), end: cat - 0.1},
@@ -110,7 +110,7 @@ const Canh3 = ({t}: {t: number}) => (
       start={C(3)}
       end={CE(3)}
       from={{scale: 1.05, at: {x: 0.45, y: 0.4}}}
-      to={{scale: 1.4, at: {x: 0.68, y: 0.42}}}
+      to={{scale: 1.35, at: {x: 0.68, y: 0.42}}}
       glow={{x: 0.69, y: 0.4, radius: 0.28, color: DO_NHAT, from: W(3, 'chúng')}}
       callouts={[{text: 'Hạt cứng', at: {x: 0.7, y: 0.42}, box: {x: 0.3, y: 0.36}, t: W(3, 'hạt'), end: E(3)}]}
       flows={[{from: {x: 0.14, y: 0.3}, to: {x: 0.64, y: 0.4}, t: W(3, 'chúng') - 0.2, end: W(3, 'hạt'), color: VANG, cong: -0.15}]}
@@ -162,7 +162,7 @@ const Canh5 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(5)} den={cat}>
-        <CanhAnh t={t} src={anh('s5-soi-canxi.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.35, at: {x: 0.3, y: 0.4}}} to={{scale: 1.5, at: {x: 0.7, y: 0.45}}} dim={0.45} blur={4}>
+        <CanhAnh t={t} src={anh('s5-soi-canxi.png')} coords="anh" start={C(5)} end={cat} from={{scale: 1.35, at: {x: 0.42, y: 0.4}}} to={{scale: 1.5, at: {x: 0.6, y: 0.45}}} dim={0.45} blur={4} sangDeu={1.3}>
           <Chip t={t} tu={S(5)} den={cat} text="4 LOẠI SỎI CHÍNH" />
           {loai.map((l, i) => (
             <TheVuong key={i} t={t} tu={l.tu - 0.05} den={cat} x={l.x} y={l.y} bieuTuong={l.bt} text={l.ten} sang={i === 0 && t >= pho} mau={i === 0 && t >= pho ? MAU.vang : MAU.ham} phu={i === 0 && t >= pho ? 'PHỔ BIẾN NHẤT' : undefined} />
@@ -220,8 +220,8 @@ const Canh6 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(6)}
-          from={{scale: 1.05, at: {x: 0.4, y: 0.4}}}
-          to={{scale: 1.4, at: {x: 0.5, y: 0.48}}}
+          from={{scale: 1.12, at: {x: 0.4, y: 0.4}}}
+          to={{scale: 1.43, at: {x: 0.5, y: 0.48}}}
           glow={{x: 0.56, y: 0.48, radius: 0.22, color: DO_NHAT, from: W(6, 'mắc')}}
           callouts={[{text: 'Sỏi kẹt', at: {x: 0.56, y: 0.48}, box: {x: 0.76, y: 0.5}, t: W(6, 'mắc'), end: E(6)}]}
           flows={[{from: {x: 0.45, y: 0.16}, to: {x: 0.54, y: 0.42}, t: W(6, 'chặn') - 0.1, end: W(6, 'đau', 1), color: VANG, cong: 0.08}]}
@@ -304,7 +304,7 @@ const Canh9 = ({t}: {t: number}) => {
   ];
   return (
     <Cat t={t} tu={C(9)} den={CE(9)}>
-      <CanhAnh t={t} src={anh('s1-vien-soi-nho.png')} coords="anh" start={C(9)} end={CE(9)} from={{scale: 1.5, at: {x: 0.3, y: 0.4}}} to={{scale: 1.1, at: {x: 0.55, y: 0.45}}} dim={0.62} blur={5}>
+      <CanhAnh t={t} src={anh('s1-vien-soi-nho.png')} coords="anh" start={C(9)} end={CE(9)} from={{scale: 1.5, at: {x: 0.38, y: 0.4}}} to={{scale: 1.14, at: {x: 0.535, y: 0.46}}} dim={0.62} blur={5}>
         <Chip t={t} tu={S(9)} den={CE(9)} text="SỎI THẬN KHÁ THƯỜNG GẶP" />
         <Hien t={t} tu={W(9, 'Ở')} den={CE(9)} style={{position: 'absolute', left: 70, right: SAFE.rightMargin - 30, top: 372, textAlign: 'center'}}>
           <Chu style={{fontFamily: FONT, fontWeight: 800, fontSize: cc(40), color: '#fff', textShadow: '0 4px 18px rgba(0,0,0,0.7)', lineHeight: 1.25}}>Ở Mỹ, từng bị ít nhất một lần trong đời</Chu>
