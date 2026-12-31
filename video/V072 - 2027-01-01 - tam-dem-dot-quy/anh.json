@@ -1,0 +1,52 @@
+{
+  "model": "gpt-image-2.6-sunburst",
+  "size": "1024x1536",
+  "quality": "medium",
+  "style": "Photorealistic, calm, caring and reassuring mood, soft cinematic light with deep warm wine-red shadows, shallow depth of field, vertical composition with the main subject in the upper two thirds of the frame and quiet darker space at the bottom. People are generic Vietnamese adults whose faces are NOT visible (seen from behind, turned fully away, or framed below the chin / hands only). No pain grimaces, no injury, no blood. No text, no letters, no numbers, no labels, no logos, no watermark.",
+  "items": [
+    {
+      "file": "s1-cua-phong-tam.png",
+      "prompt": "A person seen from behind holding a folded towel, standing at the open door of a lit home bathroom late at night, the hallway dark, a small round wall clock without any numerals showing late evening."
+    },
+    {
+      "file": "s2-phong-tam-am.png",
+      "prompt": "A cosy home bathroom with warm light, gentle steam, a clean towel on a rail and a closed door, nobody inside."
+    },
+    {
+      "file": "s3-nuoc-lanh.png",
+      "prompt": "A metal wash basin tap pouring a strong stream of icy cold water into a white ceramic sink, a few ice crystals and frost on the metal, cold bluish winter light. Objects only, no people."
+    },
+    {
+      "file": "s4-pho-dem-lanh.png",
+      "prompt": "A quiet city street in Hanoi style on a very cold misty winter night, a few people in thick warm coats and scarves walking away from the camera, warm street lamps."
+    },
+    {
+      "file": "s5-voi-nuoc-am.png",
+      "prompt": "Close-up of a hand adjusting a bathroom tap with warm water running and soft steam rising, warm light."
+    },
+    {
+      "file": "s6-bon-tam.png",
+      "prompt": "A home bathtub filled with warm water, a simple wooden floating bath thermometer without numbers, a small sand hourglass on the rim, gentle steam, nobody in it."
+    },
+    {
+      "file": "s7-lau-toc.png",
+      "prompt": "A person seen from behind, wearing a thick warm bathrobe, drying their hair with a towel in a warm bedroom after bathing, soft lamp light."
+    },
+    {
+      "file": "s7-ly-bia.png",
+      "prompt": "A glass of beer and a small cup of liquor on a dinner table at night in the foreground, a folded bath towel on a chair behind, muted light."
+    },
+    {
+      "file": "s8-goi-115.png",
+      "prompt": "Close-up of an adult hand holding a smartphone with a completely blank glowing screen to make an urgent call, an elderly relative sitting softly out of focus on a sofa behind."
+    },
+    {
+      "file": "s9-do-huyet-ap.png",
+      "prompt": "An elderly husband and wife at a home table using an automatic blood pressure monitor with a blank screen, only their arms and hands visible, cuff on one upper arm, warm morning light."
+    },
+    {
+      "file": "s9-di-bo.png",
+      "prompt": "An elderly couple walking side by side on a tree-lined park path in soft morning light, seen from behind."
+    }
+  ]
+}
