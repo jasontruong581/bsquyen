@@ -23,7 +23,7 @@ const Canh1 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(1)} den={cat}>
         <CA
           t={t}
-          src={anh('01-xuong-dui-cat-doc.png')}
+          src={anh('01-xuong-dui-cat-doc.png')} sangDeu={1.85}
           coords="anh"
           start={0}
           end={cat}
@@ -43,8 +43,8 @@ const Canh1 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(1)}
-          from={{scale: 1.2, at: {x: 0.2, y: 0.25}}}
-          to={{scale: 1.2, at: {x: 0.78, y: 0.27}}}
+          from={{scale: 1.2, at: {x: 0.444, y: 0.25}}}
+          to={{scale: 1.2, at: {x: 0.556, y: 0.27}}}
           glow={{x: 0.5, y: 0.25, radius: 0.3, color: AM, from: cat, pulse: true}}
           flows={[{from: {x: 0.2, y: 0.22}, to: {x: 0.74, y: 0.25}, t: W(1, 'xây'), cong: -0.3, color: '#FFB347'}]}
           callouts={[
@@ -65,7 +65,7 @@ const Canh2 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(2)} den={CE(2)}>
     <CA
       t={t}
-      src={anh('02-to-ong-xuong-khoe.png')}
+      src={anh('02-to-ong-xuong-khoe.png')} sangDeu={1.2}
       coords="anh"
       start={C(2)}
       end={CE(2)}
@@ -95,7 +95,7 @@ const Canh3 = ({t}: {t: number}) => {
   const duong = 'M 20 360 C 150 330, 220 70, 320 60 C 450 55, 600 120, 760 190';
   return (
     <Cat t={t} tu={C(3)} den={CE(3)}>
-      <CA t={t} src={anh('04-te-bao-pha-cu-xay-moi.png')} coords="anh" start={C(3)} end={CE(3)} from={{scale: 1.2, at: {x: 0.4, y: 0.4}}} to={{scale: 1.3, at: {x: 0.6, y: 0.4}}} dim={0.62} blur={3}>
+      <CA t={t} src={anh('04-te-bao-pha-cu-xay-moi.png')} coords="anh" start={C(3)} end={CE(3)} from={{scale: 1.2, at: {x: 0.445, y: 0.44}}} to={{scale: 1.3, at: {x: 0.58, y: 0.4}}} dim={0.62} blur={3}>
       <Hien t={t} tu={S(3) + 0.1} style={{position: 'absolute', left: 40, width: 880, top: 380}}>
         <The style={{padding: '24px 28px 20px'}}>
           <div style={{fontWeight: 800, fontSize: 38, color: MAU.ham, marginBottom: 8}}>Độ chắc của xương theo tuổi</div>
@@ -128,7 +128,7 @@ const Canh4 = ({t}: {t: number}) => {
   return (
     <>
       <Cat t={t} tu={C(4)} den={cat}>
-        <CA t={t} src={anh('02-to-ong-xuong-khoe.png')} coords="anh" start={C(4)} end={cat} from={{scale: 1.1, at: {x: 0.5, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.35}}}>
+        <CA t={t} src={anh('02-to-ong-xuong-khoe.png')} sangDeu={1.2} coords="anh" start={C(4)} end={cat} from={{scale: 1.1, at: {x: 0.5, y: 0.4}}} to={{scale: 1.3, at: {x: 0.5, y: 0.35}}}>
           <TheChu t={t} tu={W(4, 'Loãng') - 0.05} den={W(4, 'khi') - 0.1} text="LOÃNG XƯƠNG" />
           <LuoiChip
             t={t}
@@ -151,7 +151,7 @@ const Canh4 = ({t}: {t: number}) => {
           start={cat}
           end={CE(4)}
           from={{scale: 1.05, at: {x: 0.5, y: 0.35}}}
-          to={{scale: 1.3, at: {x: 0.55, y: 0.33}}}
+          to={{scale: 1.17, at: {x: 0.55, y: 0.33}}}
           glow={{x: 0.56, y: 0.3, radius: 0.16, color: DO, from: W(4, 'lỗ') - 0.4, pulse: true}}
           callouts={[{text: 'Xương xốp, rỗng', at: {x: 0.56, y: 0.3}, box: {x: 0.35, y: 0.6}, t: W(4, 'lỗ') - 0.4}]}
         >
@@ -167,7 +167,7 @@ const Canh5 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(5)} den={CE(5)}>
     <CA
       t={t}
-      src={anh('05-cot-song-khoe.png')}
+      src={anh('05-cot-song-khoe.png')} sangDeu={1.75}
       coords="anh"
       start={C(5)}
       end={CE(5)}
@@ -218,8 +218,8 @@ const Canh6 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(6)}
-          from={{scale: 1.0, at: {x: 0.45, y: 0.35}}}
-          to={{scale: 1.25, at: {x: 0.35, y: 0.38}}}
+          from={{scale: 1.08, at: {x: 0.45, y: 0.35}}}
+          to={{scale: 1.2, at: {x: 0.35, y: 0.38}}}
           glow={{x: 0.24, y: 0.37, radius: 0.16, color: DO, from: cat, pulse: true}}
           callouts={[{text: 'Xương hông', at: {x: 0.24, y: 0.37}, box: {x: 0.62, y: 0.4}, t: W(6, 'hông')}]}
         >
@@ -276,7 +276,7 @@ const Canh8 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(8)} den={cat}>
         <CA
           t={t}
-          src={anh('10-thuc-pham-giau-canxi.png')}
+          src={anh('10-thuc-pham-giau-canxi.png')} sangDeu={1.15}
           coords="anh"
           start={C(8)}
           end={cat}
@@ -352,7 +352,7 @@ const Canh10 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(10)} den={CE(10)}>
     <CA
       t={t}
-      src={anh('08-may-do-mat-do-xuong.png')}
+      src={anh('08-may-do-mat-do-xuong.png')} sangDeu={1.1}
       coords="anh"
       start={C(10)}
       end={CE(10)}
@@ -379,7 +379,7 @@ const Canh10 = ({t}: {t: number}) => (
 /* ---------- s11: dấu hiệu thì đi khám ---------- */
 const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
-    <CA t={t} src={anh('06-cot-song-xep-lun.png')} coords="anh" start={C(11)} end={CE(11)} from={{scale: 1.1, at: {x: 0.4, y: 0.4}}} to={{scale: 1.3, at: {x: 0.35, y: 0.45}}} dim={0.4} blur={2}>
+    <CA t={t} src={anh('06-cot-song-xep-lun.png')} sangDeu={1.9} coords="anh" start={C(11)} end={CE(11)} from={{scale: 1.1, at: {x: 0.48, y: 0.475}}} to={{scale: 1.3, at: {x: 0.42, y: 0.45}}} dim={0.4} blur={2}>
     <DanhSachTick
       t={t}
       tieuDe="Hãy đi khám nếu"
