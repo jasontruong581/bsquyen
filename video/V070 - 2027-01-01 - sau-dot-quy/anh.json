@@ -1,0 +1,453 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "1536x1024",
+ "quality": "medium",
+ "style": "Warm, respectful photorealistic illustration for a calm Vietnamese health video about life after a stroke: natural soft daylight or warm lamp light, a real lived-in Vietnamese home, clinic or street with full detailed surroundings filling the whole frame edge to edge (furniture, plants, curtains, floor tiles, everyday objects), cozy warm palette of cream, teak wood, soft green and terracotta, documentary photography look, moderate depth of field so the room stays readable, wide horizontal 3:2 composition, keep the bottom 15% calm. People are generic Vietnamese adults, never recognizable individuals: shown from behind, from the side with the face turned away or out of frame, or only hands and body; no clear faces. Dignified and hopeful, never tragic, no gore. No text, no letters, no numbers, no labels, no watermark, no logos.",
+ "items": [
+  {
+   "file": "01-ve-nha.png",
+   "canh": "c0-1",
+   "prompt": "An elderly Vietnamese man with a cane arriving home from hospital, stepping through the open front door of a townhouse, a daughter beside him carrying a cloth overnight bag, plants and motorbike in the small front yard, late afternoon. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "02-tap-dung-canh-ghe.png",
+   "canh": "c0-1",
+   "prompt": "An elderly man practising standing up beside a sturdy wooden chair in a living room, an adult daughter close at his side with one hand supporting his back, afternoon light through a window. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "03-nam-tay.png",
+   "canh": "c0-2",
+   "prompt": "Close view of a younger hand gently holding an elderly hand on the armrest of a rattan chair, warm window light, living room with altar cabinet and plants softly behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "04-di-gay-phong-khach.png",
+   "canh": "c0-2",
+   "prompt": "An elderly woman walking slowly with a quad cane across a bright living room, seen from behind, family photo frames turned soft, ceramic tea set on a low table, morning sun. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "05-tap-di.png",
+   "canh": "c0-3",
+   "prompt": "An elderly man walking a few steps between wooden furniture, a young man walking beside him ready to help, tiled floor, open balcony door with greenery. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "06-bua-com.png",
+   "canh": "c0-3",
+   "prompt": "A family lunch at a wooden table: soft rice, soup, vegetables; an elderly man seen from the side sitting upright holding a spoon, two relatives beside him. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "07-cam-muong.png",
+   "canh": "c1-4",
+   "prompt": "Close view of an elderly hand slowly lifting a metal spoon of porridge from a ceramic bowl at a kitchen table, a relative hand resting nearby, warm light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "08-buoc-chan.png",
+   "canh": "c1-4",
+   "prompt": "Low view of an elderly person's feet in non-slip sandals taking a careful step with a walking frame on a tiled living room floor, furniture around. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "09-goi-ten-do-vat.png",
+   "canh": "c1-4",
+   "prompt": "A granddaughter holding up a ceramic cup and an elderly man pointing at it while practising words, small table with fruit and household objects, both seen in profile with faces turned. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "10-di-trong-vuon.png",
+   "canh": "c2-1",
+   "prompt": "An elderly man walking with a cane along a narrow garden path with potted plants and a brick wall, early morning golden light, a relative a few steps behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "11-phong-cap-cuu.png",
+   "canh": "c2-2",
+   "prompt": "A calm hospital stroke unit room: an elderly patient resting in bed seen from the foot side with face turned away, a nurse adjusting an infusion, a monitor, curtains, window. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "12-phong-tap.png",
+   "canh": "c2-2",
+   "prompt": "A bright hospital rehabilitation gym with parallel bars, therapy mats, coloured balls, several patients and therapists at a distance seen from behind. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "13-tap-tai-nha.png",
+   "canh": "c2-3",
+   "prompt": "An elderly woman seated on a chair at home doing arm raises with a small water bottle, a daughter beside her counting on fingers, bright living room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "14-ghe-da-cong-vien.png",
+   "canh": "c2-4",
+   "prompt": "An elderly man resting on a stone bench in a green Vietnamese park with his cane, after a short walk, grandchild sitting next to him, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "15-tu-muc-com.png",
+   "canh": "c2-4",
+   "prompt": "An elderly man serving himself rice from a pot with a ladle at the family table, a relative sitting beside patiently with hands folded, kitchen full of utensils. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "16-cai-cuc-ao.png",
+   "canh": "c2-4",
+   "prompt": "Close view of elderly fingers carefully buttoning a soft shirt, sitting on the edge of a bed in a tidy bedroom with wardrobe and window. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "17-hang-xom-tro-chuyen.png",
+   "canh": "c2-5",
+   "prompt": "Two elderly neighbours chatting on a front porch seen from behind, one with a cane, potted flowers, quiet alley. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "18-dieu-duong-do-day.png",
+   "canh": "c3-1",
+   "prompt": "A nurse in light blue uniform helping an elderly patient sit up on the edge of a hospital bed, supporting the shoulders and trunk, bright ward with curtains. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "19-bac-si-trao-doi.png",
+   "canh": "c3-2",
+   "prompt": "A doctor in a white coat holding a clipboard talking with family members at a hospital bedside, everyone seen from behind or side, ward window. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "20-thanh-song-song.png",
+   "canh": "c3-3",
+   "prompt": "An elderly man walking between parallel bars in a rehab gym with a physiotherapist in front guarding him, seen from the side. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "21-hoat-dong-tri-lieu.png",
+   "canh": "c3-3",
+   "prompt": "An occupational therapist and an elderly woman at a table practising daily tasks: a buttoning board, cups, pegs and a comb, only hands and torsos, clinic room with shelves. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "22-tap-noi-the-hinh.png",
+   "canh": "c3-3",
+   "prompt": "A speech therapist showing simple picture cards of fruits and household objects without any writing to an elderly man at a small table in a cosy clinic room, seen from the side. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "23-phong-tap-rong.png",
+   "canh": "c3-4",
+   "prompt": "An elderly patient cycling slowly on a therapy exercise bike in a rehabilitation room with a therapist nearby, wall clock, windows with trees. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "24-bang-bai-tap.png",
+   "canh": "c3-5",
+   "prompt": "A sheet with simple stick-figure exercise drawings and no writing taped on a pale wall at home, a daughter looking at it and an elderly father seated nearby holding a rubber ball. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "25-hoc-cach-do.png",
+   "canh": "c3-5",
+   "prompt": "A physiotherapist teaching a family member how to stand close and support an elderly patient around the waist with a transfer belt, hospital rehab room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "26-do-than-minh.png",
+   "canh": "c3-6",
+   "prompt": "At home, a son helping his elderly mother stand by holding her around the trunk and waist, never pulling her arm, her weak arm resting in front of her, bedroom. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "27-tu-chai-toc.png",
+   "canh": "c3-6",
+   "prompt": "An elderly woman slowly combing her own grey hair in front of a wooden dresser mirror seen from behind, a relative waiting at the door without helping. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "28-ke-goi-tro.png",
+   "canh": "c3-7",
+   "prompt": "A family member gently placing a pillow behind the back and between the knees of an elderly person lying on their side in bed, calm bedroom, fan and curtain. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "29-noi-khong-ra.png",
+   "canh": "c3a-1",
+   "prompt": "An elderly man trying to say something, hand raised near his chest, a daughter leaning in and listening attentively, both in profile with faces turned away, living room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "30-chi-vao-tranh.png",
+   "canh": "c3a-2",
+   "prompt": "A grandmother pointing at a drawing in a picture book while a grandchild sits patiently beside her on a wooden daybed, warm afternoon. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "31-tat-tivi.png",
+   "canh": "c3a-2",
+   "prompt": "A hand holding a remote turning off a television in a living room, the TV screen dark, an elderly relative in the armchair beside, quiet atmosphere. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "32-ve-de-noi.png",
+   "canh": "c3a-2",
+   "prompt": "Close view of an elderly hand drawing a simple cup shape on paper with a pencil, a relative hand holding the paper steady, table with tea. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "33-ca-nha-hoi-y.png",
+   "canh": "c3a-3",
+   "prompt": "A multigenerational family sitting around a wooden table in conversation, all turned toward the elderly grandfather who is gesturing, faces in soft profile or from behind. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "34-di-buoi-tap-noi.png",
+   "canh": "c3a-3",
+   "prompt": "A daughter walking with her elderly father along a bright clinic corridor toward a therapy room, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "35-ly-nuoc-bua-an.png",
+   "canh": "c4-1",
+   "prompt": "A glass of water and a bowl of soup on a kitchen table in the foreground, an elderly hand hesitating beside the glass, family kitchen behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "36-ho-khi-an.png",
+   "canh": "c4-2",
+   "prompt": "An elderly man at the dinner table turning aside and coughing into a handkerchief that covers his mouth, a relative putting a hand on his back. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "37-lau-mieng.png",
+   "canh": "c4-2",
+   "prompt": "A relative gently wiping the chin of an elderly woman with a napkin at the table, only chin, hands and shoulders visible. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "38-can-sut-can.png",
+   "canh": "c4-2",
+   "prompt": "Elderly bare feet standing on a bathroom scale with a plain dial without numbers, loose trousers, tiled bathroom floor with a stool and basin. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "39-thu-nuot.png",
+   "canh": "c4-3",
+   "prompt": "A nurse offering a small spoon of water to an elderly patient sitting upright in a hospital chair, watching the throat carefully, faces turned away, ward. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "40-ngoi-thang-an.png",
+   "canh": "c4-4",
+   "prompt": "An elderly man sitting fully upright on a chair with a backrest at a table, feet flat, chin slightly down, a bowl of soft porridge in front, dining room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "41-muong-nho.png",
+   "canh": "c4-4",
+   "prompt": "Close view of a small teaspoon with a little thick soft porridge held above a bowl, elderly hands at a table with soft food dishes. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "42-dut-cham.png",
+   "canh": "c4-4",
+   "prompt": "A relative sitting beside at the same height, slowly feeding a small spoonful to an elderly woman sitting upright in an armchair with a towel, seen from the side. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "43-do-dac-thuc-an.png",
+   "canh": "c4-4",
+   "prompt": "Hands stirring a cup to thicken a drink to a smooth consistency with a spoon on a kitchen counter, a soft food tray, warm kitchen. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "44-an-chao-vui.png",
+   "canh": "c4-5",
+   "prompt": "An elderly woman relaxed and content beside a bowl of rice porridge with green onion at a sunny table, seen in soft three-quarter view from behind, garden outside. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "45-hanh-lang-dem.png",
+   "canh": "c5-1",
+   "prompt": "A narrow hallway of a Vietnamese house at night with a wrinkled rug, a low stool and loose cables on the floor, dim light from one room, no people. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "46-ngap-ngung-bac-cua.png",
+   "canh": "c5-1",
+   "prompt": "An elderly man with a cane hesitating before a raised doorway threshold between rooms, seen from behind, one hand on the door frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "47-don-loi-di.png",
+   "canh": "c5-2",
+   "prompt": "A son rolling up a rug and moving a box out of a walkway while an elderly mother with a cane watches from an armchair, bright room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "48-nha-tam-tay-vin.png",
+   "canh": "c5-2",
+   "prompt": "A clean tiled home bathroom with sturdy grab bars next to the toilet and in the shower area, a plastic shower stool and non-slip mat, no people. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "49-cau-thang-tay-vin.png",
+   "canh": "c5-2",
+   "prompt": "A home staircase with sturdy handrails on both sides, an elderly person climbing slowly holding both, seen from behind, warm lights. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "50-den-ngu-loi-di.png",
+   "canh": "c5-2",
+   "prompt": "A corridor at night softly lit by a plug-in night light near the floor leading to the bathroom door, clear floor, cosy and safe. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "51-khung-tap-di.png",
+   "canh": "c5-3",
+   "prompt": "An elderly woman walking with a four-legged walking frame in a courtyard, a therapist walking close beside her, seen from the side and behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "52-tap-chan-ghe.png",
+   "canh": "c5-3",
+   "prompt": "An elderly man seated on a chair lifting one leg for strength exercise while holding the chair, a family member kneeling to guide the ankle. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "53-goi-hoi-thuoc.png",
+   "canh": "c5-3",
+   "prompt": "A daughter on the phone holding a small unlabelled medicine bottle beside a bedside table with several bottles, an elderly parent dozing in the chair behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "54-nhin-ra-cua-so.png",
+   "canh": "c6-1",
+   "prompt": "An elderly man sitting quietly seen from behind, looking out of a window at a rainy garden, cane against the chair, warm interior. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "55-nhin-tu-cua.png",
+   "canh": "c6-1",
+   "prompt": "A daughter standing at a bedroom doorway quietly watching her elderly father sitting on the bed with his back to us. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "56-mam-com-con-nguyen.png",
+   "canh": "c6-2",
+   "prompt": "An untouched meal tray with rice, soup and fruit on a small table beside an empty armchair, curtain half drawn, soft afternoon. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "57-thuc-dem.png",
+   "canh": "c6-2",
+   "prompt": "An elderly woman sitting awake on the edge of her bed at night under a small lamp, seen from behind, clock and mosquito net, calm. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "58-noi-voi-bac-si.png",
+   "canh": "c6-2",
+   "prompt": "A doctor listening attentively to an elderly patient and daughter across a desk in a small clinic, seen from the side and behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "59-ngoi-sat-ben.png",
+   "canh": "c6-3",
+   "prompt": "A relative sitting very close beside an elderly man on a sofa, holding his hand with both hands, side view, comforting evening lamp light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "60-cong-cap-cuu.png",
+   "canh": "c6-3",
+   "prompt": "A hospital emergency entrance at dusk, an adult child walking closely beside an elderly parent toward the glass doors, a nurse coming out, seen from behind. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "61-doi-ca.png",
+   "canh": "c6-4",
+   "prompt": "In a kitchen, one family member handing a tea cup and apron to another, taking over care, elderly parent resting in the next room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "62-nguoi-cham-nghi.png",
+   "canh": "c6-4",
+   "prompt": "A tired caregiver resting and napping on a wooden daybed with a fan, while another relative in the background sits with the elderly parent. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "63-tram-y-te.png",
+   "canh": "c6-4",
+   "prompt": "A small Vietnamese community health station with a nurse talking with a family at a counter table, open door with a green garden, seen from behind. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "64-di-bo-hem.png",
+   "canh": "c7-1",
+   "prompt": "An elderly man walking with a cane in a quiet sunny Vietnamese alley with plants on balconies, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "65-lich-treo-tuong.png",
+   "canh": "c7-2",
+   "prompt": "A paper wall calendar with plain blank squares without any digits or writing, a hand circling one square, a home living room with clock and plants. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "66-roi-dua.png",
+   "canh": "c7-2b",
+   "prompt": "At the dinner table an elderly man's hand has just let chopsticks drop beside the bowl, his relative reaching quickly for a phone, concern but calm. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "67-goi-dien.png",
+   "canh": "c7-2b",
+   "prompt": "A daughter making an urgent phone call while kneeling beside her elderly mother seated in a chair, one hand on her shoulder, living room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "68-may-do-huyet-ap.png",
+   "canh": "c7-4",
+   "prompt": "A digital arm blood pressure monitor with a blank screen, cuff, an open blank notebook and a pen on a teak table, reading glasses, plants. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "69-do-huyet-ap-nha.png",
+   "canh": "c7-4",
+   "prompt": "A daughter wrapping a blood pressure cuff around her elderly father's upper arm at the dining table, only arms and torsos. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "70-ong-mau-mo-mau.png",
+   "canh": "c7-5",
+   "prompt": "A lab technician gloved hand holding a blood sample tube in a bright clinical laboratory with analyzers and racks behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "71-may-thu-duong.png",
+   "canh": "c7-6",
+   "prompt": "A finger-prick glucose meter with a blank screen, lancet and a blank lab report sheet on a home table with fruit and water glass. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "72-bac-si-xem-ket-qua.png",
+   "canh": "c7-6",
+   "prompt": "A doctor pointing at a blank result sheet while an elderly patient and relative listen across the desk, seen from behind the patient. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "73-bo-thuoc-la.png",
+   "canh": "c7-7",
+   "prompt": "A hand dropping a crumpled pack of cigarettes without any branding into a kitchen waste bin, an ashtray pushed aside on the table. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "74-com-nhieu-rau.png",
+   "canh": "c7-7",
+   "prompt": "A Vietnamese home meal rich in boiled vegetables, herbs, steamed fish and soup, very little dipping sauce, seen from above at an angle with hands serving. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "75-do-dien-tim.png",
+   "canh": "c7-8",
+   "prompt": "A nurse attaching ECG electrodes to an elderly patient lying on a clinic bed, machine with a blank screen, curtain, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "76-bat-mach.png",
+   "canh": "c7-8",
+   "prompt": "Close view of two fingers checking the pulse on an elderly wrist at home, a blood pressure monitor nearby. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "77-hop-thuoc-bay-ngay.png",
+   "canh": "c8-1",
+   "prompt": "A seven-day pill organizer with several compartments still full, a glass of water and an elderly hand hovering, bright kitchen table. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "78-day-thuoc-ra.png",
+   "canh": "c8-1",
+   "prompt": "An elderly hand gently pushing a small dish of pills away across the table while sitting relaxed with tea, relative in the background noticing. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "79-duoc-si-giai-thich.png",
+   "canh": "c8-2",
+   "prompt": "A pharmacist in a white coat explaining unlabelled medicine boxes to a family member at a neighbourhood pharmacy counter full of shelves, faces turned. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "80-doc-don-thuoc.png",
+   "canh": "c8-2",
+   "prompt": "A daughter and elderly father sorting different medicine strips into a pill box at a table, a blank prescription sheet, only hands and shoulders. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "81-bam-tay.png",
+   "canh": "c8-3",
+   "prompt": "Close view of an elderly forearm with a small bluish bruise, a relative hand holding it gently, a blister pack of pills nearby on the table. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "82-goi-bac-si.png",
+   "canh": "c8-3",
+   "prompt": "A son holding a blister pack while calling on a mobile phone, elderly mother seated beside him looking at the pills, living room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "83-tu-van-xuat-vien.png",
+   "canh": "c8-4",
+   "prompt": "A doctor sitting with an elderly patient and family in a consultation room, the daughter writing questions in a blank notebook, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "84-tui-xuat-vien.png",
+   "canh": "c8-4",
+   "prompt": "A packed hospital bag, medicine paper bag and a blank folder on a hospital bed, a family member zipping the bag. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "85-nhan-dau-hieu.png",
+   "canh": "c9-1",
+   "prompt": "A daughter quickly noticing her elderly father slumped slightly on a chair with one arm hanging, reaching to him while holding a phone, side view, faces not clear, urgent but not frightening. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "86-xe-cap-cuu.png",
+   "canh": "c9-1",
+   "prompt": "A Vietnamese ambulance with no writing arriving at the entrance of a narrow residential alley, paramedics with a stretcher, a relative waving, dusk. Composition: the main subject sits in the left half of the frame; the right part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "87-dong-ho-treo-tuong.png",
+   "canh": "c9-2",
+   "prompt": "A round wall clock with plain tick marks and no digits above a living room where a relative is writing on a small blank note pad. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "88-ca-nha-di-dao.png",
+   "canh": "c9-3",
+   "prompt": "A family of three generations walking slowly together in a sunny park, the grandfather with a cane in the middle, seen from behind, hopeful morning light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "89-gui-video.png",
+   "canh": "c9-4",
+   "prompt": "An adult woman showing a smartphone with a blank glowing screen to another relative on a sofa, elderly parent resting behind in a warm living room at evening. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  }
+ ]
+}

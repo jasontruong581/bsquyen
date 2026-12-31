@@ -18,3 +18,10 @@ Giấy phép: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 
 Các phần tủy sống, nhân đĩa đệm, dây thần kinh, dây chằng, cơ bụng và thanh xương dài trong video không nằm trong file này:
 tác giả video vẽ bằng mã lệnh, chỉ là hình minh họa.
+
+Tệp co-mach-nao-day-du.glb (lấy nguyên từ video V035/V036, cùng nguồn BodyParts3D, cùng giấy phép CC BY 4.0):
+    - bộ phận lấy từ BodyParts3D: xương sọ, các hồi của đại não (tách nửa phải/trái), não giữa và hành não,
+      động mạch đốt sống, động mạch thân nền và các nhánh sau;
+    - đã chỉnh sửa (ở V035): chọn lọc, gộp bộ phận, căn toạ độ, đổi hệ trục, chuyển OBJ sang glTF nhị phân.
+    - V070 chỉ dùng đại não và thân não. Đường nối, vùng tổn thương, vùng ngôn ngữ do tác giả video vẽ bằng mã,
+      chỉ là hình minh họa, không phải bản chính thức của DBCLS và DBCLS không bảo trợ hay chứng thực.
