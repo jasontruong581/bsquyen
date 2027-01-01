@@ -1,7 +1,7 @@
 {
   "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
   "gap": 0.25,
-  "phat_am": {"HPV": "hát pê vê", "Pap": "páp", "WHO": "vê kép hát ô", "15": "mười lăm", "20": "hai mươi", "30": "ba mươi", "21": "hai mươi mốt", "29": "hai mươi chín", "65": "sáu mươi lăm", "3": "ba", "5": "năm", "10": "mười", "Follow": "phô lô"},
+  "phat_am": {"HPV": "hát pê vê", "Pap": "páp", "WHO": "vê kép hát ô", "15": "mười lăm", "20": "hai mươi", "30": "ba mươi", "21": "hai mươi mốt", "29": "hai mươi chín", "65": "sáu mươi lăm", "3": "ba", "5": "năm", "10": "mười", "Follow": "phô lô", "2": "hai", "25": "hai mươi lăm", "90%": "chín mươi phần trăm", "VIA": "vi a", "HIV": "hát i vê"},
   "khuon": "lai-anh-ai",
   "scenes": [
     {
@@ -12,14 +12,14 @@
     },
     {
       "id": "s2",
-      "text": "Hầu hết ung thư cổ tử cung do một số chủng HPV nguy cơ cao, lây qua tiếp xúc da kề da vùng sinh dục. Nhưng đa số nhiễm HPV được cơ thể tự dọn sạch sau một đến hai năm.",
+      "text": "Hầu hết ung thư cổ tử cung do một số chủng HPV nguy cơ cao, lây qua tiếp xúc da kề da vùng sinh dục. Nhưng theo Bộ Y tế, hơn 90% trường hợp nhiễm HPV được cơ thể tự đào thải trong vòng 2 năm.",
       "tu_khoa": [{"at": "HPV", "text": "HPV"}],
       "labels": []
     },
     {
       "id": "s3",
-      "text": "Chỉ khi virus ở lại lâu, tế bào cổ tử cung mới dần biến đổi thành tổn thương tiền ung thư. Quá trình này thường mất 15 đến 20 năm, và đó chính là cơ hội để tầm soát.",
-      "tu_khoa": [{"at": "15", "text": "15–20 NĂM: CƠ HỘI TẦM SOÁT"}],
+      "text": "Chỉ khi virus ở lại lâu, tế bào cổ tử cung mới dần biến đổi thành tổn thương tiền ung thư. Quá trình này thường mất khoảng 10 đến 15 năm, và đó chính là cơ hội để tầm soát.",
+      "tu_khoa": [{"at": "10", "text": "10–15 NĂM: CƠ HỘI TẦM SOÁT"}],
       "labels": []
     },
     {
@@ -30,8 +30,8 @@
     },
     {
       "id": "s5",
-      "text": "Làm khi nào, bao lâu một lần? Đây là lịch khi kết quả bình thường. Theo hướng dẫn của Hoa Kỳ: từ 21 đến 29 tuổi, làm Pap cứ 3 năm một lần. Từ 30 đến 65 tuổi, xét nghiệm HPV cứ 5 năm, một lần, hoặc Pap cứ 3 năm một lần. Còn WHO khuyên làm xét nghiệm HPV từ 30 tuổi, cứ 5 đến 10 năm một lần. Bác sĩ sẽ chọn lịch hợp với bạn.",
-      "tu_khoa": [{"at": "21", "text": "21–29 TUỔI: PAP 3 NĂM"}, {"at": "65", "text": "30–65 TUỔI: HPV 5 NĂM HOẶC PAP 3 NĂM"}],
+      "text": "Làm khi nào, bao lâu một lần? Đây là lịch khi kết quả bình thường, theo Bộ Y tế. Phụ nữ 21 đến 65 tuổi, đã quan hệ tình dục, nên tầm soát. Từ 21 tuổi, làm Pap, hoặc VIA, là quan sát cổ tử cung với axit axetic, cứ 3 năm một lần. Từ 25 tuổi, có thể xét nghiệm HPV, cứ 5 năm, một lần. Người có HIV, xét nghiệm HPV cứ 3 đến 5 năm, một lần. Sau 65 tuổi, có thể ngừng nếu 2 lần liên tiếp đúng lịch trước đó đều âm tính. Bác sĩ sẽ chọn lịch hợp với bạn.",
+      "tu_khoa": [{"at": "21", "text": "PAP HOẶC VIA: TỪ 21 TUỔI, 3 NĂM"}, {"at": "25", "text": "HPV: TỪ 25 TUỔI, 5 NĂM"}],
       "labels": []
     },
     {

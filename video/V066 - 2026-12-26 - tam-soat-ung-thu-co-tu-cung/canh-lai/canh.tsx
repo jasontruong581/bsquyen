@@ -4,7 +4,7 @@
    Vùng an toàn Reels: SAFE trong src/common/layout.ts (hình y 250–1150, phụ đề từ 1150).
    Chủ đề ung thư: giọng trấn an, không hiệu ứng vui quanh chữ "ung thư" (xem am-thanh.tsx). */
 import {CanhAnh as CanhAnhGoc, type CanhAnhProps} from '../../src/common/canh-anh';
-import {Cat, Hien, MAU, Nguon, The} from '../../src/common/khuon-lai';
+import {Cat, Hien, MAU, The} from '../../src/common/khuon-lai';
 import {FONT} from '../../src/common/overlays';
 import type {ReactNode} from 'react';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
@@ -59,7 +59,7 @@ const Canh2 = ({t}: {t: number}) => {
   const cat = W(2, 'Nhưng') - 0.25;
   const lay = W(2, 'lây');
   const duoc = W(2, 'được');
-  const sau = W(2, 'sau');
+  const trong = W(2, 'trong');
   return (
     <>
       <Cat t={t} tu={C(2)} den={cat}>
@@ -91,9 +91,9 @@ const Canh2 = ({t}: {t: number}) => {
           glow={{x: 0.28, y: 0.33, radius: 0.2, color: 'rgba(200,170,255,0.45)', from: duoc, pulse: true}}
           callouts={[{text: 'Tế bào miễn dịch', at: {x: 0.28, y: 0.33}, box: {x: 0.55, y: 0.45}, t: duoc, end: E(2) + 0.1}]}
         >
-          <TheNgang t={t} tu={W(2, 'Nhưng')} den={duoc - 0.1} y={960} bieuTuong="virus" text="ĐA SỐ NHIỄM HPV" />
-          <TheNgang t={t} tu={duoc} den={sau - 0.1} y={960} bieuTuong="khienBaoVe" text="CƠ THỂ TỰ DỌN SẠCH" mau={MAU.xanh} />
-          <TheNgang t={t} tu={sau} den={E(2) + 0.2} y={960} bieuTuong="dongHoCat" text="SAU 1–2 NĂM" mau={MAU.xanh} />
+          <TheNgang t={t} tu={W(2, 'Nhưng')} den={duoc - 0.1} y={960} bieuTuong="virus" text="HƠN 90% NHIỄM HPV (BỘ Y TẾ)" co={44} />
+          <TheNgang t={t} tu={duoc} den={trong - 0.1} y={960} bieuTuong="khienBaoVe" text="CƠ THỂ TỰ ĐÀO THẢI" mau={MAU.xanh} />
+          <TheNgang t={t} tu={trong} den={E(2) + 0.2} y={960} bieuTuong="dongHoCat" text="TRONG VÒNG 2 NĂM" mau={MAU.xanh} />
         </CanhAnh>
       </Cat>
     </>
@@ -106,7 +106,7 @@ const Canh3 = ({t}: {t: number}) => {
   const te = W(3, 'tế');
   const dan = W(3, 'dần');
   const ton = W(3, 'tổn');
-  const muoi = W(3, '15');
+  const muoi = W(3, '10');
   const va = W(3, 'và');
   return (
     <>
@@ -140,7 +140,7 @@ const Canh3 = ({t}: {t: number}) => {
           glow={{x: 0.74, y: 0.27, radius: 0.25, color: AM, from: cat, pulse: true}}
         >
           <TheNgang t={t} tu={W(3, 'Quá')} den={muoi - 0.1} y={960} bieuTuong="dongHoCat" text="QUÁ TRÌNH THƯỜNG RẤT CHẬM" />
-          <TheNgang t={t} tu={muoi} den={va - 0.1} y={960} bieuTuong="lich" text="15–20 NĂM" mau={MAU.xanh} />
+          <TheNgang t={t} tu={muoi} den={va - 0.1} y={960} bieuTuong="lich" text="10–15 NĂM (BỘ Y TẾ)" mau={MAU.xanh} />
           <TheNgang t={t} tu={va} den={E(3) + 0.2} y={960} bieuTuong="tick" text="CƠ HỘI ĐỂ TẦM SOÁT" mau={MAU.xanh} />
         </CanhAnh>
       </Cat>
@@ -197,9 +197,9 @@ const Canh4 = ({t}: {t: number}) => {
 /** Một dòng của bảng lịch: độ tuổi bên trái, xét nghiệm và khoảng cách bên phải; hiện đúng lúc nói */
 const DongLich = ({t, tu, tuoi, lich, mau}: {t: number; tu: number; tuoi: string; lich: string[]; mau: string}) => (
   <Hien t={t} tu={tu} dy={12}>
-    <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '8px 0', borderTop: '2px solid rgba(255,255,255,0.18)'}}>
-      <div style={{width: 290, flexShrink: 0, fontWeight: 900, fontSize: 50, lineHeight: 1.1}}>{tuoi}</div>
-      <div style={{flex: 1, fontWeight: 800, fontSize: 46, lineHeight: 1.22, color: mau, whiteSpace: 'nowrap'}}>
+    <div style={{display: 'flex', alignItems: 'center', gap: 22, padding: '6px 0', borderTop: '2px solid rgba(255,255,255,0.18)'}}>
+      <div style={{width: 270, flexShrink: 0, fontWeight: 900, fontSize: 48, lineHeight: 1.1}}>{tuoi}</div>
+      <div style={{flex: 1, fontWeight: 800, fontSize: 44, lineHeight: 1.22, color: mau, whiteSpace: 'nowrap'}}>
         {lich.map((dong) => <div key={dong}>{dong}</div>)}
       </div>
     </div>
@@ -208,8 +208,8 @@ const DongLich = ({t, tu, tuoi, lich, mau}: {t: number; tu: number; tuoi: string
 
 const BangLich = ({t, tu, y, ten, sang, children}: {t: number; tu: number; y: number; ten: string; sang: boolean; children: ReactNode}) => (
   <Hien t={t} tu={tu} style={{position: 'absolute', left: 50, width: 870, top: y}}>
-    <The sang={sang} style={{padding: '12px 34px 4px'}}>
-      <div style={{fontWeight: 900, fontSize: 40, color: MAU.ham, letterSpacing: 1, paddingBottom: 6}}>{ten}</div>
+    <The sang={sang} style={{padding: '12px 34px 8px'}}>
+      <div style={{fontWeight: 900, fontSize: 36, color: MAU.ham, letterSpacing: 1, paddingBottom: 8}}>{ten}</div>
       {children}
     </The>
   </Hien>
@@ -217,10 +217,12 @@ const BangLich = ({t, tu, y, ten, sang, children}: {t: number; tu: number; y: nu
 
 const Canh5 = ({t}: {t: number}) => {
   const day = W(5, 'Đây');
-  const theo = W(5, 'Theo');
-  const haiMot = W(5, '21') - 0.2;
-  const baMuoi = W(5, '30') - 0.2;
-  const who = W(5, 'WHO') - 0.2;
+  const theo = W(5, 'theo');
+  const phu = W(5, 'Phụ');
+  const haiMot = W(5, '21', 1) - 0.2;
+  const haiLam = W(5, '25') - 0.2;
+  const hiv = W(5, 'HIV') - 0.2;
+  const sauTuoi = W(5, 'Sau') - 0.1;
   const bac = W(5, 'Bác');
   return (
     <Cat t={t} tu={C(5)} den={CE(5)}>
@@ -239,15 +241,14 @@ const Canh5 = ({t}: {t: number}) => {
         <Hien t={t} tu={day} style={{position: 'absolute', left: 0, right: 0, top: 385, display: 'flex', justifyContent: 'center'}}>
           <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 36, color: '#3a0a12', background: MAU.vang, borderRadius: 999, padding: '6px 30px'}}>Khi kết quả bình thường</div>
         </Hien>
-        <BangLich t={t} tu={theo} y={442} ten="HOA KỲ (USPSTF)" sang={t < who}>
-          <DongLich t={t} tu={haiMot} tuoi="21–29 tuổi" lich={['Pap: 3 năm/lần']} mau={MAU.vang} />
-          <DongLich t={t} tu={baMuoi} tuoi="30–65 tuổi" lich={['HPV: 5 năm/lần', 'hoặc Pap: 3 năm', 'hoặc cả hai: 5 năm']} mau={MAU.xanh} />
+        <BangLich t={t} tu={theo} y={450} ten="BỘ Y TẾ · QĐ 3792/QĐ-BYT (2024)" sang={t < bac}>
+          <DongLich t={t} tu={phu} tuoi="21–65 tuổi" lich={['đã quan hệ', 'tình dục']} mau="#ffffff" />
+          <DongLich t={t} tu={haiMot} tuoi="Từ 21 tuổi" lich={['Pap hoặc VIA*:', '3 năm/lần']} mau={MAU.vang} />
+          <DongLich t={t} tu={haiLam} tuoi="Từ 25 tuổi" lich={['Xét nghiệm HPV:', '5 năm/lần']} mau={MAU.xanh} />
+          <DongLich t={t} tu={hiv} tuoi="Có HIV" lich={['HPV: 3–5 năm/lần']} mau={MAU.vang} />
+          <DongLich t={t} tu={sauTuoi} tuoi="Sau 65" lich={['ngừng được nếu 2 lần', 'liên tiếp âm tính']} mau={MAU.xanh} />
+          <div style={{fontWeight: 700, fontSize: 30, color: '#ffffff', opacity: 0.85, paddingTop: 6}}>*VIA: quan sát cổ tử cung với axit axetic</div>
         </BangLich>
-        <BangLich t={t} tu={who} y={838} ten="WHO · XÉT NGHIỆM HPV" sang={t >= who && t < bac}>
-          <DongLich t={t} tu={who} tuoi="Từ 30 tuổi" lich={['5–10 năm/lần']} mau={MAU.xanh} />
-          <DongLich t={t} tu={W(5, '10') - 0.3} tuoi="Có HIV" lich={['từ 25, 3–5 năm/lần']} mau={MAU.vang} />
-        </BangLich>
-        <Nguon t={t} tu={theo} text="USPSTF (Hoa Kỳ), WHO" />
       </CanhAnh>
     </Cat>
   );
