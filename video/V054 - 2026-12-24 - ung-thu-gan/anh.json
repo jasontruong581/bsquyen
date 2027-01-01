@@ -2,25 +2,401 @@
   "model": "gpt-image-2.6-sunburst",
   "size": "1536x1024",
   "quality": "medium",
-  "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition with empty dark space along the lower third for subtitles, reassuring tone, no gore, no blood splatter, no patient faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
+  "style": "Photorealistic warm cinematic photograph for a calm educational health video, soft warm lamp and window light with deep wine-red and amber accents, wide horizontal 3:2 composition, a real detailed environment fills the entire frame edge to edge, never a plain, empty or solid-colour backdrop, natural depth of field with the surroundings still recognisable, keep the bottom 12% uncluttered, reassuring tone, no gore, no blood splatter, no visible faces (people only from behind or as hands and torso), no text, no letters, no numbers, no labels, no watermark, no logos, no readable screens.",
   "items": [
-    {"file": "01-gan-binh-thuong.png", "prompt": "A healthy human liver isolated and floating slightly tilted in dark space, front-facing view. Smooth glossy reddish-brown surface, a large right lobe on the left of the image and a smaller left lobe tapering on the right, the gallbladder tucked beneath the right lobe, the falciform ligament visible on the front surface. Soft warm rim light along the edges."},
-    {"file": "02-gan-vi-tri.png", "prompt": "Front view of a translucent human torso, semi-transparent skin, showing the rib cage, the lungs and the diaphragm. The liver sits in the upper right of the abdomen (on the viewer's left) directly under the right lung and tucked under the lower right ribs; the stomach lies to its right on the viewer's side, partly under the left ribs. Head and limbs are cropped out, no face. Anatomically correct organ positions, subtle glow on the liver."},
-    {"file": "03-tieu-thuy-gan.png", "prompt": "Microscopic close-up of healthy liver tissue: hexagonal hepatic lobules, each with a central vein in the middle and radiating cords of pink hepatocytes separated by thin sinusoids, with portal triads (a small artery, vein and bile duct) at the hexagon corners. Orderly regular pattern, red blood flowing in the sinusoids, depth of field, soft light."},
-    {"file": "04-te-bao-bat-thuong.png", "from": "03-tieu-thuy-gan.png", "prompt": "Keep the same microscopic liver tissue composition and colors. In the center of the frame, replace part of the orderly cords with a small compact cluster of irregular, slightly larger, darker cells crowding together and disrupting the regular pattern, while the surrounding tissue stays healthy. Calm, scientific look, not gory."},
-    {"file": "05-xo-gan.png", "from": "01-gan-binh-thuong.png", "prompt": "Change the same liver into a cirrhotic liver, same pose and framing: the surface becomes bumpy, covered with many small round nodules separated by pale fibrous scar bands, the color shifts to darker brownish-tan with a dull, less glossy finish, and the organ looks slightly smaller and firmer. Keep the gallbladder and lobes in place."},
-    {"file": "06-virus-viem-gan.png", "prompt": "Microscopic scientific rendering of many round enveloped viral particles (hepatitis B virus virions, small spheres with a textured shell and spikes) drifting near the surface of a large liver cell, whose membrane and a glimpse of the nucleus are visible. Sparse composition, soft glow, a few virions in sharp focus in the foreground, the rest blurred."},
-    {"file": "07-gan-nhiem-mo.png", "prompt": "A fatty liver shown as an isolated organ in dark space: enlarged, pale yellowish-tan with a glossy greasy sheen, rounded edges, a cut-away corner on the right side revealing yellow fat droplets inside the tissue. Same front-facing pose as a normal liver, soft rim light, tidy and clean, not gory."},
-    {"file": "08-ngu-coc-moc.png", "prompt": "Macro photograph of stored dried rice and peanut kernels in a rustic sack, with patches of greenish-grey mold growing on some of the grains, shallow depth of field, warm dim light, dark wine-red tinted background, dust particles in the air. No people, no packaging text."},
-    {"file": "09-sieu-am-gan.png", "prompt": "Over-the-shoulder view of a doctor's gloved hand holding an ultrasound probe on gelled skin of the patient's upper right abdomen below the ribs; the patient is only shown from the chest down with a sheet, no face. In the dark background a monitor glows with an abstract grayscale ultrasound image of an organ, no text, no numbers on the screen. Calm, clinical, warm light."},
-    {"file": "10-xet-nghiem-mau.png", "prompt": "Close-up of a gloved hand placing a small tube of blood into a rack holding several tubes with colored caps in a clean laboratory, a blurred automated analyzer glowing softly in the background, shallow depth of field, dark wine-red ambient tone. No labels or writing on the tubes."},
-    {"file": "11-may-chup-mri.png", "prompt": "Wide shot of a modern MRI scanner in a dim examination room, the table sliding slightly out of the circular tunnel, only a pair of covered feet visible at the table edge, a technician silhouette behind a glass window in the soft-lit control room. Cool rim light against the dark wine-red room, no screens with readable content, no text."},
-    {"file": "12-gan-co-khoi-u.png", "prompt": "Anatomical cross-section of a liver (slice through the right lobe) shown on a dark background: homogeneous reddish-brown tissue with a single round, well-defined pale tan nodule about the size of a golf ball in the right lobe, with a thin visible rim, and a few small vessels in the surrounding tissue. Clean, schematic-realistic medical illustration, no blood pooling, not gory."},
-    {"file": "13-doi-ngu-y-te.png", "prompt": "A surgical team seen from behind in green scrubs, caps and masks, standing around an operating table beneath large round surgical lights in a quiet operating room, the patient fully covered by green drapes with no visible body parts. Warm light cone from the lamps, dark wine-red surroundings, calm and professional, no faces visible, no screens with text."},
-    {"file": "14-tiem-vac-xin.png", "prompt": "Close-up of a gloved healthcare worker's hands holding a small glass vaccine vial in one hand and a syringe in the other, against a softly blurred clinic background in dark wine-red tones, warm rim light on the glass, tiny reflections. No label text on the vial or syringe."},
-    {"file": "15-gan-im-lang.png", "canh": "c0-2, c3-1", "prompt": "A dimly lit, quiet still life of a healthy-looking liver resting alone in dark space, front view in the standard anatomy-plate orientation: the large right lobe on the LEFT half of the image (the person's own right side), the smaller left lobe tapering on the RIGHT half, the gallbladder beneath the right lobe. Cool, faint blue-grey rim light instead of warm light, most of the organ sinking into shadow, and one tiny pale-tan spot the size of a lentil barely visible on the surface near the tip of the right lobe. Mood of silence, nothing is happening yet. No blood, not gory."},
-    {"file": "16-ban-kham-bac-si.png", "canh": "c2-8, c3-3, c4-1, c5-2, c7-2", "prompt": "Warm consultation scene on a wooden doctor's desk seen at a slight angle: a stethoscope coiled beside a plain clipboard holding blank paper, a pen, and a small plain anatomical model of a liver standing on a stand (the large right lobe on the LEFT half of the model as the viewer sees it, the gallbladder underneath). In the soft-focus background two chairs face each other and a desk lamp glows. No people, no screens, no writing or text on the paper or the model, no diplomas, no logos."},
-    {"file": "17-hanh-lang-cap-cuu.png", "canh": "c6-7", "prompt": "A quiet, empty hospital corridor at night in long perspective, polished floor reflecting the ceiling lights, an empty wheelchair parked against one wall and a closed double door at the far end with a soft warm light glowing above it. Calm and ready mood, dark wine-red tones. No people, no signs, no writing, no symbols, no red cross, no logos."},
-    {"file": "18-trai-dat-dem-ca-moi.png", "canh": "c1-6, c1-7", "prompt": "A softly glowing planet Earth seen from space as a dark wine-red tinted globe in the upper two thirds of the frame, offset slightly to the right to leave quiet empty space on the left, tilted so Asia faces the viewer, with tiny amber-gold city-light dots scattered across the continents and a few slightly brighter points clustered in Southeast Asia. Thin atmospheric rim glow, calm scientific look. No country borders, no flags, no labels, no text, no numbers, no organs drawn on it."}
+    {
+      "file": "01-gan-binh-thuong.png",
+      "prompt": "A healthy human liver isolated and floating slightly tilted in dark space, front-facing view. Smooth glossy reddish-brown surface, a large right lobe on the left of the image and a smaller left lobe tapering on the right, the gallbladder tucked beneath the right lobe, the falciform ligament visible on the front surface. Soft warm rim light along the edges."
+    },
+    {
+      "file": "02-gan-vi-tri.png",
+      "prompt": "Front view of a translucent human torso, semi-transparent skin, showing the rib cage, the lungs and the diaphragm. The liver sits in the upper right of the abdomen (on the viewer's left) directly under the right lung and tucked under the lower right ribs; the stomach lies to its right on the viewer's side, partly under the left ribs. Head and limbs are cropped out, no face. Anatomically correct organ positions, subtle glow on the liver."
+    },
+    {
+      "file": "03-tieu-thuy-gan.png",
+      "prompt": "Microscopic close-up of healthy liver tissue: hexagonal hepatic lobules, each with a central vein in the middle and radiating cords of pink hepatocytes separated by thin sinusoids, with portal triads (a small artery, vein and bile duct) at the hexagon corners. Orderly regular pattern, red blood flowing in the sinusoids, depth of field, soft light."
+    },
+    {
+      "file": "04-te-bao-bat-thuong.png",
+      "from": "03-tieu-thuy-gan.png",
+      "prompt": "Keep the same microscopic liver tissue composition and colors. In the center of the frame, replace part of the orderly cords with a small compact cluster of irregular, slightly larger, darker cells crowding together and disrupting the regular pattern, while the surrounding tissue stays healthy. Calm, scientific look, not gory."
+    },
+    {
+      "file": "05-xo-gan.png",
+      "from": "01-gan-binh-thuong.png",
+      "prompt": "Change the same liver into a cirrhotic liver, same pose and framing: the surface becomes bumpy, covered with many small round nodules separated by pale fibrous scar bands, the color shifts to darker brownish-tan with a dull, less glossy finish, and the organ looks slightly smaller and firmer. Keep the gallbladder and lobes in place."
+    },
+    {
+      "file": "06-virus-viem-gan.png",
+      "prompt": "Microscopic scientific rendering of many round enveloped viral particles (hepatitis B virus virions, small spheres with a textured shell and spikes) drifting near the surface of a large liver cell, whose membrane and a glimpse of the nucleus are visible. Sparse composition, soft glow, a few virions in sharp focus in the foreground, the rest blurred."
+    },
+    {
+      "file": "07-gan-nhiem-mo.png",
+      "prompt": "A fatty liver shown as an isolated organ in dark space: enlarged, pale yellowish-tan with a glossy greasy sheen, rounded edges, a cut-away corner on the right side revealing yellow fat droplets inside the tissue. Same front-facing pose as a normal liver, soft rim light, tidy and clean, not gory."
+    },
+    {
+      "file": "08-ngu-coc-moc.png",
+      "prompt": "Macro photograph of stored dried rice and peanut kernels in a rustic sack, with patches of greenish-grey mold growing on some of the grains, shallow depth of field, warm dim light, dark wine-red tinted background, dust particles in the air. No people, no packaging text."
+    },
+    {
+      "file": "09-sieu-am-gan.png",
+      "prompt": "Over-the-shoulder view of a doctor's gloved hand holding an ultrasound probe on gelled skin of the patient's upper right abdomen below the ribs; the patient is only shown from the chest down with a sheet, no face. In the dark background a monitor glows with an abstract grayscale ultrasound image of an organ, no text, no numbers on the screen. Calm, clinical, warm light."
+    },
+    {
+      "file": "10-xet-nghiem-mau.png",
+      "prompt": "Close-up of a gloved hand placing a small tube of blood into a rack holding several tubes with colored caps in a clean laboratory, a blurred automated analyzer glowing softly in the background, shallow depth of field, dark wine-red ambient tone. No labels or writing on the tubes."
+    },
+    {
+      "file": "11-may-chup-mri.png",
+      "prompt": "Wide shot of a modern MRI scanner in a dim examination room, the table sliding slightly out of the circular tunnel, only a pair of covered feet visible at the table edge, a technician silhouette behind a glass window in the soft-lit control room. Cool rim light against the dark wine-red room, no screens with readable content, no text."
+    },
+    {
+      "file": "12-gan-co-khoi-u.png",
+      "prompt": "Anatomical cross-section of a liver (slice through the right lobe) shown on a dark background: homogeneous reddish-brown tissue with a single round, well-defined pale tan nodule about the size of a golf ball in the right lobe, with a thin visible rim, and a few small vessels in the surrounding tissue. Clean, schematic-realistic medical illustration, no blood pooling, not gory."
+    },
+    {
+      "file": "13-doi-ngu-y-te.png",
+      "prompt": "A surgical team seen from behind in green scrubs, caps and masks, standing around an operating table beneath large round surgical lights in a quiet operating room, the patient fully covered by green drapes with no visible body parts. Warm light cone from the lamps, dark wine-red surroundings, calm and professional, no faces visible, no screens with text."
+    },
+    {
+      "file": "14-tiem-vac-xin.png",
+      "prompt": "Close-up of a gloved healthcare worker's hands holding a small glass vaccine vial in one hand and a syringe in the other, against a softly blurred clinic background in dark wine-red tones, warm rim light on the glass, tiny reflections. No label text on the vial or syringe."
+    },
+    {
+      "file": "15-gan-im-lang.png",
+      "canh": "c0-2, c3-1",
+      "prompt": "A dimly lit, quiet still life of a healthy-looking liver resting alone in dark space, front view in the standard anatomy-plate orientation: the large right lobe on the LEFT half of the image (the person's own right side), the smaller left lobe tapering on the RIGHT half, the gallbladder beneath the right lobe. Cool, faint blue-grey rim light instead of warm light, most of the organ sinking into shadow, and one tiny pale-tan spot the size of a lentil barely visible on the surface near the tip of the right lobe. Mood of silence, nothing is happening yet. No blood, not gory."
+    },
+    {
+      "file": "16-ban-kham-bac-si.png",
+      "canh": "c2-8, c3-3, c4-1, c5-2, c7-2",
+      "prompt": "Warm consultation scene on a wooden doctor's desk seen at a slight angle: a stethoscope coiled beside a plain clipboard holding blank paper, a pen, and a small plain anatomical model of a liver standing on a stand (the large right lobe on the LEFT half of the model as the viewer sees it, the gallbladder underneath). In the soft-focus background two chairs face each other and a desk lamp glows. No people, no screens, no writing or text on the paper or the model, no diplomas, no logos."
+    },
+    {
+      "file": "17-hanh-lang-cap-cuu.png",
+      "canh": "c6-7",
+      "prompt": "A quiet, empty hospital corridor at night in long perspective, polished floor reflecting the ceiling lights, an empty wheelchair parked against one wall and a closed double door at the far end with a soft warm light glowing above it. Calm and ready mood, dark wine-red tones. No people, no signs, no writing, no symbols, no red cross, no logos."
+    },
+    {
+      "file": "18-trai-dat-dem-ca-moi.png",
+      "canh": "c1-6, c1-7",
+      "prompt": "A softly glowing planet Earth seen from space as a dark wine-red tinted globe in the upper two thirds of the frame, offset slightly to the right to leave quiet empty space on the left, tilted so Asia faces the viewer, with tiny amber-gold city-light dots scattered across the continents and a few slightly brighter points clustered in Southeast Asia. Thin atmospheric rim glow, calm scientific look. No country borders, no flags, no labels, no text, no numbers, no organs drawn on it."
+    },
+    {
+      "file": "19-gan-nguoi-lam-viec-trai.png",
+      "prompt": "A middle-aged man seen from behind quietly working late in a home study with warm desk lamp and city lights. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "20-bac-si-mo-hinh-gan-phai.png",
+      "prompt": "A doctor's hands holding an anatomical liver model on a wooden desk in a consultation room with bookshelves. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "21-khong-hay-biet.png",
+      "prompt": "Vietnamese adults seen from behind walking along a busy tree-lined street at golden hour. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "22-nhom-nguy-co-trai.png",
+      "prompt": "A small group of adults of different ages seen from behind sitting in a calm hospital waiting hall with plants. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "23-theo-doi-rieng-phai.png",
+      "prompt": "A nurse's hands marking a blank desk calendar beside a stethoscope at a clinic desk. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "24-so-tay-noi-dung-trai.png",
+      "prompt": "An adult's hands writing in an open notebook with pen, reading glasses and tea on a desk, living room behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "25-hai-video-truoc-phai.png",
+      "prompt": "A woman seen from behind on a sofa watching a tablet with blank glowing screen in a warm living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "26-chi-vi-tri-gan-trai.png",
+      "prompt": "A doctor seen from behind pointing with a pen at the right side of a torso anatomical model in a consultation room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "27-bep-dinh-duong-phai.png",
+      "prompt": "Hands preparing fresh vegetables, fish and grains on a bright kitchen counter with jars. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "28-vet-thuong-nho-trai.png",
+      "prompt": "Close view of hands putting a small adhesive plaster on a child's knee-scraped hand at a sunny table. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "29-ruou-thuoc-phai.png",
+      "prompt": "A glass of beer and blister packs of medicine on a wooden table with a lamp in a dim living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "30-phong-nghien-cuu-trai.png",
+      "prompt": "A scientist seen from behind looking into a microscope in a laboratory with glassware and shelves. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "31-kinh-lup-lam-phai.png",
+      "prompt": "Gloved hands holding a glass slide under a microscope with a monitor showing soft abstract cells, lab behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "32-dia-cau-trai.png",
+      "prompt": "A large antique globe on a library desk with a brass lamp and stacked books. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "33-dong-nguoi.png",
+      "prompt": "A large crowd of adults seen from behind crossing a city square at golden hour. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "34-pho-vn-nam-phai.png",
+      "prompt": "Vietnamese middle-aged men seen from behind sitting at a sidewalk cafe in a leafy old street. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "35-cong-vien-vn-trai.png",
+      "prompt": "Vietnamese people of all ages seen from behind exercising by a lake at dawn. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "36-seo-gan-bac-si-phai.png",
+      "prompt": "A doctor seen from behind studying a scan image of a liver on a monitor in a reading room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "37-nhieu-con-duong.png",
+      "prompt": "An older man seen from behind standing where several garden paths meet in a calm park at dusk. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "38-lay-mau-trai.png",
+      "prompt": "A nurse's gloved hands drawing blood from a patient's arm in a bright clinic room with trolley. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "39-ong-mau-lab-phai.png",
+      "prompt": "A rack of blood sample tubes on a laboratory bench with analyzer machines and a technician seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "40-me-con-benh-vien-trai.png",
+      "prompt": "A mother seen from behind holding a baby in a bright vaccination clinic with a nurse's back beside. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "41-thuoc-vien-c-phai.png",
+      "prompt": "Hands holding a few plain tablets and a glass of water at a kitchen table with morning light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "42-can-nang-trai.png",
+      "prompt": "A person's legs and feet standing on a bathroom weighing scale in a bright bathroom with plants. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "43-do-duong-phai.png",
+      "prompt": "An older adult's hands doing a finger-prick blood sugar test with glucose meter at a kitchen table. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "44-an-nhieu-dau-trai.png",
+      "prompt": "A table with fried food, sweet drinks and rice bowls, a large man seen from behind sitting, kitchen behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "45-ban-nhau.png",
+      "prompt": "A lively Vietnamese drinking table with beer glasses and dishes, several men seen from behind, warm evening eatery. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "46-nang-ly-phai.png",
+      "prompt": "A man's hand raising a glass of beer at a low sidewalk eatery table at night. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "47-hut-thuoc-trai.png",
+      "prompt": "A middle-aged man seen from behind smoking on a balcony at dusk with smoke drifting. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "48-kho-ngu-coc-phai.png",
+      "prompt": "Sacks of corn and peanuts in a damp rural storeroom with a farmer seen from behind inspecting them. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "49-dau-phong-moc-trai.png",
+      "prompt": "Close view of hands sorting peanuts on a woven tray, some with greenish mould, rural kitchen behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "50-bac-si-tu-van-phai.png",
+      "prompt": "A doctor and a patient both seen from behind the patient's shoulder in a consultation room with an anatomical liver model. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "51-im-lang-san-vuon-trai.png",
+      "prompt": "An older man seen from behind sitting quietly in a garden chair among potted plants at dawn. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "52-dau-bung-phai.png",
+      "prompt": "An adult's hand pressing the right upper abdomen over a shirt while sitting on a sofa, living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "53-vang-mat-tay-trai.png",
+      "prompt": "Two adult hands compared palm up near a window, one with a yellowish tint, calm clinic room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "54-chan-an-phai.png",
+      "prompt": "A barely touched meal on a dining table, a person seen from behind pushing the bowl away, evening light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "55-met-moi-trai.png",
+      "prompt": "An adult seen from behind lying tired on a sofa with a blanket in afternoon light. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "56-dai-that-lung-phai.png",
+      "prompt": "Hands fastening a belt to a much tighter hole, mirror and wardrobe behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "57-dat-lich-trai.png",
+      "prompt": "A nurse seen from behind on the phone writing in an appointment book at a clinic reception. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "58-di-kham-phai.png",
+      "prompt": "A couple seen from behind walking into a bright hospital entrance in the morning. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "59-ho-so-benh.png",
+      "prompt": "A doctor's hands opening a patient folder with blank pages on a desk with lamp and files. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "60-to-lich-6-thang-trai.png",
+      "prompt": "A hand flipping pages of a blank desk calendar, reading glasses and tea in a study. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "61-sieu-am-phong-phai.png",
+      "prompt": "A sonographer seen from behind doing an abdominal ultrasound on a patient lying on an examination bed, monitor with grainy image. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "62-dau-do-sieu-am-trai.png",
+      "prompt": "Close view of gloved hands holding an ultrasound probe on a patient's right side abdomen, clinic room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "63-xem-ket-qua-phai.png",
+      "prompt": "A doctor seen from behind reading blank printed result sheets at a desk with a monitor. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "64-may-xet-nghiem-trai.png",
+      "prompt": "A laboratory technician seen from behind loading tubes into an automated analyzer. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "65-cho-ket-qua-phai.png",
+      "prompt": "A woman seen from behind sitting on a hospital corridor bench holding an envelope. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "66-thua-can-sieu-am-trai.png",
+      "prompt": "A heavy-set man seen from behind sitting on an examination bed while a doctor prepares the ultrasound machine. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "67-may-ct-phai.png",
+      "prompt": "A CT scanner in a calm bright imaging room with a technician seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "68-may-mri-trai.png",
+      "prompt": "An MRI scanner in a softly lit imaging suite with a patient lying down seen from the feet. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "69-doc-phim-phai.png",
+      "prompt": "Two doctors seen from behind discussing scan films on a glowing light box. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "70-sinh-thiet-mau-trai.png",
+      "prompt": "Gloved hands holding a small capped specimen container over a pathology bench with slides. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "71-hoi-chan.png",
+      "prompt": "A medical team seen from behind gathered around a conference table with a monitor showing a blurred scan. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "72-ban-bac-phai.png",
+      "prompt": "A doctor's hands gesturing across a desk to an elderly patient and daughter seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "73-suc-khoe-chung-trai.png",
+      "prompt": "An older man seen from behind doing a slow walking check with a nurse in a hospital corridor. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "74-phong-mo-phai.png",
+      "prompt": "A surgical team seen from behind under operating lamps in a calm operating theatre. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "75-ghep-gan-trai.png",
+      "prompt": "Surgeons' backs carrying an insulated organ transport box through a bright hospital corridor. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "76-dot-u-phai.png",
+      "prompt": "A doctor's gloved hands guiding a thin needle probe under ultrasound guidance, monitor behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "77-can-thiep-mach-trai.png",
+      "prompt": "An interventional radiology room with a C-arm machine and doctors in lead aprons seen from behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "78-truyen-thuoc-phai.png",
+      "prompt": "A patient's arm with an intravenous drip while seated in a bright day-treatment chair, window and plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "79-thuoc-uong-trai.png",
+      "prompt": "Hands organising plain tablets into a weekly pill organiser at a kitchen table. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "80-cham-soc-giam-nhe-phai.png",
+      "prompt": "A nurse's hands holding an older patient's hands beside a bed in a warm sunny room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "81-gia-dinh-ben-giuong.png",
+      "prompt": "A family seen from behind sitting together around an older relative in an armchair in a warm living room. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "82-doi-ngu-trai.png",
+      "prompt": "A team of doctors and nurses seen from behind walking down a bright hospital corridor. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "83-vac-xin-phai.png",
+      "prompt": "A nurse's gloved hands giving a vaccine injection into an adult's upper arm, clinic room with fridge. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "84-so-tiem-trai.png",
+      "prompt": "Hands holding a plain vaccination booklet at a clinic desk with vaccine vials and a small fridge. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "85-tai-kham-phai.png",
+      "prompt": "An older adult seen from behind handing a folder to a nurse at a hospital reception. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "86-bot-ruou-trai.png",
+      "prompt": "A hand gently pushing away a glass of beer on a dinner table while family sits in the background seen from behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "87-tra-thay-ruou-phai.png",
+      "prompt": "Hands pouring hot tea into cups at a family table in a warm evening room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "88-di-bo-sang-trai.png",
+      "prompt": "A couple seen from behind brisk walking on a sunny lakeside path. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "89-bo-thuoc-phai.png",
+      "prompt": "Hands firmly snapping a cigarette in half above a wooden table near a sunny window. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "90-bo-do-moc-trai.png",
+      "prompt": "Hands throwing mouldy food from a jar into a kitchen bin, bright kitchen. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "91-cap-cuu-xe-phai.png",
+      "prompt": "A white ambulance with flashing lights arriving at a hospital emergency entrance at night. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "92-goi-115-trai.png",
+      "prompt": "A worried woman seen from behind holding a phone to her ear in a living room at night while an older man slumps on the sofa. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "93-cang-cuu-thuong-phai.png",
+      "prompt": "Paramedics seen from behind wheeling a stretcher through bright hospital emergency doors. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "94-nguoi-cham-soc-trai.png",
+      "prompt": "A woman seen from behind bringing a bowl of soup to an older man resting by a window. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "95-chia-se-dt-phai.png",
+      "prompt": "A grown daughter and elderly mother seen from behind on a sofa watching a phone together. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "96-sieu-am-dung-luc-trai.png",
+      "prompt": "An older woman seen from behind smiling posture shaking hands with a doctor after a check-up in a sunny clinic. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "97-hoang-hon.png",
+      "prompt": "An elderly couple seen from behind sitting on a park bench overlooking a calm lake at golden hour. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    }
   ]
 }
