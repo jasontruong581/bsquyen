@@ -1,0 +1,408 @@
+{
+ "model": "gpt-image-2.6-sunburst",
+ "size": "1536x1024",
+ "quality": "medium",
+ "style": "Warm, respectful photorealistic illustration for a calm Vietnamese health video about cancer screening at different ages: natural soft daylight or warm lamp light, a real lived-in Vietnamese home, clinic, hospital corridor or street with full detailed surroundings filling the whole frame edge to edge (furniture, plants, curtains, floor tiles, everyday objects), cozy warm palette of cream, teak wood, soft green and terracotta, documentary photography look, moderate depth of field so the room stays readable, wide horizontal 3:2 composition, keep the bottom 15% calm. People are generic Vietnamese adults, never recognizable individuals: shown from behind, from the side with the face turned away or out of frame, or only hands and body; no clear faces. Dignified, modest and reassuring, never tragic, no nudity, no gore. Any paper, card, calendar, screen or package is blank or shows only soft unreadable shapes. No text, no letters, no numbers, no labels, no watermark, no logos.",
+ "items": [
+  {
+   "file": "01-bang-gia-goi-kham.png",
+   "canh": "c0-1",
+   "prompt": "Hands of a middle-aged woman holding a pen over a long blank price sheet of a health check package at a clinic reception counter, hesitating, brochures and a vase around. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "02-quay-dang-ky.png",
+   "canh": "c0-1",
+   "prompt": "A middle-aged couple seen from behind standing at a bright clinic registration desk, a receptionist pointing at a folder. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "03-bon-the-he.png",
+   "canh": "c0-3",
+   "prompt": "A family of several ages, from a thirty-year-old to grandparents, walking together along a tree-lined Vietnamese alley in morning light, seen from behind. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "04-gap-bac-si.png",
+   "canh": "c1-1",
+   "prompt": "A middle-aged man sitting across the desk from a doctor in a white coat in a small consultation room, man holding his stomach slightly, both seen from the side, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "05-so-thay-khoi.png",
+   "canh": "c1-1",
+   "prompt": "A woman in a bedroom pausing with a hand at the side of her neck, looking thoughtful toward the window, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "06-so-ghi-cau-hoi.png",
+   "canh": "c1-2",
+   "prompt": "Top view of a hand writing in an open blank notebook on a wooden table, reading glasses, a cup of tea and a phone beside it. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "07-mam-com.png",
+   "canh": "c1-3",
+   "prompt": "Three generations of a family sharing a home meal on a round tray, seen from above and behind, soups and vegetables, warm evening lamp. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "08-anh-gia-dinh.png",
+   "canh": "c1-3",
+   "prompt": "Elderly hands turning the pages of an old family photo album on a teak table, photos soft and unreadable, a younger person beside. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "09-ghi-danh-sach.png",
+   "canh": "c1-4",
+   "prompt": "A man's hands writing a short list on a blank notepad at a kitchen table, an ashtray pushed away, a beer can set aside, morning light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "10-lay-mau.png",
+   "canh": "c2-1",
+   "prompt": "A nurse drawing blood from the arm of a thirty-year-old man in a clean clinic blood collection corner, faces out of frame, test tubes in a rack. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "11-ong-nghiem.png",
+   "canh": "c2-1",
+   "prompt": "Close view of a gloved hand placing a blood sample tube into a rack in a hospital laboratory, analyzers softly behind. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "12-phong-cho-phu-nu.png",
+   "canh": "c2-2",
+   "prompt": "Young and middle-aged women waiting on chairs in a calm women's clinic waiting area, seen from behind, potted plants, soft daylight. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "13-tu-van-phu-khoa.png",
+   "canh": "c2-2",
+   "prompt": "A female doctor explaining with a plastic anatomical pelvis model to a young woman patient across a desk, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "14-mau-hpv.png",
+   "canh": "c2-3",
+   "prompt": "Close view of a gloved hand closing a small screening sample vial with a soft cytology brush nearby on a tidy clinic tray. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "15-xem-lich.png",
+   "canh": "c2-3",
+   "prompt": "A thirty-year-old woman circling a date on a blank wall calendar at home, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "16-tiem-vac-xin.png",
+   "canh": "c2-4",
+   "prompt": "A nurse giving a vaccine injection into the upper arm of a young adult woman in a clinic, faces out of frame, warm light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "17-truoc-guong.png",
+   "canh": "c2-5",
+   "prompt": "A woman in a modest home dress standing before a bedroom mirror with one hand on her upper chest near the shoulder, seen from behind, private and calm. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "18-kham-vu-tu-van.png",
+   "canh": "c2-5",
+   "prompt": "A female doctor in a white coat talking gently with a woman seated on an examination bed behind a half-drawn curtain, the woman fully clothed, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "19-dau-bung-nhe.png",
+   "canh": "c2-6",
+   "prompt": "A young office worker sitting at a desk pressing a hand on the upper stomach, a lunch box untouched, late afternoon, face turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "20-chay-bo.png",
+   "canh": "c2-7",
+   "prompt": "A thirty-year-old man jogging along a park path beside a lake in the early morning, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "21-bo-thuoc.png",
+   "canh": "c2-7",
+   "prompt": "A man's hand crushing a cigarette pack over a small bin at home, a glass of water on the table. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "22-may-nhu-anh.png",
+   "canh": "c3-1",
+   "prompt": "A mammography machine in a bright imaging room, a female technician adjusting it, a woman in a clinic gown standing with her back to the camera, fully covered. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "23-phu-nu-40.png",
+   "canh": "c3-1",
+   "prompt": "A forty-year-old Vietnamese woman arriving at a hospital entrance with a folder, seen from behind, morning crowd softly around. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "24-sieu-am-vu.png",
+   "canh": "c3-2",
+   "prompt": "A sonographer holding an ultrasound probe next to an ultrasound screen with soft abstract grey shapes, patient covered with a sheet, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "25-xem-phim.png",
+   "canh": "c3-2",
+   "prompt": "A radiologist seen from behind looking at soft grey breast imaging on two large monitors in a dim reading room, no text on screens. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "26-lich-hen-lai.png",
+   "canh": "c3-3",
+   "prompt": "Close view of a hand pinning an appointment card with no writing onto a refrigerator next to family magnets in a warm kitchen. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "27-di-lam-khoe.png",
+   "canh": "c3-3b",
+   "prompt": "A forty-year-old woman cheerfully preparing to leave home with a handbag and motorbike helmet, seen from behind at the doorway. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "28-phong-noi-soi.png",
+   "canh": "c3-4",
+   "prompt": "A gastroenterology endoscopy room with a doctor holding a flexible endoscope and a nurse preparing, monitor dim, patient lying on the side covered by a blanket, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "29-me-va-con-benh-vien.png",
+   "canh": "c3-4",
+   "prompt": "A middle-aged man and his elderly mother sitting together on a hospital corridor bench holding a blank medical folder, seen from the side, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "30-dan-ong-45.png",
+   "canh": "c3-5",
+   "prompt": "A forty-five-year-old man drinking morning coffee at a Vietnamese sidewalk cafe, looking healthy, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "31-ca-nam-nu.png",
+   "canh": "c3-5",
+   "prompt": "A middle-aged couple doing gentle morning exercise together in a neighborhood park, seen from behind. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "32-bac-si-giai-thich-polyp.png",
+   "canh": "c3-6",
+   "prompt": "A doctor's hands pointing at a simple plastic colon anatomical model on a desk while a middle-aged patient listens, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "33-bo-lay-mau-tai-nha.png",
+   "canh": "c4-1",
+   "prompt": "A home stool test kit laid out on a bathroom shelf: a small capped sample stick, a blank plastic pouch and a blank box, clean tiles and a plant. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "34-nop-mau.png",
+   "canh": "c4-1",
+   "prompt": "A fifty-year-old man handing a small sealed sample pouch to a laboratory staff member at a counter window, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "35-chuan-bi-noi-soi.png",
+   "canh": "c4-2",
+   "prompt": "A fifty-year-old patient at home pouring a bowel preparation drink from a large jug into a glass at the kitchen table, face turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "36-hoi-tinh.png",
+   "canh": "c4-2",
+   "prompt": "A patient resting on a recovery bed after a procedure, a relative sitting beside holding a cup, curtains and soft light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "37-hut-thuoc.png",
+   "canh": "c4-3",
+   "prompt": "An older man's hand holding a lit cigarette on a balcony at dusk, ashtray full, city roofs behind, face out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "38-nhieu-goi-thuoc.png",
+   "canh": "c4-3",
+   "prompt": "A pile of many empty plain cigarette packs with no branding and an old lighter on a worn wooden table. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "39-may-ct.png",
+   "canh": "c4-4",
+   "prompt": "A modern CT scanner in a bright room, a technician helping an older man in a gown lie down on the table, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "40-xem-lat-cat.png",
+   "canh": "c4-4",
+   "prompt": "A doctor seen from behind comparing a plain chest X-ray on a light box and soft grey cross-section lung slices on a monitor. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "41-phong-cho-50.png",
+   "canh": "c4-5",
+   "prompt": "A fifty-year-old woman sitting in a hospital waiting area holding a blank queue ticket, seen from the side, face turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "42-hai-chi-em.png",
+   "canh": "c4-5",
+   "prompt": "Two middle-aged women friends walking into a clinic together, one patting the other's shoulder, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "43-nam-tu-van.png",
+   "canh": "c4-6",
+   "prompt": "A sixty-year-old man listening to a male doctor who gestures with both hands as if weighing two options, faces turned away, consultation room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "44-ong-mau-nam.png",
+   "canh": "c4-6",
+   "prompt": "A gloved hand holding one blood tube in a laboratory beside a centrifuge, warm neutral light. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "45-ong-ba-cong-vien.png",
+   "canh": "c5-1",
+   "prompt": "An elderly couple in their sixties walking hand in hand in a green park, seen from behind, morning sun. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "46-cu-ba-kham.png",
+   "canh": "c5-1",
+   "prompt": "An elderly woman with grey hair in a bun sitting while a nurse measures her blood pressure at a ward health station, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "47-bac-si-xem-ho-so.png",
+   "canh": "c5-2",
+   "prompt": "A doctor and an elderly man looking together at an open medical record folder with blank pages on a desk, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "48-cu-ong-o-nha.png",
+   "canh": "c5-2",
+   "prompt": "A very old man resting in a bamboo armchair on a porch with a cat nearby, a daughter bringing tea, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "49-tui-ho-so.png",
+   "canh": "c5-3",
+   "prompt": "A cloth bag on a table with old medical folders, X-ray envelopes, blister packs of pills and a small blank notebook spilling out neatly. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "50-vi-thuoc.png",
+   "canh": "c5-3",
+   "prompt": "Elderly hands sorting pill blister packs into a weekly organizer beside a blank list on a dining table. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "51-sieu-am-bung.png",
+   "canh": "c6-1",
+   "prompt": "A doctor performing an abdominal ultrasound on a middle-aged man lying on an exam bed, ultrasound screen with soft grey shapes, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "52-tai-kham-gan.png",
+   "canh": "c6-1",
+   "prompt": "A man sitting on a hospital bench holding a blank folder and a water bottle outside a liver clinic room, face turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "53-anh-em.png",
+   "canh": "c6-2",
+   "prompt": "Two adult siblings talking seriously at a dining table, one holding a blank medical paper, seen from the side with faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "54-len-lich-soi.png",
+   "canh": "c6-2",
+   "prompt": "A forty-year-old man marking a blank desk calendar while on the phone, home office, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "55-me-con-gai.png",
+   "canh": "c6-3",
+   "prompt": "A mother and adult daughter sitting close on a sofa with an old photo album, seen from behind, warm lamp. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "56-may-mri.png",
+   "canh": "c6-3",
+   "prompt": "An MRI scanner room with a female technician preparing the table, a woman in a gown walking toward it, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "57-tu-van-rieng.png",
+   "canh": "c6-4",
+   "prompt": "A woman speaking privately with a female doctor in a quiet counselling room, a red ribbon pin on the doctor's coat, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "58-uong-thuoc-deu.png",
+   "canh": "c6-4",
+   "prompt": "A woman's hand taking daily medication from a small pill box with a glass of water by a bright window. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "59-nhau-ruou.png",
+   "canh": "c6-5",
+   "prompt": "A middle-aged man at a street eatery pushing away a glass of rice liquor, cigarettes and side dishes on the low table, face out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "60-doc-phieu.png",
+   "canh": "c6b-1",
+   "prompt": "A middle-aged woman and a doctor reading a blank result sheet together, the doctor's hand reassuring on the table, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "61-lo-lang.png",
+   "canh": "c6b-1",
+   "prompt": "A man sitting on the edge of a bed at night holding a blank result paper, bedside lamp, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "62-khoanh-lich.png",
+   "canh": "c6b-2",
+   "prompt": "Close view of a red pen circling a date on a blank calendar grid on a wooden desk with a phone and a medical folder. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "63-me-con-phong-cho.png",
+   "canh": "c6b-3",
+   "prompt": "An elderly mother and her daughter sitting side by side in a clinic waiting room, the daughter holding her mother's hand and a small notebook, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "64-ve-nha-cung-nhau.png",
+   "canh": "c6b-3",
+   "prompt": "A son helping an elderly father put on a motorbike helmet outside a clinic gate, both seen from the side, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "65-nhieu-ong-mau.png",
+   "canh": "c7-1",
+   "prompt": "A rack of many blood sample tubes in a laboratory with a blank request form beside it, cool-warm light. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "66-chon-goi.png",
+   "canh": "c7-1",
+   "prompt": "A person's hand hovering over a row of several blank health package brochures on a reception desk. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "67-lo-vi-ket-qua.png",
+   "canh": "c7-2",
+   "prompt": "A woman at home staring worriedly at a blank result sheet, a hand on her chest, face turned away, evening. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "68-bac-si-tran-an.png",
+   "canh": "c7-2",
+   "prompt": "A doctor calmly explaining with an open hand to a worried patient, faces turned away, bright consultation room. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "69-ct-toan-than.png",
+   "canh": "c7-3",
+   "prompt": "A CT scanner ring with soft blue light in an empty radiology room, warning light above the door, a lead apron hanging on the wall. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "70-sieu-am-co.png",
+   "canh": "c7-4",
+   "prompt": "An ultrasound probe held near the front of an adult's neck during an exam, face cropped out above the chin, screen with soft grey shapes. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "71-phieu-chi-dinh.png",
+   "canh": "c7-5",
+   "prompt": "A doctor's hand writing on a blank order form at a desk with a stethoscope, patient sitting opposite, faces out of frame. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "72-co-trieu-chung.png",
+   "canh": "c7-5",
+   "prompt": "An adult touching a swelling at the side of the neck while showing it to a doctor, faces turned away. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "73-di-bo.png",
+   "canh": "c7-6",
+   "prompt": "A group of older adults brisk walking along a riverside path at sunrise, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "74-bua-com-rau.png",
+   "canh": "c7-6",
+   "prompt": "A healthy Vietnamese family meal tray rich in boiled and stir-fried greens, fish, fruit and brown rice, hands holding chopsticks. Composition: a full, rich scene filling the whole frame."
+  },
+  {
+   "file": "75-can-nang.png",
+   "canh": "c7-6",
+   "prompt": "An adult's bare feet stepping on a bathroom scale and a measuring tape on a stool, tiled floor. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "76-di-cap-cuu.png",
+   "canh": "c8-1",
+   "prompt": "A family member helping a pale older man walk quickly into a hospital emergency entrance, seen from behind, ambulance parked nearby. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "77-goi-dien.png",
+   "canh": "c8-1",
+   "prompt": "A worried woman's hands dialing on a mobile phone with a blank screen, an elderly person resting on a sofa behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "78-gui-cho-bo-me.png",
+   "canh": "c8-3",
+   "prompt": "Hands of an adult child showing a phone with a blank glowing screen to elderly parents at the living room table, seen from behind. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "79-goi-video.png",
+   "canh": "c8-3",
+   "prompt": "An elderly mother at home holding a phone for a video call, seen from behind, screen softly glowing without readable content. Composition: the main subject sits in the right half of the frame; the left part is still the furnished, detailed room or place (slightly softer), never a blank wall or empty backdrop."
+  },
+  {
+   "file": "80-gia-dinh-san-nha.png",
+   "canh": "c8-3",
+   "prompt": "A multi-generation family sitting together on the front porch in golden evening light, seen from behind. Composition: a full, rich scene filling the whole frame."
+  }
+ ]
+}
