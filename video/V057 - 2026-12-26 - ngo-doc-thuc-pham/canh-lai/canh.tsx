@@ -53,7 +53,7 @@ const Canh2 = ({t}: {t: number}) => (
       glow={{x: 0.6, y: 0.35, radius: 0.3, color: VANG, from: W(2, 'sinh')}}
       callouts={[
         {text: 'Salmonella', at: {x: 0.59, y: 0.5}, box: {x: 0.4, y: 0.44}, t: W(2, 'Salmonella'), end: W(2, 'E.') - 0.1},
-        {text: 'E. coli', at: {x: 0.29, y: 0.29}, box: {x: 0.6, y: 0.4}, t: W(2, 'E.'), end: W(2, 'tụ') - 0.1},
+        {text: 'E. coli', at: {x: 0.4, y: 0.435}, box: {x: 0.55, y: 0.33}, t: W(2, 'E.'), end: W(2, 'tụ') - 0.1},
         {text: 'Tụ cầu vàng', at: {x: 0.75, y: 0.29}, box: {x: 0.45, y: 0.36}, t: W(2, 'tụ')},
       ]}
     />
@@ -106,8 +106,8 @@ const Canh4 = ({t}: {t: number}) => {
           end={CE(4)}
           parallax={PARALLAX}
           {...may('vao', {x: 0.5, y: 0.4}, 0.45)}
-          glow={{x: 0.51, y: 0.54, radius: 0.2, color: VANG, from: W(4, 'độc', 2) - 0.1}}
-          callouts={[{text: 'Độc tố vẫn còn', at: {x: 0.51, y: 0.54}, box: {x: 0.5, y: 0.46}, t: W(4, 'độc', 2)}]}
+          glow={{x: 0.637, y: 0.39, radius: 0.16, color: VANG, from: W(4, 'độc', 2) - 0.1}}
+          callouts={[{text: 'Độc tố vẫn còn', at: {x: 0.637, y: 0.39}, box: {x: 0.42, y: 0.29}, t: W(4, 'độc', 2)}]}
         />
       </Cat>
       <LopPhu t={t} den={CE(4) - 0.05}>
@@ -153,19 +153,21 @@ const Canh6 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(6)} den={CE(6)}>
     <CanhAnh t={t} src={anh('07-coc-nuoc-can.png')} coords="anh" start={C(6)} end={CE(6)} parallax={PARALLAX} dim={0.25} {...may('ra', {x: 0.47, y: 0.33}, 0.28)}>
       <TheChu t={t} tu={W(6, 'Nguy') - 0.1} den={W(6, 'Nôn') + 0.5} text="MẤT NƯỚC" />
-      <DanhSachTick
-        t={t}
-        tieuDe="Dấu hiệu cảnh báo"
-        x={60}
-        y={520}
-        w={860}
-        co={42}
-        dong={[
-          {text: 'Khô miệng', t: W(6, 'Khô'), bieuTuong: 'ly'},
-          {text: 'Tiểu ít', t: W(6, 'tiểu'), bieuTuong: 'giot'},
-          {text: 'Chóng mặt khi đứng dậy', t: W(6, 'chóng'), bieuTuong: 'dauHoi'},
-        ]}
-      />
+      <Hien t={t} tu={W(6, 'Khô') - 0.1} den={E(6) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="Dấu hiệu cảnh báo"
+          x={60}
+          y={520}
+          w={860}
+          co={42}
+          dong={[
+            {text: 'Khô miệng', t: W(6, 'Khô'), bieuTuong: 'ly'},
+            {text: 'Tiểu ít', t: W(6, 'tiểu'), bieuTuong: 'giot'},
+            {text: 'Chóng mặt khi đứng dậy', t: W(6, 'chóng'), bieuTuong: 'dauHoi'},
+          ]}
+        />
+      </Hien>
     </CanhAnh>
   </Cat>
 );
@@ -175,19 +177,21 @@ const Canh7 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(7)} den={CE(7)}>
     <CanhAnh t={t} src={anh('08-pha-oresol.png')} coords="anh" start={C(7)} end={CE(7)} parallax={PARALLAX} dim={0.2} {...may('vao', {x: 0.55, y: 0.3}, 0.35)} glow={{x: 0.61, y: 0.35, radius: 0.26, color: VANG, from: C(7)}}>
       <Chip t={t} tu={W(7, 'ngụm') - 0.2} den={E(7) + 0.1} text="UỐNG TỪNG NGỤM NHỎ" />
-      <DanhSachTick
-        t={t}
-        tieuDe="Bù nước đúng cách"
-        x={60}
-        y={470}
-        w={860}
-        co={38}
-        dong={[
-          {text: 'Uống từng ngụm nhỏ, đều đặn', t: W(7, 'Uống')},
-          {text: 'Có oresol: pha đúng hướng dẫn trên gói', t: W(7, 'Có')},
-          {text: 'Nôn: nghỉ ít phút rồi uống tiếp, chậm hơn', t: W(7, 'Nôn')},
-        ]}
-      />
+      <Hien t={t} tu={W(7, 'Uống') - 0.1} den={E(7) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="Bù nước đúng cách"
+          x={60}
+          y={470}
+          w={860}
+          co={38}
+          dong={[
+            {text: 'Uống từng ngụm nhỏ, đều đặn', t: W(7, 'Uống')},
+            {text: 'Có oresol: pha đúng hướng dẫn trên gói', t: W(7, 'Có')},
+            {text: 'Nôn: nghỉ ít phút rồi uống tiếp, chậm hơn', t: W(7, 'Nôn')},
+          ]}
+        />
+      </Hien>
     </CanhAnh>
   </Cat>
 );
@@ -245,21 +249,23 @@ const Canh9 = ({t}: {t: number}) => (
 const Canh10 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(10)} den={CE(10)}>
     <CanhAnh t={t} src={anh('11-tach-do-song-do-chin.png')} coords="anh" start={C(10)} end={CE(10)} parallax={PARALLAX} dim={0.35} {...may('vao', {x: 0.5, y: 0.35}, 0.35)}>
-      <DanhSachTick
-        t={t}
-        tieuDe="5 điều an toàn"
-        x={60}
-        y={330}
-        w={860}
-        co={42}
-        dong={[
-          {text: 'Giữ sạch', t: W(10, 'giữ'), bieuTuong: 'banTay'},
-          {text: 'Tách sống, chín', t: W(10, 'tách'), bieuTuong: 'latCat'},
-          {text: 'Nấu kỹ', t: W(10, 'nấu'), bieuTuong: 'lua'},
-          {text: 'Giữ nhiệt độ an toàn', t: W(10, 'giữ', 1), bieuTuong: 'khienBaoVe'},
-          {text: 'Dùng nước sạch', t: W(10, 'dùng'), bieuTuong: 'giot'},
-        ]}
-      />
+      <Hien t={t} tu={W(10, 'giữ') - 0.1} den={E(10) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="5 điều an toàn"
+          x={60}
+          y={330}
+          w={860}
+          co={42}
+          dong={[
+            {text: 'Giữ sạch', t: W(10, 'giữ'), bieuTuong: 'banTay'},
+            {text: 'Tách sống, chín', t: W(10, 'tách'), bieuTuong: 'latCat'},
+            {text: 'Nấu kỹ', t: W(10, 'nấu'), bieuTuong: 'lua'},
+            {text: 'Giữ nhiệt độ an toàn', t: W(10, 'giữ', 1), bieuTuong: 'khienBaoVe'},
+            {text: 'Dùng nước sạch', t: W(10, 'dùng'), bieuTuong: 'giot'},
+          ]}
+        />
+      </Hien>
       <Chip t={t} tu={W(10, 'giữ', 1)} den={E(10) + 0.1} text="VÙNG NGUY HIỂM: 4–60°C" y={960} />
       <Nguon t={t} tu={W(10, 'Tổ')} den={E(10)} text="WHO; mốc 4–60°C: CFS Hong Kong" />
     </CanhAnh>
@@ -270,19 +276,21 @@ const Canh10 = ({t}: {t: number}) => (
 const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
     <CanhAnh t={t} src={anh('12-tu-lanh-cat-do-an.png')} coords="anh" start={C(11)} end={CE(11)} parallax={PARALLAX} {...may('vao', {x: 0.5, y: 0.35})}>
-      <DanhSachTick
-        t={t}
-        tieuDe="Cất giữ"
-        x={60}
-        y={470}
-        w={860}
-        co={40}
-        dong={[
-          {text: 'Để ngoài không quá 2 giờ', t: W(11, 'quá'), bieuTuong: 'dongHoCat'},
-          {text: 'Trời trên 32 độ C: 1 giờ', t: W(11, 'trời'), bieuTuong: 'lua'},
-          {text: 'Tủ lạnh: từ 4 độ C trở xuống', t: W(11, 'tủ'), bieuTuong: 'tick'},
-        ]}
-      />
+      <Hien t={t} tu={W(11, 'quá') - 0.1} den={E(11) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="Cất giữ"
+          x={60}
+          y={470}
+          w={860}
+          co={40}
+          dong={[
+            {text: 'Để ngoài không quá 2 giờ', t: W(11, 'quá'), bieuTuong: 'dongHoCat'},
+            {text: 'Trời trên 32 độ C: 1 giờ', t: W(11, 'trời'), bieuTuong: 'lua'},
+            {text: 'Tủ lạnh: từ 4 độ C trở xuống', t: W(11, 'tủ'), bieuTuong: 'tick'},
+          ]}
+        />
+      </Hien>
       <Nguon t={t} tu={W(11, 'quá')} den={E(11)} text="CDC (Hoa Kỳ)" />
       <Chip t={t} tu={W(11, 'Nghi') - 0.05} den={E(11) + 0.1} text="NGHI NGỜ THÌ BỎ" />
     </CanhAnh>
