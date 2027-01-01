@@ -21,7 +21,6 @@ const sfx = (): Sfx[] => [
   {t: W(7, 'cửa') - 0.2, src: 'pop-01'},
   {t: S(8) - 0.05, src: 'window-open-01'},
   {t: C(8) + 0.1, src: 'harp-sweep-01'},
-  {t: W(8, 'Nên') - 0.05, src: 'tick-core-01'},
   {t: W(9, 'rửa'), src: 'pop-01'},
   {t: W(9, 'đeo') - 0.3, src: 'pop-03'},
   {t: W(9, 'không') - 0.05, src: 'hard-pop-01'},

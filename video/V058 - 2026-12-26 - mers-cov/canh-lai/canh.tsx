@@ -13,7 +13,7 @@ import {anh, C, CE, E, S, W} from './moc';
 
 const DO_NHAT = 'rgba(255,90,70,0.6)';
 const VANG = 'rgba(255,210,90,0.6)';
-const PARALLAX = 0.12;
+const PARALLAX = false;
 
 /** Máy: đẩy vào ('vao') hoặc lùi ra ('ra') `d` mức phóng, lia ngang nhẹ quanh điểm `at` (phân số file ảnh) */
 const may = (huong: 'vao' | 'ra', at: Point, d = 0.5, lia = 0.05): {from: CameraPose; to: CameraPose} => {
@@ -52,12 +52,15 @@ const Canh2 = ({t}: {t: number}) => {
           coords="anh"
           start={C(2)}
           end={CE(2)}
-          parallax={0.08}
+          parallax={PARALLAX}
           {...may('vao', {x: 0.4, y: 0.25}, 0.45)}
           glow={{x: 0.35, y: 0.23, radius: 0.12, color: DO_NHAT, from: W(2, 'Tân') - 0.4}}
-          callouts={[{text: 'Tân Cương', at: {x: 0.35, y: 0.23}, box: {x: 0.3, y: 0.46}, t: W(2, 'Tân') - 0.3, end: W(2, 'đã') - 0.2}]}
+          callouts={[{text: 'Tân Cương', at: {x: 0.35, y: 0.23}, box: {x: 0.3, y: 0.46}, t: W(2, 'Tân') - 0.3, end: W(2, 'tử') - 0.2}]}
         >
-          <Nguon t={t} tu={W(2, 'ba')} den={W(2, 'đã') - 0.1} text="WHO, Bộ Y tế" />
+          <Chip t={t} tu={S(2)} den={W(2, 'một') - 0.15} text="THÁNG 12/2026" />
+          <Chip t={t} tu={W(2, 'Sau') - 0.05} den={the - 0.05} text="THÊM 1 NGƯỜI NHÀ DƯƠNG TÍNH" co={42} />
+          <Chip t={t} tu={the} den={CE(2)} text="TÍNH ĐẾN CUỐI NĂM 2026" co={42} y={560} />
+          <Nguon t={t} tu={W(2, 'ba')} den={E(2)} text="WHO, Bộ Y tế" />
         </CanhAnh>
       </Cat>
       {/* thẻ lớn #1 trải qua hết s2 và đầu s3 (≥ 2,5 giây) */}
@@ -154,7 +157,7 @@ const Canh5 = ({t}: {t: number}) => {
 const Canh6 = ({t}: {t: number}) => {
   return (
     <Cat t={t} tu={C(6)} den={CE(6)}>
-      <CanhAnh t={t} src={anh('06-nguoi-lon-tuoi-benh-nen.png')} coords="anh" start={C(6)} end={CE(6)} parallax={0.08} dim={0.1} {...may('ra', {x: 0.4, y: 0.3}, 0.3)}>
+      <CanhAnh t={t} src={anh('06-nguoi-lon-tuoi-benh-nen.png')} coords="anh" start={C(6)} end={CE(6)} parallax={PARALLAX} dim={0.1} {...may('ra', {x: 0.4, y: 0.3}, 0.3)}>
         <Chip t={t} tu={W(6, 'nặng') - 0.1} den={W(6, 'Trong') - 0.1} text="NGƯỜI LỚN TUỔI · BỆNH NỀN" co={42} />
         <Hien t={t} tu={W(6, 'khoảng') - 0.1} den={W(6, 'nhưng') - 0.1} style={{position: 'absolute', left: 60, right: SAFE.rightMargin - 40, top: 470}}>
           <The sang style={{padding: '30px 40px', textAlign: 'center'}}>
@@ -197,8 +200,7 @@ const Canh8 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(8)} den={CE(8)}>
     <CanhAnh t={t} src={anh('08-chua-co-vac-xin.png')} coords="anh" start={C(8)} end={CE(8)} parallax={PARALLAX} {...may('vao', {x: 0.45, y: 0.3})} glow={{x: 0.39, y: 0.33, radius: 0.3, color: 'rgba(160,200,255,0.4)', from: W(8, 'vắc')}}>
       <Chip t={t} tu={W(8, 'vắc') - 0.2} den={W(8, 'điều') - 0.1} text="CHƯA CÓ VẮC XIN" />
-      <Chip t={t} tu={W(8, 'điều') - 0.05} den={W(8, 'Nên') - 0.1} text="ĐIỀU TRỊ: HỖ TRỢ" />
-      <Chip t={t} tu={W(8, 'Nên') - 0.05} den={E(8) + 0.1} text="PHÒNG BỆNH LÀ CHÍNH" />
+      <Chip t={t} tu={W(8, 'điều') - 0.05} den={E(8) + 0.1} text="ĐIỀU TRỊ: HỖ TRỢ" />
     </CanhAnh>
   </Cat>
 );
@@ -263,7 +265,6 @@ const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
     <CanhAnh t={t} src={anh('01-virus-corona-gai.png')} coords="anh" start={C(11)} end={CE(11)} parallax={PARALLAX} {...may('ra', {x: 0.5, y: 0.3}, 0.4)} glow={{x: 0.49, y: 0.33, radius: 0.34, color: VANG, from: C(11)}}>
       <TheChu t={t} tu={W(11, 'Không') - 0.1} den={W(11, 'Không') + 2.7} text="KHÔNG HOANG MANG · KHÔNG CHỦ QUAN" />
-      <Chip t={t} tu={W(11, 'rửa') - 0.1} den={W(11, 'Follow') - 0.1} text="RỬA TAY · TIN CHÍNH THỨC" co={42} />
     </CanhAnh>
   </Cat>
 );
