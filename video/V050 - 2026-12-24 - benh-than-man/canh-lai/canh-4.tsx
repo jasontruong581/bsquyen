@@ -253,7 +253,7 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-6"
       ben="r"
       rong
-      ca={[{anh: IMG.bacSi, ben: null}, {tu: W('c4-6', 'năm') - 0.3, anh: N.kinhLup}, {tu: mw('c4-6', 'còn'), anh: IMG.thanHaiBen}, {tu: mw('c4-6', 'và'), anh: N.cauThanGan}]}
+      ca={[{anh: IMG.bacSi, ben: null}, {tu: W('c4-6', 'năm') - 0.55, anh: N.kinhLup}, {tu: mw('c4-6', 'còn'), anh: IMG.thanHaiBen}, {tu: mw('c4-6', 'và'), anh: N.cauThanGan}]}
       the={
         <>
           <BangGiaiDoan t={t} />
