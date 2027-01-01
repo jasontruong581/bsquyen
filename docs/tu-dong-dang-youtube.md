@@ -54,6 +54,11 @@ Bốn secret trong repo (Settings → Secrets and variables → Actions):
 `.env` và `secrets/` đã nằm trong `.gitignore`; không bao giờ commit chúng. Màn hình đồng ý OAuth phải ở trạng thái
 **In production**, nếu để Testing thì refresh token hết hạn sau 7 ngày.
 
+**Tình trạng token (02/01/2027):** secret `YOUTUBE_REFRESH_TOKEN` đã được cấp lại, có thêm quyền
+`yt-analytics.readonly`; workflow này chạy thử với `dry_run` thành công. Chưa kiểm phần gọi YouTube Analytics.
+Máy nào còn giữ `secrets/youtube-token.json` cũ thì file đó không có quyền mới: cần số liệu Analytics trên máy đó
+thì chạy lại `npm run yt-token`.
+
 ## Chạy tay
 
 Actions → **Đăng video lên YouTube** → Run workflow. Mặc định `dry_run` bật (chỉ in video sẽ đăng); phải tự tắt
