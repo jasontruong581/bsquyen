@@ -21,6 +21,8 @@ Máy NUC ghi tệp này trên nhánh `ops/nuc-trang-thai` (không PR). Máy rend
 | V025 | hp-va-ung-thu-da-day | 28/12/2026 20:05 | thật | 52301096627 | ĐÃ HẸN: video_id 1870654447377319, tự đăng 17:30 25/01/2027 |
 | V026 | ung-thu-dai-truc-trang | 30/12/2026 20:05 | dry-run | 52756128151 | Khớp: 17:30 27/01/2027 |
 | V026 | ung-thu-dai-truc-trang | 30/12/2026 20:05 | thật | 52756209281 | ĐÃ HẸN: video_id 1273535775026382, tự đăng 17:30 27/01/2027 |
+| V027 | cham-soc-giam-nhe-va-kiem-soat-dau | 01/01/2027 20:05 | dry-run | 53142516855 | Khớp: 17:30 29/01/2027 |
+| V027 | cham-soc-giam-nhe-va-kiem-soat-dau | 01/01/2027 20:05 | thật | 53142574863 | ĐÃ HẸN: video_id 2088820819195092, tự đăng 17:30 29/01/2027 |
 
 ## Ghi chú
 
