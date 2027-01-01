@@ -42,3 +42,12 @@ Nguồn tra ngày 26/12/2026. Số cảnh theo `script.json`. Trang "glass test"
 - s8: nội dung "mỗi loại vắc xin chỉ phòng một số nhóm" suy từ kết quả tìm kiếm (vắc xin nhóm B, BC...) chứ chưa có câu trích từ bài VnExpress; bác sĩ xác nhận hoặc bỏ nửa câu sau.
 - s10: VnExpress nêu hơn 80% mẫu não mô cầu khảo sát ở miền Nam 2025 đến 2026 kháng ciprofloxacin; video không nêu vì không rõ liên quan thuốc dự phòng nào. Bác sĩ cho ý kiến có cần nhắc "kháng sinh dự phòng do bác sĩ chỉ định".
 - Video dùng chữ "ban đỏ tím" và "đốm tím" cho ban xuất huyết; xác nhận từ ngữ.
+
+## Sửa ngày 02/01/2027 (thay dòng s10 ở bảng trên)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s10 | Tiếp xúc gần thì đi y tế càng sớm càng tốt | https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-8-meningococcal-disease.html | dự phòng 'as soon as possible'; sau 14 ngày 'probably of limited or no benefit' | đã mở (rà 31/12); máy dựng không mở lại được cdc.gov |
+| s8 (thẻ) | Việt Nam có vắc xin nhóm A, B, C, Y, W-135 | https://vnexpress.net/vi-sao-can-du-phong-nao-mo-cau-5157824.html | "Việt Nam hiện có vaccine phòng các nhóm huyết thanh não mô cầu A, B, C, Y và W-135." | đã mở 02/01 |
+
+Không nêu tuổi tiêm và số mũi (theo chủ kênh).

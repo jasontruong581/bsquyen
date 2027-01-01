@@ -13,7 +13,7 @@ import {anh, C, CE, E, S, W} from './moc';
 
 const DO_NHAT = 'rgba(255,90,70,0.6)';
 const VANG = 'rgba(255,210,90,0.6)';
-const PARALLAX = 0.12;
+const PARALLAX = false;
 
 /** Máy: đẩy vào ('vao') hoặc lùi ra ('ra') `d` mức phóng, lia ngang nhẹ quanh điểm `at` (phân số file ảnh) */
 const may = (huong: 'vao' | 'ra', at: Point, d = 0.5, lia = 0.05): {from: CameraPose; to: CameraPose} => {
@@ -85,7 +85,7 @@ const Canh3 = ({t}: {t: number}) => {
           coords="anh"
           start={cat}
           end={CE(3)}
-          parallax={0.08}
+          parallax={PARALLAX}
           {...may('ra', {x: 0.5, y: 0.25}, 0.35)}
           callouts={[{text: 'Màng não', at: {x: 0.6, y: 0.1}, box: {x: 0.5, y: 0.5}, t: W(3, 'màng'), end: W(3, 'bệnh') + 0.6}]}
         />
@@ -200,7 +200,7 @@ const Canh6 = ({t}: {t: number}) => (
 /* ---------- s7: vùng nghiêm, ảnh tĩnh nhịp chậm, không thẻ mới ---------- */
 const Canh7 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(7)} den={CE(7)}>
-    <CanhAnh t={t} src={anh('12-truyen-khang-sinh.png')} coords="anh" start={C(7)} end={CE(7)} parallax={0.08} {...may('vao', {x: 0.55, y: 0.25}, 0.3)}>
+    <CanhAnh t={t} src={anh('12-truyen-khang-sinh.png')} coords="anh" start={C(7)} end={CE(7)} parallax={PARALLAX} {...may('vao', {x: 0.55, y: 0.25}, 0.3)}>
       <Nguon t={t} tu={W(7, 'khoảng')} den={E(7)} text="CDC (Hoa Kỳ)" />
     </CanhAnh>
   </Cat>
@@ -223,7 +223,8 @@ const Canh8 = ({t}: {t: number}) => (
       {/* Chip vui tắt trước "tử vong" (W 'tử' ≈ 58,9 s) hơn 1 s và chỉ hiện lại sau khi câu ấy đã đọc xong */}
       <Chip t={t} tu={W(8, 'Tin') - 0.05} den={W(8, 'sớm') + 0.1} text="TIN TỐT" />
       <Chip t={t} tu={W(8, 'đã') + 0.05} den={W(8, 'Ở') - 0.1} text="ĐÃ CÓ VẮC XIN" />
-      <Chip t={t} tu={W(8, 'Ở') - 0.05} den={W(8, 'mỗi') - 0.1} text="VẮC XIN TẠI VIỆT NAM" co={42} />
+      <Chip t={t} tu={W(8, 'Ở') - 0.05} den={W(8, 'mỗi') - 0.1} text="VIỆT NAM CÓ: NHÓM A, B, C, Y, W-135" co={38} />
+        <Nguon t={t} tu={W(8, 'Ở')} den={E(8)} text="VnExpress (Viện Pasteur TP.HCM)" />
       <Chip t={t} tu={W(8, 'mỗi') - 0.05} den={E(8) + 0.1} text="MỖI LOẠI: MỘT SỐ NHÓM" co={42} />
     </CanhAnh>
   </Cat>
@@ -247,11 +248,12 @@ const Canh10 = ({t}: {t: number}) => (
         <The sang style={{display: 'flex', alignItems: 'center', gap: 30, padding: '30px 40px'}}>
           <BieuTuong ten="bacSi" size={110} color={MAU.ham} />
           <div>
-            <Chu style={{fontWeight: 900, fontSize: 56, lineHeight: 1.15}}>NGƯỜI TIẾP XÚC GẦN</Chu>
-            <Chu style={{fontWeight: 600, fontSize: 42, lineHeight: 1.25, marginTop: 8, color: 'rgba(255,255,255,0.92)'}}>có thể được cho kháng sinh phòng ngừa</Chu>
+            <Chu style={{fontWeight: 900, fontSize: 56, lineHeight: 1.15}}>TIẾP XÚC GẦN VỚI CA BỆNH</Chu>
+            <Chu style={{fontWeight: 600, fontSize: 42, lineHeight: 1.25, marginTop: 8, color: 'rgba(255,255,255,0.92)'}}>đi y tế càng sớm càng tốt để được tư vấn kháng sinh phòng ngừa</Chu>
           </div>
         </The>
       </Hien>
+      <Nguon t={t} tu={S(10)} den={E(10)} text="CDC (Hoa Kỳ)" />
     </CanhAnh>
   </Cat>
 );
@@ -259,7 +261,7 @@ const Canh10 = ({t}: {t: number}) => (
 /* ---------- s11: đi cấp cứu ngay ---------- */
 const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
-    <CanhAnh t={t} src={anh('11-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(11)} end={CE(11)} parallax={0.08} {...may('vao', {x: 0.51, y: 0.4}, 0.4)} glow={{x: 0.51, y: 0.41, radius: 0.24, color: 'rgba(255,230,160,0.5)', from: C(11)}}>
+    <CanhAnh t={t} src={anh('11-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(11)} end={CE(11)} parallax={PARALLAX} {...may('vao', {x: 0.51, y: 0.4}, 0.4)} glow={{x: 0.51, y: 0.41, radius: 0.24, color: 'rgba(255,230,160,0.5)', from: C(11)}}>
       <Chip t={t} tu={W(11, 'sốt') - 0.1} den={W(11, 'đi') - 0.35} text="SỐT + BAN KHÔNG MẤT KHI ẤN" co={40} />
       <TheChu t={t} tu={W(11, 'đi') - 0.1} den={W(11, 'đi') + 2.6} text="ĐI CẤP CỨU NGAY" />
     </CanhAnh>
