@@ -1,10 +1,11 @@
-﻿/* Các cảnh của V048 "Làn da chống nắng ra sao?" (khuôn lai bản 2: ảnh AI 2.5D + thẻ 2D, khung dọc 1080x1920).
+/* Các cảnh của V048 "Làn da chống nắng ra sao?" (khuôn lai bản 2: ảnh AI 2.5D + thẻ 2D, khung dọc 1080x1920).
    Mỗi cảnh là một khối trong <Cat> theo mốc cắt C(n)..CE(n) của moc.ts. Toạ độ nhãn/glow/flows (coords="anh") là phân số của file ảnh 1024x1536;
    hộp nhãn `box` là phân số khung. Thẻ và nhãn là `children` của CA nên tự tắt hẳn trước khi cảnh cắt.
    Vùng an toàn Reels: SAFE (src/common/layout.ts): hình quan trọng y 250–1150, phụ đề 1150–1300, lề phải 160. */
 import {Cat, Hien, MAU, Nguon, The, TheChu} from '../../src/common/khuon-lai';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {SAFE} from '../../src/common/layout';
+import {FONT} from '../../src/common/overlays';
 import {CA, Huy, LuoiChip} from './chung';
 import {anh, C, CE, E, S, W} from './moc';
 
@@ -19,12 +20,19 @@ const LEN = -0.2;
 /** Cảnh 1: thẻ chữ mở đầu chiếm tới ~1,9 s, nhãn và thẻ khác chờ tới sau đó */
 const SAU_MO = 2.1;
 
+/** Ghi chú nhỏ bổ sung con số (chỉ trên hình, không có trong lời đọc) */
+const GhiChu = ({t, tu, den, top, text}: {t: number; tu: number; den: number; top: number; text: string}) => (
+  <Hien t={t} tu={tu} den={den} dy={8} style={{position: 'absolute', left: 40, width: 880, top, textAlign: 'center'}}>
+    <span style={{fontFamily: FONT, fontWeight: 700, fontSize: 34, color: '#fff', background: 'rgba(26,5,10,0.86)', padding: '8px 24px', borderRadius: 18}}>{text}</span>
+  </Hien>
+);
+
 /* ---------- s1: móc câu ---------- */
 const Canh1 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(1)} den={CE(1)}>
     <CA
       t={t}
-      src={anh('01-da-duoi-nang.png')}
+      src={anh('01-da-duoi-nang.png')} sangDeu={1.1}
       coords="anh"
       start={0}
       end={CE(1)}
@@ -81,7 +89,7 @@ const Canh3 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(3)} den={CE(3)}>
     <CA
       t={t}
-      src={anh('03-tia-uv-vao-da.png')}
+      src={anh('03-tia-uv-vao-da.png')} sangDeu={1.65}
       coords="anh"
       start={C(3)}
       end={CE(3)}
@@ -118,7 +126,7 @@ const Canh4 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(4)} den={CE(4)}>
     <CA
       t={t}
-      src={anh('04-te-bao-sac-to.png')}
+      src={anh('04-te-bao-sac-to.png')} sangDeu={1.05}
       coords="anh"
       start={C(4)}
       end={CE(4)}
@@ -185,7 +193,7 @@ const Canh6 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(6)} den={CE(6)}>
     <CA
       t={t}
-      src={anh('06-dna-ton-thuong.png')}
+      src={anh('06-dna-ton-thuong.png')} sangDeu={0.9}
       coords="anh"
       start={C(6)}
       end={CE(6)}
@@ -218,7 +226,7 @@ const Canh7 = ({t}: {t: number}) => (
       coords="anh"
       start={C(7)}
       end={CE(7)}
-      from={{scale: 1.0, y: 0.04}}
+      from={{scale: 1.09, y: 0.04}}
       to={{scale: 1.18, at: {x: 0.55, y: 0.5}}}
       callouts={[
         {text: 'Mũ rộng vành', at: {x: 0.3, y: 0.32}, box: {x: 0.58, y: 0.27}, t: W(7, 'mũ')},
@@ -241,7 +249,7 @@ const Canh8 = ({t}: {t: number}) => {
     <Cat t={t} tu={C(8)} den={CE(8)}>
       <CA
         t={t}
-        src={anh('09-lop-kem-tren-da.png')}
+        src={anh('09-lop-kem-tren-da.png')} sangDeu={1.85}
         coords="anh"
         start={C(8)}
         end={CE(8)}
@@ -270,6 +278,7 @@ const Canh8 = ({t}: {t: number}) => {
           </The>
         </Hien>
         <Nguon t={t} tu={so} den={W(8, 'phổ', 1) - 0.1} text="Hội Da liễu Hoa Kỳ (AAD)" />
+        <GhiChu t={t} tu={W(8, 'SPF') + 0.3} den={E(8) + 0.15} top={540} text="CDC, FDA: tối thiểu SPF 15" />
       </CA>
     </Cat>
   );
@@ -301,6 +310,7 @@ const Canh9 = ({t}: {t: number}) => (
           {ico: 'lich', tieuDe: 'MỖI 2 GIỜ', phu: 'hoặc sau khi bơi, đổ mồ hôi', t: W(9, 'hai') - 0.2},
         ]}
       />
+      <GhiChu t={t} tu={W(9, 'hai')} den={E(9) + 0.15} top={1015} text="Loại chống nước: 40 hoặc 80 phút, xem nhãn" />
     </CA>
   </Cat>
 );
@@ -310,7 +320,7 @@ const Canh10 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(10)} den={CE(10)}>
     <CA
       t={t}
-      src={anh('11-soi-nuot-ruoi-da.png')}
+      src={anh('11-soi-nuot-ruoi-da.png')} sangDeu={1.75}
       coords="anh"
       start={C(10)}
       end={CE(10)}

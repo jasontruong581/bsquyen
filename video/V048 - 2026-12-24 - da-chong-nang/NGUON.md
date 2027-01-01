@@ -37,6 +37,8 @@ Nguồn tra ngày 24/12/2026. Báo cáo đầy đủ, kể cả các điểm ch�
 | s8 | Phổ rộng, SPF 30 trở lên | AAD-APPLY | "Choose a sunscreen that has an SPF of 30 or higher, is water resistant, and provides broad-spectrum" |
 | s8 | SPF 30 lọc khoảng 97% tia UVB | AAD-STATS | "SPF 30 filters out 97% of UVB rays." |
 | s8 | Phổ rộng chắn cả UVA lẫn UVB | FDA; AAD-STATS | "Broad spectrum sunscreens help protect against both forms of UV radiation - UVA and UVB." |
+| s8 | (chỉ trên hình) CDC, FDA: tối thiểu SPF 15 | CDC; FDA | "SPF of 15 or higher" ; "at least 15" |
+| s9 | (chỉ trên hình) Loại chống nước: 40 hoặc 80 phút, xem nhãn | FDA | "40 minutes or 80 minutes" |
 | s9 | Người lớn cần khoảng 30 ml, đầy một ly nhỏ | AAD-APPLY | "most adults need about 1 ounce of sunscreen — roughly the amount to fill a shot glass" (1 ounce chất lỏng Mỹ ≈ 29,6 ml; đổi đơn vị là phép tính của video) |
 | s9 | Bôi trước khi ra nắng 15 phút | AAD-APPLY | "It takes approximately 15 minutes for your skin to absorb the sunscreen and protect you." |
 | s9 | Bôi lại mỗi hai giờ, sau khi bơi, đổ mồ hôi | AAD-APPLY; FDA | "reapply sunscreen every two hours, and immediately after swimming or sweating" ; "Reapply sunscreen at least every two hours, and more often if you're sweating or swimming." |
