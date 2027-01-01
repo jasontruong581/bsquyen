@@ -35,7 +35,7 @@ const DuongNhietDo = ({t, tu}: {t: number; tu: number}) => {
   ];
   const d = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0]} ${p[1]}`).join(' ');
   return (
-    <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: 70, top: 190, width: 860, height: 330, fontFamily: FONT}}>
+    <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: 50, top: 170, width: 900, height: 370, padding: '20px 20px', boxSizing: 'border-box', borderRadius: 28, background: 'rgba(26,5,10,0.78)', fontFamily: FONT}}>
       <svg width={860} height={330} viewBox="0 -60 1400 540" style={{overflow: 'visible'}}>
         <defs>
           <clipPath id="cp-nhiet">
@@ -49,7 +49,10 @@ const DuongNhietDo = ({t, tu}: {t: number; tu: number}) => {
           <text key={n} x={(n - 0.5) * 140} y={452} fontSize={50} fontWeight={700} fill="rgba(255,255,255,0.92)" textAnchor="middle" fontFamily="inherit">{`Ngày ${n}`}</text>
         ))}
         <text x={700} y={-8} fontSize={54} fontWeight={900} fill="#fff" textAnchor="middle" fontFamily="inherit" opacity={P(t, tu + 1.8, 0.8)}>Giai đoạn nguy hiểm: ngày 3–6</text>
-        <text x={1090} y={150} fontSize={50} fontWeight={800} fill={MAU.ham} textAnchor="middle" fontFamily="inherit" opacity={P(t, tu + 2.4, 0.8)}>Hay gặp: ngày 4–5</text>
+        <g opacity={P(t, tu + 2.4, 0.8)}>
+          <rect x={872} y={40} width={528} height={84} rx={20} fill="rgba(26,5,10,0.95)" stroke={MAU.ham} strokeWidth={3} />
+          <text x={1136} y={100} fontSize={50} fontWeight={800} fill={MAU.ham} textAnchor="middle" fontFamily="inherit">Hay gặp: ngày 4–5</text>
+        </g>
         <text x={30} y={46} fontSize={52} fontWeight={800} fill="#fff" fontFamily="inherit">Nhiệt độ</text>
       </svg>
     </Hien>
@@ -180,7 +183,7 @@ export const Canh3 = ({t}: {t: number}) => (
         co={40}
         tieuDe="Dấu hiệu cần đi cấp cứu ngay"
         dong={[
-          {text: 'Tay chân lạnh', t: W('c3-4', 'tay'), bieuTuong: 'canhBao'},
+          {text: 'Chân tay lạnh', t: W('c3-4', 'tay'), bieuTuong: 'canhBao'},
           {text: 'Thở nhanh', t: W('c3-4', 'thở'), bieuTuong: 'hitTho'},
           {text: 'Không đi tiểu quá 6 giờ', t: W('c3-4', 'tiểu'), bieuTuong: 'giot'},
         ]}

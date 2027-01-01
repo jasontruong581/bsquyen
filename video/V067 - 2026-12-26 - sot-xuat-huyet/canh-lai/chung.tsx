@@ -115,8 +115,8 @@ export const The1 = ({t, tu, den, icon, mau = MAU.ham, text, phu, co: co0 = 40, 
 };
 
 /** Mũi tên chỉ xuống giữa hai thẻ trong cột (hiện lúc `tu`) */
-export const MuiXuong = ({t, tu, size = 56}: {t: number; tu: number; size?: number}) => (
-  <Hien t={t} tu={tu} dy={0} style={{marginLeft: 40}}>
+export const MuiXuong = ({t, tu, den, size = 56}: {t: number; tu: number; den?: number; size?: number}) => (
+  <Hien t={t} tu={tu} den={den} dy={0} style={{marginLeft: 40}}>
     <div style={{transform: 'rotate(90deg)', width: size, height: size}}>
       <BieuTuong ten="nutChiSe" size={size} color="#fff" width={5} />
     </div>

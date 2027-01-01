@@ -113,7 +113,7 @@ export const tKet = () => W('c7-3', 'follow') - 0.3;
 const NHIP_GOC: Record<string, Khung[]> = {
   /* chương 0 */
   'c0-1': [
-    k('muoi', undefined, {moDau: true, bo: 'c', s0: 1.2, s1: 1.5, x: 0.5, y: 0.48, callout: {text: 'Muỗi vằn Aedes', at: {x: 0.5, y: 0.5}, box: {x: 0.76, y: 0.22}, t: Math.max(W('c0-1', 'muỗi'), 2.4)}}),
+    k('muoi', undefined, {moDau: true, bo: 'c', s0: 1.2, s1: 1.5, x: 0.5, y: 0.48}),
     k('pho', w('c0-1', 'trời')),
     k('sanNha', w('c0-1', 'và muỗi'), {y: 0.55}),
   ],
@@ -129,8 +129,8 @@ const NHIP_GOC: Record<string, Khung[]> = {
   /* chương 1 */
   'c1-1': [
     k('ongMau', undefined, {x: 0.45}),
-    k('virus', w('c1-1', 'do'), {callout: {text: 'Virus dengue', at: {x: 0.5, y: 0.5}, box: {x: 0.8, y: 0.28}, t: W('c1-1', 'virus')}}),
-    k('muoi', w('c1-1', 'virus này'), {callout: {text: 'Muỗi vằn Aedes', at: {x: 0.5, y: 0.5}, box: {x: 0.8, y: 0.22}, t: W('c1-1', 'tên khoa học')}}),
+    k('virus', w('c1-1', 'do'), {callout: {text: 'Virus dengue', at: {x: 0.5, y: 0.375}, box: {x: 0.8, y: 0.28}, t: W('c1-1', 'virus')}}),
+    k('muoi', w('c1-1', 'virus này'), {y: 0.42, callout: {text: 'Muỗi vằn Aedes', at: {x: 0.57, y: 0.29}, box: {x: 0.86, y: 0.46}, t: W('c1-1', 'tên khoa học')}}),
   ],
   'c1-2': [k('muoiHut'), k('tayNguoiNha', w('c1-2', 'bệnh lây')), k('giuongMan', w('c1-2', 'vì vậy'))],
   'c1-3': [
@@ -140,9 +140,9 @@ const NHIP_GOC: Record<string, Khung[]> = {
     k('nongNong', w('c1-3', 'từ')),
     k('anhTrang', w('c1-3', 'và chúng'), {x: 0.3, y: 0.45, s0: 1.6, s1: 1.75}),
   ],
-  'c1-4': [k('virus'), k('khangThe', w('c1-4', 'mắc'), {x: 0.35, y: 0.5, s0: 1.85, s1: 2}), k('virus', w('c1-4', 'nhưng'), {x: 0.45, y: 0.5, s0: 1.12, s1: 1.28}), k('nguoiSot', w('c1-4', 'nên'), {x: 0.6, y: 0.45, s0: 1.5, s1: 1.6})],
+  'c1-4': [k('virus'), k('khangThe', w('c1-4', 'mắc'), {x: 0.45, y: 0.4, s0: 1.35, s1: 1.5}), k('virus', w('c1-4', 'nhưng'), {x: 0.45, y: 0.5, s0: 1.12, s1: 1.28}), k('nguoiSot', w('c1-4', 'nên'), {x: 0.6, y: 0.45, s0: 1.5, s1: 1.6})],
   'c1-5': [k('diaCau', undefined, {x: 0.3, y: 0.4, s0: 0.95, s1: 1.05}), k('dayGiuong', w('c1-5', 'năm')), k('diaCau', w('c1-5', 'với'), {x: 0.3, y: 0.4, s0: 1.05, s1: 0.95})],
-  'c1-6': [k('maiNha'), k('dayGiuong', w('c1-6', 'khu vực'), {x: 0.55}), k('hanhLang', w('c1-6', 'và ba')), k('giuongCot', w('c1-6', 'trong đó')), k('khangThe', w('c1-6', 'năm', 1), {x: 0.35, y: 0.5, s0: 1.7, s1: 1.55})],
+  'c1-6': [k('maiNha'), k('dayGiuong', w('c1-6', 'khu vực'), {x: 0.55}), k('hanhLang', w('c1-6', 'và ba')), k('giuongCot', w('c1-6', 'trong đó')), k('muoiHut', w('c1-6', 'năm', 1))],
   'c1-7': [k('binhMinh'), k('ongNghe', w('c1-7', 'thấp')), k('phongKhach', w('c1-7', 'nhưng'))],
   /* chương 2 */
   'c2-1': [k('nhietKe'), k('anBung', w('c2-1', 'giai đoạn nguy')), k('phongSang', w('c2-1', 'và giai đoạn')), k('nguoiSot', w('c2-1', 'nhớ'))],
@@ -150,7 +150,7 @@ const NHIP_GOC: Record<string, Khung[]> = {
   'c2-3': [k('remNang'), k('nhietKe', w('c2-3', 'đây')), k('anBung', w('c2-3', 'nhưng'))],
   'c2-4': [
     k('machBt'),
-    k('roRi', w('c2-4', 'thoát'), {callout: {text: 'Huyết tương thoát ra', at: {x: 0.55, y: 0.45}, box: {x: 0.8, y: 0.22}, t: W('c2-4', 'thoát') + 0.2}}),
+    k('roRi', w('c2-4', 'thoát'), {callout: {text: 'Huyết tương thoát ra', at: {x: 0.67, y: 0.55}, box: {x: 0.72, y: 0.75}, t: W('c2-4', 'thoát') + 0.2}}),
     k('dongHoHA', w('c2-4', 'huyết áp')),
     k('dongHoCat', w('c2-4', 'giai đoạn này', 1)),
     k('truyenDich', w('c2-4', 'nhưng')),
@@ -161,11 +161,11 @@ const NHIP_GOC: Record<string, Khung[]> = {
   'c3-1': [k('hanhLang'), k('dongHoCat', w('c3-1', 'theo')), k('nguoiSot', w('c3-1', 'nên'))],
   'c3-2': [
     k('anBung'),
-    k('gan', w('c3-2', 'nhất'), {callout: {text: 'Đau bụng, nhất là bên phải dưới sườn', at: {x: 0.5, y: 0.5}, box: {x: 0.66, y: 0.22}, t: W('c3-2', 'nhất') + 0.2}}),
+    k('gan', w('c3-2', 'nhất'), {callout: {text: 'Đau bụng, nhất là bên phải dưới sườn', at: {x: 0.4, y: 0.39}, box: {x: 0.76, y: 0.66}, t: W('c3-2', 'nhất') + 0.2}}),
     k('chauNhua', w('c3-2', 'nôn')),
   ],
   'c3-3': [k('giayAn'), k('cuaTam', w('c3-3', 'nôn')), k('nguoiSot', w('c3-3', 'người'))],
-  'c3-4': [k('tayLanh'), k('cocTrong', w('c3-4', 'tiểu')), k('giuongDay', w('c3-4', 'gặp'))],
+  'c3-4': [k('tayLanh'), k('cocTrong', w('c3-4', 'tiểu')), k('giuongDay', w('c3-4', 'khi'))],
   'c3-5': [k('anhTrang'), k('dienThoai', w('c3-5', 'hãy'), {x: 0.55, y: 0.55, s0: 1.6, s1: 1.45}), k('hanhLang', w('c3-5', 'đừng'), {x: 0.7, y: 0.5, s0: 1.6, s1: 1.45})],
   'c3-6': [k('xeCapCuu', undefined, {x: 0.7, y: 0.5, s0: 1.55, s1: 1.4}), k('cuaCapCuu', w('c3-6', 'nhưng'))],
   /* chương 4 */
@@ -179,7 +179,7 @@ const NHIP_GOC: Record<string, Khung[]> = {
   'c5-1': [k('giuongCot'), k('manHinh', w('c5-1', 'nếu bệnh')), k('bungBau', w('c5-1', 'phụ')), k('tayTreGia', w('c5-1', 'trẻ')), k('banDau', w('c5-1', 'người có'))],
   'c5-2': [k('kyVB'), k('tayCuGia', w('c5-2', 'nêu')), k('tayTreGia', w('c5-2', 'so với')), k('phongAm', w('c5-2', 'nếu')), k('doHA', w('c5-2', 'hãy'))],
   'c5-3': [
-    k('truyenDich', undefined, {callout: {text: 'Bù dịch đúng lượng, đúng lúc', at: {x: 0.5, y: 0.4}, box: {x: 0.8, y: 0.22}, t: W('c5-3', 'bù')}}),
+    k('truyenDich', undefined, {callout: {text: 'Bù dịch đúng lượng, đúng lúc', at: {x: 0.68, y: 0.3}, box: {x: 0.62, y: 0.16}, t: W('c5-3', 'bù')}}),
     k('chao', w('c5-3', 'nếu')),
     k('buongNho', w('c5-3', 'thì')),
     k('ongMau', w('c5-3', 'lượng', 1)),
