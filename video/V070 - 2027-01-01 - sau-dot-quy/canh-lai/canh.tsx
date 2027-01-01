@@ -628,7 +628,7 @@ const Chuong8 = ({t}: {t: number}) => (
       them={
         <>
           <Chuong t={t} id="c7-1" so={8} />
-          <TieuDeThe t={t} tu={w('c7-1', 'đã')} den={w('c7-1', 'một phân') - 0.2} x={360} y={760} w={1200} text="Đã đột quỵ thì nguy cơ bị lại cao hơn" />
+          <Xep t={t} b="l" y={330} co={52} muc={[{tu: w('c7-1', 'đã'), den: w('c7-1', 'một phân') - 0.2, icon: 'canhBao', text: 'Đã đột quỵ thì nguy cơ bị lại cao hơn', sang: true}]} />
           <TramNguoi t={t} tu={w('c7-1', 'một phân') - 0.1} t11={w('c7-1', 'mười một')} t39={w('c7-1', 'ba mươi')} />
         </>
       }

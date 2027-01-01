@@ -6,7 +6,7 @@ import {CanhAnh, type CameraPose} from '../../src/common/canh-anh';
 import {Cat} from '../../src/common/khuon-lai';
 import {LopPhu, TheAnhMinhHoa} from '../../src/common/khuon-lai-dong';
 import danhSach from '../anh.json';
-import {anh, C, CE} from './moc';
+import {anh, C, CE, DAU_CHUONG, tl} from './moc';
 
 /* Ảnh tra theo tên không số. Đa số ảnh vẽ chủ thể bên phải; `TRAI` là ảnh chủ thể bên trái, `GIUA` chủ thể ở giữa (không lật).
    Khi thẻ nằm cùng bên với chủ thể, ảnh được lật ngang (ảnh không có chữ, không có mặt số đồng hồ). */
@@ -72,13 +72,16 @@ export const HOA_TAN = 0.6;
 export const Chuoi = ({t, id, ca, ben = null, vao = false, keo = false, the}: {t: number; id: string; ca: Ca[]; ben?: Ben; vao?: boolean; keo?: boolean; the?: ReactNode}) => {
   const tu0 = C(id);
   const den = CE(id);
+  // cảnh cuối chương luôn còn ở dưới trong lúc chương sau hoà tan vào, để không có khung đen ở chỗ sang chương
+  const ke = tl.scenes[tl.scenes.findIndex((s) => s.id === id) + 1]?.id;
+  const giu = keo || (ke !== undefined && DAU_CHUONG.includes(ke));
   const bien = ca.map((c, i) => (i === 0 ? tu0 : (c.tu as number)));
   return (
     <>
       {ca.map((c, i) => {
         const a = bien[i];
         const b = i + 1 < ca.length ? bien[i + 1] : den;
-        const duoi = keo && i === ca.length - 1 ? HOA_TAN : 0;
+        const duoi = giu && i === ca.length - 1 ? HOA_TAN : 0;
         if (t < a || t >= b + duoi) return null;
         const bn = c.ben === undefined ? ben : c.ben;
         const d = b + duoi - a;
