@@ -13,7 +13,7 @@ const sm = (a: number, b: number, t: number) => {
   const k = Math.max(0, Math.min(1, (t - a) / (b - a)));
   return k * k * (3 - 2 * k);
 };
-const DAI = 16;
+const DAI = 26;
 /** bán kính lòng mạch tại hoành độ x khi co mức k (0..1) */
 const ban = (x: number, k: number) => 2.3 - 1.0 * k * Math.exp(-((x / 3.2) ** 2));
 
@@ -69,7 +69,7 @@ const Mau = ({t, k, quang}: {t: number; k: number; quang: number}) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({color: '#d8343f', roughness: 0.45, emissive: new THREE.Color('#3a0509'), emissiveIntensity: 0.6}), []);
   const hat = useMemo(() => {
     const r = taoNgauNhien('v072-mau');
-    return Array.from({length: 110}, () => ({x: r() * DAI, y: r() * 2 - 1, z: -r(), q: r() * 6.28, s: 0.3 + 0.08 * r()}));
+    return Array.from({length: 180}, () => ({x: r() * DAI, y: r() * 2 - 1, z: -r(), q: r() * 6.28, s: 0.3 + 0.08 * r()}));
   }, []);
   useLayoutEffect(() => {
     const m = ref.current;
@@ -89,6 +89,26 @@ const Mau = ({t, k, quang}: {t: number; k: number; quang: number}) => {
   return <instancedMesh ref={ref} args={[geo, mat, hat.length]} frustumCulled={false} />;
 };
 
+/* đồng hồ huyết áp: kim đi lên theo mức co mạch, không ghi con số */
+const DongHo = ({k}: {k: number}) => {
+  const goc = -110 + 190 * k;
+  const cung = (a: number, b: number, mau: string) => {
+    const d = (g: number) => `${150 + 112 * Math.sin((g * Math.PI) / 180)} ${150 - 112 * Math.cos((g * Math.PI) / 180)}`;
+    return <path d={`M ${d(a)} A 112 112 0 0 1 ${d(b)}`} fill="none" stroke={mau} strokeWidth={24} />;
+  };
+  return (
+    <svg width={340} height={340} viewBox="0 0 300 300" style={{position: 'absolute', left: 560, top: 1290}}>
+      <circle cx={150} cy={150} r={142} fill="rgba(26,5,10,0.94)" stroke="#fff" strokeWidth={6} />
+      {cung(-120, -20, '#4fae7a')}
+      {cung(-20, 50, MAU.vang)}
+      {cung(50, 120, '#e0454f')}
+      <line x1={150} y1={150} x2={150} y2={52} stroke="#fff" strokeWidth={10} strokeLinecap="round" transform={`rotate(${goc} 150 150)`} />
+      <circle cx={150} cy={150} r={16} fill="#fff" />
+      <text x={150} y={232} textAnchor="middle" fill="#fff" fontFamily={FONT} fontWeight={800} fontSize={30}>HUYẾT ÁP</text>
+    </svg>
+  );
+};
+
 export const Canh3D = ({t}: {t: number}) => {
   const lanh = W(3, 'lạnh');
   const tim = W(3, 'tim');
@@ -104,13 +124,14 @@ export const Canh3D = ({t}: {t: number}) => {
           <ambientLight intensity={0.6} />
           <directionalLight position={[-6, 9, 12]} intensity={2} color="#fff1e6" />
           <directionalLight position={[8, -6, 6]} intensity={0.7} color="#ffb0a0" />
-          <group position={[0, 0.9, 0]} rotation={[0, 0, 0.42]}>
+          <group rotation={[0, 0, 0.98]} scale={1.08}>
             <Thanh k={k} them={0} mau="#8e2432" ro={0.45} />
             <Thanh k={k} them={0.7} mau="#b4414e" ro={0.6} />
             <Mep k={k} />
             <Mau t={t} k={k} quang={quang} />
           </group>
         </ThreeCanvas>
+        <DongHo k={k} />
         <Chip t={t} tu={S(3) - 0.05} den={CE(3)} text="NƯỚC RẤT LẠNH ĐỘT NGỘT" />
         <Hien t={t} tu={tim - 0.1} den={nguoi} style={{position: 'absolute', left: 60, width: 420, top: 960}}>
           <The sang style={{padding: '16px 0', textAlign: 'center', background: 'rgba(26,5,10,0.94)'}}>
