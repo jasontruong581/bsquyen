@@ -1,7 +1,7 @@
 /* V050, chương 2 (Vì sao thận yếu dần) và chương 3 (Dấu hiệu và biến chứng), khuôn v3. c3-6 là cảnh NGHIÊM (tim và đột quỵ): không SFX.
    Danh sách dài hơn 3 dòng được chia trang, chữ giữ nguyên. */
 import {Nguon} from '../../src/common/khuon-lai';
-import {S, W} from './moc';
+import {CE, S, W} from './moc';
 import {N} from './anh-moi';
 import {Chuong, Dau, IMG} from './chung';
 import {Chuoi, mw, Cuon, Xep} from './nhip';
@@ -17,7 +17,7 @@ export const Canh2 = ({t}: {t: number}) => (
       id="c2-1"
       ben="r"
       vao
-      ca={[{anh: N.cauThanViem}, {tu: mw('c2-1', 'đái'), anh: N.doDuong}, {tu: mw('c2-1', 'đái', 1, 0.4), anh: IMG.doHuyetAp}]}
+      ca={[{anh: N.cauThanViem}, {tu: mw('c2-1', 'đái'), anh: N.doDuong}, {tu: CE('c2-1') - 2.6, anh: IMG.doHuyetAp}]}
       the={
         <>
           <Dau t={t} b="r" tu={S('c2-1') + 0.2} y={230} text="Hai nguyên nhân thường gặp nhất ở người lớn" />
@@ -97,9 +97,7 @@ export const Canh2 = ({t}: {t: number}) => (
       ben="r"
       ca={[
         {anh: N.cauThanViem},
-        {tu: mw('c2-5', 'đa', 0, 1.0), anh: N.daNang},
         {tu: mw('c2-5', 'sỏi', 0, 0.1), anh: N.soiThan},
-        {tu: mw('c2-5', 'nhiễm', 0, -0.9), anh: IMG.thuocBoSung},
         {tu: mw('c2-5', 'gan'), anh: N.ganTim},
       ]}
       the={
@@ -126,7 +124,7 @@ export const Canh2 = ({t}: {t: number}) => (
       t={t}
       id="c2-6"
       ben="r"
-      ca={[{anh: N.mayDoHa}, {tu: mw('c2-6', 'bệnh', 0, 0.8), anh: N.moHinhTim}, {tu: mw('c2-6', 'người'), anh: N.baTheHe}]}
+      ca={[{anh: N.mayDoHa}, {tu: mw('c2-6', 'bệnh'), anh: N.baTheHe}]}
       the={
         <>
           <Dau t={t} b="r" tu={S('c2-6') + 0.1} text="Nguy cơ cao hơn nếu có" />
@@ -164,7 +162,7 @@ export const Canh3 = ({t}: {t: number}) => (
       t={t}
       id="c3-1"
       vao
-      ca={[{anh: N.lamViec, ben: 'r'}, {tu: mw('c3-1', 'hầu'), anh: N.baTheHe, ben: 'r'}, {tu: mw('c3-1', 'chính', 0, 0.5), anh: N.ongTrongMay, ben: 'r'}]}
+      ca={[{anh: N.lamViec, ben: 'r'}, {tu: mw('c3-1', 'hầu'), anh: N.baTheHe, ben: 'r'}]}
       the={
         <>
           <Xep
@@ -191,7 +189,6 @@ export const Canh3 = ({t}: {t: number}) => (
       ca={[
         {anh: N.matNgu},
         {tu: mw('c3-2', 'khó'), anh: IMG.nuocTieuBot, ben: null, callouts: [{text: 'Lớp bọt trên nước tiểu', at: {x: 0.47, y: 0.3}, box: {x: 0.8, y: 0.3}, t: W('c3-2', 'nước')}]},
-        {tu: mw('c3-2', 'chán'), anh: N.chuotRut},
       ]}
       the={
         <>
@@ -206,7 +203,7 @@ export const Canh3 = ({t}: {t: number}) => (
               {tu: mw('c3-2', 'nước'), icon: 'bot', text: 'Nước tiểu có bọt'},
               {tu: mw('c3-2', 'sụt'), icon: 'canNang', text: 'Sụt cân'},
               {tu: mw('c3-2', 'chán'), icon: 'khoKhe', text: 'Chán ăn, buồn nôn'},
-              {tu: mw('c3-2', 'chuột'), icon: 'chuotRut', text: 'Chuột rút'},
+              {tu: mw('c3-2', 'chuột', 0, 0.8), icon: 'chuotRut', text: 'Chuột rút'},
             ]}
           />
         </>
@@ -234,7 +231,7 @@ export const Canh3 = ({t}: {t: number}) => (
           muc={[
             {tu: mw('c3-3', 'khó'), icon: 'khoKhe', text: 'Khó thở'},
             {tu: mw('c3-3', 'ngứa'), icon: 'ngua', text: 'Ngứa da'},
-            {tu: mw('c3-3', 'tiểu'), icon: 'trang', text: 'Tiểu đêm nhiều'},
+            {tu: mw('c3-3', 'tiểu', 0, 0.7), icon: 'trang', text: 'Tiểu đêm nhiều'},
           ]}
         />
       }
@@ -244,7 +241,7 @@ export const Canh3 = ({t}: {t: number}) => (
       t={t}
       id="c3-4"
       ben="r"
-      ca={[{anh: N.tuHoi}, {tu: mw('c3-4', 'không', 1), anh: N.motOng}, {tu: mw('c3-4', 'xét', 0, 0.5), anh: N.phongXn}]}
+      ca={[{anh: N.tuHoi}, {tu: mw('c3-4', 'không', 1), anh: N.mayXn}]}
       the={
         <>
           <Xep
@@ -266,7 +263,7 @@ export const Canh3 = ({t}: {t: number}) => (
       t={t}
       id="c3-5"
       ben="l"
-      ca={[{anh: N.thanTonThuong}, {tu: mw('c3-5', 'kéo', 0, 0.5), anh: N.hongCau}, {tu: mw('c3-5', 'xương'), anh: N.xuongXop}]}
+      ca={[{anh: N.thanTonThuong}, {tu: mw('c3-5', 'kéo', 0, 0.75), anh: N.hongCau}, {tu: mw('c3-5', 'xương'), anh: N.xuongXop}]}
       the={
         <>
           <Dau t={t} b="l" tu={S('c3-5') + 0.1} icon="giot" text="Chất thải và nước ứ lại trong cơ thể" co={38} />
@@ -278,7 +275,7 @@ export const Canh3 = ({t}: {t: number}) => (
               {tu: mw('c3-5', 'thiếu'), icon: 'thieuMau', text: 'Thiếu máu'},
               {tu: mw('c3-5', 'xương'), icon: 'xuong', text: 'Xương yếu đi'},
               {tu: mw('c3-5', 'kali'), icon: 'kali', text: 'Kali máu tăng'},
-              {tu: mw('c3-5', 'dễ'), icon: 'nhiemTrung', text: 'Dễ nhiễm trùng'},
+              {tu: mw('c3-5', 'dễ', 0, 0.5), icon: 'nhiemTrung', text: 'Dễ nhiễm trùng'},
             ]}
           />
         </>
@@ -293,7 +290,7 @@ export const Canh3 = ({t}: {t: number}) => (
       ca={[
         {anh: N.timMach, ben: 'l'},
         {tu: mw('c3-6', 'vì'), anh: N.timVaThan, ben: 'l'},
-        {tu: mw('c3-6', 'kênh'), anh: N.xemDienThoai, ben: 'r'},
+        {tu: CE('c3-6') - 2.6, anh: N.xemDienThoai, ben: 'r'},
       ]}
       the={
         <>

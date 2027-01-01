@@ -4,7 +4,7 @@ import {Hien, MAU, Nguon} from '../../src/common/khuon-lai';
 import {TheNhe, ThuocDo} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
-import {S, W} from './moc';
+import {CE, S, W} from './moc';
 import {N} from './anh-moi';
 import {Chuong, Dau, IMG} from './chung';
 import {Chuoi, mw, Xep} from './nhip';
@@ -35,7 +35,7 @@ const BangGiaiDoan = ({t}: {t: number}) => {
   const hR = 130;
   return (
     <>
-      <Hien t={t} tu={S('c4-6') + 0.1} dy={0} style={{position: 'absolute', left: x0 - 18, top: y0 - 22, width: wH + 5 * wC + 26, height: 670}}>
+      <Hien t={t} tu={tuCot - 0.15} dy={0} style={{position: 'absolute', left: x0 - 18, top: y0 - 22, width: wH + 5 * wC + 26, height: 670}}>
         <TheNhe style={{width: '100%', height: '100%', background: 'rgba(26,5,10,0.78)'}}>{null}</TheNhe>
       </Hien>
       {Array.from({length: 5}, (_, c) => {
@@ -125,7 +125,7 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-1"
       vao
       ca={[
-        {anh: N.phongXn},
+        {anh: N.mayXn},
         {
           tu: mw('c4-1', 'được', 0, 0.3),
           anh: IMG.xetNghiem,
@@ -170,6 +170,7 @@ export const Canh4 = ({t}: {t: number}) => (
       the={
         <>
           <TenSoDo t={t} tu={S('c4-3') + 0.1} text="eGFR cho biết thận đang lọc máu tốt đến đâu" />
+          <Hien t={t} tu={W('c4-3', 'từ') - 0.15} dy={0} style={{position: 'absolute', left: 0, top: 0}}>
           <ThuocDo
             t={t}
             x={770}
@@ -188,6 +189,7 @@ export const Canh4 = ({t}: {t: number}) => (
             ]}
             con={{tuV: 0.9, denV: 0.07, t0: W('c4-3', 'từ'), dai: W('c4-3', 'từ', 1) + 2.4 - W('c4-3', 'từ')}}
           />
+          </Hien>
           <Nguon t={t} tu={W('c4-3', 'Theo')} text="NIDDK (NIH); thước không vẽ đúng tỉ lệ" />
         </>
       }
@@ -197,7 +199,7 @@ export const Canh4 = ({t}: {t: number}) => (
       t={t}
       id="c4-4"
       ca={[
-        {anh: N.cocTrenBan, ben: 'r', k: <Xep t={t} b="r" y={380} co={44} muc={[{tu: W('c4-4', 'đo'), icon: 'coc', text: 'UACR: albumin so với creatinine trong nước tiểu', sang: true}]} />},
+        {anh: IMG.nuocTieuBot, ben: 'r', at: {x: 0.62, y: 0.5}, k: <Xep t={t} b="r" y={380} co={44} muc={[{tu: W('c4-4', 'đo'), icon: 'coc', text: 'UACR: albumin so với creatinine trong nước tiểu', sang: true}]} />},
         {
           tu: mw('c4-4', 'albumin', 1),
           anh: IMG.albumin,
@@ -225,6 +227,7 @@ export const Canh4 = ({t}: {t: number}) => (
       the={
         <>
           <TenSoDo t={t} tu={S('c4-5') + 0.1} text="UACR: albumin trong nước tiểu" />
+          <Hien t={t} tu={W('c4-5', 'UACR') - 0.15} dy={0} style={{position: 'absolute', left: 0, top: 0}}>
           <ThuocDo
             t={t}
             x={770}
@@ -239,6 +242,7 @@ export const Canh4 = ({t}: {t: number}) => (
             moc={[{v: 0.4, nhan: '30', t: W('c4-5', 'từ')}]}
             con={{tuV: 0.95, denV: 0.16, t0: W('c4-5', 'từ'), dai: 2.2}}
           />
+          </Hien>
           <Nguon t={t} tu={S('c4-5') + 0.8} text="NIDDK (NIH); thước không vẽ đúng tỉ lệ" />
         </>
       }
@@ -249,7 +253,7 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-6"
       ben="r"
       rong
-      ca={[{anh: N.kinhLup}, {tu: mw('c4-6', 'còn'), anh: IMG.thanHaiBen}, {tu: mw('c4-6', 'và'), anh: N.cauThanGan}]}
+      ca={[{anh: IMG.bacSi, ben: null}, {tu: W('c4-6', 'năm') - 0.3, anh: N.kinhLup}, {tu: mw('c4-6', 'còn'), anh: IMG.thanHaiBen}, {tu: mw('c4-6', 'và'), anh: N.cauThanGan}]}
       the={
         <>
           <BangGiaiDoan t={t} />
@@ -294,9 +298,9 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-8"
       ca={[
         {anh: N.doDuong, ben: 'r'},
-        {tu: mw('c4-8', 'nên', 0, 0.6), anh: N.goiLich, ben: 'r'},
+        {tu: mw('c4-8', 'nên', 0, 0.95), anh: N.goiLich, ben: 'r'},
         {tu: mw('c4-8', 'người', 1), anh: N.doHaNha, ben: 'l'},
-        {tu: mw('c4-8', 'nên', 1), anh: N.tuVanGiaDinh, ben: 'l'},
+        {tu: CE('c4-8') - 2.6, anh: N.tuVanGiaDinh, ben: 'l'},
       ]}
       the={
         <>

@@ -15,8 +15,8 @@ import {Chuoi, mw, pn, Cuon, Xep} from './nhip';
 export const tKet = () => S('c7-5') - 0.2;
 
 /** Thẻ "115" ở đầu khối bên phải của c6-4 và c6-5 */
-const The115 = ({t, tu}: {t: number; tu: number}) => (
-  <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: pn('r').x, top: 140, width: pn('r').w}}>
+const The115 = ({t, tu, top = 140}: {t: number; tu: number; top?: number}) => (
+  <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: pn('r').x, top, width: pn('r').w}}>
     <TheNhe style={{borderColor: MAU.do, padding: '16px 30px', display: 'flex', alignItems: 'center', gap: 28, background: 'rgba(26,5,10,0.86)', boxShadow: '0 0 40px rgba(255,90,77,0.4)'}}>
       <BieuTuong ten="xeCapCuu" size={110} color={MAU.do} width={3} />
       <Chu style={{fontWeight: 900, fontSize: 130, lineHeight: 1, color: MAU.do}}>115</Chu>
@@ -204,7 +204,7 @@ export const Canh5 = ({t}: {t: number}) => (
       t={t}
       id="c5-9"
       ben="l"
-      ca={[{anh: N.muoi}, {tu: mw('c5-9', 'mức'), anh: N.rauQua}, {tu: mw('c5-9', 'đừng'), anh: N.nauAn}, {tu: mw('c5-9', 'hãy'), anh: N.chuyenVien}]}
+      ca={[{anh: N.bepRau}, {tu: mw('c5-9', 'đừng'), anh: N.nauAn}, {tu: mw('c5-9', 'hãy'), anh: N.chuyenVien}]}
       the={
         <>
           <Cuon
@@ -288,7 +288,7 @@ export const Canh6 = ({t}: {t: number}) => (
       id="c6-1"
       ben="r"
       vao
-      ca={[{anh: N.goiLich}, {tu: mw('c6-1', 'bệnh'), anh: N.moHinhTim}, {tu: mw('c6-1', 'mà', 0, 0.8), anh: N.sieuAm}]}
+      ca={[{anh: N.goiLich}, {tu: mw('c6-1', 'bệnh'), anh: N.sieuAm}]}
       the={
         <>
           <Dau t={t} b="r" tu={mw('c6-1', 'nếu')} text="Nên xét nghiệm thận nếu có" />
@@ -313,7 +313,7 @@ export const Canh6 = ({t}: {t: number}) => (
       t={t}
       id="c6-2"
       ben="l"
-      ca={[{anh: N.matNgu}, {tu: mw('c6-2', 'đi', 1, 0.3), anh: N.demPhongNgu}, {tu: mw('c6-2', 'ngứa', 0, 0.4), anh: N.ngua}]}
+      ca={[{anh: N.matNgu}, {tu: mw('c6-2', 'đi', 1, 0.3), anh: N.demPhongNgu}]}
       the={
         <>
           <Cuon
@@ -364,12 +364,14 @@ export const Canh6 = ({t}: {t: number}) => (
       ]}
       the={
         <>
-          <The115 t={t} tu={S('c6-4') + 0.1} />
-          <Dau t={t} b="r" tu={mw('c6-4', 'nếu')} y={340} text="Nếu có một trong các dấu hiệu" co={36} red />
-          <Cuon
+          <The115 t={t} tu={S('c6-4') + 0.1} top={108} />
+          <Dau t={t} b="r" tu={mw('c6-4', 'nếu')} y={288} text="Nếu có một trong các dấu hiệu" co={36} red />
+          <Xep
             t={t}
             b="r"
-            y={450} co={36}
+            y={386}
+            gap={12}
+            co={34}
             muc={[
               {tu: mw('c6-4', 'khó'), text: 'Khó thở nhiều hoặc đau ngực', do: true},
               {tu: mw('c6-4', 'lú'), text: 'Lú lẫn, lơ mơ', do: true},
@@ -415,7 +417,7 @@ export const Canh7 = ({t}: {t: number}) => (
       id="c7-1"
       ben="r"
       vao
-      ca={[{anh: N.moHo}]}
+      ca={[{anh: IMG.banTayThan}]}
       the={<Xep t={t} b="r" y={400} co={46} muc={[{tu: S('c7-1') + 0.3, icon: 'than', text: 'Thận làm việc lặng lẽ, bệnh thường không báo trước', sang: true}]} />}
       ruyBang={<Chuong t={t} id="c7-1" so={7} />}
     />
@@ -424,7 +426,7 @@ export const Canh7 = ({t}: {t: number}) => (
       t={t}
       id="c7-2"
       ben="r"
-      ca={[{anh: N.ongTrongMay}, {tu: mw('c7-2', 'nhất'), anh: N.ongVaLich}, {tu: mw('c7-2', 'hai'), anh: N.mayDoHa}, {tu: mw('c7-2', 'ba', 1), anh: N.hoSo}]}
+      ca={[{anh: N.ongTrongMay}, {tu: mw('c7-2', 'nhất'), anh: N.ongVaLich}, {tu: mw('c7-2', 'hai', 0, 0.55), anh: N.mayDoHa}, {tu: mw('c7-2', 'ba', 1), anh: N.hoSo}]}
       the={
         <>
           <Dau t={t} b="r" tu={S('c7-2') + 0.1} text="Hãy nhớ ba việc" />

@@ -2,7 +2,7 @@
   "model": "gpt-image-2.6-sunburst",
   "size": "1536x1024",
   "quality": "medium",
-  "style": "Photorealistic medical illustration for a calm educational health video, deep dark wine-red background, soft rim lighting, shallow depth of field, anatomically accurate, wide horizontal 3:2 composition, keep the bottom 15% low-detail, reassuring tone, no gore, no blood splatter, no patient faces, no visible faces, no text, no letters, no numbers, no labels, no watermark, no logos.",
+  "style": "Photorealistic warm cinematic photograph for a calm educational health video, soft warm lamp and window light with deep wine-red and amber accents, wide horizontal 3:2 composition, a real detailed environment fills the entire frame edge to edge, never a plain, empty or solid-colour backdrop, natural depth of field with the surroundings still recognisable, keep the bottom 12% uncluttered, reassuring tone, no gore, no blood splatter, no visible faces (people only from behind or as hands and torso), no text, no letters, no numbers, no labels, no watermark, no logos, no readable screens.",
   "items": [
     {
       "file": "01-hai-qua-than.png",
@@ -335,6 +335,122 @@
     {
       "file": "82-chia-se-phai.png",
       "prompt": "Two adults of different ages seen from behind sitting together on a sofa looking at one smartphone, warm light, screen content not readable. Subject in the right third of the frame. Composition: the main subject sits entirely in the RIGHT third of the frame; the left two thirds are calm, softly lit, low-detail deep wine-red background (a text card will be placed there)."
+    },
+    {
+      "file": "83-lam-viec-trai.png",
+      "prompt": "A woman seen from behind working late at a wooden desk with a laptop and a warm desk lamp in a cosy home study with bookshelves, a window with evening city lights, plants. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "84-do-duong-trai.png",
+      "prompt": "Close view of an older adult's hands doing a finger-prick blood sugar test with a glucose meter at a kitchen table, with a teacup, fruit bowl and a sunny kitchen with shelves behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "85-pho-dong-trai.png",
+      "prompt": "Many Vietnamese adults seen from behind walking along a lively tree-lined city street at golden hour, motorbikes parked, shop awnings and warm street lamps, no signs. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "86-dia-cau-trai.png",
+      "prompt": "A large detailed desk globe showing Asia on a wooden library desk with stacked books, a brass lamp and tall bookshelves. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "87-lay-mau-phai.png",
+      "prompt": "A nurse's gloved hands drawing blood from a patient's forearm on an armrest in a bright clinic sampling room, with a tube rack, trolley, cabinets and a window behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "88-bac-si-mo-hinh-trai.png",
+      "prompt": "A doctor in a white coat, seen from the neck down, pointing with a pen at a large anatomical kidney model on the desk of a consulting room with anatomy books, a lamp, a plant and a cabinet. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "89-ghi-chep-trai.png",
+      "prompt": "Close view of a person's hands writing in an open notebook with blank pages on a wooden table, a cup of tea, reading glasses, a potted plant and a softly lit living room behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "90-to-lich-phai.png",
+      "prompt": "A blank spiral desk calendar with pages turning on a wooden desk beside a pen, glasses and a tea cup, a home office with shelves and a window behind, every page completely blank. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "91-ong-mau-trai.png",
+      "prompt": "A rack of several purple-capped blood sample tubes on a laboratory bench, large in frame, with a microscope, pipettes, glassware shelves and a technician from behind in the lab. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "92-tu-van-phai.png",
+      "prompt": "A doctor in a white coat explaining to an older patient and an adult daughter across a desk, all seen from behind or shoulders down, in a warm consulting room with shelves, a lamp, a window and plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "93-bac-si-xem-phai.png",
+      "prompt": "A doctor seen from behind over the shoulder reading blank paper results at a desk in a clinic office with a switched-off monitor, filing shelves, a lamp and a window. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "94-xe-cap-cuu-trai.png",
+      "prompt": "A white ambulance with glowing blue and red lights stopped at the lit entrance of a hospital emergency bay at night, wet pavement, building lights, trees and a stretcher ready. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "95-mat-ngu-phai.png",
+      "prompt": "A middle-aged man lying awake at night in bed seen from behind with his forearm on his forehead, a bedroom with a lamp, nightstand with a glass of water, curtains and moonlit window. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "96-tu-hoi-trai.png",
+      "prompt": "A middle-aged man seen from behind standing by a large window at dusk with a hand on his chin, in a living room with a sofa, lamp, bookshelf and city view. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "97-goi-lich-trai.png",
+      "prompt": "A nurse's hands holding a telephone handset and writing in an appointment notebook at a clinic reception desk, with a computer turned away, files, flowers and a waiting area behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "98-ho-so-trai.png",
+      "prompt": "A doctor's hands holding a folder of blank papers, seen from the neck down, in a hospital records office with shelves of folders, a desk lamp and a window. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "99-tui-thuoc-phai.png",
+      "prompt": "Hands taking blank white medicine boxes and blister packs out of a fabric bag onto a family dining table, a kitchen with cabinets and warm window light behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "100-giam-dau-phai.png",
+      "prompt": "Unlabelled blister packs of pills and capsules, a full glass of water and a crumpled tissue on a bedside table, a bedroom with a lamp, pillows and curtains behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "101-duoc-si-phai.png",
+      "prompt": "A pharmacist in a white coat, shoulders down, handing a blank white medicine box to a customer's hand across a pharmacy counter, with softly blurred shelves of unlabelled boxes filling the room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "102-xem-dien-thoai-trai.png",
+      "prompt": "A woman seen from behind over the shoulder holding a smartphone with a softly glowing blank screen, curled on a sofa in a warm living room with cushions, a lamp, plants and a bookshelf. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "103-may-xn-trai.png",
+      "prompt": "A laboratory technician's gloved hands loading a rack of blood tubes into a large modern analyser machine, a busy clinical laboratory with benches, instruments and shelves behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "104-do-ha-nha-phai.png",
+      "prompt": "An older woman's arm in a blood pressure cuff connected to a home monitor with a blank screen on a table, shoulders down, a family living room with a sofa, lamp, photos turned away and plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "105-chia-se-phai.png",
+      "prompt": "A young woman and a grey-haired mother seen from behind sitting on a sofa looking together at a phone, a warm family living room with lamp, shelves, plants and window. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "106-nghi-ngoi-phai.png",
+      "prompt": "A woman seen from behind resting in an armchair with a cup of warm tea, a cosy living room at evening with a lamp, bookshelf, plants, a window and a blanket. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "107-di-bo-phai.png",
+      "prompt": "A middle-aged man seen from behind walking on a sunny park path with large trees, flower beds, benches, a lake and soft morning light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "108-dieu-thuoc-phai.png",
+      "prompt": "A clear glass ashtray with two broken cigarettes on a wooden balcony table, large in frame, with potted plants, a chair and an evening cityscape behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "109-sieu-am-trai.png",
+      "prompt": "A sonographer's gloved hand holding an ultrasound probe on a patient's side lower back, in an examination room with an ultrasound machine showing a grey scan image, a bed, curtain and cabinets. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "110-ba-the-he-trai.png",
+      "prompt": "A grandmother, mother and young daughter seen from behind sitting close together on a sofa in a warm family living room with lamp, shelves and plants. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "111-bep-rau-phai.png",
+      "prompt": "A kitchen counter with a basket of fresh vegetables and fruit, a small bowl of salt with a wooden spoon and a bottle of fish sauce, a warm family kitchen with tiles, shelves, pots and a window. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
     }
   ]
 }

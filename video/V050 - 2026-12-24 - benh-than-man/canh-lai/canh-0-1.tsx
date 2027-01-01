@@ -49,7 +49,6 @@ export const Canh0 = ({t}: {t: number}) => (
       ca={[
         {anh: N.lamViec, ben: null},
         {tu: mw('c0-2', 'theo'), anh: N.phoDong, ben: 'r'},
-        {tu: mw('c0-2', 'người', 1), anh: N.moHo, ben: 'r'},
       ]}
       the={
         <>
@@ -187,7 +186,6 @@ export const Canh1 = ({t}: {t: number}) => (
       ca={[
         {anh: N.toLich, ben: 'l'},
         {tu: mw('c1-4', 'những'), anh: N.ongVaLich, ben: 'r'},
-        {tu: mw('c1-4', 'phải'), anh: N.motOng, ben: 'r'},
         {tu: mw('c1-4', 'vì'), anh: N.layMau, ben: 'l'},
       ]}
       the={
