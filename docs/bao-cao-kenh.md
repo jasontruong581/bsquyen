@@ -1,7 +1,7 @@
 # Báo cáo kênh tuần
 
-Sáng thứ Hai (08:30 giờ VN), GitHub Actions mở một **issue "Báo cáo kênh tuần dd/mm – dd/mm/yyyy"** cho tuần vừa xong
-(thứ Hai–Chủ nhật). Mục đích: có số liệu để chọn hướng phát triển kênh **bền vững**, vừa đem thêm kiến thức cho người
+Sáng thứ Tư (hẹn 02:17 giờ VN, GitHub có hôm chạy trễ vài tiếng), GitHub Actions mở một **issue "Báo cáo kênh tuần dd/mm – dd/mm/yyyy"** cho tuần vừa xong
+(thứ Hai–Chủ nhật). Chạy thứ Tư để số liệu YouTube của Chủ nhật đã về đủ và kịp cho buổi chọn chủ đề tối thứ Tư. Mục đích: có số liệu để chọn hướng phát triển kênh **bền vững**, vừa đem thêm kiến thức cho người
 xem, vừa làm nền cho việc kiếm tiền sau này. Issue là bản lưu lâu dài.
 
 - Workflow: `.github/workflows/bao-cao-kenh.yml`
@@ -41,6 +41,15 @@ Phần nào không lấy được (thiếu quyền, Meta đổi tên chỉ số�
 Actions → **Báo cáo kênh tuần** → Run workflow. Mặc định `tao_issue` tắt: báo cáo hiện trong **tóm tắt của lần chạy**, không mở issue.
 Bật `tao_issue` để mở issue thật (chạy lại cùng tuần không mở issue thứ hai). Hoặc chạy trên máy có `.env` và `secrets/`:
 `node scripts/bao-cao-kenh.mjs --den-ngay=2027-01-03`.
+
+## Nhịp làm việc mỗi tuần
+
+| Khi nào | Việc |
+|---|---|
+| Sáng thứ Tư | Issue báo cáo tự mở |
+| Tối thứ Tư | Đọc báo cáo, chọn chủ đề và dạng video, duyệt kịch bản |
+| Tối thứ Năm | Đọc giọng, làm hình, dựng |
+| Tối thứ Sáu | Xem bản dựng, sửa, duyệt, hẹn đăng |
 
 ## Cách đọc để chọn hướng đi
 

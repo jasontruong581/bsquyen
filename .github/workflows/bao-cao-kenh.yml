@@ -1,11 +1,12 @@
 name: Báo cáo kênh tuần
 
-# Sáng thứ Hai (08:30 giờ VN) mở một GitHub issue "Báo cáo kênh tuần dd/mm – dd/mm/yyyy" cho tuần vừa xong:
+# Sáng thứ Tư mở một GitHub issue "Báo cáo kênh tuần dd/mm – dd/mm/yyyy" cho tuần vừa xong:
 # YouTube (Analytics + Data API) đặt cạnh Facebook cùng một video, kèm điểm cần để ý và tiến độ kiếm tiền.
 # Chi tiết: docs/bao-cao-kenh.md. Issue là bản lưu lâu dài, như báo cáo tháng.
 on:
   schedule:
-    - cron: "30 1 * * 1" # 01:30 UTC thứ Hai = 08:30 giờ VN
+    # 19:17 UTC thứ Ba = 02:17 thứ Tư giờ VN. Đặt sớm vì GitHub có hôm chạy trễ gần 7 tiếng; chủ kênh đọc tối thứ Tư.
+    - cron: "17 19 * * 2"
   workflow_dispatch:
     inputs:
       den_ngay:
