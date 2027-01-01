@@ -6,9 +6,7 @@ import {DauThuongHieu} from '../../src/common/khuon-lai';
 import {Captions} from '../../src/common/overlays';
 import {FPS} from '../../src/timeline';
 import {AmThanh} from './am-thanh';
-import {Canh01, Canh1} from './canh-0-1';
-import {Canh2, Canh3} from './canh-2-3';
-import {Canh4, Canh5, Canh6, Canh7} from './canh-4-7';
+import {Canh} from './canh';
 import {S, tl} from './moc';
 
 export const idFb = 'V045-full-fb';
@@ -22,14 +20,7 @@ export const BanDayDu = ({hienPhuDe}: {hienPhuDe: boolean}) => {
   const ket = S('c7-6') - 0.2; // từ màn kết: ẩn dấu thương hiệu
   return (
     <AbsoluteFill style={{background: '#1a0508'}}>
-      <Canh01 t={t} />
-      <Canh1 t={t} />
-      <Canh2 t={t} />
-      <Canh3 t={t} />
-      <Canh4 t={t} />
-      <Canh5 t={t} />
-      <Canh6 t={t} />
-      <Canh7 t={t} />
+      <Canh t={t} />
       <DauThuongHieu t={t} den={ket} />
       {hienPhuDe && <Captions t={t} tl={tl} wide />}
       <AmThanh />

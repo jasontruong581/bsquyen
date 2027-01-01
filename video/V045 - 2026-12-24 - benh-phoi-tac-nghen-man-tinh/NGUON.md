@@ -146,3 +146,9 @@ Ngày truy cập tất cả nguồn: **24/12/2026**, trừ khi ghi khác. Khuôn
 ## Âm thanh
 
 Nhạc chương 0–1 "Odyssey" và chương 2 "Northern Glade" – Kevin MacLeod (incompetech.com), CC BY 4.0: mỗi bài một dòng trong caption. Các bài khác là Mixkit Music Free, không ghi công (`docs/video-nhac-sfx.md`, catalog `video/public/music/danh-muc-nhac.json`). Hiệu ứng: SFX trong catalog (`danh-muc-sfx.json`), không SFX vui quanh cảnh c2-6 và các cảnh về tử vong.
+
+## Thẻ hình sửa ngày 02/01/2027
+
+| Cảnh | Thẻ | Nguồn |
+|---|---|---|
+| c5-5 | "Cúm: tiêm mỗi năm" (lời đọc giữ nguyên) | CDC Hoa Kỳ: "Everyone 6 months and older should get a flu vaccine every season" |
