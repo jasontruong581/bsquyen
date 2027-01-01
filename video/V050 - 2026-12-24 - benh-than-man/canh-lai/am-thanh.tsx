@@ -62,7 +62,7 @@ const sfx = (): Sfx[] =>
     {t: W('c1-4', 'Vì'), src: 'window-open-01'},
     {t: W('c1-5', 'khoảng'), src: 'thump-soft-01'},
     {t: W('c1-6', 'khoảng'), src: 'thump-soft-01'},
-    {t: W('c1-6', 'tương'), src: 'pop-01'},
+    {t: W('c1-6', 'mắc'), src: 'pop-01'},
     {t: E('c1-7') + 0.2, src: 'chime-soft-01'},
     // chương 2
     {t: S('c2-1'), src: 'swoosh-core-01'},
@@ -136,8 +136,7 @@ const sfx = (): Sfx[] =>
     {t: W('c4-7', 'các'), src: 'pop-01'},
     {t: W('c4-8', 'đái'), src: 'window-open-01'},
     {t: W('c4-8', 'tăng'), src: 'pop-01'},
-    {t: W('c4-8', 'tim'), src: 'pop-01'},
-    {t: W('c4-8', 'nhà'), src: 'pop-01'},
+    {t: W('c4-8', 'yếu'), src: 'pop-01'},
     {t: W('c4-9', 'so'), src: 'pop-01'},
     {t: W('c4-9', 'xu'), src: 'tick-soft-01'},
     // chương 5

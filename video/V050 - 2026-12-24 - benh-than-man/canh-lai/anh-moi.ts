@@ -64,5 +64,6 @@ export const N = {
   xeCapCuu: '94-xe-cap-cuu-trai.png',
   hanhLangCc: '80-hanh-lang-cc-trai.png',
   tayMoHinh: '81-tay-mo-hinh-trai.png',
+  doHaNhaLat: 'lat-104-do-ha-nha-phai.png',
   chiaSe: '105-chia-se-phai.png', mayXn: '103-may-xn-trai.png', bepRau: '111-bep-rau-phai.png',
 } as const;

@@ -4,7 +4,7 @@ import {Hien, MAU, Nguon} from '../../src/common/khuon-lai';
 import {TheNhe, ThuocDo} from '../../src/common/khuon-lai-them';
 import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
-import {CE, S, W} from './moc';
+import {S, W} from './moc';
 import {N} from './anh-moi';
 import {Chuong, Dau, IMG} from './chung';
 import {Chuoi, mw, Xep} from './nhip';
@@ -166,7 +166,7 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-3"
       ben="r"
       rong
-      ca={[{anh: N.cauThanGan}, {tu: mw('c4-3', 'theo'), anh: IMG.cauThan}, {tu: mw('c4-3', 'từ'), anh: N.thanTeo}]}
+      ca={[{anh: N.cauThanGan}, {tu: mw('c4-3', 'theo'), anh: IMG.cauThan}, {tu: mw('c4-3', 'từ'), anh: N.thanTeo}, {tu: mw('c4-3', 'Mức'), anh: N.soiThan}]}
       the={
         <>
           <TenSoDo t={t} tu={S('c4-3') + 0.1} text="eGFR cho biết thận đang lọc máu tốt đến đâu" />
@@ -179,17 +179,21 @@ export const Canh4 = ({t}: {t: number}) => (
             h={100}
             co={32}
             doan={[
-              {tu: 0, den: 0.22, mau: DO, nhan: 'Suy thận', phu: 'từ 15 trở xuống', t: W('c4-3', 'từ', 1)},
+              {tu: 0, den: 0.22, mau: DO, nhan: 'Suy thận', phu: 'dưới 15', t: W('c4-3', 'dưới', 1)},
               {tu: 0.22, den: 0.55, mau: VANG, nhan: 'Có thể là bệnh thận', phu: 'dưới 60', t: W('c4-3', 'dưới')},
               {tu: 0.55, den: 1, mau: XANH_LA, nhan: 'Trong giới hạn bình thường', phu: 'từ 60 trở lên', t: W('c4-3', 'từ')},
             ]}
             moc={[
               {v: 0.55, nhan: '60', t: W('c4-3', 'từ')},
-              {v: 0.22, nhan: '15', t: W('c4-3', 'từ', 1)},
+              {v: 0.22, nhan: '15', t: W('c4-3', 'dưới', 1)},
             ]}
-            con={{tuV: 0.9, denV: 0.07, t0: W('c4-3', 'từ'), dai: W('c4-3', 'từ', 1) + 2.4 - W('c4-3', 'từ')}}
+            con={{tuV: 0.9, denV: 0.07, t0: W('c4-3', 'từ'), dai: W('c4-3', 'dưới', 1) + 2.4 - W('c4-3', 'từ')}}
           />
           </Hien>
+          <Hien t={t} tu={W('c4-3', 'từ')} dy={0} style={{position: 'absolute', left: 740, width: 1140, top: 300, textAlign: 'center', fontFamily: FONT, color: MAU.ham, fontWeight: 800, fontSize: 32, textShadow: '0 2px 10px #000'}}>
+            eGFR tính bằng ml/phút/1,73 m²
+          </Hien>
+          <Dau t={t} b="r" tu={mw('c4-3', 'Mức')} y={710} text="Trên 60 mà nước tiểu có albumin: vẫn có thể là bệnh thận" co={38} />
           <Nguon t={t} tu={W('c4-3', 'Theo')} text="NIDDK (NIH); thước không vẽ đúng tỉ lệ" />
         </>
       }
@@ -223,7 +227,7 @@ export const Canh4 = ({t}: {t: number}) => (
       id="c4-5"
       ben="r"
       rong
-      ca={[{anh: N.cocTrenBan}]}
+      ca={[{anh: N.cocTrenBan}, {tu: mw('c4-5', 'từ'), anh: N.ongTrongMay}]}
       the={
         <>
           <TenSoDo t={t} tu={S('c4-5') + 0.1} text="UACR: albumin trong nước tiểu" />
@@ -236,14 +240,14 @@ export const Canh4 = ({t}: {t: number}) => (
             h={100}
             co={34}
             doan={[
-              {tu: 0, den: 0.4, mau: XANH_LA, nhan: 'Bình thường', phu: '30 mg/g trở xuống', t: W('c4-5', 'UACR')},
-              {tu: 0.4, den: 1, mau: VANG, nhan: 'Cao hơn mức này', phu: 'hỏi bác sĩ để được đánh giá', t: W('c4-5', 'trở')},
+              {tu: 0, den: 0.32, mau: XANH_LA, nhan: 'Mức 1', phu: 'dưới 30 mg/g', t: W('c4-5', 'UACR')},
+              {tu: 0.32, den: 0.68, mau: VANG, nhan: 'Mức 2', phu: '30 đến 300 mg/g', t: W('c4-5', 'từ')},
+              {tu: 0.68, den: 1, mau: DO, nhan: 'Mức 3', phu: 'trên 300 mg/g', t: W('c4-5', 'trên')},
             ]}
-            moc={[{v: 0.4, nhan: '30', t: W('c4-5', 'từ')}]}
-            con={{tuV: 0.95, denV: 0.16, t0: W('c4-5', 'từ'), dai: 2.2}}
+            moc={[{v: 0.32, nhan: '30', t: W('c4-5', 'từ')}, {v: 0.68, nhan: '300', t: W('c4-5', 'trên')}]}
           />
           </Hien>
-          <Nguon t={t} tu={S('c4-5') + 0.8} text="NIDDK (NIH); thước không vẽ đúng tỉ lệ" />
+          <Nguon t={t} tu={S('c4-5') + 0.8} text="Bộ Y tế, QĐ 2388/QĐ-BYT (2024); thước không vẽ đúng tỉ lệ" />
         </>
       }
     />
@@ -296,26 +300,23 @@ export const Canh4 = ({t}: {t: number}) => (
     <Chuoi
       t={t}
       id="c4-8"
-      ca={[
-        {anh: N.doDuong, ben: 'r'},
-        {tu: mw('c4-8', 'nên', 0, 0.95), anh: N.goiLich, ben: 'r'},
-        {tu: mw('c4-8', 'người', 1), anh: N.doHaNha, ben: 'l'},
-        {tu: CE('c4-8') - 2.6, anh: N.tuVanGiaDinh, ben: 'l'},
-      ]}
+      ben="r"
+      ca={[{anh: N.doDuong}, {tu: mw('c4-8', 'tăng'), anh: N.doHaNhaLat}]}
       the={
         <>
-          <Xep t={t} b="r" y={340} co={44} muc={[{tu: mw('c4-8', 'đái', 1), den: mw('c4-8', 'người', 1), icon: 'lich', text: 'Đái tháo đường: kiểm tra thận mỗi năm', phu: 'NIDDK (NIH)', sang: true}]} />
-          <Dau t={t} b="l" tu={mw('c4-8', 'người', 1)} text="Hỏi bác sĩ bao lâu xét nghiệm một lần" />
+          <Dau t={t} b="r" tu={mw('c4-8', 'Theo')} text="Thử máu và nước tiểu mỗi năm 1 lần nếu có" co={40} />
           <Xep
             t={t}
-            b="l"
-            y={340}
+            b="r"
+            y={370}
+            co={44}
             muc={[
+              {tu: mw('c4-8', 'đái'), icon: 'mayDoDuong', text: 'Đái tháo đường'},
               {tu: mw('c4-8', 'tăng'), icon: 'huyetAp', text: 'Tăng huyết áp'},
-              {tu: mw('c4-8', 'tim'), icon: 'tim', text: 'Bệnh tim'},
-              {tu: mw('c4-8', 'nhà'), icon: 'hoSoNguoiThan', text: 'Người nhà bị bệnh thận'},
+              {tu: mw('c4-8', 'yếu'), icon: 'dauHoi', text: 'Yếu tố nguy cơ khác'},
             ]}
           />
+          <Nguon t={t} tu={mw('c4-8', 'Theo')} text="Bộ Y tế, QĐ 2388/QĐ-BYT (2024)" />
         </>
       }
     />

@@ -22,6 +22,7 @@ export const GHEP = new Set<string>([
   '65-bao-ve-than-phai.png',
   '66-duong-ban-an-phai.png',
   '71-nau-an-phai.png',
+  '72-muoi-phai.png',
   '74-chuyen-vien-phai.png',
   '75-mang-bung-trai.png',
   '76-phau-thuat-trai.png',

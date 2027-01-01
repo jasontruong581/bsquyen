@@ -233,15 +233,15 @@ export const Canh1 = ({t}: {t: number}) => (
       t={t}
       id="c1-6"
       ben="l"
-      ca={[{anh: N.buaComGiaDinh}, {tu: mw('c1-6', 'mắc'), anh: N.chiaSe}]}
+      ca={[{anh: N.buaComGiaDinh}]}
       the={
         <>
-          <SoLon t={t} tu={W('c1-6', 'khoảng') - 0.2} so={`${so(dem(t, W('c1-6', 'khoảng'), 1.8, 12.8, 1), 1)}%`} moTa="người trưởng thành ở Việt Nam, khoảng 8,7 triệu người" phu="Ước tính được Hội Lọc máu Việt Nam nêu năm 2026" x={60} y={170} w={800} co={170} />
-          <HangNguoi t={t} tu={W('c1-6', 'tương')} n={8} y={690} co={76} khoang={20} cx={460} trangThai={(i) => (i === 0 ? 'sang' : 'thuong')} />
-          <Hien t={t} tu={W('c1-6', 'tương')} dy={0} style={{position: 'absolute', left: 60, top: 790, width: 800, textAlign: 'center', fontFamily: FONT, color: '#fff', fontWeight: 800, fontSize: 40, textShadow: '0 2px 10px #000'}}>
+          <SoLon t={t} tu={W('c1-6', 'khoảng') - 0.2} so={`${so(dem(t, W('c1-6', 'khoảng'), 1.8, 12.8, 1), 1)}%`} moTa="người trưởng thành ở Việt Nam mắc bệnh thận mạn" phu="Ước tính của Cục Phòng bệnh, Bộ Y tế" x={60} y={170} w={800} co={170} />
+          <HangNguoi t={t} tu={W('c1-6', 'mắc')} n={8} y={690} co={76} khoang={20} cx={460} trangThai={(i) => (i === 0 ? 'sang' : 'thuong')} />
+          <Hien t={t} tu={W('c1-6', 'mắc')} dy={0} style={{position: 'absolute', left: 60, top: 790, width: 800, textAlign: 'center', fontFamily: FONT, color: '#fff', fontWeight: 800, fontSize: 40, textShadow: '0 2px 10px #000'}}>
             Xấp xỉ 1 trong 8 người trưởng thành
           </Hien>
-          <Nguon t={t} tu={S('c1-6') + 1} text="Hội Lọc máu Việt Nam (báo Sức khỏe & Đời sống, 03/2026)" />
+          <Nguon t={t} tu={S('c1-6') + 1} text="Cục Phòng bệnh, Bộ Y tế (báo Nhân Dân, 14/01/2026)" />
         </>
       }
     />

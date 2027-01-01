@@ -51,7 +51,10 @@ CHU_THE = {
     '76-phau-thuat-trai.png': PHONG_KHAM,
     '77-gia-dinh-ban-trai.png': VAN_PHONG,
     '81-tay-mo-hinh-trai.png': BAN_BAC_SI,
+    '72-muoi-phai.png': BEP_AN,
 }
+# ảnh lật ngang để chủ thể nằm đối diện thẻ chữ (ảnh không có chữ)
+LAT = ['104-do-ha-nha-phai.png']
 # cảnh hoà vào nền đỏ nên không tách được chủ thể: thay hẳn bằng một góc cảnh đầy đủ cùng ý
 CHI_CANH = {
     '33-loi-di-phai.png': ('107-di-bo-phai.png', 0.0, 0.58),
@@ -118,6 +121,9 @@ for ten, bc in CHU_THE.items():
 for ten, nguon in CHI_CANH.items():
     canh(nguon).save(f'{P}/ghep-{ten}')
     print(ten, flush=True)
+
+for ten in LAT:
+    Image.open(f'{P}/{ten}').transpose(Image.FLIP_LEFT_RIGHT).save(f'{P}/lat-{ten}')
 
 with open(sys.argv[2], 'w', encoding='utf-8', newline='\n') as f:
     f.write('/* Sinh bởi ghep-nen.py: ảnh đã thay nền, dựng bằng tệp ghep-<tên>. */\n')

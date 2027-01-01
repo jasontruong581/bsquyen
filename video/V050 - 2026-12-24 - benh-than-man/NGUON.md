@@ -157,3 +157,16 @@ Vòng sửa ngày 01/01/2027 (chủ thể nép mép trên nền trơn): vẽ th�
 ## Âm thanh
 
 Bản dựng khuôn lai dùng (theo chương): `silver-blue-light` (chương 0-1) và `windswept` (chương 2), cả hai Kevin MacLeod, CC BY 4.0, đã ghi công trong caption `post.json`; `handel-la-paix` (CC0, các chương giữa); `mountains` (Mixkit, kết, **chỉ có bản cục bộ**, không đưa lên kho). Chưa nghe thử bản trộn. Đoạn cấp cứu và nội dung nặng được hạ nhạc, chỉ dùng SFX nhẹ.
+
+## Sửa lời và thẻ ngày 02/01/2027 (bảng này thay cho các dòng c1-6, c4-3, c4-5, c4-8, c5-3, c5-9 ở trên)
+
+Quy tắc chủ kênh chốt: có số Bộ Y tế thì dùng; không có hoặc quá chung chung thì lấy số của Mỹ; ghi tên nguồn trên hình. QĐ 2388/QĐ-BYT đọc từ bản đăng lại ở vnras.com (chưa đối chiếu bản gốc trên kcb.vn).
+
+| Cảnh | Trong lời | Nguồn |
+|---|---|---|
+| c1-6 | Khoảng 12,8% người trưởng thành Việt Nam mắc bệnh thận mạn (bỏ số 8,7 triệu) | Báo Nhân Dân 14/01/2026: "Cục Phòng bệnh (Bộ Y tế) cho biết, Việt Nam ước tính có khoảng 12,8% số người trưởng thành mắc bệnh thận mạn." |
+| c4-3 | eGFR từ 60 trở lên bình thường; dưới 60 có thể là bệnh thận; dưới 15 là suy thận; trên 60 mà có albumin niệu vẫn có thể là bệnh thận | NIDDK (NIH), trang xét nghiệm |
+| c4-5 | UACR dưới 30 mg/g mức một, 30 đến 300 mức hai, trên 300 mức ba | QĐ 2388, bảng 8 (A1, A2, A3) |
+| c4-8 | Đái tháo đường, tăng huyết áp, yếu tố nguy cơ khác: thử máu và nước tiểu mỗi năm một lần | QĐ 2388, mục 3.2.1 |
+| c5-3 | Đích huyết áp cho người tăng huyết áp kèm bệnh thận: 120 đến 129 trên 70 đến 79, đo tại phòng khám | QĐ 2388, bảng 11, dòng của Hội Tim mạch Việt Nam. Bảng này liệt kê đích của nhiều hội (ACC dưới 130/80; NICE dưới 140/90 hoặc 130/80; ESC/ESH tâm thu dưới 130; KDIGO 2024 tâm thu dưới 120 nếu dung nạp được); video chọn dòng của Việt Nam, bác sĩ xác nhận. |
+| c5-9 | Người tăng huyết áp ăn dưới 5 gam muối mỗi ngày | QĐ 2388: "Đối với người có THA, mục tiêu lượng muối ăn vào hàng ngày là < 2g natri (<90 mmol Na hoặc < 5g NaCl)" |

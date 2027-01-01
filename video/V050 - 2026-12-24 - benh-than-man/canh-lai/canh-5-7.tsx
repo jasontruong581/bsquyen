@@ -87,11 +87,26 @@ export const Canh5 = ({t}: {t: number}) => (
             {text: 'Máy đo huyết áp', at: {x: 0.755, y: 0.52}, box: {x: 0.86, y: 0.72}, t: W('c5-3', 'kiểm')},
           ],
         },
+        {tu: mw('c5-3', 'Hướng'), anh: N.tuVanGiaDinh, ben: 'l'},
+        {tu: mw('c5-3', '120'), anh: N.timVaThan, ben: 'l'},
       ]}
       the={
         <>
           <Xep t={t} b="l" y={150} co={40} w={720} muc={[{tu: mw('c5-3', 'quan'), icon: 'ngoiSao', text: 'Việc quan trọng nhất: kiểm soát huyết áp', sang: true}]} />
-          <Nguon t={t} tu={S('c5-3') + 1} text="NIDDK (NIH)" />
+          {t < mw('c5-3', 'Hướng') && <Nguon t={t} tu={S('c5-3') + 1} text="NIDDK (NIH)" />}
+          <Xep
+            t={t}
+            b="l"
+            y={330}
+            co={40}
+            w={720}
+            muc={[
+              {tu: mw('c5-3', 'Hướng'), icon: 'huyetAp', text: 'Đích khi tăng huyết áp kèm bệnh thận', phu: 'mức của Hội Tim mạch Việt Nam, đo tại phòng khám'},
+              {tu: mw('c5-3', '120'), text: '120–129/70–79', phu: 'mmHg (số trên / số dưới)', co: 58, sang: true},
+              {tu: mw('c5-3', 'Đích'), icon: 'bacSi', text: 'Đích cụ thể do bác sĩ quyết định'},
+            ]}
+          />
+          {t >= mw('c5-3', 'Hướng') && <Nguon t={t} tu={W('c5-3', 'Hướng')} text="Bộ Y tế, QĐ 2388/QĐ-BYT (2024), bảng 11" />}
         </>
       }
     />
@@ -204,7 +219,7 @@ export const Canh5 = ({t}: {t: number}) => (
       t={t}
       id="c5-9"
       ben="l"
-      ca={[{anh: N.bepRau}, {tu: mw('c5-9', 'đừng'), anh: N.nauAn}, {tu: mw('c5-9', 'hãy'), anh: N.chuyenVien}]}
+      ca={[{anh: N.bepRau}, {tu: mw('c5-9', 'Riêng'), anh: N.muoi}, {tu: mw('c5-9', 'đừng'), anh: N.nauAn}, {tu: mw('c5-9', 'hãy'), anh: N.chuyenVien}]}
       the={
         <>
           <Cuon
@@ -217,6 +232,7 @@ export const Canh5 = ({t}: {t: number}) => (
               {tu: mw('c5-9', 'phốt'), icon: 'photpho', text: 'Phốt pho'},
               {tu: mw('c5-9', 'đạm'), icon: 'dam', text: 'Đạm'},
               {tu: mw('c5-9', 'mức'), icon: 'dauHoi', text: 'Mức phù hợp khác nhau ở từng người, tuỳ giai đoạn và xét nghiệm'},
+              {tu: mw('c5-9', 'Riêng'), icon: 'muoi', text: 'Muối: dưới 5 g mỗi ngày', phu: 'người tăng huyết áp (Bộ Y tế)', sang: true},
               {tu: mw('c5-9', 'đừng'), icon: 'canhBao', text: 'Đừng tự kiêng khem: ăn quá ít đạm cũng gây suy dinh dưỡng'},
               {tu: mw('c5-9', 'hãy'), icon: 'bacSi', text: 'Làm việc với bác sĩ hoặc chuyên viên dinh dưỡng', sang: true},
             ]}

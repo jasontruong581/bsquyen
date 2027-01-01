@@ -106,10 +106,10 @@ export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, t
         return (
           <Cat key={i} t={t} tu={a} den={b + duoi}>
             <div style={{position: 'absolute', inset: 0, opacity: mo}}>
-              <CanhAnh t={t} src={anh(GHEP.has(c.anh) ? `ghep-${c.anh}` : c.anh)} coords="anh" aspect={3 / 2} start={a} end={b + duoi} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
-                {c.k}
-              </CanhAnh>
+              <CanhAnh t={t} src={anh(GHEP.has(c.anh) ? `ghep-${c.anh}` : c.anh)} coords="anh" aspect={3 / 2} start={a} end={b + duoi} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows} />
               {bn && <Phu b={bn} tu={c.phuTu} t={t} rong={rong} />}
+              {/* thẻ của ca nằm trên lớp tối một bên, không bị lớp đó làm mờ chữ */}
+              {c.k && <LopPhu t={t} den={b + duoi}>{c.k}</LopPhu>}
             </div>
           </Cat>
         );
