@@ -21,13 +21,13 @@ const ThanhNgay = ({t, tu, a, b, nhan, mau = MAU.ham, y = 720, x0 = 180, w = 730
           {String(i + 1)}
         </Chu>
       ))}
-      <Chu style={{position: 'absolute', left: x0 + (a - 1) * o, top: 6, width: (b - a + 1) * o, textAlign: 'center', fontWeight: 900, fontSize: 34, color: '#fff', textShadow: '0 3px 12px #000'}}>{nhan}</Chu>
+      <Chu style={{position: 'absolute', left: x0 + (a - 1) * o + ((b - a + 1) * o) / 2, top: 6, transform: 'translateX(-50%)', whiteSpace: 'nowrap', fontWeight: 900, fontSize: 34, color: '#fff', textShadow: '0 3px 12px #000'}}>{nhan}</Chu>
       <Chu style={{position: 'absolute', left: 70, top: 104, width: x0 - 90, textAlign: 'right', fontWeight: 700, fontSize: 32, color: 'rgba(255,255,255,0.9)'}}>Ngày</Chu>
     </Hien>
   );
 };
 
-/** Đường cong nhiệt độ theo ngày (khung cột trái 860x320): sốt cao rồi hạ, đoạn ngày 3–7 tô đỏ nhạt "Giai đoạn nguy hiểm" */
+/** Đường cong nhiệt độ theo ngày (khung cột trái 860x320): sốt cao rồi hạ, đoạn ngày 3–6 tô đỏ nhạt "Giai đoạn nguy hiểm" */
 const DuongNhietDo = ({t, tu}: {t: number; tu: number}) => {
   const vao = P(t, tu, 3.2);
   const pts = [
@@ -42,13 +42,14 @@ const DuongNhietDo = ({t, tu}: {t: number; tu: number}) => {
             <rect x={0} y={-60} width={1400 * vao} height={540} />
           </clipPath>
         </defs>
-        <rect x={420} y={20} width={800} height={380} rx={24} fill="rgba(255,80,70,0.18)" stroke="rgba(255,120,100,0.6)" strokeWidth={3} strokeDasharray="14 10" opacity={P(t, tu + 1.8, 0.8)} />
+        <rect x={280} y={20} width={560} height={380} rx={24} fill="rgba(255,80,70,0.18)" stroke="rgba(255,120,100,0.6)" strokeWidth={3} strokeDasharray="14 10" opacity={P(t, tu + 1.8, 0.8)} />
         <line x1={0} y1={400} x2={1400} y2={400} stroke="rgba(255,255,255,0.4)" strokeWidth={3} />
         <path d={d} fill="none" stroke={MAU.ham} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" clipPath="url(#cp-nhiet)" />
         {[1, 3, 5, 7, 9].map((n) => (
           <text key={n} x={(n - 0.5) * 140} y={452} fontSize={50} fontWeight={700} fill="rgba(255,255,255,0.92)" textAnchor="middle" fontFamily="inherit">{`Ngày ${n}`}</text>
         ))}
-        <text x={820} y={-8} fontSize={54} fontWeight={900} fill="#fff" textAnchor="middle" fontFamily="inherit" opacity={P(t, tu + 1.8, 0.8)}>Giai đoạn nguy hiểm: ngày 3–7</text>
+        <text x={700} y={-8} fontSize={54} fontWeight={900} fill="#fff" textAnchor="middle" fontFamily="inherit" opacity={P(t, tu + 1.8, 0.8)}>Giai đoạn nguy hiểm: ngày 3–6</text>
+        <text x={1090} y={150} fontSize={50} fontWeight={800} fill={MAU.ham} textAnchor="middle" fontFamily="inherit" opacity={P(t, tu + 2.4, 0.8)}>Hay gặp: ngày 4–5</text>
         <text x={30} y={46} fontSize={52} fontWeight={800} fill="#fff" fontFamily="inherit">Nhiệt độ</text>
       </svg>
     </Hien>
@@ -87,7 +88,7 @@ export const Canh2 = ({t}: {t: number}) => (
       <Cot y={540}>
         <The1 t={t} tu={W('c2-2', 'cơ thể')} icon="nguoi" text="Cơ thể mệt lả, ăn uống kém" co={36} />
       </Cot>
-      <ThanhNgay t={t} tu={S('c2-2') + 0.6} a={1} b={7} nhan="Giai đoạn sốt: 2–7 ngày" y={700} />
+      <ThanhNgay t={t} tu={S('c2-2') + 0.6} a={1} b={3} nhan="Giai đoạn sốt: ngày 1–3" y={700} />
     </Anh>
 
     <Anh t={t} id="c2-3">
@@ -95,7 +96,7 @@ export const Canh2 = ({t}: {t: number}) => (
       <Cot y={580}>
         <The1 t={t} tu={W('c2-3', 'nhiều')} icon="canhBao" text="Hạ sốt chưa phải là khỏi bệnh" co={44} sang />
       </Cot>
-      <Nguon t={t} tu={S('c2-3') + 1} text="Bộ Y tế; CDC Hoa Kỳ" />
+      <Nguon t={t} tu={S('c2-3') + 1} text="Bộ Y tế, QĐ 3848/QĐ-BYT (2026)" />
     </Anh>
 
     {/* c2-4 NGHIÊM: huyết tương thoát ra khỏi lòng mạch, im lặng */}
@@ -145,9 +146,10 @@ export const Canh3 = ({t}: {t: number}) => (
     <Anh t={t} id="c3-2">
       <Cot>
         <The1 t={t} tu={W('c3-2', 'đau')} icon="bung" text="Đau bụng, ấn vào bụng thấy đau" co={36} sang />
-        <The1 t={t} tu={W('c3-2', 'nôn')} icon="canhBao" text="Nôn từ 3 lần trong 24 giờ" co={36} />
+        <The1 t={t} tu={W('c3-2', 'nôn')} icon="canhBao" text="Nôn từ 3 lần/1 giờ hoặc 4 lần/6 giờ" phu="CDC Hoa Kỳ: 3 lần trong 24 giờ" co={36} />
         <The1 t={t} tu={W('c3-2', 'không')} icon="coc" gach text="Không ăn uống được" co={36} />
       </Cot>
+      <Nguon t={t} tu={S('c3-2') + 1} text="Bộ Y tế, QĐ 3848/QĐ-BYT (2026); CDC Hoa Kỳ" />
     </Anh>
 
     <Anh t={t} id="c3-3">
@@ -176,13 +178,14 @@ export const Canh3 = ({t}: {t: number}) => (
         y={170}
         w={840}
         co={40}
-        tieuDe="Có thể đã bắt đầu sốc: cấp cứu ngay"
+        tieuDe="Dấu hiệu cần đi cấp cứu ngay"
         dong={[
           {text: 'Tay chân lạnh', t: W('c3-4', 'tay'), bieuTuong: 'canhBao'},
           {text: 'Thở nhanh', t: W('c3-4', 'thở'), bieuTuong: 'hitTho'},
-          {text: 'Tiểu rất ít hoặc không tiểu', t: W('c3-4', 'tiểu'), bieuTuong: 'giot'},
+          {text: 'Không đi tiểu quá 6 giờ', t: W('c3-4', 'tiểu'), bieuTuong: 'giot'},
         ]}
       />
+      <Nguon t={t} tu={S('c3-4') + 1} text="Bộ Y tế, QĐ 3848/QĐ-BYT (2026)" />
     </Anh>
 
     <Anh t={t} id="c3-5">

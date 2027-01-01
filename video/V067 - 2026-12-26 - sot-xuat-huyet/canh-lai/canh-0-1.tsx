@@ -110,9 +110,9 @@ export const Canh1 = ({t}: {t: number}) => {
       {/* c1-6 NGHIÊM: số ca ở phía Nam; thẻ chữ hiện chậm, im lặng */}
       <Anh t={t} id="c1-6">
         <SoLon t={t} tu={S('c1-6') + 0.4} den={W('c1-6', 'và ba') - 0.15} so="hơn 135.000" moTa="ca mắc ở khu vực phía Nam" phu="đến hết tuần 48 năm 2026" x={70} y={200} w={860} co={96} />
-        <SoLon t={t} tu={W('c1-6', 'và ba')} den={W('c1-6', 'năm nay', 1) - 0.15} so="32" moTa="ca tử vong, trong đó 19 ca là người lớn" phu="phía Nam, đến hết tuần 48 năm 2026" x={70} y={200} w={860} co={96} />
+        <SoLon t={t} tu={W('c1-6', 'và ba')} den={W('c1-6', 'năm', 1) - 0.15} so="32" moTa="ca tử vong, trong đó 19 ca là người lớn" phu="phía Nam, đến hết tuần 48 năm 2026" x={70} y={200} w={860} co={96} />
         <Cot y={200}>
-          <The1 t={t} tu={W('c1-6', 'năm nay', 1)} icon="virus" text="Có ca nhiễm týp 3, loại ít gặp trong 7 năm qua" co={40} sang />
+          <The1 t={t} tu={W('c1-6', 'năm', 1)} icon="virus" text="Có ca nhiễm týp 3, loại ít gặp trong 7 năm qua" co={40} sang />
         </Cot>
         <Nguon t={t} tu={S('c1-6') + 1} text="Viện Pasteur TP.HCM, qua báo Tuổi Trẻ (23/12/2026)" />
       </Anh>

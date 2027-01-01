@@ -28,12 +28,14 @@ export const Canh5 = ({t}: {t: number}) => (
         vung={{x: 70, y: 450, w: 840, h: 340}}
         muc={[
           {bieuTuong: 'nguoi', tieuDe: 'Phụ nữ mang thai', t: W('c5-1', 'phụ')},
-          {bieuTuong: 'nguoi', tieuDe: 'Trẻ nhỏ', t: W('c5-1', 'trẻ')},
-          {bieuTuong: 'tuoiGia', tieuDe: 'Người cao tuổi', t: W('c5-1', 'người cao')},
+          {bieuTuong: 'nguoi', tieuDe: 'Trẻ nhũ nhi', t: W('c5-1', 'trẻ')},
+          {bieuTuong: 'tuoiGia', tieuDe: 'Từ 60 tuổi', t: W('c5-1', 'người từ')},
+          {bieuTuong: 'nguoi', tieuDe: 'Thừa cân, béo phì', t: W('c5-1', 'thừa')},
           {bieuTuong: 'daDuong', tieuDe: 'Tiểu đường, tim mạch', t: W('c5-1', 'tiểu')},
           {bieuTuong: 'than', tieuDe: 'Bệnh thận mạn', t: W('c5-1', 'bệnh thận')},
         ]}
       />
+      <Nguon t={t} tu={S('c5-1') + 1} text="Bộ Y tế, QĐ 3848/QĐ-BYT (2026)" />
     </Anh>
 
     <Anh t={t} id="c5-2">

@@ -10,7 +10,7 @@ import {Cat, Hien, MAU, RuyBangChuong, The, type DongTick} from '../../src/commo
 import {P} from '../../src/timeline';
 import {LopPhu} from '../../src/common/khuon-lai-dong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
-import {anh, C, CE, S} from './moc';
+import {anh, C, CE, DAU_CHUONG, HOA_TAN, idSau, S} from './moc';
 import {IMG, NHIP, type Khung} from './nhip';
 
 export {IMG};
@@ -20,14 +20,15 @@ const NGHIEM = new Set(['c0-1', 'c1-6', 'c1-7', 'c2-4', 'c3-4', 'c3-6', 'c5-4'])
 const hatCanh = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 3);
 
 /** Tư thế máy của một khung: đẩy vào hoặc lùi ra (xen kẽ theo khung), chủ thể lệch phải ('r') hoặc giữa ('c'), trôi nhẹ để ảnh luôn có chuyển động */
-const tuThe = (kh: Khung, i: number, id: string) => {
+const tuThe = (kh: Khung, i: number, id: string, dai: number) => {
   const nghiem = NGHIEM.has(id);
   const bo = kh.bo ?? 'r';
   const h = hatCanh(id) + i;
   const x0 = kh.x ?? (bo === 'r' ? 0.4 : 0.5);
   const y0 = kh.y ?? 0.5;
   const co = bo === 'r' ? 1.2 : 1.12;
-  const d = nghiem ? 0.12 : 0.2;
+  // tốc độ đẩy/lùi khoảng 2,5 % mỗi giây, trần theo cảnh
+  const d = Math.min(nghiem ? 0.1 : 0.14, 0.025 * dai);
   const ra = kh.ra ?? h % 3 === 1;
   const s0 = kh.s0 ?? (ra ? co + d : co);
   const s1 = kh.s1 ?? (ra ? co : co + d);
@@ -43,13 +44,17 @@ export const Anh = ({t, id, children, scrim = true}: {t: number; id: string; chi
   if (!khung) throw new Error(`Chưa có khung hình cho cảnh ${id}`);
   const tu0 = C(id);
   const den0 = CE(id);
+  // cảnh mở chương hoà tan vào; cảnh cuối chương trước còn chạy thêm dưới lớp hoà tan
+  const duoi = DAU_CHUONG.includes(idSau(id)) ? HOA_TAN : 0;
+  const vaoChuong = DAU_CHUONG.includes(id);
   const nghiem = NGHIEM.has(id);
   return (
-    <Cat t={t} tu={tu0} den={den0}>
+    <Cat t={t} tu={tu0} den={den0 + duoi}>
+      <div style={{position: 'absolute', inset: 0, opacity: vaoChuong ? Math.max(0, Math.min(1, (t - tu0) / HOA_TAN)) : 1}}>
       {khung.map((kh, i) => {
         const a = i === 0 ? tu0 : (kh.tu as number);
-        const b = i + 1 < khung.length ? (khung[i + 1].tu as number) : den0;
-        const p = tuThe(kh, i, id);
+        const b = i + 1 < khung.length ? (khung[i + 1].tu as number) : den0 + duoi;
+        const p = tuThe(kh, i, id, b - a);
         return (
           <Cat key={i} t={t} tu={a} den={b}>
             <CanhAnh
@@ -61,7 +66,8 @@ export const Anh = ({t, id, children, scrim = true}: {t: number; id: string; chi
               end={b}
               from={p.from}
               to={p.to}
-              parallax={nghiem ? 0.1 : 0.16}
+              parallax={false}
+              tuyenTinh
               moDau={kh.moDau}
               callouts={kh.callout ? [kh.callout] : []}
             />
@@ -76,6 +82,7 @@ export const Anh = ({t, id, children, scrim = true}: {t: number; id: string; chi
           </LopPhu>
         </>
       )}
+      </div>
     </Cat>
   );
 };

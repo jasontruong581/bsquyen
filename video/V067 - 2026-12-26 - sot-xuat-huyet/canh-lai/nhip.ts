@@ -110,7 +110,7 @@ const k = (src: KhoaAnh, tu?: number, o: Omit<Khung, 'src' | 'tu'> = {}): Khung 
 /** Màn kết bắt đầu ở câu "Follow ..."; phụ đề đốt tắt từ mốc này */
 export const tKet = () => W('c7-3', 'follow') - 0.3;
 
-export const NHIP: Record<string, Khung[]> = {
+const NHIP_GOC: Record<string, Khung[]> = {
   /* chương 0 */
   'c0-1': [
     k('muoi', undefined, {moDau: true, bo: 'c', s0: 1.2, s1: 1.5, x: 0.5, y: 0.48, callout: {text: 'Muỗi vằn Aedes', at: {x: 0.5, y: 0.5}, box: {x: 0.76, y: 0.22}, t: Math.max(W('c0-1', 'muỗi'), 2.4)}}),
@@ -142,12 +142,12 @@ export const NHIP: Record<string, Khung[]> = {
   ],
   'c1-4': [k('virus'), k('khangThe', w('c1-4', 'mắc'), {x: 0.35, y: 0.5, s0: 1.85, s1: 2}), k('virus', w('c1-4', 'nhưng'), {x: 0.45, y: 0.5, s0: 1.12, s1: 1.28}), k('nguoiSot', w('c1-4', 'nên'), {x: 0.6, y: 0.45, s0: 1.5, s1: 1.6})],
   'c1-5': [k('diaCau', undefined, {x: 0.3, y: 0.4, s0: 0.95, s1: 1.05}), k('dayGiuong', w('c1-5', 'năm')), k('diaCau', w('c1-5', 'với'), {x: 0.3, y: 0.4, s0: 1.05, s1: 0.95})],
-  'c1-6': [k('maiNha'), k('dayGiuong', w('c1-6', 'khu vực'), {x: 0.55}), k('hanhLang', w('c1-6', 'và ba')), k('giuongCot', w('c1-6', 'trong đó')), k('khangThe', w('c1-6', 'năm nay', 1), {x: 0.35, y: 0.5, s0: 1.7, s1: 1.55})],
+  'c1-6': [k('maiNha'), k('dayGiuong', w('c1-6', 'khu vực'), {x: 0.55}), k('hanhLang', w('c1-6', 'và ba')), k('giuongCot', w('c1-6', 'trong đó')), k('khangThe', w('c1-6', 'năm', 1), {x: 0.35, y: 0.5, s0: 1.7, s1: 1.55})],
   'c1-7': [k('binhMinh'), k('ongNghe', w('c1-7', 'thấp')), k('phongKhach', w('c1-7', 'nhưng'))],
   /* chương 2 */
   'c2-1': [k('nhietKe'), k('anBung', w('c2-1', 'giai đoạn nguy')), k('phongSang', w('c2-1', 'và giai đoạn')), k('nguoiSot', w('c2-1', 'nhớ'))],
   'c2-2': [k('nhietKe'), k('omDau', w('c2-2', 'người')), k('bopTay', w('c2-2', 'đau nhức')), k('chamXH', w('c2-2', 'và có')), k('chao', w('c2-2', 'cơ thể'))],
-  'c2-3': [k('remNang'), k('nhietKe', w('c2-3', 'đúng')), k('anBung', w('c2-3', 'nhưng'))],
+  'c2-3': [k('remNang'), k('nhietKe', w('c2-3', 'đây')), k('anBung', w('c2-3', 'nhưng'))],
   'c2-4': [
     k('machBt'),
     k('roRi', w('c2-4', 'thoát'), {callout: {text: 'Huyết tương thoát ra', at: {x: 0.55, y: 0.45}, box: {x: 0.8, y: 0.22}, t: W('c2-4', 'thoát') + 0.2}}),
@@ -161,11 +161,11 @@ export const NHIP: Record<string, Khung[]> = {
   'c3-1': [k('hanhLang'), k('dongHoCat', w('c3-1', 'theo')), k('nguoiSot', w('c3-1', 'nên'))],
   'c3-2': [
     k('anBung'),
-    k('gan', w('c3-2', 'nhất'), {callout: {text: 'Đau bụng, nhất là bên phải dưới sườn', at: {x: 0.5, y: 0.5}, box: {x: 0.8, y: 0.22}, t: W('c3-2', 'nhất') + 0.2}}),
+    k('gan', w('c3-2', 'nhất'), {callout: {text: 'Đau bụng, nhất là bên phải dưới sườn', at: {x: 0.5, y: 0.5}, box: {x: 0.66, y: 0.22}, t: W('c3-2', 'nhất') + 0.2}}),
     k('chauNhua', w('c3-2', 'nôn')),
   ],
   'c3-3': [k('giayAn'), k('cuaTam', w('c3-3', 'nôn')), k('nguoiSot', w('c3-3', 'người'))],
-  'c3-4': [k('tayLanh'), k('cocTrong', w('c3-4', 'tiểu')), k('giuongDay', w('c3-4', 'là'))],
+  'c3-4': [k('tayLanh'), k('cocTrong', w('c3-4', 'tiểu')), k('giuongDay', w('c3-4', 'gặp'))],
   'c3-5': [k('anhTrang'), k('dienThoai', w('c3-5', 'hãy'), {x: 0.55, y: 0.55, s0: 1.6, s1: 1.45}), k('hanhLang', w('c3-5', 'đừng'), {x: 0.7, y: 0.5, s0: 1.6, s1: 1.45})],
   'c3-6': [k('xeCapCuu', undefined, {x: 0.7, y: 0.5, s0: 1.55, s1: 1.4}), k('cuaCapCuu', w('c3-6', 'nhưng'))],
   /* chương 4 */
@@ -198,6 +198,22 @@ export const NHIP: Record<string, Khung[]> = {
   'c7-2': [k('oresol'), k('banTayThuoc', w('c7-2', 'chỉ')), k('hanhLang', w('c7-2', 'biết')), k('doNuoc', w('c7-2', 'và mỗi'))],
   'c7-3': [k('nhietKe'), k('hlSang', w('c7-3', 'hãy đi')), k('chiaSe', w('c7-3', 'hãy chia')), k('sach', w('c7-3', 'thông tin')), k('muoi', tKet(), {bo: 'c'})],
 };
+
+/** Gộp khung quá ngắn: giữ khung đầu, khung có nhãn chỉ, khung giữa màn; khung khác chỉ giữ khi khung trước đã đứng đủ 3 giây và nó còn ít nhất 2 giây */
+export const NHIP: Record<string, Khung[]> = Object.fromEntries(
+  Object.entries(NHIP_GOC).map(([id, ks]) => {
+    const giu: Khung[] = [ks[0]];
+    let cuoi = C(id);
+    for (const kh of ks.slice(1)) {
+      const tu = kh.tu as number;
+      if (kh.callout || kh.bo === 'c' || (tu - cuoi >= 3 && CE(id) - tu >= 2)) {
+        giu.push(kh);
+        cuoi = tu;
+      }
+    }
+    return [id, giu];
+  }),
+);
 
 /** Mọi cảnh có đủ khung và mốc tăng dần; trả danh sách {id, src, tu, den} phẳng theo thời gian */
 export const danhSachKhung = (): {id: string; src: KhoaAnh; tu: number; den: number}[] => {

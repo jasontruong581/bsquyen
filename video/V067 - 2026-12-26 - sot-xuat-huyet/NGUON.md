@@ -132,3 +132,19 @@ Ngày truy cập tất cả nguồn: **26/12/2026**. Khuôn theo `NGUON.md` củ
 ## Âm thanh
 
 Chỉ dùng **nhạc CC0 có tệp trong repo, chưa bị V062–V066 dùng** (không ghi công, caption không có dòng "Nhạc"); chọn trước khi dựng, nghe thử trên loa điện thoại. Bài chính (chương 0–1): `lifewave-2k`; không trùng bài chính của V054 (`scp-x6x-hopes`) và V056 (`budding-of-consciousness`). Chi tiết theo chương trong `canh-ke-hoach.md`. Phiên âm cần nghe lại sau khi tạo giọng: dengue (đen gơ), Aedes (ê đét), Pasteur (pa xtơ), paracetamol, aspirin, ibuprofen, diclofenac, meloxicam, oresol, CDC. Kết quả kiểm giọng bằng Whisper ghi trong `plans/reports/kich-ban-v067-v069-261226.md`.
+
+## Đổi lời và thẻ ngày 02/01/2027
+
+Nguồn chính cho các mục dưới: **Quyết định 3848/QĐ-BYT ngày 08/12/2026**, đã mở và đọc bản ký PDF trên kcb.vn
+(https://kcb.vn/upload/2005611/20261210/QD_ban_hanh_sot_Dengue_-_07Dec.signed_2dcf0.pdf). Ghi chú "chưa đọc được văn bản gốc" ở trên không còn đúng.
+
+| Cảnh | Lời và thẻ mới | Chỗ trong văn bản |
+|---|---|---|
+| c0-1 | "Cuối năm 2026... Theo Bộ Y tế, bệnh này xảy ra quanh năm" | "Bệnh xảy ra quanh năm, thường gia tăng vào mùa mưa" |
+| c1-6 | "đến hết tuần 48 của năm 2026" | Số vẫn theo Tuổi Trẻ 23/12/2026 (135.009 ca, 32 tử vong, 19 ca người lớn), mở lại ngày 02/01/2027; chưa thấy số phía Nam mới hơn |
+| c2-2 | Giai đoạn sốt: ngày 1 đến ngày 3 | "Giai đoạn sốt từ ngày 1 đến ngày 3" (đổi để khớp c2-3; bản cũ ghi 2–7 ngày) |
+| c2-3 | Giai đoạn nguy hiểm: ngày 3 đến 6, hay gặp ngày 4–5 | "từ ngày 3 đến ngày 6 (thường ngày 4 – ngày 5)" |
+| c3-2 | Nôn ≥ 3 lần/1 giờ hoặc ≥ 4 lần/6 giờ; thẻ ghi dòng nhỏ mốc CDC 3 lần/24 giờ | Bảng phân độ, cột dấu hiệu cảnh báo |
+| c3-4 | Không đi tiểu quá 6 giờ (dấu hiệu cảnh báo, tách khỏi câu "bắt đầu sốc") | "Tiểu ít (< 0,5 ml/kg/giờ hoặc không đi tiểu trên 6 giờ)" |
+| c5-1 | Trẻ nhũ nhi, từ 60 tuổi, thừa cân béo phì | Mục 3.1, "Chỉ định nhập viện" (còn: sống một mình, nhà xa, không uống được) |
+| c5-2 | Giữ nguyên | Mục 5.3: "Tỷ lệ nhập viện và tử vong cao hơn 3–5 lần so với người trẻ" |

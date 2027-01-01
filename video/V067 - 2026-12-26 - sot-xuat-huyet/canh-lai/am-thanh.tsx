@@ -109,7 +109,7 @@ const sfx = (): Sfx[] =>
     {t: S('c5-1') + 0.3, src: 'window-open-01'},
     {t: W('c5-1', 'phụ'), src: 'tick-soft-01', v: 0.22},
     {t: W('c5-1', 'trẻ'), src: 'tick-soft-01', v: 0.22},
-    {t: W('c5-1', 'người cao'), src: 'tick-soft-01', v: 0.22},
+    {t: W('c5-1', 'người từ'), src: 'tick-soft-01', v: 0.22},
     {t: W('c5-1', 'tiểu'), src: 'tick-soft-01', v: 0.22},
     {t: W('c5-1', 'bệnh thận'), src: 'tick-soft-01', v: 0.22},
     {t: W('c5-2', 'từ'), src: 'thump-soft-01'},
