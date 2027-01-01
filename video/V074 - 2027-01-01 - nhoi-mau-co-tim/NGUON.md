@@ -13,6 +13,7 @@
 | Gọi cấp cứu kể cả khi chưa chắc; không tự lái, không nhờ người chở (s6) | NHLBI: 'Don't drive yourself or let someone else drive you' | https://www.nhlbi.nih.gov/health/heart-attack/symptoms | đã mở |
 | Cho ngồi nghỉ, nới quần áo, không bỏ mặc; aspirin chỉ khi bác sĩ/tổng đài bảo (s6, s7) | MedlinePlus | https://medlineplus.gov/ency/article/000063.htm | đã mở |
 | Ép tim 100–120 lần/phút khi không đáp và không thở bình thường (s8) | St John Ambulance: 'Push at a rate of 100 to 120 per minute' | https://www.sja.org.uk/first-aid-advice/cpr/ | đã mở |
+| Thở ngáp từng hồi không phải thở bình thường, vẫn ép tim (thẻ s8: 'thở ngáp cũng tính') | St John Ambulance: 'Ignore occasional, irregular gasps - these are common in the early stages of cardiac arrest.' | https://www.sja.org.uk/first-aid-advice/cpr/ | đã mở (02/01/2027) |
 | Có máy sốc tim tự động thì làm theo hướng dẫn của máy (s8) | MedlinePlus: nếu có AED ngay đó, làm theo chỉ dẫn (đoạn viết cho trẻ em); CDC: người được tập CPR hoặc dùng máy sốc tim có thể giúp | https://medlineplus.gov/ency/article/000063.htm | đã mở |
 | Nói rõ triệu chứng, giờ bắt đầu, địa chỉ (s6) | Thông lệ gọi cấp cứu, giống V038; chưa mở trang riêng cho ý này | (không có) | CHƯA CÓ NGUỒN MỞ |
 | Gọi 115 | Số cấp cứu Việt Nam, đã dùng ở V035, V036, V038 | https://www.cdc.gov/heart-disease/about/heart-attack.html (ý gọi cấp cứu) | đã mở |

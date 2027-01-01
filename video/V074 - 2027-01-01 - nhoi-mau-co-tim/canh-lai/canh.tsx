@@ -83,9 +83,9 @@ const Canh8 = ({t}: {t: number}) => {
   return (
     <>
       <Anh t={t} file="s8-ep-tim.png" a={C(8)} b={may} from={{scale: 1.06, at: {x: 0.5, y: 0.45}}} to={{scale: 1.2, at: {x: 0.5, y: 0.45}}} dim={0.25}>
-        <TheNgang t={t} tu={S(8)} den={may} x={60} w={860} y={360} bieuTuong="canhBao" text="KHÔNG ĐÁP, KHÔNG THỞ" mau={MAU.vang} co={52} />
-        <TheNgang t={t} tu={W(8, 'ép') - 0.1} den={may} x={60} w={860} y={520} bieuTuong="tim" text="ÉP TIM GIỮA NGỰC" mau={MAU.ham} co={54} />
-        <TheNgang t={t} tu={W(8, '100') - 0.2} den={may} x={60} w={860} y={680} bieuTuong="nhipTim" text="100–120 LẦN / PHÚT" phu="đến khi cấp cứu tới" mau={MAU.vang} co={58} cao={180} />
+        <TheNgang t={t} tu={S(8)} den={may} x={60} w={860} y={320} bieuTuong="canhBao" text="KHÔNG ĐÁP, KHÔNG THỞ BÌNH THƯỜNG" phu="thở ngáp cũng tính" mau={MAU.vang} co={44} cao={180} />
+        <TheNgang t={t} tu={W(8, 'ép') - 0.1} den={may} x={60} w={860} y={530} bieuTuong="tim" text="ÉP TIM GIỮA NGỰC" mau={MAU.ham} co={54} />
+        <TheNgang t={t} tu={W(8, '100') - 0.2} den={may} x={60} w={860} y={700} bieuTuong="nhipTim" text="100–120 LẦN / PHÚT" phu="đến khi cấp cứu tới" mau={MAU.vang} co={58} cao={180} />
         <Nguon t={t} tu={W(8, '100')} text="St John Ambulance" />
       </Anh>
       <Anh t={t} file="s8-may-aed.png" a={may} b={CE(8)} from={{scale: 1.2, at: {x: 0.5, y: 0.5}}} to={{scale: 1.08, at: {x: 0.5, y: 0.5}}}>
