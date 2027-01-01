@@ -37,12 +37,12 @@ Nguồn tra ngày 26/12/2026. Số cảnh theo `script.json`. Trang WHO (fact sh
 | Cảnh | Trong lời | Nguồn | Câu trích | Mức kiểm |
 |---|---|---|---|---|
 | s2 | 3 ca ở Urumqi, 1 tử vong | https://www.aljazeera.com/news/2026/12/21/china-confirms-three-mers-cases-to-who | 3 ca xác nhận, 1 tử vong | đã mở 02/01 |
-| s2 | Thêm một người sống cùng nhà xét nghiệm dương tính (không triệu chứng) | https://thetaiwantimes.com/en/world-news/who-one-household-contact-of-mers-patient-in-xinjiang-tests--990039 ; https://news.jkn.co.kr/editions/english/post/1218438 (cả hai ngày 01/01/2027) | WHO: 'cohabitating family member ... tested positive' | đã mở 02/01, báo dẫn WHO; bản tin gốc của WHO chặn (403) |
+| s2 | (ĐÃ BỎ khỏi lời, thẻ, caption) Người sống cùng nhà có kết quả xét nghiệm KHÁNG THỂ trên một mẫu máu, chưa phải ca xác nhận | archyde.com/household-contact-mers-patient-china-tests-positive-antibodies ; newsy-today.com/household-contact-china-mers-patient-antibodies | WHO cần mẫu thứ hai cách ít nhất 14 ngày mới kết luận | người giao việc tra 02/01; máy dựng bị 403, không mở được. Chỉ giữ: 3 ca xác nhận, 1 tử vong |
 | s2 | Việt Nam chưa ghi nhận ca nào | https://hcdc.vn/viet-nam-chua-ghi-nhan-ca-mac-merscov-chu-dong-giam-sat-sau-03-ca-tai-trung-quoc-J1uCp5.html (cập nhật 23/12/2026) | "Hiện Việt Nam chưa có ca bệnh nào" | đã mở 02/01; không tìm thấy tin ca bệnh ở Việt Nam đến 02/01/2027 |
 
 ## Bác sĩ cần xem
 
-- Ngày 02/01/2027, để video còn dưới 90 giây: rút gọn s2 ("một người nhà cũng dương tính"), bỏ câu "Nên phòng bệnh là chính" (s8; s9 mở đầu bằng "Phòng bệnh"), bỏ "rửa tay, theo dõi thông tin chính thức" (s11; rửa tay đã có ở s9). Nguồn không đổi.
+- Ngày 02/01/2027, để video còn dưới 90 giây: bỏ câu "Nên phòng bệnh là chính" (s8; s9 mở đầu bằng "Phòng bệnh"). Nguồn không đổi.
 
 - Số liệu thời sự: WHO/Al Jazeera ghi 2.649 ca, 967 tử vong; báo Việt Nam ghi 2.637 ca, 965 tử vong (đến 11/2026). Video chỉ nói "khoảng một phần ba", an toàn với cả hai; kiểm lại tin Việt Nam trước ngày đăng.
 - s1: "họ hàng của virus corona gây COVID" là cách nói đơn giản; bác sĩ xác nhận có ổn cho khán giả đại chúng không (MERS-CoV và SARS-CoV-2 là hai coronavirus khác nhau).

@@ -2,7 +2,7 @@
   "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
   "gap": 0.25,
   "phat_am": {
-    "2026": "hai nghìn không trăm hai mươi sáu","MERS-CoV": "mơ cô vi", "MERS": "mơ", "COVID": "cô vít", "virus": "vi rút", "corona": "cô rô na", "2012": "hai nghìn không trăm mười hai", "Follow": "phô lô"},
+    "2026": "hai nghìn không trăm hai mươi sáu","MERS-CoV": "mơ-xơ cô-vi", "MERS": "mơ-xơ", "COVID": "cô vít", "virus": "vi rút", "corona": "cô rô na", "2012": "hai nghìn không trăm mười hai", "Follow": "phô lô"},
   "khuon": "anh-ai",
   "scenes": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "id": "s2",
-      "text": "Tháng mười hai năm 2026, Trung Quốc báo cáo ba ca MERS-CoV ở Tân Cương, một người tử vong. Sau đó, một người nhà cũng dương tính. Đến cuối năm 2026, Việt Nam chưa ghi nhận ca nào.",
+      "text": "Tháng mười hai năm 2026, Trung Quốc báo cáo ba ca MERS-CoV ở Tân Cương, một người đã tử vong. Tính đến cuối năm 2026, Việt Nam chưa ghi nhận ca nào.",
       "tu_khoa": [{"at": "Việt", "text": "VIỆT NAM: CHƯA CÓ CA"}],
       "labels": [{"at": "Cương,", "text": "Tân Cương"}]
     },
@@ -67,7 +67,7 @@
     },
     {
       "id": "s11",
-      "text": "Không hoang mang, cũng không chủ quan. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "text": "Không hoang mang, cũng không chủ quan: rửa tay, theo dõi thông tin chính thức. Follow để hiểu rõ hơn về cơ thể mình nhé!",
       "tu_khoa": [],
       "labels": []
     }

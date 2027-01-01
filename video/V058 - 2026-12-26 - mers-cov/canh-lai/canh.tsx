@@ -55,11 +55,10 @@ const Canh2 = ({t}: {t: number}) => {
           parallax={PARALLAX}
           {...may('vao', {x: 0.4, y: 0.25}, 0.45)}
           glow={{x: 0.35, y: 0.23, radius: 0.12, color: DO_NHAT, from: W(2, 'Tân') - 0.4}}
-          callouts={[{text: 'Tân Cương', at: {x: 0.35, y: 0.23}, box: {x: 0.3, y: 0.46}, t: W(2, 'Tân') - 0.3, end: W(2, 'tử') - 0.2}]}
+          callouts={[{text: 'Tân Cương', at: {x: 0.35, y: 0.23}, box: {x: 0.3, y: 0.46}, t: W(2, 'Tân') - 0.3, end: W(2, 'đã') - 0.2}]}
         >
           <Chip t={t} tu={S(2)} den={W(2, 'một') - 0.15} text="THÁNG 12/2026" />
-          <Chip t={t} tu={W(2, 'Sau') - 0.05} den={W(2, 'Đến') - 0.1} text="THÊM 1 NGƯỜI NHÀ DƯƠNG TÍNH" co={42} />
-          <Chip t={t} tu={W(2, 'Đến') - 0.05} den={CE(2)} text="TÍNH ĐẾN CUỐI NĂM 2026" co={42} y={560} />
+          <Chip t={t} tu={W(2, 'Tính') - 0.05} den={CE(2)} text="TÍNH ĐẾN CUỐI NĂM 2026" co={42} y={560} />
           <Nguon t={t} tu={W(2, 'ba')} den={E(2)} text="WHO, Bộ Y tế" />
         </CanhAnh>
       </Cat>
@@ -265,6 +264,7 @@ const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
     <CanhAnh t={t} src={anh('01-virus-corona-gai.png')} coords="anh" start={C(11)} end={CE(11)} parallax={PARALLAX} {...may('ra', {x: 0.5, y: 0.3}, 0.4)} glow={{x: 0.49, y: 0.33, radius: 0.34, color: VANG, from: C(11)}}>
       <TheChu t={t} tu={W(11, 'Không') - 0.1} den={W(11, 'Không') + 2.7} text="KHÔNG HOANG MANG · KHÔNG CHỦ QUAN" />
+      <Chip t={t} tu={W(11, 'rửa') - 0.1} den={W(11, 'Follow') - 0.1} text="RỬA TAY · TIN CHÍNH THỨC" co={42} />
     </CanhAnh>
   </Cat>
 );
