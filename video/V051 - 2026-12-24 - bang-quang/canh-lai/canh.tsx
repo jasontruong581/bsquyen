@@ -328,7 +328,7 @@ const Canh10 = ({t}: {t: number}) => {
       {the.map((c, i) => (
         <TheVuong key={i} t={t} tu={c.tu} den={CE(10)} x={c.x} y={c.y} w={410} cao={210} bieuTuong={c.bt} text={c.text} phu={c.phu} co={c.text.length > 12 ? 36 : 40} sang={t >= c.tu && (i === the.length - 1 || t < the[i + 1].tu)} mau={c.bt === 'giotDac' ? MAU.do : MAU.ham} />
       ))}
-      <TheNgang t={t} tu={W(10, 'hãy')} den={E(10) + 0.2} y={990} cao={140} bieuTuong="bacSi" text="HẸN GẶP BÁC SĨ SỚM" mau={MAU.xanh} />
+      <TheNgang t={t} tu={W(10, 'hãy')} den={E(10) + 0.2} y={985} cao={100} bieuTuong="bacSi" text="HẸN GẶP BÁC SĨ SỚM" mau={MAU.xanh} />
       <Nguon t={t} tu={C(10) + 0.3} den={CE(10)} text="Cleveland Clinic, NIDDK (NIH)" />
     </Cat>
   );
