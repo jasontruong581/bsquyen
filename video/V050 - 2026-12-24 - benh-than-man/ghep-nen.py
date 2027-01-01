@@ -73,10 +73,6 @@ def canh(nguon):
 def ghep(ten, boi_canh, ses):
     im = Image.open(f'{P}/{ten}').convert('RGB').resize((W, H), Image.LANCZOS)
     m = np.array(remove(im, session=ses, only_mask=True), dtype=np.float32) / 255
-    if ten.startswith('81-'):
-        # đốm trắng lỗi ở góc ảnh gốc: chỉ xoá điểm sáng trong góc, không cắt vào bàn tay
-        goc = np.array(im)[: int(H * 0.21), : int(W * 0.14)]
-        m[: goc.shape[0], : goc.shape[1]][goc[..., 2] > 110] = 0
     if ten.startswith('76-'):
         m = np.clip((m - 0.25) / 0.35, 0, 1)  # bỏ phần mờ dần làm người trông trong suốt
     ys, xs = np.where(m > 0.35)
