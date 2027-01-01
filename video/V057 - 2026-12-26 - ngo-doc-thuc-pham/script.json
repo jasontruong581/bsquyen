@@ -5,6 +5,10 @@
   },
   "gap": 0.25,
   "phat_am": {
+    "38,9": "ba mươi tám phẩy chín",
+    "65": "sáu mươi lăm",
+    "32": "ba mươi hai",
+    "4": "bốn",
     "Salmonella": "san mô nê la",
     "E": "e",
     "coli": "cô li",
@@ -15,7 +19,7 @@
   "scenes": [
     {
       "id": "s1",
-      "text": "Vì sao hàng trăm người ăn chung một bữa lại cùng nôn, đau bụng, như các vụ ngộ độc tập thể gần đây? Vào bụng xem vi khuẩn làm gì.",
+      "text": "Vì sao hàng trăm người ăn chung một bữa lại cùng nôn, đau bụng, như trong các vụ ngộ độc tập thể? Vào bụng xem vi khuẩn làm gì.",
       "tu_khoa": [
         {
           "at": "ngộ",
@@ -64,7 +68,7 @@
     },
     {
       "id": "s5",
-      "text": "Hay gặp: buồn nôn, nôn, đau quặn bụng, tiêu chảy, đôi khi sốt. Cơ thể đang tống thứ lạ ra ngoài.",
+      "text": "Hay gặp: buồn nôn, nôn, đau quặn bụng, tiêu chảy, đôi khi sốt.",
       "tu_khoa": [
         {
           "at": "nôn,",
@@ -97,7 +101,7 @@
     },
     {
       "id": "s8",
-      "text": "Đi viện ngay nếu tiêu chảy ra máu, sốt cao, nôn không giữ được nước, tiêu chảy quá ba ngày hoặc mất nước. Trẻ nhỏ, thai phụ đừng chờ.",
+      "text": "Đi viện ngay nếu tiêu chảy ra máu, sốt trên 38,9 độ, nôn không giữ được nước, tiêu chảy quá ba ngày hoặc mất nước. Trẻ dưới năm tuổi, người từ 65 tuổi, thai phụ thì đừng chờ.",
       "tu_khoa": [
         {
           "at": "viện",
@@ -119,7 +123,7 @@
     },
     {
       "id": "s10",
-      "text": "Tết đến, đồ nấu sẵn nhiều. Nhớ năm điều của Tổ chức Y tế Thế giới: giữ sạch, tách sống chín, nấu kỹ, giữ nhiệt độ an toàn, dùng nước sạch.",
+      "text": "Nhớ năm điều của Tổ chức Y tế Thế giới: giữ sạch, tách sống chín, nấu kỹ, giữ nhiệt độ an toàn, dùng nước sạch.",
       "tu_khoa": [
         {
           "at": "năm",
@@ -130,13 +134,13 @@
     },
     {
       "id": "s11",
-      "text": "Đồ nấu sẵn đừng để nguội lâu ngoài phòng, cất tủ lạnh sớm. Nghi ngờ thì bỏ, đừng tiếc.",
+      "text": "Đồ nấu sẵn đừng để ngoài quá hai giờ, trời trên 32 độ thì một giờ; tủ lạnh từ 4 độ trở xuống. Nghi ngờ thì bỏ.",
       "tu_khoa": [],
       "labels": []
     },
     {
       "id": "s12",
-      "text": "Nhớ nhé: ăn chín, uống sạch, thấy mất nước thì đi khám. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "text": "Follow để hiểu rõ hơn về cơ thể mình nhé!",
       "tu_khoa": [],
       "labels": []
     }

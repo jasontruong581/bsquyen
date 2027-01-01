@@ -33,7 +33,23 @@ Nguồn tra ngày 26/12/2026. Số cảnh theo `script.json`. Trang WHO (food-sa
 | s10 | Dịp Tết, đồ nấu sẵn nhiều | (không phải số liệu) | Câu dẫn nhập, không nêu số liệu |
 | s11 | Đồ nấu sẵn đừng để nguội lâu ở nhiệt độ phòng, cất tủ lạnh sớm; nghi ngờ thì bỏ | CDC-TCV; WHO-5K | Khoảng 40°F đến 140°F là vùng nguy hiểm (CDC-TCV); khoá thứ tư của WHO về nhiệt độ an toàn. "Nghi ngờ thì bỏ": nguyên tắc chung; độc tố tụ cầu không làm đồ ăn đổi mùi nên video không nói "mùi lạ" |
 
+## Sửa ngày 02/01/2027 (ghi rõ con số; thay các dòng s1, s8, s10, s11 ở bảng trên)
+
+"đã mở (rà 31/12)" = người rà nội dung đã mở trang; máy dựng không mở lại được cdc.gov.
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s1 | Bỏ chữ 'gần đây' | (không phải số liệu) | | |
+| s8 | Sốt trên 38,9 độ C | https://www.cdc.gov/food-safety/signs-symptoms/index.html | "High fever (temperature over 102°F)" | đã mở (rà 31/12) |
+| s8 | Trẻ dưới 5 tuổi, người từ 65 tuổi | https://www.cdc.gov/food-safety/risk-factors/index.html | "Children under age 5", "People aged 65 and older" | đã mở (rà 31/12) |
+| s11 | Không quá 2 giờ; trên 32 độ C thì 1 giờ | https://www.cdc.gov/food-safety/prevention/index.html | "Never leave perishable food out for more than 2 hours (or 1 hour if exposed to temperatures above 90°F)." | đã mở (rà 31/12) |
+| s10, s11 | Tủ lạnh từ 4 độ C trở xuống; vùng nguy hiểm 4–60 độ C | https://www.cfs.gov.hk/english/food_leg/files/5_keys_brochure_v.pdf | bản tiếng Việt 'Năm chìa khoá', nêu 2 giờ và từ 4 độ C trở xuống | đã mở (rà 31/12) |
+
+Bộ Y tế: người rà không tìm được văn bản nêu mốc 2 giờ nên dùng số của Mỹ. WHO dùng mốc 5–60 độ C (chưa xác minh, trang WHO chặn).
+
 ## Bác sĩ cần xem
+
+- Ngày 02/01/2027, để video còn dưới 90 giây sau khi thêm các con số: bỏ câu "Cơ thể đang tống thứ lạ ra ngoài" (s5), bỏ "Đồ nấu sẵn nhiều thì" (s10), bỏ "Nhớ nhé: ăn chín, uống sạch, thấy mất nước thì đi khám" khỏi lời (s12; dòng này vẫn hiện trên thẻ kết).
 
 - s3: cơ chế "vi khuẩn nhân lên, làm niêm mạc ruột viêm" là cách nói rút gọn. Cần xác nhận hoặc sửa nếu bác sĩ muốn chính xác hơn (xâm nhập niêm mạc, độc tố ruột).
 - s8: ngưỡng "quá ba ngày" theo CDC; NHS dùng 7 ngày. Video theo CDC (thận trọng hơn). Xác nhận có hợp thực hành tại Việt Nam không. "Trẻ nhỏ, thai phụ đừng chờ" là diễn đạt của video, không phải câu trích nguyên văn.
