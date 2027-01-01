@@ -77,7 +77,7 @@ const Canh2 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(2)} den={CE(2)}>
     <CA
       t={t}
-      src={anh('02-ruot-thua-vi-tri.png')}
+      src={anh('02-ruot-thua-vi-tri.png')} sangDeu={0.9}
       coords="anh"
       start={C(2)}
       end={CE(2)}
@@ -192,7 +192,7 @@ const Canh6 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(6)} den={cat}>
         <CA
           t={t}
-          src={anh('06-dau-lan-phuc-mac.png')}
+          src={anh('06-dau-lan-phuc-mac.png')} sangDeu={0.95}
           coords="anh"
           start={C(6)}
           end={cat}
@@ -207,7 +207,7 @@ const Canh6 = ({t}: {t: number}) => {
       <Cat t={t} tu={cat} den={CE(6)}>
         <CA
           t={t}
-          src={anh('07-dau-bung-phai-duoi.png')}
+          src={anh('07-dau-bung-phai-duoi.png')} sangDeu={0.95}
           coords="anh"
           start={cat}
           end={CE(6)}
@@ -239,7 +239,7 @@ const Canh6 = ({t}: {t: number}) => {
 /* ---------- s7: dấu hiệu kèm theo (thẻ 2D trên nền ảnh mờ) ---------- */
 const Canh7 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(7)} den={CE(7)}>
-    <CA t={t} src={anh('02-ruot-thua-vi-tri.png')} coords="anh" start={C(7)} end={CE(7)} from={{scale: 1.5, at: {x: 0.6, y: 0.35}}} to={{scale: 1.3, at: {x: 0.5, y: 0.5}}} dim={0.5} blur={3}>
+    <CA t={t} src={anh('02-ruot-thua-vi-tri.png')} sangDeu={0.95} coords="anh" start={C(7)} end={CE(7)} from={{scale: 1.5, at: {x: 0.6, y: 0.35}}} to={{scale: 1.3, at: {x: 0.5, y: 0.5}}} dim={0.5} blur={3}>
       <Huy t={t} tu={S(7)} text="KÈM THEO" ico="canhBao" mau={MAU.vang} />
       <LuoiChip
         t={t}
@@ -260,7 +260,7 @@ const Canh8 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(8)} den={CE(8)}>
     <CA
       t={t}
-      src={anh('07-dau-bung-phai-duoi.png')}
+      src={anh('07-dau-bung-phai-duoi.png')} sangDeu={0.95}
       coords="anh"
       start={C(8)}
       end={CE(8)}
@@ -357,7 +357,7 @@ const Canh10 = ({t}: {t: number}) => (
 /* ---------- s11: điều trị, bác sĩ quyết định ---------- */
 const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
-    <CA t={t} src={anh('10-dung-cu-phau-thuat.png')} coords="anh" start={C(11)} end={CE(11)} from={{scale: 1.0, at: {x: 0.5, y: 0.5}}} to={{scale: 1.2, at: {x: 0.5, y: 0.6}}}>
+    <CA t={t} src={anh('10-dung-cu-phau-thuat.png')} sangDeu={0.8} coords="anh" start={C(11)} end={CE(11)} from={{scale: 1.0, at: {x: 0.5, y: 0.5}}} to={{scale: 1.2, at: {x: 0.5, y: 0.6}}}>
       <Huy t={t} tu={S(11) + 0.1} text="ĐIỀU TRỊ" ico="bacSi" />
       <LuoiChip
         t={t}

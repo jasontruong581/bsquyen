@@ -10,8 +10,8 @@ import {FONT} from '../../src/common/overlays';
 import {P} from '../../src/timeline';
 import {ICONS_THEM} from './bieu-tuong-them';
 
-/** Ảnh AI không kèm thẻ (thẻ phủ riêng ở TheMinhHoa) */
-export const CA = (props: CanhAnhProps) => <CanhAnh hideTag {...props} />;
+/** Ảnh AI không kèm thẻ (thẻ phủ riêng ở TheMinhHoa); tắt parallax (không còn xoay vòng), máy đi đều một chiều, sáng đều như trung bình bản cũ */
+export const CA = (props: CanhAnhProps) => <CanhAnh hideTag sangDeu={1.2} {...props} parallax={false} tuyenTinh />;
 
 /** Thẻ "Ảnh minh họa" cố định cả video, kể cả màn kết (đặt trên cùng trong video.tsx), cùng vị trí và kiểu với thẻ của CanhAnh */
 export const TheMinhHoa = () => <TheAnhMinhHoa />;
