@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-label="Ba giai đoạn suy mòn lớn dần, chén cơm ở đầu và trái tim ở cuối">
+  <!-- Bản không chữ của -1.svg, phóng to hình khối -->
+  <rect width="760" height="440" fill="#fff9f4"/>
+  <circle cx="690" cy="380" r="110" fill="#fdeee2"/>
+  <circle cx="70" cy="65" r="80" fill="#e8f1fa"/>
+  <path d="M60 300 H660" stroke="#ecdfd3" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M660 274 l46 26 l-46 26 Z" fill="#ecdfd3"/>
+  <circle cx="160" cy="300" r="40" fill="#fdeee2" stroke="#f2a56e" stroke-width="6"/>
+  <circle cx="160" cy="300" r="11" fill="#f2a56e"/>
+  <circle cx="380" cy="300" r="52" fill="#f2a56e" stroke="#e08b4f" stroke-width="6"/>
+  <circle cx="600" cy="300" r="66" fill="#f26e21" stroke="#d85a10" stroke-width="7"/>
+  <circle cx="580" cy="280" r="14" fill="#ffd9bd"/>
+  <g transform="translate(160,170) scale(1.5)">
+    <path d="M-38 -10 H38 A38 30 0 0 1 -38 -10 Z" fill="#ffffff" stroke="#123b63" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-28 -12 a28 16 0 0 1 56 0" fill="#ffd9bd"/>
+    <path d="M-14 26 h28" stroke="#123b63" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(600,172) scale(1.7) translate(-590,-200)">
+    <path d="M590 222 c-18 -12.5 -28 -21.5 -28 -32 a11.5 11.5 0 0 1 28 -7.5 a11.5 11.5 0 0 1 28 7.5 c0 10.5 -10 19.5 -28 32 Z" fill="#f26e21" stroke="#d85a10" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

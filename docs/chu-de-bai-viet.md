@@ -48,6 +48,7 @@ một dòng không kéo theo việc đánh số lại cả bảng.
 | `buon-non-non-oi-xu-tri-tai-nha` | Buồn nôn, nôn ói: xử trí tại nhà và khi nào cần nhập viện |
 | `khi-nao-goi-bac-si-ngay` | Khi nào cần gọi bác sĩ ngay, khi nào cần nhập viện? |
 | `xet-nghiem-dau-an-ung-thu` | Dấu ấn ung thư (CEA, CA 19-9, CA 125…) — hiểu đúng để khỏi hoang mang |
+| `chan-an-va-suy-mon` | Chán ăn và suy mòn — hiểu để không ép ăn sai cách |
 
 ## Hàng đợi
 
@@ -55,7 +56,6 @@ Thứ tự dòng = thứ tự viết. Routine xoá dòng khỏi bảng này và 
 
 | slug | Chủ đề | Loại | Nhóm |
 |---|---|---|---|
-| `chan-an-va-suy-mon` | Chán ăn và suy mòn — hiểu để không ép ăn sai cách | C | D |
 | `nhin-an-bo-doi-te-bao-ung-thu` | "Nhịn ăn để bỏ đói tế bào ung thư" — đúng hay sai? | B | F |
 | `tien-su-gia-dinh-ung-thu-tam-soat` | Có người thân bị ung thư, tôi nên tầm soát từ mấy tuổi? | A | A |
 | `ho-keo-dai-tren-3-tuan` | Ho kéo dài trên 3 tuần — đừng chỉ nghĩ đến viêm phổi | B | B |
