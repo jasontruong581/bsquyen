@@ -1,5 +1,7 @@
 /* Các cảnh của V072 "Tắm đêm và đột quỵ": ảnh AI + thẻ 2D, cảnh 3 là 3D (mach-3d.tsx). */
-import {MAU, Nguon} from '../../src/common/khuon-lai';
+import {anhSangKhung, project} from '../../src/common/canh-anh';
+import {Hien, MAU, Nguon, The} from '../../src/common/khuon-lai';
+import {FONT} from '../../src/common/overlays';
 import {MoDauManh} from '../../src/common/khuon-lai-dong';
 import {Chip, TheNgang} from './chung';
 import {Anh, Chips} from './khung';
@@ -20,7 +22,16 @@ const Canh2 = ({t}: {t: number}) => (
   </Anh>
 );
 
-const Canh3 = ({t}: {t: number}) => <Canh3D t={t} />;
+const Canh3 = ({t}: {t: number}) => {
+  const cat = W(3, 'làm') - 0.1;
+  return t < cat ? (
+    <Anh t={t} file="s3-nuoc-lanh.png" a={C(3)} b={cat} from={{scale: 1.08, at: {x: 0.5, y: 0.5}}} to={{scale: 1.2, at: {x: 0.5, y: 0.5}}}>
+      <Chip t={t} tu={S(3) - 0.05} den={cat} text="NƯỚC RẤT LẠNH ĐỘT NGỘT" />
+    </Anh>
+  ) : (
+    <Canh3D t={t} />
+  );
+};
 
 const Canh4 = ({t}: {t: number}) => (
   <Anh t={t} file="s4-pho-dem-lanh.png" a={C(4)} b={CE(4)} from={{scale: 1.24, at: {x: 0.5, y: 0.42}}} to={{scale: 1.08, at: {x: 0.5, y: 0.45}}}>
@@ -87,24 +98,55 @@ const Canh7 = ({t}: {t: number}) => {
   );
 };
 
+const MAN_HINH = {tl: {x: 0.704, y: 0.156}, tr: {x: 0.918, y: 0.176}, bl: {x: 0.566, y: 0.496}};
+const May115 = ({t, tu, den, from, to}: {t: number; tu: number; den: number; from: {scale: number; at: {x: number; y: number}}; to: {scale: number; at: {x: number; y: number}}}) => {
+  const p = Math.max(0, Math.min(1, (t - tu) / (den - tu)));
+  const pose = (q: typeof from) => {
+    const c = anhSangKhung(q.at, 2 / 3, 1080, 1920);
+    const lim = (q.scale - 1) / 2;
+    const kep = (v: number) => Math.max(-lim, Math.min(lim, v));
+    return {scale: q.scale, x: kep((0.5 - c.x) * q.scale), y: kep((0.5 - c.y) * q.scale), rot: 0};
+  };
+  const a = pose(from);
+  const b = pose(to);
+  const cam = {scale: a.scale + (b.scale - a.scale) * p, x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, rot: 0};
+  const [tl, tr, bl] = [MAN_HINH.tl, MAN_HINH.tr, MAN_HINH.bl].map((q) => project(anhSangKhung(q, 2 / 3, 1080, 1920), cam, 1080, 1920));
+  const [w, h] = [400, 780];
+  return (
+    <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: `matrix(${(tr.x - tl.x) / w}, ${(tr.y - tl.y) / w}, ${(bl.x - tl.x) / h}, ${(bl.y - tl.y) / h}, ${tl.x}, ${tl.y})`, borderRadius: 44, background: '#f6f6f8', display: 'flex', flexDirection: 'column', alignItems: 'center', fontFamily: FONT}}>
+      <div style={{marginTop: 120, fontWeight: 900, fontSize: 190, color: '#14181f', letterSpacing: 4, lineHeight: 1}}>115</div>
+      <div style={{marginTop: 14, fontWeight: 700, fontSize: 42, color: '#5b6270'}}>Cấp cứu</div>
+      <div style={{marginTop: 56, width: 150, height: 150, borderRadius: '50%', background: '#1fa855', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${1 + 0.06 * Math.sin(t * 7)})`}}>
+        <svg width={84} height={84} viewBox="0 0 24 24" fill="#fff">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
+        </svg>
+      </div>
+    </div>
+  );
+};
+
 const Canh8 = ({t}: {t: number}) => {
   const goi = W(8, 'gọi') - 0.1;
+  const from = {scale: 1.05, at: {x: 0.5, y: 0.45}};
+  const to = {scale: 1.18, at: {x: 0.55, y: 0.45}};
+  const dau = [
+    {text: 'MÉO MẶT', tu: W(8, 'méo')},
+    {text: 'YẾU MỘT TAY HAY CHÂN', tu: W(8, 'yếu')},
+    {text: 'NÓI KHÓ', tu: W(8, 'nói')},
+    {text: 'MẤT THĂNG BẰNG', tu: W(8, 'mất')},
+    {text: 'MỜ MẮT, ĐAU ĐẦU DỮ DỘI', tu: W(8, 'mờ')},
+  ];
   return (
-    <Anh t={t} file="s8-goi-115.png" a={C(8)} b={CE(8)} from={{scale: 1.05, at: {x: 0.5, y: 0.45}}} to={{scale: 1.18, at: {x: 0.55, y: 0.45}}} dim={0.35}>
+    <Anh t={t} file="s8-goi-115.png" a={C(8)} b={CE(8)} from={from} to={to} dim={0.3}>
+      <May115 t={t} tu={C(8)} den={CE(8)} from={from} to={to} />
       <Chip t={t} tu={S(8) - 0.05} den={CE(8)} text="ĐỘT NGỘT THẤY" />
-      <Chips
-        t={t}
-        y={410}
-        cot={1}
-        co={40}
-        muc={[
-          {text: 'MÉO MẶT', tu: W(8, 'méo')},
-          {text: 'YẾU MỘT TAY HAY CHÂN', tu: W(8, 'yếu')},
-          {text: 'NÓI KHÓ', tu: W(8, 'nói')},
-          {text: 'MẤT THĂNG BẰNG', tu: W(8, 'mất')},
-          {text: 'MỜ MẮT, ĐAU ĐẦU DỮ DỘI', tu: W(8, 'mờ')},
-        ]}
-      />
+      {dau.map((m, i) => (
+        <Hien key={m.text} t={t} tu={m.tu - 0.05} dy={14} style={{position: 'absolute', left: 60, top: 410 + i * 96, width: 540}}>
+          <The style={{height: 80, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(26,5,10,0.94)'}}>
+            <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 34, color: '#fff', whiteSpace: 'nowrap'}}>{m.text}</div>
+          </The>
+        </Hien>
+      ))}
       <TheNgang t={t} tu={goi} den={CE(8)} x={60} w={860} y={950} bieuTuong="canhBao" text="GỌI 115 NGAY" phu="đừng chờ, đừng tự lái xe" mau={MAU.vang} co={64} cao={180} />
     </Anh>
   );
