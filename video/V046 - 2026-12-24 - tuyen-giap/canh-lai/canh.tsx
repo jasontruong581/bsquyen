@@ -296,7 +296,7 @@ const Canh7 = ({t}: {t: number}) => {
         <Chip t={t} tu={S(7) - 0.05} den={kham - 0.1} text="DẤU HIỆU CẦN LƯU Ý" />
         <TheNgang t={t} tu={W(7, 'Cổ')} den={W(7, 'hoặc') - 0.1} y={960} bieuTuong="tuyenGiap" text="CỔ SƯNG TO" mau={MAU.vang} />
         <TheNgang t={t} tu={W(7, 'hoặc')} den={bs} y={960} bieuTuong="lich" text="DẤU HIỆU TRÊN KÉO DÀI" />
-        <TheChu t={t} tu={kham} den={bs} text="NÊN ĐI KHÁM" />
+        <TheChu t={t} tu={kham} den={kham + 2.2} text="NÊN ĐI KHÁM" />
         <TheNgang t={t} tu={bs + 0.1} den={W(7, 'điều') - 0.1} y={960} bieuTuong="bacSi" text="BÁC SĨ TÌM NGUYÊN NHÂN" mau={MAU.xanh} co={46} />
         <TheNgang t={t} tu={W(7, 'điều')} den={W(7, 'Cách') - 0.1} y={960} bieuTuong="tick" text="ĐIỀU TRỊ CHO ĐÚNG" mau={MAU.xanh} />
         <TheNgang t={t} tu={W(7, 'Cách')} den={E(7) + 0.2} y={960} bieuTuong="bacSi" text="TÙY TỪNG NGƯỜI" phu="Bác sĩ quyết định cách điều trị" mau={MAU.xanh} />
