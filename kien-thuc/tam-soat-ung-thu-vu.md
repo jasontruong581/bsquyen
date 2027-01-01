@@ -22,6 +22,8 @@ facebook: |
 sources:
   - title: "Bộ Y tế — Hướng dẫn sàng lọc phát hiện sớm ung thư vú, Quyết định 3898/QĐ-BYT ngày 18/12/2025 (bản đăng lại)"
     url: "https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2025/2/685061.pdf"
+  - title: "USPSTF — BRCA-Related Cancer: Risk Assessment, Genetic Counseling, and Genetic Testing (2019)"
+    url: "https://uspstf.ahrq.gov/uspstf/recommendation/brca-related-cancer-risk-assessment-genetic-counseling-and-genetic-testing"
   - title: "USPSTF — Breast Cancer: Screening (2024)"
     url: "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"
   - title: "American Cancer Society — Recommendations for the Early Detection of Breast Cancer"
@@ -108,8 +110,8 @@ Mốc 40 tuổi phù hợp với người Việt vì ở nước ta, bệnh có 
 mình bình thường trông và cảm giác thế nào**, để nhận ra ngay khi có thay đổi.
 
 <figure>
-  <img src="/assets/kien-thuc/tam-soat-ung-thu-vu-2.svg" alt="Ba mốc tầm soát ung thư vú: dưới 40 tuổi cần biết vú mình bình thường thế nào và đi khám khi có thay đổi, từ 40 đến 74 tuổi chụp nhũ ảnh định kỳ mỗi 1 đến 2 năm, nhóm nguy cơ cao cần bàn với bác sĩ để bắt đầu sớm hơn" width="760" height="320">
-  <figcaption>Ba mốc tầm soát tương ứng ba nhóm tuổi và mức nguy cơ, vẽ theo hướng dẫn của Hoa Kỳ; lịch của Bộ Y tế ghi ở phần trên. (Ảnh minh họa)</figcaption>
+  <img src="/assets/kien-thuc/tam-soat-ung-thu-vu-2.svg" alt="Ba mốc tầm soát ung thư vú theo Bộ Y tế: từ 25 đến 39 tuổi bác sĩ khám vú 1 đến 3 năm một lần, từ 40 đến 70 tuổi khám vú và chụp nhũ ảnh mỗi năm một lần, nhóm nguy cơ cao tầm soát từ 25 tuổi, mỗi năm một lần" width="760" height="320">
+  <figcaption>Ba mốc tầm soát tương ứng ba nhóm tuổi và mức nguy cơ theo Bộ Y tế. (Ảnh minh họa)</figcaption>
 </figure>
 
 Bạn nên tầm soát sớm hơn và kỹ hơn nếu có:
@@ -130,6 +132,10 @@ tố nguy cơ:
   10 năm so với tuổi mắc bệnh của người trẻ nhất trong gia đình, không trước 30
   tuổi và chậm nhất là từ 40 tuổi.
 - **Từng xạ trị vùng ngực**: bắt đầu 8 năm sau xạ trị, không trước 25 tuổi.
+
+Danh sách nguy cơ cao của Bộ Y tế không nêu trường hợp người thân mắc **ung thư
+buồng trứng**. Với trường hợp này, Hội đồng Dự phòng Hoa Kỳ (USPSTF, 2019)
+khuyến cáo nên được đánh giá nguy cơ mang đột biến gen BRCA1/2.
 
 Những nhóm này không nên tự quyết định lịch tầm soát theo bài viết, kể cả bài
 này. Hãy mang tiền sử gia đình cụ thể đến gặp bác sĩ để có kế hoạch riêng.

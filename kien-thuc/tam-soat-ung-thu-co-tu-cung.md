@@ -95,6 +95,8 @@ tuổi. Khi kết quả bình thường, khoảng cách giữa hai lần làm t�
 - **Pap (xét nghiệm tế bào cổ tử cung) hoặc VIA**: từ **21 tuổi**, **3 năm**
   một lần. VIA là quan sát cổ tử cung sau khi bôi dung dịch axit axetic.
 - **Xét nghiệm HPV**: từ **25 tuổi**, **5 năm** một lần.
+- **Làm cùng lúc HPV và Pap**: từ **30 tuổi**, **5 năm** một lần nếu cả hai đều
+  âm tính.
 - **Sau 65 tuổi**: có thể ngừng nếu 2 lần tầm soát liên tiếp, đúng lịch trước
   đó đều âm tính.
 
@@ -103,8 +105,8 @@ rồi thôi. Bác sĩ khám cho bạn sẽ chọn phương pháp phù hợp vớ
 thể.
 
 <figure>
-  <img src="/assets/kien-thuc/tam-soat-ung-thu-co-tu-cung-2.svg" alt="Ba thẻ so sánh: xét nghiệm Pap tìm tế bào bất thường làm mỗi 3 năm từ 21 tuổi; xét nghiệm HPV tìm vi-rút nguy cơ cao làm mỗi 5 năm từ 30 tuổi; và phối hợp cả hai làm mỗi 5 năm" width="760" height="320">
-  <figcaption>Ba lựa chọn tầm soát phổ biến, khác nhau ở thứ được tìm. Mốc tuổi trong hình theo hướng dẫn của Hoa Kỳ; lịch của Bộ Y tế ghi ở phần trên. (Ảnh minh họa)</figcaption>
+  <img src="/assets/kien-thuc/tam-soat-ung-thu-co-tu-cung-2.svg" alt="Ba thẻ so sánh: Pap hoặc VIA tìm tế bào bất thường làm mỗi 3 năm từ 21 tuổi; xét nghiệm HPV tìm vi-rút nguy cơ cao làm mỗi 5 năm từ 25 tuổi; và phối hợp cả hai làm mỗi 5 năm từ 30 tuổi" width="760" height="320">
+  <figcaption>Ba lựa chọn tầm soát phổ biến, khác nhau ở thứ được tìm. (Ảnh minh họa)</figcaption>
 </figure>
 
 Bạn nên trao đổi với bác sĩ để tầm soát sớm hơn hoặc dày hơn nếu có:

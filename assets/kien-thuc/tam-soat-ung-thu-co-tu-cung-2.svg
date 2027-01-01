@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img"
      font-family="'Be Vietnam Pro', system-ui, sans-serif"
-     aria-label="Ba thẻ so sánh phương pháp tầm soát: xét nghiệm Pap tìm tế bào bất thường mỗi 3 năm từ 21 tuổi, xét nghiệm HPV tìm vi-rút nguy cơ cao mỗi 5 năm từ 30 tuổi, và phối hợp cả hai mỗi 5 năm từ 30 tuổi">
+     aria-label="Ba thẻ so sánh phương pháp tầm soát: Pap hoặc VIA tìm tế bào bất thường mỗi 3 năm từ 21 tuổi, xét nghiệm HPV tìm vi-rút nguy cơ cao mỗi 5 năm từ 25 tuổi, và phối hợp cả hai mỗi 5 năm từ 30 tuổi">
   <rect width="760" height="320" fill="#fff9f4"/>
 
   <!-- thẻ 1: Pap -->
@@ -14,7 +14,7 @@
     <circle cx="154" cy="134" r="12"/>
   </g>
   <circle cx="132" cy="111" r="15" fill="#f26e21" stroke="#d85a10" stroke-width="4"/>
-  <text x="133" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#123b63">Xét nghiệm Pap</text>
+  <text x="133" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#123b63">Pap hoặc VIA</text>
   <text x="133" y="235" text-anchor="middle" font-size="17" fill="#5b6b7b">Tìm tế bào bất thường</text>
   <text x="133" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#d85a10">Mỗi 3 năm — từ 21 tuổi</text>
 
@@ -36,7 +36,7 @@
   <circle cx="390" cy="117" r="5" fill="#ffd9bd"/>
   <text x="380" y="205" text-anchor="middle" font-size="22" font-weight="700" fill="#123b63">Xét nghiệm HPV</text>
   <text x="380" y="235" text-anchor="middle" font-size="17" fill="#5b6b7b">Tìm vi-rút nguy cơ cao</text>
-  <text x="380" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#d85a10">Mỗi 5 năm — từ 30 tuổi</text>
+  <text x="380" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#d85a10">Mỗi 5 năm — từ 25 tuổi</text>
 
   <!-- thẻ 3: phối hợp (thẻ nhấn) -->
   <rect x="514" y="20" width="226" height="280" rx="18" fill="#fdeee2" stroke="#f2a56e"/>
@@ -61,5 +61,5 @@
   <text x="627" y="235" text-anchor="middle" font-size="17" fill="#5b6b7b">Tế bào và vi-rút</text>
   <text x="627" y="272" text-anchor="middle" font-size="17" font-weight="700" fill="#d85a10">Mỗi 5 năm — từ 30 tuổi</text>
 
-  <text x="380" y="313" text-anchor="middle" font-size="12" fill="#5b6b7b">*Mốc tuổi theo hướng dẫn quốc tế; bác sĩ sẽ chọn lịch phù hợp với bạn.</text>
+  <text x="380" y="313" text-anchor="middle" font-size="12" fill="#5b6b7b">*Theo Bộ Y tế, QĐ 3792/QĐ-BYT ngày 17/12/2024, cho người đã quan hệ tình dục.</text>
 </svg>
