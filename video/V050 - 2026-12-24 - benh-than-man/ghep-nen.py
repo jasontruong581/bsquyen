@@ -74,7 +74,11 @@ def ghep(ten, boi_canh, ses):
     im = Image.open(f'{P}/{ten}').convert('RGB').resize((W, H), Image.LANCZOS)
     m = np.array(remove(im, session=ses, only_mask=True), dtype=np.float32) / 255
     if ten.startswith('81-'):
-        m[: int(H * 0.20), : int(W * 0.15)] = 0  # đốm trắng lỗi ở góc ảnh gốc
+        # đốm trắng lỗi ở góc ảnh gốc: chỉ xoá điểm sáng trong góc, không cắt vào bàn tay
+        goc = np.array(im)[: int(H * 0.21), : int(W * 0.14)]
+        m[: goc.shape[0], : goc.shape[1]][goc[..., 2] > 110] = 0
+    if ten.startswith('76-'):
+        m = np.clip((m - 0.25) / 0.35, 0, 1)  # bỏ phần mờ dần làm người trông trong suốt
     ys, xs = np.where(m > 0.35)
     bx0, bx1, by0, by1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
     cham_day = by1 > H * 0.97
@@ -96,6 +100,8 @@ def ghep(ten, boi_canh, ses):
     y = H - by1 * s if cham_day else 0.50 * H - (by0 + bh / 2) * s
     if cham_dinh and not cham_day:
         y = -by0 * s  # giữ mép trên sát mép khung như ảnh gốc
+    if ten.startswith('76-'):
+        y += 0.14 * H  # đẩy chân cảnh mổ ra ngoài khung
     kich = (round(W * s), round(H * s))
     lop = im.resize(kich, Image.LANCZOS)
     mat = Image.fromarray((m * 255).astype(np.uint8)).resize(kich, Image.LANCZOS)
