@@ -58,8 +58,8 @@ const Canh2 = ({t}: {t: number}) => {
           callouts={[{text: 'Tân Cương', at: {x: 0.35, y: 0.23}, box: {x: 0.3, y: 0.46}, t: W(2, 'Tân') - 0.3, end: W(2, 'tử') - 0.2}]}
         >
           <Chip t={t} tu={S(2)} den={W(2, 'một') - 0.15} text="THÁNG 12/2026" />
-          <Chip t={t} tu={W(2, 'Sau') - 0.05} den={the - 0.05} text="THÊM 1 NGƯỜI NHÀ DƯƠNG TÍNH" co={42} />
-          <Chip t={t} tu={the} den={CE(2)} text="TÍNH ĐẾN CUỐI NĂM 2026" co={42} y={560} />
+          <Chip t={t} tu={W(2, 'Sau') - 0.05} den={W(2, 'Đến') - 0.1} text="THÊM 1 NGƯỜI NHÀ DƯƠNG TÍNH" co={42} />
+          <Chip t={t} tu={W(2, 'Đến') - 0.05} den={CE(2)} text="TÍNH ĐẾN CUỐI NĂM 2026" co={42} y={560} />
           <Nguon t={t} tu={W(2, 'ba')} den={E(2)} text="WHO, Bộ Y tế" />
         </CanhAnh>
       </Cat>
