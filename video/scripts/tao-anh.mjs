@@ -10,6 +10,8 @@
    Cũng chạy được bằng `npm run anh -- V035` (tự nạp ../.env nếu có).
    Đọc   <thư mục video>/anh.json, video/gia-anh.json, OPENAI_API_KEY (biến môi trường, không bao giờ in ra)
    Ghi   video/public/<slug>/anh/<file>.png, <thư mục video>/anh-batch.json (batch đang chờ), <thư mục video>/chi-phi.json */
+import {createInterface} from 'node:readline';
+import {Readable} from 'node:stream';
 import fs from 'node:fs';
 import path from 'node:path';
 import {findVideo, VIDEO_ROOT} from './tim-video.mjs';
@@ -206,8 +208,11 @@ const submit = async (state) => {
 };
 
 const readResults = async (fileId) => {
-  const text = await (await api(`/files/${fileId}/content`)).text();
-  return text.split('\n').filter((line) => line.trim()).map(parseResultLine);
+  // Đọc từng dòng: lô nhiều ảnh cho tệp kết quả dài hơn giới hạn một chuỗi của Node (khoảng 512 MB)
+  const response = await api(`/files/${fileId}/content`);
+  const results = [];
+  for await (const line of createInterface({input: Readable.fromWeb(response.body), crlfDelay: Infinity})) if (line.trim()) results.push(parseResultLine(line));
+  return results;
 };
 
 const collect = async (entry, batch) => {
