@@ -2,7 +2,7 @@
   "model": "gpt-image-2.6-sunburst",
   "size": "1536x1024",
   "quality": "medium",
-  "style": "Photorealistic medical illustration, wide 3:2 landscape composition, deep dark wine-red background (#3A0E18), soft warm rim lighting, shallow depth of field, anatomically accurate, calm reassuring tone, single clear subject with empty dark space at the bottom and left for subtitles, no text, no letters, no numbers, no labels, no logos, no watermark, no visible human faces.",
+  "style": "Photorealistic warm cinematic photograph for a calm educational health video, soft warm lamp and window light with deep wine-red and amber accents, wide horizontal 3:2 composition, a real detailed environment fills the entire frame edge to edge, never a plain, empty or solid-colour backdrop, natural depth of field with the surroundings still recognisable, keep the bottom 12% uncluttered, reassuring tone, no gore, no blood splatter, no visible faces (people only from behind or as hands and torso), no text, no letters, no numbers, no labels, no watermark, no logos, no readable screens.",
   "items": [
     {
       "file": "01-leo-cau-thang.png",
@@ -89,6 +89,330 @@
       "file": "17-xe-cap-cuu-dem.png",
       "canh": "c6-5",
       "prompt": "A plain white ambulance-type van seen from behind and slightly from the side, parked at the curb of a quiet city street at night, its blue emergency lights glowing softly and reflecting on the wet road, rear doors closed. The vehicle body is completely plain: no writing, no symbols, no red cross, no logos, no licence plate characters. Calm, steady mood, dark wine-red night tones, no people."
+    },
+    {
+      "file": "18-cau-thang-nha-trai.png",
+      "prompt": "An elderly Vietnamese man seen from behind pausing halfway up the wooden staircase of a warm family house, one hand gripping the banister, the other on his chest, family photos frames blurred, plants, window light. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "19-ho-buoi-sang-phai.png",
+      "prompt": "An older man seen from behind sitting on the edge of a bed in early morning light, shoulders bent as he coughs into his hand, curtains glowing, bedside table with a glass of water. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "20-ca-nha-an.png",
+      "prompt": "A Vietnamese family of three generations seen from behind having breakfast around a round table in a sunny kitchen, the grandfather slightly apart. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "21-tuoi-gia-ghe-trai.png",
+      "prompt": "An elderly man seen from behind resting in a rattan armchair on a balcony with potted plants, overlooking a quiet neighbourhood at dusk. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "22-bac-si-mo-hinh-phoi-phai.png",
+      "prompt": "A doctor's hands holding an anatomical lung model with visible bronchial tree on a wooden desk in a consultation room with bookshelves and a lamp. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "23-tin-vui-cong-vien-trai.png",
+      "prompt": "An older man seen from behind walking upright along a sunny park path beside a lake, morning light, benches and flowers. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "24-so-tay-noi-dung-phai.png",
+      "prompt": "An older adult's hands writing in an open notebook with a pen on a desk with reading glasses and a cup of tea, living room behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "25-hit-tho-ban-cong-trai.png",
+      "prompt": "An older woman seen from behind taking a deep breath on a plant-filled balcony in fresh morning light. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "26-ong-ba-nghe-giang.png",
+      "prompt": "A doctor seen from behind explaining a large lung anatomical model to an elderly couple seen from behind in a bright consultation room. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "27-bong-bay-phai.png",
+      "prompt": "Hands of a child and a grandparent blowing up and holding soft translucent balloons at a wooden table in a bright living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "28-mo-cua-so-trai.png",
+      "prompt": "A woman seen from behind opening wide a wooden window to let fresh air and garden light into a bedroom. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "29-sach-giai-phau-phai.png",
+      "prompt": "An open anatomy book showing an unlabelled lung illustration on a library desk with a brass lamp, hands turning the page. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "30-leo-doc-trai.png",
+      "prompt": "An older man seen from behind walking up a sloped alley of a Vietnamese town, pausing with hand on a wall, warm afternoon light, bougainvillea. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "31-khan-giay-dom-phai.png",
+      "prompt": "An older adult's hands holding a folded handkerchief near a bedside table with a glass of warm water and tissues, soft window light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "32-nghi-tho-trai.png",
+      "prompt": "An older woman seen from behind sitting on a park bench catching her breath, trees and a lake at golden hour. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "33-phong-kham-cho-phai.png",
+      "prompt": "A calm clinic waiting room with an older man seen from behind seated, reception desk, plants, warm light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "34-gat-tan.png",
+      "prompt": "A glass ashtray with burning cigarettes and curling smoke on a wooden table in a dim living room with armchair and window. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "35-hut-thuoc-ban-cong-trai.png",
+      "prompt": "A middle-aged man seen from behind smoking on an apartment balcony at dusk, smoke drifting, city lights. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "36-khoi-thuoc-ca-phe-phai.png",
+      "prompt": "A man's hand holding a lit cigarette at a sidewalk cafe table with a coffee glass and filter, street blurred behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "37-bo-thuoc-trai.png",
+      "prompt": "Hands firmly snapping a cigarette in half above a wooden kitchen table, a bin and a sunny window nearby. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "38-khoi-thu-dong-phai.png",
+      "prompt": "A child and mother seen from behind moving away from a haze of cigarette smoke in a living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "39-o-nhiem-pho.png",
+      "prompt": "A busy Vietnamese city street at rush hour in hazy polluted air, many motorbikes with riders seen from behind wearing masks. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "40-bep-than-to-ong-trai.png",
+      "prompt": "A small narrow kitchen with a honeycomb coal stove glowing and smoke, a woman's back bending over a pot, small window. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "41-xuong-bui-phai.png",
+      "prompt": "A worker seen from behind wearing a dust mask in a woodworking workshop with sawdust floating in a light beam. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "42-cong-truong-trai.png",
+      "prompt": "A construction worker seen from behind cutting stone with a cloud of dust, helmet, scaffolding at sunset. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "43-hoa-chat-phai.png",
+      "prompt": "Gloved hands pouring liquid from a plain container in a factory workshop with faint vapour and ventilation ducts. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "44-adn-phong-lab.png",
+      "prompt": "A lab scientist seen from behind looking at a glowing DNA helix model in a modern laboratory with glassware. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "45-tre-hen-trai.png",
+      "prompt": "A child seen from behind using an inhaler spacer helped by a parent's hands in a bright bedroom with toys. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "46-nguoi-40-phai.png",
+      "prompt": "A middle-aged woman seen from behind looking out of an office window at evening, desk with files and plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "47-dia-cau-trai.png",
+      "prompt": "A large antique globe on a library desk with a brass lamp and stacked books. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "48-vn-pho.png",
+      "prompt": "Vietnamese older people seen from behind exercising in a public square at dawn, palm trees, a lake. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "49-so-lieu-cu-phai.png",
+      "prompt": "Hands leafing through an old paper research report binder on an archive desk with shelves of folders. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "50-khao-sat-trai.png",
+      "prompt": "A health worker seen from behind filling a survey form while talking with an elderly villager seen from behind on a porch in a rural Vietnamese house. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "51-dong-nguoi.png",
+      "prompt": "A crowd of many adults seen from behind crossing a city square at golden hour. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "52-cham-rai-trai.png",
+      "prompt": "An older man seen from behind walking slowly with grocery bags along a leafy lane. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "53-nghi-ghe-sofa-phai.png",
+      "prompt": "An older woman seen from behind resting on a sofa with a blanket, looking tired, afternoon light. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "54-thay-dong-giay-trai.png",
+      "prompt": "An older man's hands tying walking shoes slowly while seated by the front door, stairs and coat rack behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "55-leo-cau-thang-chung-cu-phai.png",
+      "prompt": "An older woman seen from behind climbing an apartment stairwell with a shopping basket, stopping to rest. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "56-ho-dem-trai.png",
+      "prompt": "A man seen from behind sitting up in bed at night coughing, moonlight window, lamp, glass of water. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "57-kho-khe-phai.png",
+      "prompt": "Hands pressing on an older man's chest over a knitted cardigan as he sits by a window, shallow breathing mood, living room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "58-met-moi-trai.png",
+      "prompt": "A woman seen from behind with head resting on her hand at a kitchen table with cold tea in evening light. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "59-cam-lanh-phai.png",
+      "prompt": "A person seen from behind wrapped in a blanket with thermometer, tissues and medicine cups on a side table in a cosy room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "60-dat-lich-trai.png",
+      "prompt": "A nurse seen from behind on the phone writing in an appointment book at a clinic reception. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "61-to-lich-phai.png",
+      "prompt": "A desk calendar with blank pages being flipped by a hand, reading glasses, tea, study room. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "62-bac-si-hoi.png",
+      "prompt": "A doctor and a male patient both seen from behind the patient's shoulder in a consultation room, desk with anatomical lung model. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "63-do-ho-hap-phong-trai.png",
+      "prompt": "A male patient seen from behind blowing into a spirometer tube connected to a machine with a blank glowing curve, nurse's back beside him, clinic room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "64-thoi-ong-phai.png",
+      "prompt": "Close view of a patient's hands holding a spirometer mouthpiece tube with a nurse's gloved hand guiding, machine and clinic cabinets behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "65-may-do-phe-dung.png",
+      "prompt": "A modern spirometry machine on a clinic trolley with tube and mouthpiece, bright examination room. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "66-thuoc-gian-phe-trai.png",
+      "prompt": "A nurse's hands attaching an inhaler to a clear spacer chamber on a clinic table, medicine cabinets behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "67-xem-ket-qua-phai.png",
+      "prompt": "A doctor seen from behind studying printed test sheets with blurred curves at a desk with lamp and files. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "68-xquang-trai.png",
+      "prompt": "A doctor seen from behind looking at a chest X-ray film on a glowing light box in a dim reading room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "69-may-ct-phai.png",
+      "prompt": "A CT scanner in a calm bright imaging room with a technician seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "70-nghe-nghiep-trai.png",
+      "prompt": "A worker's helmet, gloves and dust mask on a bench in a workshop with tools on the wall. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "71-hoi-benh-phai.png",
+      "prompt": "A nurse and an elderly couple seen from behind chatting at a consultation desk, warm room with plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "72-bo-thuoc-gia-dinh.png",
+      "prompt": "A grandfather seen from behind throwing a cigarette pack into a bin while his granddaughter hugs his leg, sunny courtyard. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "73-tu-van-bo-thuoc-trai.png",
+      "prompt": "A doctor's hands and a patient's hands across a desk with a crumpled cigarette pack between them, consultation room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "74-ong-hit-huong-dan-phai.png",
+      "prompt": "A pharmacist's hands showing an older adult's hands how to hold an inhaler at a pharmacy counter with shelves of plain boxes. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "75-hit-thuoc-nha-trai.png",
+      "prompt": "An older man seen from behind using an inhaler while sitting by a sunny window at home. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "76-tap-tho-phai.png",
+      "prompt": "A group of older adults seen from behind doing breathing exercises with arms raised in a bright rehabilitation room, instructor in front seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "77-xe-dap-tap-trai.png",
+      "prompt": "An older man seen from behind pedalling a stationary exercise bike in a rehabilitation gym, therapist nearby. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "78-vac-xin-phai.png",
+      "prompt": "A nurse's gloved hands giving a vaccine injection into an older adult's upper arm, clinic room with fridge and plants. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "79-lich-tiem-trai.png",
+      "prompt": "Hands holding a plain vaccination booklet with blank pages at a clinic desk, vaccine vials and a small fridge behind. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "80-may-loc-khi-phai.png",
+      "prompt": "A white air purifier running in a cosy bedroom with closed window and hazy city outside, older woman seen from behind reading. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "81-khau-trang-trai.png",
+      "prompt": "A woman seen from behind putting on a face mask at the front door before going out into a hazy street. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "82-bua-an-rau-phai.png",
+      "prompt": "Hands serving a healthy meal of fish, vegetables and whole grains on a family table in a bright kitchen. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "83-oxy-nha.png",
+      "prompt": "A home oxygen concentrator beside an armchair with soft nasal tube coiled, tidy living room, window light. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "84-khong-lua-trai.png",
+      "prompt": "A hand blowing out a candle and moving a lighter away from an oxygen machine in a bedroom. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "85-phong-mo-phai.png",
+      "prompt": "A surgical team seen from behind under operating lamps in a calm operating theatre. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "86-sot-nhiet-ke-trai.png",
+      "prompt": "Hands holding a digital thermometer with blank screen beside an older person lying in bed, medicine on nightstand. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "87-dot-bung-phat-phai.png",
+      "prompt": "An older man seen from behind sitting forward at the edge of a bed, hands on knees, struggling to breathe, night lamp, worried. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "88-mua-lanh.png",
+      "prompt": "A chilly drizzly Vietnamese street in the early morning with people in coats and masks seen from behind. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
+    },
+    {
+      "file": "89-goi-bac-si-trai.png",
+      "prompt": "A woman's hands dialling on a smartphone with blank screen beside an older relative resting in an armchair. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "90-ke-hoach-phai.png",
+      "prompt": "A doctor's hands and patient's hands reviewing a written action plan sheet with blurred lines on a desk. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "91-tui-thuoc-trai.png",
+      "prompt": "Hands organising inhalers and plain medicine boxes in a weekly pill organiser at a kitchen table. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "92-cap-cuu-xe-phai.png",
+      "prompt": "A white ambulance with flashing lights arriving at a hospital emergency entrance at night, stretcher and staff seen from behind. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "93-dien-thoai-115-trai.png",
+      "prompt": "A worried woman seen from behind holding a phone to her ear in a living room at night while an older man sits slumped on the sofa. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "94-khong-xe-may-phai.png",
+      "prompt": "A parked motorbike with helmet at a house gate at night while an ambulance with lights waits in the alley. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "95-cang-cuu-thuong-trai.png",
+      "prompt": "Paramedics seen from behind wheeling a stretcher through bright hospital emergency doors. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "96-ong-di-bo-cau-phai.png",
+      "prompt": "An elderly man and his grandson seen from behind walking slowly across a garden bridge at sunset. Composition: the main subject is very large, fully visible and fills the right 55% of the frame; the same real setting continues across the left side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "97-chia-se-dt-trai.png",
+      "prompt": "A grown daughter and elderly father seen from behind on a sofa watching a phone together in a warm living room. Composition: the main subject is very large, fully visible and fills the left 55% of the frame; the same real setting continues across the right side, softly lit with recognisable furniture, objects and light sources. No important part touches the frame edge."
+    },
+    {
+      "file": "98-ket-ban.png",
+      "prompt": "An elderly Vietnamese couple seen from behind sitting on a park bench overlooking a calm lake at golden hour. Composition: the main subject is large and centred, fully visible, with the detailed setting filling the whole frame."
     }
   ]
 }
