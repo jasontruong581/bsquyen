@@ -12,7 +12,8 @@ import {K01} from './canh-0-1';
 import {K24} from './canh-2-4';
 import {K57, tKet} from './canh-5-7';
 import {Chuoi, Chuong, xepKhung} from './chung';
-import {tl} from './moc';
+import {TheRuouBia} from './thanh-phan';
+import {CE, tl, W} from './moc';
 
 export const idFb = 'V068-full-fb';
 export const idYt = 'V068-full-yt';
@@ -31,6 +32,7 @@ export const BanDayDu = ({hienPhuDe}: {hienPhuDe: boolean}) => {
       {['c0-1', 'c1-1', 'c2-1', 'c3-1', 'c4-1', 'c5-1', 'c6-1', 'c7-1'].map((id, so) => (
         <Chuong key={id} t={t} id={id} so={so} />
       ))}
+      <TheRuouBia t={t} tu={W('c5-6', 'hạn')} den={CE('c5-6')} />
       <ManKetRuou t={t} tu={ket} />
       <DauThuongHieu t={t} den={ket} />
       {hienPhuDe && t < ket && <Captions t={t} tl={tl} wide />}

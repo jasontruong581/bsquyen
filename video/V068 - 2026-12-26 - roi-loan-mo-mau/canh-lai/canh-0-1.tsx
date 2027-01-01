@@ -14,7 +14,7 @@ export const K01: Khung[] = xepKhung([
     z: [1.2, 1.5],
     a: [0.45, 0.3],
     lech: 0,
-    callouts: [{text: 'Mặt cắt một mạch máu', at: {x: 0.19, y: 0.33}, box: {x: 0.64, y: 0.6}, t: 2.0, end: cut('c0-1', 'nó')}],
+    callouts: [{text: 'Mặt cắt một mạch máu', at: {x: 0.31, y: 0.52}, box: {x: 0.66, y: 0.62}, t: 2.0, end: cut('c0-1', 'nó')}],
     ve: (t) => <MoDauManh t={t} text="Mỡ máu cao: sao không đau?" />,
   },
   // "Nó có thể âm thầm tăng suốt nhiều năm"

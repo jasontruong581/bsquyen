@@ -8,7 +8,7 @@ import {CanhAnh, type Callout, type CameraPose, type Glow} from '../../src/commo
 import {Chu, useCoChu} from '../../src/common/chu-the';
 import {BieuTuong, GachCheo} from '../../src/common/bieu-tuong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
-import {tl, W, S, anh} from './moc';
+import {tl, W, S, C, anh} from './moc';
 
 /** Mốc cắt theo chữ: giây của chữ `word` (lần thứ `nth`) trong cảnh `id`, sớm hơn `off` giây để hình đổi ngay trước khi chữ được đọc */
 export const cut = (id: string, word: string, nth = 0, off = -0.12) => W(id, word, nth) + off;
@@ -180,7 +180,6 @@ export type Khung = {
   b?: [number, number];
   /** mức đẩy chủ thể sang phải, phân số bề rộng khung (0 = giữa khung) */
   lech?: number;
-  parallax?: number;
   moDau?: boolean;
   callouts?: Callout[];
   glow?: Glow;
@@ -190,36 +189,55 @@ export type Khung = {
 
 const poseTu = (s: number, p: [number, number], lech: number): CameraPose => ({scale: s, at: {x: p[0] - lech / s, y: p[1]}});
 
-/** Dựng khung đang chạy ở giây `t` trong dãy `ds` (đã xếp theo `tu` tăng dần). Mỗi lần chỉ có một khung trên màn hình. */
+/** Cảnh đầu của các chương 1..7: hình hoà tan vào trong `HOA_TAN` giây (quãng lặng giữa chương đã có sẵn trong giọng) */
+const DAU_CHUONG = ['c1-1', 'c2-1', 'c3-1', 'c4-1', 'c5-1', 'c6-1', 'c7-1'];
+const HOA_TAN = 0.7;
+/** Máy đẩy hoặc lùi tối đa bấy nhiêu mỗi giây */
+const TOC_DO_MAY = 0.025;
+
+/** Một khung [tu, den) giây; `duoi` = giây chạy thêm dưới khung mở chương kế (thẻ chữ vẫn tắt ở `den`) */
+const MotKhung = ({t, k, den, duoi = 0}: {t: number; k: Khung; den: number; duoi?: number}) => {
+  const p0 = k.a ?? CHU_THE[k.src] ?? [0.6, 0.35];
+  const lech = k.lech ?? Math.max(0, Math.min(0.2, 0.66 - p0[0]));
+  const p1 = k.b ?? p0;
+  const tran = TOC_DO_MAY * (den - k.tu);
+  const z1 = k.z[0] + Math.max(-tran, Math.min(tran, k.z[1] - k.z[0]));
+  return (
+    <CanhAnh
+      t={t}
+      src={anh(k.src)}
+      coords="anh"
+      aspect={3 / 2}
+      start={k.tu}
+      end={den + duoi}
+      hetCanh={den}
+      from={poseTu(k.z[0], p0, lech)}
+      to={poseTu(z1, p1, lech)}
+      parallax={false}
+      tuyenTinh
+      moDau={k.moDau}
+      callouts={k.callouts}
+      glow={k.glow}
+    >
+      {k.ve?.(t)}
+    </CanhAnh>
+  );
+};
+
+/** Dựng khung đang chạy ở giây `t` trong dãy `ds` (đã xếp theo `tu` tăng dần). Mỗi lần một khung, riêng lúc sang chương khung cũ còn nằm dưới khung mới. */
 export const Chuoi = ({t, ds}: {t: number; ds: Khung[]}) => {
   let i = -1;
   for (let k = 0; k < ds.length; k++) if (ds[k].tu <= t) i = k;
   if (i < 0) return null;
   const k = ds[i];
   const den = ds[i + 1]?.tu ?? tl.total;
-  const p0 = k.a ?? CHU_THE[k.src] ?? [0.6, 0.35];
-  const lech = k.lech ?? Math.max(0, Math.min(0.2, 0.66 - p0[0]));
-  const p1 = k.b ?? p0;
+  const hoaTan = i > 0 && t < k.tu + HOA_TAN && DAU_CHUONG.some((id) => Math.abs(C(id) - k.tu) < 0.01);
   return (
     <Cat t={t} tu={k.tu} den={den}>
-      <CanhAnh
-        key={i}
-        t={t}
-        src={anh(k.src)}
-        coords="anh"
-        aspect={3 / 2}
-        start={k.tu}
-        end={den}
-        hetCanh={den}
-        from={poseTu(k.z[0], p0, lech)}
-        to={poseTu(k.z[1], p1, lech)}
-        parallax={k.parallax ?? 0.15}
-        moDau={k.moDau}
-        callouts={k.callouts}
-        glow={k.glow}
-      >
-        {k.ve?.(t)}
-      </CanhAnh>
+      {hoaTan && <MotKhung key={i - 1} t={t} k={ds[i - 1]} den={k.tu} duoi={HOA_TAN} />}
+      <div key={i} style={{position: 'absolute', inset: 0, opacity: hoaTan ? (t - k.tu) / HOA_TAN : 1}}>
+        <MotKhung t={t} k={k} den={den} />
+      </div>
     </Cat>
   );
 };

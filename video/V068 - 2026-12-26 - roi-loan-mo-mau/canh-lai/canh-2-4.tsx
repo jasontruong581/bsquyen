@@ -55,7 +55,7 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.4],
     ve: (t) => (
       <>
-        <Cs t={t} m={[[S('c2-3') + 0.2, 'sach', 'Người trưởng thành, đơn vị mg/dL', {co: 36}]]} />
+        <Cs t={t} m={[[S('c2-3') + 0.2, 'sach', 'Người trưởng thành: mg/dL (kèm mmol/L quy đổi)', {co: 36}]]} />
         <Nguon t={t} tu={S('c2-3') + 1} text="MedlinePlus (Thư viện Y khoa Quốc gia Hoa Kỳ)" />
       </>
     ),
@@ -66,8 +66,8 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.4],
     ve: (t) => (
       <>
-        <HangSo t={t} tu={W('c2-3', 'cholesterol')} x={X} y={170} w={RONG} nhan="Cholesterol toàn phần" so="dưới 200" mau={XANH} co={36} />
-        <HangSo t={t} tu={W('c2-3', 'ldl')} x={X} y={320} w={RONG} nhan="LDL" so="dưới 100" mau={XANH} co={36} />
+        <HangSo t={t} tu={W('c2-3', 'cholesterol')} x={X} y={170} w={RONG} nhan="Cholesterol toàn phần" so="dưới 200" phu="≈ dưới 5,2 mmol/L" mau={XANH} co={36} />
+        <HangSo t={t} tu={W('c2-3', 'ldl')} x={X} y={320} w={RONG} nhan="LDL" so="dưới 100" phu="≈ dưới 2,6 mmol/L" mau={XANH} co={36} />
       </>
     ),
   },
@@ -77,8 +77,8 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.35],
     ve: (t) => (
       <>
-        <HangSo t={t} tu={W('c2-3', 'hdl')} x={X} y={170} w={RONG} nhan="HDL" so="từ 60 là tốt nhất" mau={XANH} co={34} />
-        <HangSo t={t} tu={W('c2-3', 'dưới', 2)} x={X} y={320} w={RONG} nhan="HDL thấp" so="dưới 40 nam, 50 nữ" mau={DO} co={34} />
+        <HangSo t={t} tu={W('c2-3', 'hdl')} x={X} y={170} w={RONG} nhan="HDL" so="từ 60 là tốt nhất" phu="≈ từ 1,6 mmol/L" mau={XANH} co={34} />
+        <HangSo t={t} tu={W('c2-3', 'dưới', 2)} x={X} y={320} w={RONG} nhan="HDL thấp" so="dưới 40 nam, 50 nữ" phu="≈ 1,0 và 1,3 mmol/L" mau={DO} co={34} />
         <Nguon t={t} tu={W('c2-3', 'hdl')} text="MedlinePlus (Thư viện Y khoa Quốc gia Hoa Kỳ)" />
       </>
     ),
@@ -91,8 +91,8 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.4],
     ve: (t) => (
       <>
-        <Cs t={t} m={[[S('c2-4') + 0.2, 'giot', 'Triglyceride, đơn vị mg/dL', {co: 38}]]} />
-        <HangSo t={t} tu={W('c2-4', 'dưới')} x={X} y={300} w={RONG} nhan="Bình thường" so="dưới 150" mau={XANH} co={36} />
+        <Cs t={t} m={[[S('c2-4') + 0.2, 'giot', 'Triglyceride: mg/dL (kèm mmol/L)', {co: 38}]]} />
+        <HangSo t={t} tu={W('c2-4', 'dưới')} x={X} y={300} w={RONG} nhan="Bình thường" so="dưới 150" phu="≈ dưới 1,7 mmol/L" mau={XANH} co={36} />
         <Nguon t={t} tu={S('c2-4') + 1} text="MedlinePlus (Thư viện Y khoa Quốc gia Hoa Kỳ)" />
       </>
     ),
@@ -103,8 +103,8 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.4],
     ve: (t) => (
       <>
-        <Cs t={t} m={[[cut('c2-4', 'từ'), 'giot', 'Triglyceride, đơn vị mg/dL', {co: 38}]]} />
-        <HangSo t={t} tu={W('c2-4', 'từ')} x={X} y={300} w={RONG} nhan="Cận cao" so="150–199" mau={MAU.ham} co={36} />
+        <Cs t={t} m={[[cut('c2-4', 'từ'), 'giot', 'Triglyceride: mg/dL (kèm mmol/L)', {co: 38}]]} />
+        <HangSo t={t} tu={W('c2-4', 'từ')} x={X} y={300} w={RONG} nhan="Cận cao" so="150–199" phu="≈ 1,7–2,2 mmol/L" mau={MAU.ham} co={36} />
       </>
     ),
   },
@@ -114,8 +114,8 @@ export const K24: Khung[] = xepKhung([
     z: [1.1, 1.4],
     ve: (t) => (
       <>
-        <Cs t={t} m={[[cut('c2-4', 'từ', 1), 'giot', 'Triglyceride, đơn vị mg/dL', {co: 38}]]} />
-        <HangSo t={t} tu={W('c2-4', 'từ', 1)} x={X} y={300} w={RONG} nhan="Cao" so="từ 200" phu="tăng nguy cơ bệnh tim mạch" mau={DO} co={36} />
+        <Cs t={t} m={[[cut('c2-4', 'từ', 1), 'giot', 'Triglyceride: mg/dL (kèm mmol/L)', {co: 38}]]} />
+        <HangSo t={t} tu={W('c2-4', 'từ', 1)} x={X} y={300} w={RONG} nhan="Cao" so="từ 200" phu="≈ từ 2,3 mmol/L · tăng nguy cơ tim mạch" mau={DO} co={36} />
         <Nguon t={t} tu={W('c2-4', 'từ', 1)} text="MedlinePlus (Thư viện Y khoa Quốc gia Hoa Kỳ)" />
       </>
     ),
@@ -181,7 +181,7 @@ export const K24: Khung[] = xepKhung([
     tu: cut('c3-1', 'tích'),
     src: IMG.machHep,
     z: [1.1, 1.4],
-    callouts: [{text: 'Lòng mạch hẹp dần', at: {x: 0.5, y: 0.45}, box: {x: 0.74, y: 0.66}, t: W('c3-1', 'làm')}],
+    callouts: [{text: 'Lòng mạch hẹp dần', at: {x: 0.59, y: 0.4}, box: {x: 0.74, y: 0.66}, t: W('c3-1', 'làm')}],
   },
 
   // c3-2: tiếp nối video về mảng xơ vữa; ba yếu tố nguy cơ
@@ -225,7 +225,7 @@ export const K24: Khung[] = xepKhung([
     tu: cut('c3-3', 'hoặc', 1),
     src: IMG.nao,
     z: [1.1, 1.25],
-    callouts: [{text: 'Đột quỵ', at: {x: 0.5, y: 0.4}, box: {x: 0.76, y: 0.26}, t: W('c3-3', 'hoặc', 1) + 0.3}],
+    callouts: [{text: 'Đột quỵ', at: {x: 0.59, y: 0.3}, box: {x: 0.78, y: 0.62}, t: W('c3-3', 'hoặc', 1) + 0.3}],
     ve: (t) => <Nguon t={t} tu={S('c3-4') + 1} text="Tổ chức Y tế Thế giới (WHO)" />,
   },
 
@@ -426,9 +426,9 @@ export const K24: Khung[] = xepKhung([
         <BieuDoCot
           t={t}
           x={X}
-          y={290}
+          y={360}
           w={RONG}
-          h={370}
+          h={300}
           max={16}
           cot={[
             {nhan: '2010', v: 4.5, hienThi: '4,5%', t: W('c4-6', 'bốn', 1)},
@@ -450,9 +450,9 @@ export const K24: Khung[] = xepKhung([
         <BieuDoCot
           t={t}
           x={X}
-          y={290}
+          y={360}
           w={RONG}
-          h={370}
+          h={300}
           max={16}
           cot={[
             {nhan: '2010', v: 4.5, hienThi: '4,5%', t: W('c4-6', 'bốn', 1)},

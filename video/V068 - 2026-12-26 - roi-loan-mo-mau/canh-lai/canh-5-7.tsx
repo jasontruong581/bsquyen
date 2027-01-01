@@ -317,6 +317,7 @@ export const K57: Khung[] = xepKhung([
   },
 
   /* ---------- chương 7 ---------- */
+  {tu: C('c7-1'), src: IMG.machCat, z: [1.1, 1.3]},
   {tu: cut('c7-1', 'nhưng'), src: IMG.xoVua, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c7-1', 'nhưng'), 'canhBao', 'Không triệu chứng, nhưng tăng nguy cơ xơ vữa', {co: 38}]]} />},
   {
     tu: cut('c7-1', 'ldl'),
@@ -353,8 +354,8 @@ export const K57: Khung[] = xepKhung([
   {tu: cut('c7-2', 'khi'), src: IMG.hopThuoc, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-2', 'khi'), 'thuoc', 'Thuốc: dùng đúng, đều, không tự ngưng', {co: 38}]]} />},
 
   // c7-3: hẹn khám, chia sẻ; màn kết phủ từ tKet()
-  {tu: C('c7-3'), src: IMG.ghe, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-3', 'nếu'), 'lich', 'Chưa xét nghiệm hoặc đã lâu: hẹn một buổi khám', {sang: true, co: 40}]]} />},
-  {tu: cut('c7-3', 'đây'), src: IMG.theHen, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c7-3', 'đây'), 'lich', 'Chưa xét nghiệm hoặc đã lâu: hẹn một buổi khám', {sang: true, co: 40}]]} />},
+  {tu: C('c7-3'), src: IMG.ghe, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-3', 'nếu'), 'lich', 'Chưa xét nghiệm hoặc đã hơn 5 năm: hẹn một buổi khám', {sang: true, co: 40}]]} />},
+  {tu: cut('c7-3', 'đây'), src: IMG.theHen, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[cut('c7-3', 'đây'), 'lich', 'Chưa xét nghiệm hoặc đã hơn 5 năm: hẹn một buổi khám', {sang: true, co: 40}]]} />},
   {tu: cut('c7-3', 'hãy'), src: IMG.dienThoai, z: [1.1, 1.4], ve: (t) => <Cs t={t} m={[[W('c7-3', 'hãy'), 'chiaSe', 'Chia sẻ video này cho người thân đã lâu chưa kiểm tra', {co: 40}]]} />},
   {tu: cut('c7-3', 'thông'), src: IMG.tayBs, z: [1.1, 1.3]},
 ]);

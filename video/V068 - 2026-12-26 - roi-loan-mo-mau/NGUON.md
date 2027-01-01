@@ -128,3 +128,11 @@ Ngày truy cập tất cả nguồn: **26/12/2026**. Khuôn theo `NGUON.md` củ
 ## Âm thanh
 
 Chỉ dùng **nhạc CC0 có tệp trong repo, chưa bị V062–V066 dùng** (không ghi công, caption không có dòng "Nhạc"); chọn trước khi dựng, nghe thử trên loa điện thoại. Bài chính (chương 0–1): `november-snow`; không trùng bài chính của V054 (`scp-x6x-hopes`), V056 (`budding-of-consciousness`) và V067 (`lifewave-2k`); chương phụ dùng lại một số bài CC0 của hai video kia (xem `canh-ke-hoach.md`). Chi tiết theo chương trong `canh-ke-hoach.md`. Phiên âm cần nghe lại sau khi tạo giọng: LDL, HDL, triglyceride, cholesterol, lipoprotein, lipid profile, statin, MedlinePlus, NHS, CDC. Kết quả kiểm giọng bằng Whisper ghi trong `plans/reports/kich-ban-v067-v069-261226.md`.
+
+## Đổi lời và thẻ ngày 02/01/2027
+
+| Cảnh | Đổi | Nguồn và ghi chú |
+|---|---|---|
+| c2-3, c2-4 | Thẻ ghi thêm mmol/L cạnh mg/dL | Số quy đổi (cholesterol chia 38,67; triglyceride chia 88,57), không phải trích dẫn. Ngưỡng gốc vẫn theo MedlinePlus. Chưa mở được văn bản của Bộ Y tế để đối chiếu. |
+| c5-6 | Thêm thẻ giới hạn rượu bia theo đơn vị cồn | VnEconomy dẫn Bộ Y tế (https://vneconomy.vn/bo-y-te-uong-ruou-bia-khong-co-nguong-nao-la-an-toan.htm), là bài báo, không phải văn bản gốc. |
+| c7-3 | "hoặc đã lâu rồi" thành "hoặc đã hơn năm năm", sửa thẻ theo | Khớp c4-3 (CDC: 4–6 năm). |
