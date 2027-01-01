@@ -79,7 +79,7 @@ const Canh2 = ({t}: {t: number}) => (
         {text: '3 · Mỡ dưới da', at: {x: 0.7, y: 0.84}, box: {x: 0.71, y: 0.24}, t: W(2, 'lớp mỡ') - 0.1},
       ]}
     >
-      <Huy t={t} tu={S(2)} den={W(2, 'biểu bì') - 0.2} text="DA CÓ BA LỚP" ico="layers" />
+      <Huy t={t} tu={S(2)} den={CE(2)} text="DA CÓ BA LỚP" ico="layers" />
     </CA>
   </Cat>
 );
