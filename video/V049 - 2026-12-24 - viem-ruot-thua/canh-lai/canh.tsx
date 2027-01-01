@@ -269,8 +269,11 @@ const Canh8 = ({t}: {t: number}) => (
       glow={{x: 0.23, y: 0.66, radius: 0.16, color: DO, from: C(8), pulse: true}}
     >
       <Huy t={t} tu={W(8, 'Đừng') - 0.1} den={W(8, 'Chậm') - 0.5} text="ĐỪNG CHỜ" ico="canhBao" mau={MAU.do} />
-      <Huy t={t} tu={W(8, 'Tin') - 0.05} den={W(8, 'khám') - 0.1} text="TIN TỐT" ico="tick" />
-      <LuoiChip t={t} cot={1} vung={{x: 40, y: 470, w: 880, h: 100}} kieu="ngang" muc={[{ico: 'nhiemTrung', tieuDe: 'NHIỄM TRÙNG LAN VÀO Ổ BỤNG', t: W(8, 'lan'), mau: MAU.do}]} hetLuc={W(8, 'Tin') - 0.1} />
+      <Huy t={t} tu={W(8, 'Tin') - 0.05} den={CE(8)} text="TIN TỐT" ico="tick" />
+      {/* thẻ cảnh báo tắt hẳn trước khi nhóm thẻ tin tốt hiện ở cùng chỗ */}
+      <Hien t={t} tu={W(8, 'lan')} den={W(8, 'Tin') - 0.1} style={{position: 'absolute', inset: 0}}>
+        <LuoiChip t={t} cot={1} vung={{x: 40, y: 470, w: 880, h: 100}} kieu="ngang" muc={[{ico: 'nhiemTrung', tieuDe: 'NHIỄM TRÙNG LAN VÀO Ổ BỤNG', t: W(8, 'lan'), mau: MAU.do}]} hetLuc={W(8, 'Tin') - 0.1} />
+      </Hien>
       <Cat t={t} tu={W(8, 'Tin') - 0.1} den={CE(8)}>
         <LuoiChip
           t={t}
