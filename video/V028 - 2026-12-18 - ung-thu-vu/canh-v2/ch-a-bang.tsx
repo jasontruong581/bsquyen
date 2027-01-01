@@ -253,7 +253,7 @@ const c82: Bang = ({t, b, k}) => {
 
 const c83: Bang = ({t, b, k}) => {
   const viec = [
-    {at: k('biết vú'), text: C.a_viec1, icon: <ThanTruoc s={0.26} />},
+    {at: k('25'), text: C.a_viec1, icon: <ThanTruoc s={0.26} />},
     {at: k('40'), text: C.a_viec2, icon: <MayNhuAnh s={0.28} />},
     {at: k('đi khám'), text: C.a_viec3, icon: <g transform="translate(0 -40)"><BacSi s={0.55} /></g>},
   ];

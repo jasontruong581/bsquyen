@@ -43,13 +43,14 @@ const c52: Bang = ({t, b, k}) => (
         <LichThang x={230} y={420} sang={9} p={hien(t, k('sạch kinh'), 0.5)} />
       </NhomNay>
     </Svg>
-    <The t={t} at={k('còn kinh')} x={820} y={280} w={900} h={140}>
+    <The t={t} at={k('sau khi')} x={820} y={280} w={900} h={140}>
       <Chu text={C.d_conKinh} co={40} />
     </The>
     <The t={t} at={k('đã mãn')} x={820} y={470} w={900} h={140}>
       <Chu text={C.d_manKinh} co={40} />
     </The>
     <Nhan t={t} at={k('mỗi tháng')} x={1270} y={720} text={C.d_moiThang} nen={CAM} co={42} />
+    <Nguon t={t} at={b + 0.4} text={C.d_nguonBytVu} y={850} />
   </>
 );
 
@@ -172,52 +173,61 @@ const c62: Bang = ({t, b, k}) => {
 };
 
 const c63: Bang = ({t, b, k}) => {
-  const t40 = k('40');
-  const t74 = k('74');
+  const t25 = k('25');
+  const t39 = k('39');
   return (
     <>
+      <Nhan t={t} at={b + 0.2} x={960} y={270} text={C.d_khongCao} nen={NAVY} co={40} />
       <Svg>
         <ThuocTuoi
           x0={300}
           x1={1620}
           y={460}
           max={90}
-          dai={[{tu: 40, den: 74, mau: '#bfe0c4', op: hien(t, t74, 1)}]}
+          dai={[{tu: 25, den: 39, mau: '#fbe3c4', op: hien(t, t39, 1)}]}
           vach={[
-            {tuoi: 40, text: C.d_tu40, op: hien(t, t40, 0.4)},
-            {tuoi: 74, text: C.d_den74, op: hien(t, t74, 0.4)},
+            {tuoi: 25, text: C.d_tu25, op: hien(t, t25, 0.4)},
+            {tuoi: 39, text: C.d_den39, op: hien(t, t39, 0.4)},
           ]}
           op={hien(t, b, 0.6)}
         />
-        <NhomNay t={t} at={k('mỗi')} cx={1500} cy={720}>
-          <g transform="translate(1320 720)">
-            <DongHo s={0.5} gio={2} />
+        <NhomNay t={t} at={k('khám vú')} cx={620} cy={720}>
+          <g transform="translate(560 720)">
+            <BacSi s={0.6} />
           </g>
         </NhomNay>
       </Svg>
-      <Nhan t={t} at={k('chụp')} x={860} y={720} text={C.d_nhuAnh} nen={NAVY} co={42} />
-      <Nhan t={t} at={k('mỗi')} x={1560} y={720} text={C.d_moi2Nam} nen={CAM} co={42} />
-      <Nguon t={t} at={b + 0.4} text={C.d_nguonUspstf} y={850} />
+      <Nhan t={t} at={k('khám vú')} x={1160} y={720} text={C.d_kham13} nen={CAM} co={42} />
+      <Nguon t={t} at={b + 0.4} text={C.d_nguonBytVu} y={850} />
     </>
   );
 };
 
 const c64: Bang = ({t, b, k}) => {
   const t40 = k('40');
+  const t70 = k('70');
   return (
     <>
-      <The t={t} at={b + 0.1} x={260} y={220} w={1400} h={130}>
-        <Chu text={C.d_vietNam} co={40} />
-      </The>
       <Svg>
-        <ThuocTuoi x0={300} x1={1300} y={520} max={90} vach={[{tuoi: 40, text: C.d_tu40, op: hien(t, t40, 0.4)}]} dai={[{tu: 40, den: 90, mau: '#fbe3c4', op: hien(t, t40, 1)}]} op={hien(t, b + 0.4, 0.6)} />
-        <NhomNay t={t} at={k('trao đổi')} cx={1520} cy={560}>
-          <g transform="translate(1520 480)">
-            <BacSi s={0.95} />
-          </g>
-        </NhomNay>
+        <ThuocTuoi
+          x0={300}
+          x1={1620}
+          y={420}
+          max={90}
+          dai={[
+            {tu: 25, den: 39, mau: '#fbe3c4', op: 1},
+            {tu: 40, den: 70, mau: '#bfe0c4', op: hien(t, t70, 1)},
+          ]}
+          vach={[
+            {tuoi: 40, text: C.d_tu40, op: hien(t, t40, 0.4)},
+            {tuoi: 70, text: C.d_den70, op: hien(t, t70, 0.4)},
+          ]}
+          op={hien(t, b, 0.6)}
+        />
       </Svg>
-      <Nhan t={t} at={t40 + 0.3} x={960} y={790} text={C.d_khoang40} nen={CAM} co={40} />
+      <Nhan t={t} at={k('chụp')} x={960} y={640} text={C.d_moiNam} nen={CAM} co={44} />
+      <Nhan t={t} at={k('trên')} x={960} y={755} text={C.d_tren70} nen={NAVY} co={36} />
+      <Nguon t={t} at={b + 0.4} text={C.d_nguonBytVu} y={850} />
     </>
   );
 };
@@ -268,7 +278,7 @@ const c66: Bang = ({t, b, k}) => {
 
 const c67: Bang = ({t, b, k}) => {
   const ds = [
-    {text: C.d_ng1, at: k('người thân')},
+    {text: C.d_ng1, at: k('mẹ')},
     {text: C.d_ng2, at: k('BRCA')},
     {text: C.d_ng3, at: k('xạ trị')},
   ];
@@ -280,14 +290,15 @@ const c67: Bang = ({t, b, k}) => {
         </The>
       ))}
       <Svg>
-        <MuiTen t={t} at={k('cần bàn')} x1={940} y1={530} x2={1180} y2={530} mau={CAM} />
-        <NhomNay t={t} at={k('cần bàn') + 0.3} cx={1440} cy={500}>
+        <MuiTen t={t} at={k('khuyên')} x1={940} y1={530} x2={1180} y2={530} mau={CAM} />
+        <NhomNay t={t} at={k('khuyên') + 0.3} cx={1440} cy={500}>
           <g transform="translate(1440 430)">
             <BacSi s={1} />
           </g>
         </NhomNay>
       </Svg>
-      <Nhan t={t} at={k('lịch tầm')} x={1440} y={760} text={C.d_lichRieng} nen={CAM} co={34} />
+      <Nhan t={t} at={k('tầm soát')} x={1440} y={760} text={C.d_lichRieng} nen={CAM} co={34} />
+      <Nguon t={t} at={k('khuyên')} text={C.d_nguonBytVu} y={850} />
     </>
   );
 };

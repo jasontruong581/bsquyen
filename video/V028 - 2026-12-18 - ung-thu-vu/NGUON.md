@@ -35,6 +35,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 | CDC-SYM | CDC, Symptoms of Breast Cancer | https://www.cdc.gov/breast-cancer/symptoms/index.html | rà soát 22/09/2026 |
 | CDC-RF | CDC, Breast Cancer Risk Factors | https://www.cdc.gov/breast-cancer/risk-factors/index.html | rà soát 22/09/2026 |
 | NHS-MEN | NHS, Breast cancer in men | https://www.nhs.uk/conditions/breast-cancer-in-men/ | rà soát 24/03/2024 |
+| BYT25 | Bộ Y tế, "Hướng dẫn sàng lọc phát hiện sớm ung thư vú", Quyết định 3898/QĐ-BYT ngày 18/12/2025 (PDF, đối chiếu 02/01/2027) | văn bản Bộ Y tế | 2025 |
 | USPSTF24 | U.S. Preventive Services Task Force, Breast Cancer: Screening (Final Recommendation Statement) | https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening | 30/04/2024 |
 | GREB21 | Grebić D và cs. Surgical treatment for breast cancer and axillary metastases: historical perspective. Acta Med Hist Adriat 2021;19(1):125-136 (PMID 35212210), tóm tắt qua Europe PMC | https://europepmc.org/article/MED/35212210 | 2021 |
 | ESS23 | Esserman LJ và cs. When Less Can Be More… AMAROS Trial. J Clin Oncol 2023;41(12):2144-2150 (PMID 36848617), tóm tắt qua Europe PMC | https://europepmc.org/article/MED/36848617 | 2023 |
@@ -104,7 +105,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 | Cảnh | Trong lời | Nguồn | Câu trích nguyên văn |
 |---|---|---|---|
 | c5-1 | Không để tự chẩn đoán, mà để biết "bình thường" của mình | BAI-2 | Theo bài Kiến thức: "Mục tiêu của tự khám không phải là tự chẩn đoán, mà là biết rõ 'bình thường' của chính mình". |
-| c5-2 | Vài ngày sau khi sạch kinh; mãn kinh chọn ngày cố định; mỗi tháng một lần | BAI-2 | Theo bài Kiến thức: "khám vào vài ngày sau khi sạch kinh" ; "chọn một ngày cố định mỗi tháng" ; "mỗi tháng một lần là đủ để tạo thói quen". |
+| c5-2 | Từ 25 tuổi, tự khám mỗi tháng một lần, sau khi sạch kinh 5 ngày; đã mãn kinh chọn ngày cố định | BYT25, BAI-2 | "Khuyến cáo tự khám vú hàng tháng sau sạch kinh 5 ngày đối với mọi phụ nữ từ 25 tuổi trở lên." ; mãn kinh, theo bài Kiến thức: "chọn một ngày cố định mỗi tháng". |
 | c5-3 | Nhìn gương ba tư thế; chú ý thay đổi mới | BAI-2 | Theo bài Kiến thức: "hai tay buông xuôi; hai tay chống hông và ép nhẹ … rồi hai tay giơ cao qua đầu" ; "điều cần chú ý là thay đổi mới". |
 | c5-4 | Nằm ngửa, bụng ba ngón giữa, vòng tròn nhỏ, ba mức lực; phạm vi tới hố nách | BAI-2 | Theo bài Kiến thức: "phần bụng của ba ngón giữa" ; "vòng tròn nhỏ cỡ đồng xu, ấn với ba mức lực" ; "từ xương đòn xuống tới nếp dưới vú, từ giữa xương ức sang tận hố nách". |
 | c5-5 | Không thay thế tầm soát; không còn được xem là xét nghiệm tầm soát khi làm một mình | NCI-SCR, BAI-1 | "breast self-exams are not an adequate breast cancer screening test on their own." ; theo bài Kiến thức: "không còn xem tự khám vú là một phương pháp tầm soát". |
@@ -115,11 +116,11 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 |---|---|---|---|
 | c6-1 | Tầm soát khi chưa có triệu chứng, tìm tổn thương nhỏ hơn ngưỡng sờ thấy | BAI-1 | Theo bài Kiến thức: "Tầm soát dành cho người chưa có triệu chứng" ; "Tầm soát nhằm tìm ra tổn thương khi nó còn nhỏ hơn ngưỡng mà bàn tay có thể sờ thấy." |
 | c6-2 | Nhũ ảnh là X-quang liều thấp; thấy nốt vôi hoá rất nhỏ | NCI-SCR, BAI-1 | "A mammogram is an x-ray picture of the breast." ; theo bài Kiến thức: "phim X-quang tuyến vú với liều tia rất thấp" ; "nhũ ảnh phát hiện được cả những nốt vôi hóa rất nhỏ — dấu hiệu có thể xuất hiện trước khi hình thành khối u rõ rệt". |
-| c6-3 | Năm 2024 USPSTF: 40 đến 74 tuổi, nhũ ảnh mỗi 2 năm | USPSTF24 | "The USPSTF recommends biennial screening mammography for women aged 40 to 74 years." (mức B, 30/04/2024). |
-| c6-4 | Ở Việt Nam bệnh có xu hướng trẻ hơn; bàn với bác sĩ từ khoảng 40 tuổi | BAI-1 | Theo bài Kiến thức: "Ở Việt Nam, bệnh có xu hướng xuất hiện ở độ tuổi trẻ hơn so với các nước phương Tây, nên trao đổi với bác sĩ về việc bắt đầu tầm soát từ khoảng 40 tuổi là hợp lý." |
+| c6-3 | Bộ Y tế 2025 (QĐ 3898), nguy cơ trung bình: 25 đến 39 tuổi khám vú lâm sàng 1 đến 3 năm một lần | BYT25 | "Từ 25 đến 39 tuổi: Tự khám vú hàng tháng và khám lâm sàng 1-3 năm/lần." |
+| c6-4 | 40 đến 70 tuổi: khám vú và chụp nhũ ảnh mỗi năm; trên 70 tuổi cân nhắc theo sức khỏe | BYT25 | "Từ 40 -70 tuổi: Sàng lọc 1 năm/lần gồm khám lâm sàng, chụp X-quang tuyến vú, kết hợp siêu âm với phụ nữ có mô vú đặc." ; "Trên 70 tuổi: dừng sàng lọc khi tuổi thọ kỳ vọng dưới 10 năm hoặc phụ nữ mắc các vấn đề về sức khoẻ không thể thực hiện được các biện pháp điều trị ung thư vú." Lời đọc nói gọn là "xem sức khỏe từng người". |
 | c6-5 | Ép nhẹ vài giây; còn kinh thì hẹn sau khi sạch kinh | BAI-1 | Theo bài Kiến thức: "ép nhẹ và giữ trong vài giây" ; "hãy hẹn chụp vào thời điểm sau khi kỳ kinh vừa kết thúc, khi vú ít căng nhất". |
 | c6-6 | Siêu âm không dùng tia X, có ích khi vú đặc (hay gặp ở phụ nữ châu Á); không thấy tốt vôi hoá nhỏ; bổ sung, không thay thế | BAI-1, NCI-SCR | Theo bài Kiến thức: "Siêu âm không dùng tia X" ; "Vú đặc thường gặp ở phụ nữ trẻ và ở phụ nữ châu Á" ; "không phát hiện tốt các nốt vi vôi hóa" ; "Siêu âm vú — bổ sung, không thay thế". NCI-SCR về vú đặc: "it is not known whether additional, or supplemental, screening with MRI leads to better health outcomes". |
-| c6-7 | Nguy cơ cao (người thân gần, BRCA, xạ trị ngực khi trẻ) bàn lịch riêng | USPSTF24, BAI-1 | "They do not apply to persons who have a genetic marker or syndrome associated with a high risk of breast cancer" ; "a history of high-dose radiation therapy to the chest at a young age" ; theo bài Kiến thức: "Hãy mang tiền sử gia đình cụ thể đến gặp bác sĩ để có kế hoạch riêng." |
+| c6-7 | Nguy cơ cao (người thân bậc 1, BRCA, xạ trị ngực lúc 10 đến 30 tuổi): tầm soát từ 25 tuổi, mỗi năm một lần; tuổi chụp nhũ ảnh do bác sĩ hẹn | BYT25 | "Bắt đầu sàng lọc từ 25 tuổi với lịch sàng lọc 1 năm/lần, khám lâm sàng, chụp X-quang vú, có thể chụp cộng hưởng từ vú" ; "Có tiền sử xạ trị vùng ngực ở độ tuổi 10 đến 30." ; với tiền sử gia đình, X-quang vú bắt đầu "10 năm trước khi người trẻ nhất trong gia đình bị, không trước 30 tuổi hoặc bắt đầu chậm nhất ở tuổi 40" nên lời đọc để bác sĩ hẹn tuổi chụp. |
 
 ## Chương 7 "Khi nào đi khám sớm"
 
@@ -138,7 +139,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 |---|---|---|---|
 | c8-1 | Tử vong giảm khi phát hiện và điều trị sớm | WHO-BC | "Mortality is reduced when breast cancer cases are detected and treated early." |
 | c8-2 | Giai đoạn sớm gần như im lặng; nhiều lựa chọn điều trị, kể cả bảo tồn | BAI-1 | Theo bài Kiến thức: "Ung thư vú giai đoạn sớm gần như im lặng" ; "u nhỏ, chưa di căn hạch thì bác sĩ có nhiều phương án hơn, trong đó có khả năng phẫu thuật bảo tồn tuyến vú". |
-| c8-3 | Ba việc: biết vú mình, hỏi lịch nhũ ảnh từ khoảng 40 tuổi, đi khám khi thay đổi | BAI-1, BAI-2 | Tóm tắt các ý đã dẫn ở c5-1, c6-4, c7-1. |
+| c8-3 | Ba việc: từ 25 tuổi tự khám mỗi tháng; 40 đến 70 tuổi khám vú và chụp nhũ ảnh mỗi năm; đi khám khi thay đổi | BYT25, BAI-2 | Tóm tắt các ý đã dẫn ở c5-2, c6-4, c7-1. |
 | c8-4 | Mang tiền sử gia đình đến buổi khám | BAI-1 | Theo bài Kiến thức: "Hãy mang tiền sử gia đình cụ thể đến gặp bác sĩ để có kế hoạch riêng." |
 | c8-5 | Lời nhắc tham khảo, không thay thế tư vấn bác sĩ; Follow | Không cần nguồn | |
 
@@ -148,7 +149,7 @@ Ngày truy cập tất cả nguồn: **18/12/2026**, trừ khi ghi khác. Khuôn
 2. c2-2: câu "người ta tin rằng cắt càng rộng thì càng an toàn" là cách kể chuyện suy ra, không trích nguyên văn.
 3. c2-3: gọi HIP là "thử nghiệm đầu tiên trong loạt thử nghiệm ngẫu nhiên về chụp nhũ ảnh" (suy ra từ CHEN17).
 4. c2-5: nêu kết quả "ba nhóm không khác biệt có ý nghĩa về sống còn" của thử nghiệm 1976. Đây là kết quả lịch sử, không phải lời hứa cho từng người; lời đọc nói tiếp rằng chọn cách điều trị tuỳ giai đoạn (c2-6).
-5. c6-3 và c6-4: nêu USPSTF (40–74, mỗi 2 năm) và lời khuyên "từ khoảng 40 tuổi" theo bài Kiến thức. Chưa đối chiếu hướng dẫn Bộ Y tế Việt Nam.
+5. c5-2, c6-3, c6-4, c6-7, c8-3: lịch tầm soát theo Bộ Y tế (QĐ 3898/QĐ-BYT, 18/12/2025), đổi ngày 02/01/2027 theo quyết định của chủ kênh (thay cho USPSTF).
 6. c8-2: "bác sĩ có nhiều lựa chọn điều trị nhất, kể cả phẫu thuật bảo tồn" thay cho câu "điều trị hiệu quả nhất" trong bài Kiến thức, để tránh nghe như hứa hẹn kết quả.
 7. Không nêu số tử vong ở Việt Nam (xem phần quy ước).
 

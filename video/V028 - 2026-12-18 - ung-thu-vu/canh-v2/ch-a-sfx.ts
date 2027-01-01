@@ -10,7 +10,7 @@ export const SFX_A: Sfx[] = [
   {t: k('c1-1', 'mô mỡ'), src: 'tick-soft-01', v: 0.4},
   {t: k('c1-2', 'hố nách'), src: 'pop-03', v: 0.35},
   {t: k('c1-4', 'tiểu thuỳ'), src: 'tick-soft-01', v: 0.4},
-  {t: k('c8-3', 'biết vú'), src: 'tick-soft-01', v: 0.4},
+  {t: k('c8-3', '25'), src: 'tick-soft-01', v: 0.4},
   {t: k('c8-3', '40'), src: 'tick-soft-01', v: 0.4},
   {t: k('c8-3', 'đi khám'), src: 'pop-01', v: 0.35},
 ];
