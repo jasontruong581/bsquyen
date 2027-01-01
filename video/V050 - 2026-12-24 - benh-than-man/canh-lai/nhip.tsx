@@ -9,7 +9,7 @@ import {Cat, Hien, MAU} from '../../src/common/khuon-lai';
 import {LopPhu} from '../../src/common/khuon-lai-dong';
 import {TheNhe} from '../../src/common/khuon-lai-them';
 import {P} from '../../src/timeline';
-import {KHUNG, type Khung} from './khung';
+import {GHEP} from './ghep';
 import {anh, C, CE, W} from './moc';
 
 export type Ben = 'l' | 'r' | null;
@@ -39,12 +39,6 @@ export const mayCa = (d: number, bn: Ben, kieu: Kieu): {from: CameraPose; to: Ca
   const s1 = Math.min(TRAN, s0 + nhanh * d, bn ? s0 + 0.07 : TRAN);
   const [a, b] = kieu === 'lui' ? [s1, s0] : [s0, s1];
   return {from: {scale: a, x: dich}, to: {scale: b, x: dich}};
-};
-
-/* Ảnh vẽ chủ thể lệch một phần ba trên nền trơn: phóng và đặt lại để chủ thể lớn hơn mà không bị cắt (khung.ts). */
-const khungLai = (k: Khung, luc: number, d: number): CameraPose => {
-  const nhanh = kep(0.08 / d, 0.012, 0.025);
-  return {scale: k.s * (1 + Math.min(0.1, nhanh * luc)), x: k.x, y: k.y};
 };
 
 export type Ca = {
@@ -105,17 +99,14 @@ export const Chuoi = ({t, id, denId, ca, ben = null, vao = false, keo = false, t
         const d = b + duoi - a;
         const kieu: Kieu = bn ? ((i + hat(c.anh)) % 2 ? 'day' : 'lui') : (['day', 'lia', 'lui'] as const)[(i + hat(c.anh)) % 3];
         const m0 = c.dau ? {from: {scale: 1.0, x: 0}, to: {scale: 1.05, x: 0}} : mayCa(d, bn, c.at && kieu === 'lia' ? 'day' : kieu);
-        const k = c.at ? undefined : KHUNG[c.anh];
-        const m = c.at
+                const m = c.at
           ? {from: {scale: m0.from.scale, at: c.at}, to: {scale: m0.to.scale, at: c.at}}
-          : k
-            ? {from: khungLai(k, kieu === 'lui' ? d : 0, d), to: khungLai(k, kieu === 'lui' ? 0 : d, d)}
-            : m0;
+          : m0;
         const mo = vao && i === 0 ? kep((t - a) / HOA_TAN, 0, 1) : 1;
         return (
           <Cat key={i} t={t} tu={a} den={b + duoi}>
             <div style={{position: 'absolute', inset: 0, opacity: mo}}>
-              <CanhAnh t={t} src={anh(c.anh)} coords="anh" aspect={3 / 2} start={a} end={b + duoi} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
+              <CanhAnh t={t} src={anh(GHEP.has(c.anh) ? `ghep-${c.anh}` : c.anh)} coords="anh" aspect={3 / 2} start={a} end={b + duoi} from={m.from} to={m.to} parallax={false} tuyenTinh dim={c.dim} blur={c.blur} glow={c.glow} callouts={c.callouts} flows={c.flows}>
                 {c.k}
               </CanhAnh>
               {bn && <Phu b={bn} tu={c.phuTu} t={t} rong={rong} />}
