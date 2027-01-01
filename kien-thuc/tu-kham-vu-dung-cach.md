@@ -2,6 +2,7 @@
 title: "Sờ thấy khối ở vú: Tự khám đúng cách và nên làm gì tiếp theo?"
 description: "Tự khám vú thế nào cho đúng, làm vào lúc nào trong tháng, và nếu sờ thấy một khối lạ thì nên bình tĩnh làm gì — hướng dẫn từng bước kèm những dấu hiệu cần đi khám sớm."
 date: 2026-10-06
+updated: 2027-01-02
 tags:
   - "Dấu hiệu"
 image: /assets/kien-thuc/tu-kham-vu-dung-cach-og.png
@@ -19,6 +20,8 @@ facebook: |
   Tháng 10 là tháng nâng cao nhận thức về ung thư vú — vài phút tìm hiểu cơ
   thể mình là một khởi đầu nhẹ nhàng.
 sources:
+  - title: "Bộ Y tế — Hướng dẫn sàng lọc phát hiện sớm ung thư vú, Quyết định 3898/QĐ-BYT ngày 18/12/2025 (bản đăng lại)"
+    url: "https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2025/2/685061.pdf"
   - title: "American Cancer Society — Recommendations for the Early Detection of Breast Cancer"
     url: "https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/american-cancer-society-recommendations-for-the-early-detection-of-breast-cancer.html"
   - title: "National Cancer Institute — Benign and Precancerous Breast Lumps and Conditions"
@@ -72,8 +75,9 @@ gì tiếp theo.
 ## Những việc nên làm: tự khám vú từng bước
 
 Các hướng dẫn hiện nay, trong đó có Hiệp hội Ung thư Hoa Kỳ (ACS), nói rõ tự
-khám **không thay thế được tầm soát** — từ khoảng 40 tuổi, nhũ ảnh định kỳ
-mới là nền tảng (xem thêm
+khám **không thay thế được tầm soát**. Theo Bộ Y tế, phụ nữ nguy cơ trung bình
+**25–39 tuổi** nên được bác sĩ khám vú **1–3 năm một lần**; từ **40 đến 70
+tuổi** thì **mỗi năm một lần** khám vú và chụp nhũ ảnh (xem thêm
 [tầm soát ung thư vú: tự khám, siêu âm hay nhũ ảnh?](/kien-thuc/tam-soat-ung-thu-vu/)).
 Điều ACS khuyến khích là mỗi người **quen thuộc với vú mình trông và cảm giác
 thế nào**, rồi báo ngay cho bác sĩ khi thấy thay đổi. Các bước dưới đây là
@@ -169,8 +173,8 @@ trong bài
   nhưng không phải là không có. Khối mới xuất hiện ở tuổi nào cũng nên được
   kiểm tra.
 - **Xem tự khám thay cho nhũ ảnh.** Bàn tay chỉ nhận ra khối khi nó đã đủ
-  lớn; nhũ ảnh thấy được cả những thay đổi rất nhỏ. Từ khoảng 40 tuổi, hãy
-  trao đổi với bác sĩ về lịch tầm soát định kỳ.
+  lớn; nhũ ảnh thấy được cả những thay đổi rất nhỏ. Từ 40 đến 70 tuổi, Bộ Y
+  tế khuyến cáo khám vú và chụp nhũ ảnh mỗi năm.
 - **Ngại đi khám vì "vùng nhạy cảm".** Khám vú là việc thường quy của bác sĩ;
   bạn hoàn toàn có thể đề nghị có người thân hoặc nhân viên y tế nữ ở cùng.
 

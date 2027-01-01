@@ -18,15 +18,16 @@
   var CHU = {
     R0: 'Những dấu hiệu bạn chọn nên được bác sĩ khám sớm, không nên chờ tới lịch tầm soát. Chúng có thể do bệnh lành tính, nhưng dù nguyên nhân là gì thì bản thân triệu chứng cũng cần được xử trí. Nếu triệu chứng nặng hoặc xuất hiện đột ngột, hãy đến cơ sở cấp cứu gần nhất hoặc gọi 115.',
     T0: 'Ở tuổi của bạn, thường chưa cần tầm soát ung thư: cơ thể còn khỏe và các hướng dẫn tầm soát đều bắt đầu từ tuổi trưởng thành. Chỉ nên đi khám khi có dấu hiệu bất thường rõ. Nếu bạn đang có bệnh mạn tính (ví dụ viêm gan B) và được bác sĩ theo dõi, hãy tiếp tục tái khám đều đặn theo lịch. Việc đáng làm lúc này là tiêm phòng: vắc-xin HPV và viêm gan B giúp phòng một số bệnh ung thư về sau.',
-    V1: 'Nên trao đổi với bác sĩ về chụp nhũ ảnh định kỳ. Các hướng dẫn quốc tế lấy mốc 40 tuổi (USPSTF 2024: mỗi 2 năm từ 40 đến 74 tuổi).',
+    V1: 'Nên trao đổi với bác sĩ về tầm soát vú định kỳ. Theo Bộ Y tế, từ 40 đến 70 tuổi: mỗi năm một lần khám vú và chụp nhũ ảnh (X-quang vú); mô vú đặc thì siêu âm thêm.',
     V2: 'Chưa cần chụp nhũ ảnh định kỳ. Việc nên làm là biết vú mình bình thường thế nào để nhận ra ngay khi có thay đổi, và đi khám khi thấy bất thường.',
-    V3: 'Bạn thuộc nhóm nên tầm soát sớm hơn và kỹ hơn. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết.',
-    V5: 'Bạn thuộc nhóm nguy cơ cao hơn, nên được theo dõi kỹ hơn người bình thường; bác sĩ có thể đề nghị chụp thêm MRI tuyến vú xen kẽ với nhũ ảnh. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết.',
-    V4: 'Sau 74 tuổi, bạn vẫn nên tầm soát vú khoảng 2–3 năm một lần; bác sĩ sẽ giúp chọn cách phù hợp. Nếu thấy thay đổi lạ ở vú thì nên đi khám ngay, không chờ tới lịch.',
-    C1: 'Nên trao đổi với bác sĩ về tầm soát ung thư cổ tử cung và lặp lại đều đặn theo lịch. Tùy phương pháp, các hướng dẫn bắt đầu từ 21 tuổi (Pap) hoặc 30 tuổi (xét nghiệm HPV).',
-    C2: 'Người suy giảm miễn dịch nên tầm soát sớm hơn và dày hơn (WHO: từ 25 tuổi, mỗi 3–5 năm). Hãy trao đổi với bác sĩ về lịch riêng.',
+    V6: 'Chưa cần chụp nhũ ảnh định kỳ. Theo Bộ Y tế, từ 25 đến 39 tuổi nên tự khám vú hằng tháng và được bác sĩ khám vú 1–3 năm một lần. Thấy bất thường thì đi khám ngay.',
+    V3: 'Bạn thuộc nhóm nên tầm soát sớm hơn và kỹ hơn. Theo Bộ Y tế, phụ nữ nguy cơ cao tầm soát từ 25 tuổi, mỗi năm một lần; tuổi bắt đầu chụp nhũ ảnh và MRI tùy yếu tố nguy cơ. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết.',
+    V5: 'Bạn thuộc nhóm nguy cơ cao hơn. Theo Bộ Y tế, nhóm này nên khám vú và chụp nhũ ảnh mỗi năm; bác sĩ có thể đề nghị chụp thêm MRI tuyến vú. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết.',
+    V4: 'Trên 70 tuổi, Bộ Y tế khuyên ngừng tầm soát vú khi tuổi thọ kỳ vọng dưới 10 năm, hoặc sức khỏe không cho phép điều trị ung thư vú; bác sĩ sẽ cùng bạn quyết định. Nếu thấy thay đổi lạ ở vú thì nên đi khám ngay, không chờ tới lịch.',
+    C1: 'Nếu đã quan hệ tình dục, nên trao đổi với bác sĩ về tầm soát ung thư cổ tử cung. Theo Bộ Y tế: Pap hoặc VIA 3 năm một lần từ 21 tuổi, hoặc xét nghiệm HPV 5 năm một lần từ 25 tuổi.',
+    C2: 'Người suy giảm miễn dịch nên tầm soát dày hơn. Với người nhiễm HIV, Bộ Y tế khuyến cáo từ 21 tuổi (ưu tiên 25–49 tuổi), xét nghiệm HPV 3–5 năm một lần. Hãy trao đổi với bác sĩ về lịch riêng.',
     C3: 'Người lớn chưa tiêm vắc-xin HPV vẫn có thể tiêm ở nhiều độ tuổi, dù lợi ích thấp hơn tiêm sớm. Bạn có thể hỏi bác sĩ xem với tuổi và hoàn cảnh của mình thì có nên tiêm không.',
-    C4: 'Sau 65 tuổi, bạn vẫn nên tầm soát cổ tử cung khoảng 2–3 năm một lần; bác sĩ sẽ giúp chọn cách phù hợp. Nếu có ra máu bất thường hay triệu chứng lạ thì nên đi khám ngay, không chờ tới lịch.',
+    C4: 'Sau 65 tuổi, theo Bộ Y tế, có thể ngừng tầm soát cổ tử cung nếu 2 lần liên tiếp đúng lịch trước đó đều âm tính; nếu chưa đủ, hãy hỏi bác sĩ. Nếu có ra máu bất thường hay triệu chứng lạ thì nên đi khám ngay, không chờ tới lịch.',
     D1: 'Nên trao đổi với bác sĩ về tầm soát ung thư đại trực tràng. Các hướng dẫn quốc tế khuyến cáo bắt đầu từ 45 tuổi với người nguy cơ trung bình.',
     D2: 'Bạn thuộc nhóm cần bắt đầu sớm hơn mốc 45 tuổi. Hãy trao đổi kỹ với bác sĩ về thời điểm và phương pháp.',
     D4: 'Bạn thuộc nhóm nguy cơ cao hơn, thường cần được theo dõi kỹ hơn người bình thường. Hãy trao đổi kỹ với bác sĩ về phương pháp và khoảng cách giữa các lần tầm soát.',
@@ -75,13 +76,14 @@
       var vuNguyCo = co(gd, 'vu') || co(bt, 'brca') || co(bt, 'xa-tri-nguc');
       // Nhóm nguy cơ: chưa tới mốc chung thì "bắt đầu sớm hơn", đã qua mốc thì "theo dõi kỹ hơn"
       if (tuoi <= 39 && vuNguyCo) them('V3', 'vu');
-      else if (tuoi <= 74 && vuNguyCo) them('V5', 'vu');
-      else if (tuoi >= 75) them('V4', 'vu');
+      else if (tuoi <= 70 && vuNguyCo) them('V5', 'vu');
+      else if (tuoi >= 71) them('V4', 'vu');
       else if (tuoi >= 40) them('V1', 'vu');
+      else if (tuoi >= 25) them('V6', 'vu');
       else them('V2', 'vu');
 
       var sgmd = co(bt, 'suy-giam-mien-dich');
-      if (tuoi >= 25 && tuoi <= 65 && sgmd) them('C2', 'co-tu-cung');
+      if (tuoi >= 21 && tuoi <= 65 && sgmd) them('C2', 'co-tu-cung');
       else if (tuoi >= 21 && tuoi <= 65) them('C1', 'co-tu-cung');
       else if (tuoi >= 66) them('C4', 'co-tu-cung');
       if (co(bt, 'chua-tiem-hpv')) them('C3', 'co-tu-cung');

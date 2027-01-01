@@ -64,16 +64,18 @@ test("T0: dưới 18 tuổi không có mục tầm soát nào, kể cả khi ch�
   assert.equal(ketQua({ tuoi: 18, gioi: "nam" }).duoiTuoi, false);
 });
 
-test("V1–V5: vú theo tuổi và nguy cơ", () => {
-  assert.deepEqual(ids({ tuoi: 39, gioi: "nu" }).filter((x) => x[0] === "V"), ["V2"]);
+test("V1–V6: vú theo tuổi và nguy cơ", () => {
+  assert.deepEqual(ids({ tuoi: 24, gioi: "nu" }).filter((x) => x[0] === "V"), ["V2"]);
+  assert.deepEqual(ids({ tuoi: 25, gioi: "nu" }).filter((x) => x[0] === "V"), ["V6"]);
+  assert.deepEqual(ids({ tuoi: 39, gioi: "nu" }).filter((x) => x[0] === "V"), ["V6"]);
   assert.deepEqual(ids({ tuoi: 40, gioi: "nu" }).filter((x) => x[0] === "V"), ["V1"]);
-  assert.deepEqual(ids({ tuoi: 74, gioi: "nu" }).filter((x) => x[0] === "V"), ["V1"]);
-  assert.deepEqual(ids({ tuoi: 75, gioi: "nu" }).filter((x) => x[0] === "V"), ["V4"]);
+  assert.deepEqual(ids({ tuoi: 70, gioi: "nu" }).filter((x) => x[0] === "V"), ["V1"]);
+  assert.deepEqual(ids({ tuoi: 71, gioi: "nu" }).filter((x) => x[0] === "V"), ["V4"]);
   for (const nguyCo of [{ giaDinh: ["vu"] }, { banThan: ["brca"] }, { banThan: ["xa-tri-nguc"] }]) {
     assert.deepEqual(ids({ tuoi: 30, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V3"]);
     assert.deepEqual(ids({ tuoi: 39, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V3"]);
     assert.deepEqual(ids({ tuoi: 40, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V5"], "đã qua mốc 40 thì không nói 'sớm hơn'");
-    assert.deepEqual(ids({ tuoi: 74, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V5"]);
+    assert.deepEqual(ids({ tuoi: 70, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V5"]);
     assert.deepEqual(ids({ tuoi: 80, gioi: "nu", ...nguyCo }).filter((x) => x[0] === "V"), ["V4"]);
   }
   assert.equal(ids({ tuoi: 50, gioi: "nam", giaDinh: ["vu"], banThan: ["brca"] }).some((x) => x[0] === "V"), false);
@@ -85,8 +87,8 @@ test("C1–C4: cổ tử cung theo tuổi, miễn dịch, vắc-xin", () => {
   assert.deepEqual(c({ tuoi: 21 }), ["C1"]);
   assert.deepEqual(c({ tuoi: 65 }), ["C1"]);
   assert.deepEqual(c({ tuoi: 66 }), ["C4"]);
-  assert.deepEqual(c({ tuoi: 24, banThan: ["suy-giam-mien-dich"] }), ["C1"]);
-  assert.deepEqual(c({ tuoi: 25, banThan: ["suy-giam-mien-dich"] }), ["C2"]);
+  assert.deepEqual(c({ tuoi: 20, banThan: ["suy-giam-mien-dich"] }), []);
+  assert.deepEqual(c({ tuoi: 21, banThan: ["suy-giam-mien-dich"] }), ["C2"]);
   assert.deepEqual(c({ tuoi: 65, banThan: ["suy-giam-mien-dich"] }), ["C2"]);
   assert.deepEqual(c({ tuoi: 70, banThan: ["suy-giam-mien-dich"] }), ["C4"]);
   assert.deepEqual(c({ tuoi: 18, banThan: ["chua-tiem-hpv"] }), ["C3"]);

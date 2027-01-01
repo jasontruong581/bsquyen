@@ -1,7 +1,8 @@
 ---
 title: "Tầm soát ung thư vú: Tự khám, siêu âm hay nhũ ảnh?"
-description: "Tự khám vú có đủ không, siêu âm khác nhũ ảnh thế nào, và từ tuổi nào nên bắt đầu tầm soát ung thư vú — giải đáp theo các hướng dẫn quốc tế hiện hành."
+description: "Tự khám vú có đủ không, siêu âm khác nhũ ảnh thế nào, và từ tuổi nào nên bắt đầu tầm soát ung thư vú — giải đáp theo hướng dẫn của Bộ Y tế."
 date: 2026-08-01
+updated: 2027-01-02
 thumb: /assets/kien-thuc/tam-soat-ung-thu-vu-1.svg
 tags:
   - "Tầm soát"
@@ -19,6 +20,8 @@ facebook: |
   Cảm giác ép khi chụp nhũ ảnh chỉ kéo dài vài giây. Đọc bài để chuẩn bị câu
   hỏi cho buổi khám.
 sources:
+  - title: "Bộ Y tế — Hướng dẫn sàng lọc phát hiện sớm ung thư vú, Quyết định 3898/QĐ-BYT ngày 18/12/2025 (bản đăng lại)"
+    url: "https://cdn.thuvienphapluat.vn/uploads/DanLuat-BanAn/2025/2/685061.pdf"
   - title: "USPSTF — Breast Cancer: Screening (2024)"
     url: "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening"
   - title: "American Cancer Society — Recommendations for the Early Detection of Breast Cancer"
@@ -89,26 +92,24 @@ thừa cân sau mãn kinh, ít vận động, uống rượu bia. Đó là nhữ
 
 ## Ai nên tầm soát và từ tuổi nào?
 
-Với phụ nữ **nguy cơ trung bình** (không có tiền sử gia đình gần, không mang
-đột biến gen đã biết), các hướng dẫn quốc tế hiện nay đều lấy mốc **40 tuổi**
-làm điểm khởi đầu, chỉ khác nhau ở khoảng cách giữa hai lần chụp:
+Theo hướng dẫn của Bộ Y tế (Quyết định 3898/QĐ-BYT ngày 18/12/2025), phụ nữ
+**nguy cơ trung bình** (không có yếu tố nguy cơ cao) tầm soát theo tuổi:
 
-- Năm 2024, Hội đồng Dự phòng Hoa Kỳ (USPSTF) khuyến cáo chụp **nhũ ảnh mỗi
-  2 năm cho phụ nữ từ 40 đến 74 tuổi** — hạ mốc bắt đầu từ 50 xuống 40 so với
-  hướng dẫn trước đó.
-- Hiệp hội Ung thư Hoa Kỳ (ACS) đề xuất: **40–44 tuổi** được quyền chọn bắt
-  đầu chụp hằng năm nếu muốn; **45–54 tuổi** chụp mỗi năm; **từ 55 tuổi** có
-  thể giãn ra mỗi 2 năm hoặc tiếp tục hằng năm.
+- **25–39 tuổi**: tự khám vú hằng tháng (khoảng 5 ngày sau khi sạch kinh) và
+  được bác sĩ khám vú **1–3 năm một lần**.
+- **40–70 tuổi**: **mỗi năm một lần**, gồm khám vú và chụp **nhũ ảnh**; nếu mô
+  vú đặc thì kết hợp thêm siêu âm.
+- **Trên 70 tuổi**: ngừng tầm soát khi tuổi thọ kỳ vọng dưới 10 năm, hoặc sức
+  khỏe không cho phép điều trị ung thư vú.
 
-Ở Việt Nam, bệnh có xu hướng xuất hiện ở độ tuổi trẻ hơn so với các nước
-phương Tây, nên trao đổi với bác sĩ về việc bắt đầu tầm soát từ khoảng 40 tuổi
-là hợp lý. Trước 40 tuổi, việc cần làm không phải là chụp nhũ ảnh định kỳ mà
-là **biết vú mình bình thường trông và cảm giác thế nào**, để nhận ra ngay khi
-có thay đổi.
+Mốc 40 tuổi phù hợp với người Việt vì ở nước ta, bệnh có xu hướng xuất hiện ở
+độ tuổi trẻ hơn so với các nước phương Tây. Trước 40 tuổi, chưa cần chụp nhũ
+ảnh định kỳ nếu không thuộc nhóm nguy cơ cao; việc quan trọng là **biết vú
+mình bình thường trông và cảm giác thế nào**, để nhận ra ngay khi có thay đổi.
 
 <figure>
   <img src="/assets/kien-thuc/tam-soat-ung-thu-vu-2.svg" alt="Ba mốc tầm soát ung thư vú: dưới 40 tuổi cần biết vú mình bình thường thế nào và đi khám khi có thay đổi, từ 40 đến 74 tuổi chụp nhũ ảnh định kỳ mỗi 1 đến 2 năm, nhóm nguy cơ cao cần bàn với bác sĩ để bắt đầu sớm hơn" width="760" height="320">
-  <figcaption>Ba mốc tầm soát tương ứng ba nhóm tuổi và mức nguy cơ. (Ảnh minh họa)</figcaption>
+  <figcaption>Ba mốc tầm soát tương ứng ba nhóm tuổi và mức nguy cơ, vẽ theo hướng dẫn của Hoa Kỳ; lịch của Bộ Y tế ghi ở phần trên. (Ảnh minh họa)</figcaption>
 </figure>
 
 Bạn nên tầm soát sớm hơn và kỹ hơn nếu có:
@@ -116,10 +117,19 @@ Bạn nên tầm soát sớm hơn và kỹ hơn nếu có:
 - **Tiền sử gia đình gần**: mẹ, chị em gái hoặc con gái từng mắc ung thư vú
   hoặc ung thư buồng trứng, đặc biệt khi mắc ở tuổi trẻ
 - **Đột biến gen BRCA1/BRCA2** đã được xác định ở bản thân hoặc người thân
-- **Từng xạ trị vùng ngực** khi còn nhỏ hoặc ở tuổi vị thành niên
+- **Từng xạ trị vùng ngực** trong độ tuổi 10–30
 - **Từng có kết quả sinh thiết vú bất thường** như tăng sản không điển hình
   hoặc ung thư thùy tại chỗ
 - **Bản thân đã từng bị ung thư vú** một bên — bên còn lại cần theo dõi sát
+
+Theo Bộ Y tế, phụ nữ nguy cơ cao bắt đầu tầm soát từ **25 tuổi**, **mỗi năm
+một lần** (khám vú, chụp nhũ ảnh, có thể thêm MRI). Mốc bắt đầu chụp tùy yếu
+tố nguy cơ:
+
+- **Tiền sử gia đình hoặc di truyền**: chụp nhũ ảnh mỗi năm, bắt đầu sớm hơn
+  10 năm so với tuổi mắc bệnh của người trẻ nhất trong gia đình, không trước 30
+  tuổi và chậm nhất là từ 40 tuổi.
+- **Từng xạ trị vùng ngực**: bắt đầu 8 năm sau xạ trị, không trước 25 tuổi.
 
 Những nhóm này không nên tự quyết định lịch tầm soát theo bài viết, kể cả bài
 này. Hãy mang tiền sử gia đình cụ thể đến gặp bác sĩ để có kế hoạch riêng.
@@ -170,9 +180,10 @@ khám. Rất nhiều ca bệnh được phát hiện đúng theo cách này.
 > hiện điều mà bàn tay chưa chạm tới được. Hai việc này không thay thế nhau —
 > làm cái này rồi bỏ cái kia là bỏ mất một nửa.
 
-Với nhóm nguy cơ rất cao — chẳng hạn người mang đột biến BRCA — bác sĩ có thể
-chỉ định thêm **chụp MRI tuyến vú** xen kẽ với nhũ ảnh. Đây là chỉ định riêng
-cho nhóm nguy cơ cao, không phải xét nghiệm tầm soát thường quy cho mọi người.
+Với nhóm nguy cơ cao — chẳng hạn người mang đột biến BRCA1/2 hoặc từng xạ trị
+vùng ngực — Bộ Y tế khuyến cáo nên **chụp MRI tuyến vú mỗi năm**, kết hợp với
+nhũ ảnh. Đây là chỉ định riêng cho nhóm nguy cơ cao, không phải xét nghiệm tầm
+soát thường quy cho mọi người.
 
 ## Phòng ngừa: những việc bạn chủ động làm được
 

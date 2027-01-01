@@ -2,6 +2,7 @@
 title: "Tầm soát ung thư cổ tử cung: Pap, HPV test và vắc-xin HPV"
 description: "Pap khác HPV test thế nào, nên làm từ tuổi nào và bao lâu một lần, tiêm vắc-xin HPV rồi có còn cần tầm soát không — giải đáp theo hướng dẫn của WHO và Bộ Y tế."
 date: 2026-09-05
+updated: 2027-01-02
 thumb: /assets/kien-thuc/tam-soat-ung-thu-co-tu-cung-1.svg
 tags:
   - "Tầm soát"
@@ -20,6 +21,8 @@ facebook: |
   Lấy mẫu chỉ mất vài phút, thường chỉ tức nhẹ. Bạn có thể trao đổi với bác
   sĩ để chọn lịch phù hợp.
 sources:
+  - title: "Bộ Y tế — Hướng dẫn dự phòng và kiểm soát ung thư cổ tử cung, Quyết định 3792/QĐ-BYT ngày 17/12/2024 (bản đăng lại)"
+    url: "https://bongsonhospital.com.vn/wp-content/uploads/2025/01/9-HD-DPKS-UTCTC-kem-QD3792.pdf"
   - title: "WHO — Human papillomavirus and cancer (fact sheet)"
     url: "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
   - title: "WHO — WHO recommends DNA testing as a first-choice screening method for cervical cancer prevention (2021)"
@@ -85,28 +88,31 @@ vắc-xin cho trẻ gái, tầm soát bằng xét nghiệm có độ nhạy cao,
 
 ## Ai nên tầm soát và từ tuổi nào?
 
-WHO khuyến cáo phụ nữ trong dân số chung bắt đầu tầm soát từ **30 tuổi** bằng
-xét nghiệm HPV, lặp lại mỗi **5–10 năm** nếu kết quả âm tính. Các hướng dẫn của
-Hoa Kỳ (USPSTF) đặt mốc sớm hơn cho xét nghiệm tế bào: bắt đầu **Pap từ 21
-tuổi**, làm mỗi 3 năm cho đến 29 tuổi; từ **30 đến 65 tuổi** thì chuyển sang
-xét nghiệm HPV mỗi 5 năm, hoặc tiếp tục Pap mỗi 3 năm, hoặc làm phối hợp cả
-hai mỗi 5 năm.
+Theo hướng dẫn của Bộ Y tế (Quyết định 3792/QĐ-BYT ngày 17/12/2024), tầm soát
+dành cho phụ nữ **từ 21 đến 65 tuổi đã quan hệ tình dục**, ưu tiên nhóm 30–49
+tuổi. Khi kết quả bình thường, khoảng cách giữa hai lần làm tùy phương pháp:
 
-Con số cụ thể có thể khác nhau giữa các hướng dẫn, nhưng nguyên tắc chung thì
-thống nhất: **bắt đầu ở tuổi 21–30 tùy phương pháp, và lặp lại đều đặn theo
-lịch** — chứ không phải làm một lần rồi thôi. Bác sĩ khám cho bạn sẽ chọn mốc
-tuổi và khoảng cách phù hợp với tình trạng cụ thể.
+- **Pap (xét nghiệm tế bào cổ tử cung) hoặc VIA**: từ **21 tuổi**, **3 năm**
+  một lần. VIA là quan sát cổ tử cung sau khi bôi dung dịch axit axetic.
+- **Xét nghiệm HPV**: từ **25 tuổi**, **5 năm** một lần.
+- **Sau 65 tuổi**: có thể ngừng nếu 2 lần tầm soát liên tiếp, đúng lịch trước
+  đó đều âm tính.
+
+Điều quan trọng là **lặp lại đều đặn theo lịch**, chứ không phải làm một lần
+rồi thôi. Bác sĩ khám cho bạn sẽ chọn phương pháp phù hợp với tình trạng cụ
+thể.
 
 <figure>
   <img src="/assets/kien-thuc/tam-soat-ung-thu-co-tu-cung-2.svg" alt="Ba thẻ so sánh: xét nghiệm Pap tìm tế bào bất thường làm mỗi 3 năm từ 21 tuổi; xét nghiệm HPV tìm vi-rút nguy cơ cao làm mỗi 5 năm từ 30 tuổi; và phối hợp cả hai làm mỗi 5 năm" width="760" height="320">
-  <figcaption>Ba lựa chọn tầm soát phổ biến, khác nhau ở thứ được tìm và ở khoảng cách giữa hai lần làm. (Ảnh minh họa)</figcaption>
+  <figcaption>Ba lựa chọn tầm soát phổ biến, khác nhau ở thứ được tìm. Mốc tuổi trong hình theo hướng dẫn của Hoa Kỳ; lịch của Bộ Y tế ghi ở phần trên. (Ảnh minh họa)</figcaption>
 </figure>
 
 Bạn nên trao đổi với bác sĩ để tầm soát sớm hơn hoặc dày hơn nếu có:
 
-- **Suy giảm miễn dịch**, đặc biệt là nhiễm HIV — WHO khuyến cáo nhóm này bắt
-  đầu tầm soát từ **25 tuổi** và lặp lại mỗi 3–5 năm, dày hơn dân số chung, vì
-  bệnh diễn tiến nhanh hơn
+- **Suy giảm miễn dịch**, đặc biệt là nhiễm HIV — với người nhiễm HIV, Bộ Y tế
+  khuyến cáo tầm soát từ **21 tuổi**, ưu tiên 25–49 tuổi, xét nghiệm HPV
+  **3–5 năm** một lần, dày hơn dân số chung; sau 50 tuổi có thể ngừng nếu 2 lần
+  liên tiếp đúng lịch đều âm tính
 - **Đang dùng thuốc ức chế miễn dịch** kéo dài, chẳng hạn sau ghép tạng
 - **Từng có kết quả Pap hoặc HPV bất thường**, hoặc từng điều trị tổn thương
   tiền ung thư cổ tử cung — nhóm này cần lịch theo dõi riêng do bác sĩ đặt

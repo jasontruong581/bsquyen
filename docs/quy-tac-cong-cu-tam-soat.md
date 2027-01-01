@@ -6,6 +6,9 @@
 > đối chiếu **chữ** ở cột "Người dùng thấy" với code (lệch một chữ là đỏ), nhưng **điều
 > kiện** (mốc tuổi, "không thuộc…") thì không đọc được từ bảng — đổi điều kiện phải tự sửa
 > test tương ứng.
+>
+> **Chờ bác sĩ duyệt (02/01/2027):** các dòng vú (V1–V6) và cổ tử cung (C1, C2, C4) đã đổi
+> theo quyết định của chủ kênh: ưu tiên số của Bộ Y tế. Chưa được bác sĩ duyệt lại.
 
 ## Nguyên tắc
 
@@ -74,20 +77,21 @@ hiểu là bỏ lịch theo dõi) + bài vắc-xin.
 
 | ID | Điều kiện | Người dùng thấy | Nguồn |
 |---|---|---|---|
-| V1 | Nữ, 40–74 tuổi, không thuộc V5 | Nên trao đổi với bác sĩ về chụp nhũ ảnh định kỳ. Các hướng dẫn quốc tế lấy mốc 40 tuổi (USPSTF 2024: mỗi 2 năm từ 40 đến 74 tuổi). | USPSTF 2024, ACS |
-| V2 | Nữ, 18–39 tuổi, không thuộc V3 | Chưa cần chụp nhũ ảnh định kỳ. Việc nên làm là biết vú mình bình thường thế nào để nhận ra ngay khi có thay đổi, và đi khám khi thấy bất thường. | đoạn "Trước 40 tuổi…" |
-| V3 | Nữ, 18–39 tuổi, **và** có: người thân vú/buồng trứng, hoặc BRCA1/2, hoặc từng xạ trị vùng ngực | Bạn thuộc nhóm nên tầm soát sớm hơn và kỹ hơn. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết. | danh sách "Bạn nên tầm soát sớm hơn…" |
-| V5 | Nữ, 40–74 tuổi, **và** có cùng các yếu tố như V3 | Bạn thuộc nhóm nguy cơ cao hơn, nên được theo dõi kỹ hơn người bình thường; bác sĩ có thể đề nghị chụp thêm MRI tuyến vú xen kẽ với nhũ ảnh. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết. | danh sách "Bạn nên tầm soát sớm hơn…" + đoạn MRI tuyến vú |
-| V4 | Nữ, từ 75 tuổi | Sau 74 tuổi, bạn vẫn nên tầm soát vú khoảng 2–3 năm một lần; bác sĩ sẽ giúp chọn cách phù hợp. Nếu thấy thay đổi lạ ở vú thì nên đi khám ngay, không chờ tới lịch. | bác sĩ duyệt (PR #37) |
+| V1 | Nữ, 40–70 tuổi, không thuộc V5 | Nên trao đổi với bác sĩ về tầm soát vú định kỳ. Theo Bộ Y tế, từ 40 đến 70 tuổi: mỗi năm một lần khám vú và chụp nhũ ảnh (X-quang vú); mô vú đặc thì siêu âm thêm. | QĐ 3898/QĐ-BYT ngày 18/12/2025 |
+| V2 | Nữ, 18–24 tuổi, không thuộc V3 | Chưa cần chụp nhũ ảnh định kỳ. Việc nên làm là biết vú mình bình thường thế nào để nhận ra ngay khi có thay đổi, và đi khám khi thấy bất thường. | đoạn "Trước 40 tuổi…" |
+| V6 | Nữ, 25–39 tuổi, không thuộc V3 | Chưa cần chụp nhũ ảnh định kỳ. Theo Bộ Y tế, từ 25 đến 39 tuổi nên tự khám vú hằng tháng và được bác sĩ khám vú 1–3 năm một lần. Thấy bất thường thì đi khám ngay. | QĐ 3898/QĐ-BYT ngày 18/12/2025 |
+| V3 | Nữ, 18–39 tuổi, **và** có: người thân vú/buồng trứng, hoặc BRCA1/2, hoặc từng xạ trị vùng ngực | Bạn thuộc nhóm nên tầm soát sớm hơn và kỹ hơn. Theo Bộ Y tế, phụ nữ nguy cơ cao tầm soát từ 25 tuổi, mỗi năm một lần; tuổi bắt đầu chụp nhũ ảnh và MRI tùy yếu tố nguy cơ. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết. | danh sách "Bạn nên tầm soát sớm hơn…" + QĐ 3898/QĐ-BYT ngày 18/12/2025 |
+| V5 | Nữ, 40–70 tuổi, **và** có cùng các yếu tố như V3 | Bạn thuộc nhóm nguy cơ cao hơn. Theo Bộ Y tế, nhóm này nên khám vú và chụp nhũ ảnh mỗi năm; bác sĩ có thể đề nghị chụp thêm MRI tuyến vú. Hãy mang thông tin tiền sử của bạn và gia đình tới gặp bác sĩ để có kế hoạch riêng, thay vì tự đặt lịch theo bài viết. | danh sách "Bạn nên tầm soát sớm hơn…" + QĐ 3898/QĐ-BYT ngày 18/12/2025 |
+| V4 | Nữ, từ 71 tuổi | Trên 70 tuổi, Bộ Y tế khuyên ngừng tầm soát vú khi tuổi thọ kỳ vọng dưới 10 năm, hoặc sức khỏe không cho phép điều trị ung thư vú; bác sĩ sẽ cùng bạn quyết định. Nếu thấy thay đổi lạ ở vú thì nên đi khám ngay, không chờ tới lịch. | QĐ 3898/QĐ-BYT ngày 18/12/2025 |
 
 ### Ung thư cổ tử cung — bài [Tầm soát ung thư cổ tử cung](../kien-thuc/tam-soat-ung-thu-co-tu-cung.md), mục "Ai nên tầm soát và từ tuổi nào?"
 
 | ID | Điều kiện | Người dùng thấy | Nguồn |
 |---|---|---|---|
-| C1 | Nữ, 21–65 tuổi, không thuộc C2 | Nên trao đổi với bác sĩ về tầm soát ung thư cổ tử cung và lặp lại đều đặn theo lịch. Tùy phương pháp, các hướng dẫn bắt đầu từ 21 tuổi (Pap) hoặc 30 tuổi (xét nghiệm HPV). | WHO, USPSTF |
-| C2 | Nữ, 25–65 tuổi, **và** suy giảm miễn dịch | Người suy giảm miễn dịch nên tầm soát sớm hơn và dày hơn (WHO: từ 25 tuổi, mỗi 3–5 năm). Hãy trao đổi với bác sĩ về lịch riêng. | WHO |
+| C1 | Nữ, 21–65 tuổi, không thuộc C2 | Nếu đã quan hệ tình dục, nên trao đổi với bác sĩ về tầm soát ung thư cổ tử cung. Theo Bộ Y tế: Pap hoặc VIA 3 năm một lần từ 21 tuổi, hoặc xét nghiệm HPV 5 năm một lần từ 25 tuổi. | QĐ 3792/QĐ-BYT ngày 17/12/2024 |
+| C2 | Nữ, 21–65 tuổi, **và** suy giảm miễn dịch | Người suy giảm miễn dịch nên tầm soát dày hơn. Với người nhiễm HIV, Bộ Y tế khuyến cáo từ 21 tuổi (ưu tiên 25–49 tuổi), xét nghiệm HPV 3–5 năm một lần. Hãy trao đổi với bác sĩ về lịch riêng. | QĐ 3792/QĐ-BYT ngày 17/12/2024 |
 | C3 | Nữ, từ 18 tuổi, **và** chưa từng tiêm vắc-xin HPV | Người lớn chưa tiêm vắc-xin HPV vẫn có thể tiêm ở nhiều độ tuổi, dù lợi ích thấp hơn tiêm sớm. Bạn có thể hỏi bác sĩ xem với tuổi và hoàn cảnh của mình thì có nên tiêm không. | bài [Vắc-xin phòng ung thư](../kien-thuc/vac-xin-phong-ung-thu.md), mục "Tiêm phòng gồm những gì?" · không giới hạn tuổi trên (bác sĩ quyết, PR #42) |
-| C4 | Nữ, từ 66 tuổi | Sau 65 tuổi, bạn vẫn nên tầm soát cổ tử cung khoảng 2–3 năm một lần; bác sĩ sẽ giúp chọn cách phù hợp. Nếu có ra máu bất thường hay triệu chứng lạ thì nên đi khám ngay, không chờ tới lịch. | bác sĩ duyệt (PR #37) |
+| C4 | Nữ, từ 66 tuổi | Sau 65 tuổi, theo Bộ Y tế, có thể ngừng tầm soát cổ tử cung nếu 2 lần liên tiếp đúng lịch trước đó đều âm tính; nếu chưa đủ, hãy hỏi bác sĩ. Nếu có ra máu bất thường hay triệu chứng lạ thì nên đi khám ngay, không chờ tới lịch. | QĐ 3792/QĐ-BYT ngày 17/12/2024 |
 
 ### Ung thư đại trực tràng — bài [Tầm soát ung thư đại trực tràng](../kien-thuc/tam-soat-ung-thu-dai-truc-trang.md), mục "Ai cần tầm soát…"
 
