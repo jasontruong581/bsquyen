@@ -18,8 +18,8 @@ const Canh2 = ({t}: {t: number}) => <Canh3D t={t} />;
 const Canh3 = ({t}: {t: number}) => (
   <Anh t={t} file="s3-tay-len-nguc.png" a={C(3)} b={CE(3)} from={{scale: 1.06, at: {x: 0.5, y: 0.4}}} to={{scale: 1.24, at: {x: 0.5, y: 0.4}}}>
     <Chip t={t} tu={S(3) - 0.05} den={CE(3)} text="DẤU HIỆU HAY GẶP NHẤT" />
-    <TheNgang t={t} tu={W(3, 'đau') - 0.1} den={CE(3)} x={60} w={860} y={720} bieuTuong="tim" text="ĐAU, ĐÈ NẶNG, KHÓ CHỊU" phu="giữa hoặc bên trái ngực" mau={MAU.vang} co={48} cao={180} />
-    <TheNgang t={t} tu={W(3, 'Cơn') - 0.1} den={CE(3)} x={60} w={860} y={930} bieuTuong="dongHo" text="CÓ THỂ HẾT RỒI TRỞ LẠI" mau={MAU.ham} co={48} />
+    <TheNgang t={t} tu={W(3, 'đau') - 0.1} den={W(3, 'Cơn') - 0.15} x={60} w={860} y={900} bieuTuong="tim" text="ĐAU, ĐÈ NẶNG, KHÓ CHỊU" phu="giữa hoặc bên trái ngực" mau={MAU.vang} co={48} cao={180} />
+    <TheNgang t={t} tu={W(3, 'Cơn') - 0.1} den={CE(3)} x={60} w={860} y={900} bieuTuong="dongHo" text="CÓ THỂ HẾT RỒI TRỞ LẠI" mau={MAU.ham} co={48} />
     <Nguon t={t} tu={S(3)} text="CDC (Hoa Kỳ)" />
   </Anh>
 );
@@ -29,8 +29,8 @@ const Canh4 = ({t}: {t: number}) => {
   return (
     <Anh t={t} file="s4-than-nguoi.png" a={C(4)} b={CE(4)} from={{scale: 1.22, at: {x: 0.5, y: 0.42}}} to={{scale: 1.08, at: {x: 0.5, y: 0.45}}} dim={0.25}>
       <Chip t={t} tu={S(4) - 0.05} den={CE(4)} text={t < kem ? 'ĐAU CÓ THỂ LAN RA' : 'KÈM THEO'} />
-      {t < kem && <Chips t={t} y={700} muc={[{text: 'TAY', tu: W(4, 'tay')}, {text: 'VAI', tu: W(4, 'vai')}, {text: 'LƯNG', tu: W(4, 'lưng')}, {text: 'CỔ', tu: W(4, 'cổ')}, {text: 'HÀM', tu: W(4, 'hàm')}]} />}
-      {t >= kem && <Chips t={t} y={700} cot={1} muc={[{text: 'KHÓ THỞ', tu: W(4, 'khó')}, {text: 'VÃ MỒ HÔI LẠNH', tu: W(4, 'vã')}, {text: 'BUỒN NÔN, CHOÁNG VÁNG', tu: W(4, 'buồn')}]} />}
+      {t < kem && <Chips t={t} y={400} muc={[{text: 'TAY', tu: W(4, 'tay')}, {text: 'VAI', tu: W(4, 'vai')}, {text: 'LƯNG', tu: W(4, 'lưng')}, {text: 'CỔ', tu: W(4, 'cổ')}, {text: 'HÀM', tu: W(4, 'hàm')}]} />}
+      {t >= kem && <Chips t={t} y={400} cot={1} muc={[{text: 'KHÓ THỞ', tu: W(4, 'khó')}, {text: 'VÃ MỒ HÔI LẠNH', tu: W(4, 'vã')}, {text: 'BUỒN NÔN, CHOÁNG VÁNG', tu: W(4, 'buồn')}]} />}
       <Nguon t={t} tu={S(4)} text="CDC; NHLBI (Hoa Kỳ)" />
     </Anh>
   );
@@ -64,7 +64,7 @@ const Canh6 = ({t}: {t: number}) => {
       </Anh>
       <Anh t={t} file="s6-xe-cap-cuu.png" a={cho} b={CE(6)} from={{scale: 1.22, at: {x: 0.5, y: 0.5}}} to={{scale: 1.08, at: {x: 0.5, y: 0.5}}} dim={0.25}>
         <Chip t={t} tu={cho + 0.05} den={CE(6)} text="TRONG LÚC CHỜ" />
-        <Chips t={t} y={560} cot={1} muc={[{text: 'NGỒI NGHỈ, NỚI QUẦN ÁO', tu: W(6, 'Cho')}, {text: 'Ở BÊN CẠNH', tu: W(6, 'ở')}, {text: 'BÁO TRIỆU CHỨNG', tu: W(6, 'triệu')}, {text: 'GIỜ BẮT ĐẦU, ĐỊA CHỈ', tu: W(6, 'giờ')}]} />
+        <Chips t={t} y={700} cot={1} muc={[{text: 'NGỒI NGHỈ, NỚI QUẦN ÁO', tu: W(6, 'Cho')}, {text: 'Ở BÊN CẠNH', tu: W(6, 'ở')}, {text: 'BÁO TRIỆU CHỨNG', tu: W(6, 'triệu')}, {text: 'GIỜ BẮT ĐẦU, ĐỊA CHỈ', tu: W(6, 'giờ')}]} />
       </Anh>
     </>
   );
@@ -83,13 +83,13 @@ const Canh8 = ({t}: {t: number}) => {
   return (
     <>
       <Anh t={t} file="s8-ep-tim.png" a={C(8)} b={may} from={{scale: 1.06, at: {x: 0.5, y: 0.45}}} to={{scale: 1.2, at: {x: 0.5, y: 0.45}}} dim={0.25}>
-        <TheNgang t={t} tu={S(8)} den={may} x={60} w={860} y={480} bieuTuong="canhBao" text="KHÔNG ĐÁP, KHÔNG THỞ" mau={MAU.vang} co={52} />
-        <TheNgang t={t} tu={W(8, 'ép') - 0.1} den={may} x={60} w={860} y={660} bieuTuong="tim" text="ÉP TIM GIỮA NGỰC" mau={MAU.ham} co={54} />
-        <TheNgang t={t} tu={W(8, '100') - 0.2} den={may} x={60} w={860} y={860} bieuTuong="nhipTim" text="100–120 LẦN / PHÚT" phu="đến khi cấp cứu tới" mau={MAU.vang} co={58} cao={180} />
+        <TheNgang t={t} tu={S(8)} den={may} x={60} w={860} y={360} bieuTuong="canhBao" text="KHÔNG ĐÁP, KHÔNG THỞ" mau={MAU.vang} co={52} />
+        <TheNgang t={t} tu={W(8, 'ép') - 0.1} den={may} x={60} w={860} y={520} bieuTuong="tim" text="ÉP TIM GIỮA NGỰC" mau={MAU.ham} co={54} />
+        <TheNgang t={t} tu={W(8, '100') - 0.2} den={may} x={60} w={860} y={680} bieuTuong="nhipTim" text="100–120 LẦN / PHÚT" phu="đến khi cấp cứu tới" mau={MAU.vang} co={58} cao={180} />
         <Nguon t={t} tu={W(8, '100')} text="St John Ambulance" />
       </Anh>
       <Anh t={t} file="s8-may-aed.png" a={may} b={CE(8)} from={{scale: 1.2, at: {x: 0.5, y: 0.5}}} to={{scale: 1.08, at: {x: 0.5, y: 0.5}}}>
-        <TheNgang t={t} tu={may + 0.05} den={CE(8)} x={60} w={860} y={920} bieuTuong="tiaChop" text="CÓ MÁY SỐC TIM: LÀM THEO MÁY" mau={MAU.xanh} co={44} />
+        <TheNgang t={t} tu={may + 0.05} den={CE(8)} x={60} w={860} y={430} bieuTuong="tiaChop" text="CÓ MÁY SỐC TIM: LÀM THEO MÁY" mau={MAU.xanh} co={44} />
       </Anh>
     </>
   );
