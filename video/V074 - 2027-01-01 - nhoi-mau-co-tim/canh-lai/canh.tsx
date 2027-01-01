@@ -25,7 +25,7 @@ const Canh3 = ({t}: {t: number}) => (
 );
 
 const Canh4 = ({t}: {t: number}) => {
-  const kem = W(4, 'Kèm') - 0.15;
+  const kem = W(4, 'khó') - 0.1;
   return (
     <Anh t={t} file="s4-than-nguoi.png" a={C(4)} b={CE(4)} from={{scale: 1.22, at: {x: 0.5, y: 0.42}}} to={{scale: 1.08, at: {x: 0.5, y: 0.45}}} dim={0.25}>
       <Chip t={t} tu={S(4) - 0.05} den={CE(4)} text={t < kem ? 'ĐAU CÓ THỂ LAN RA' : 'KÈM THEO'} />
