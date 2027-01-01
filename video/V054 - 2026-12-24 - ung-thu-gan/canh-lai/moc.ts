@@ -12,7 +12,7 @@ export const GAP_CHUONG = 1.8;
 /** Hình đổi sang chương mới sau khi lời chương cũ dứt bấy nhiêu giây (chương cũ còn giữ hình đến lúc đó) */
 const TRE_CAT_CHUONG = 0.4;
 /** Quãng lặng thêm trước một cảnh để thẻ chữ cuối cảnh trước (không có trong lời đọc) đủ thời gian đọc */
-const NGHI_DOC: Record<string, number> = {'c4-4': 3.5, 'c6-6': 1.2};
+const NGHI_DOC: Record<string, number> = {'c6-6': 1.2};
 
 /** Dời mọi mốc (đầu cảnh, từng chữ, nhãn, tổng) theo số quãng lặng đã đi qua, nên phụ đề, SFX, nhạc và thẻ chữ tự đi theo giọng. */
 const chenQuangLang = (raw: Timeline): Timeline => {

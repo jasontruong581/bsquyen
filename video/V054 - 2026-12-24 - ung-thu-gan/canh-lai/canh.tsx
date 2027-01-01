@@ -157,22 +157,23 @@ export const Canh = ({t}: {t: number}) => (
       ruyBang={<Chuong t={t} id="c4-1" so={4} />} />
 
     <Chuoi t={t} id="c4-2" ben="l"
-      ca={[c(undefined, 39), c(mw('c4-2', 'viêm'), 59), c(mw('c4-2', 'Nhóm', 1), 69), c(mw('c4-2', 'Hướng', 1), 61), c(mw('c4-2', 'sáu'), 85)]}
+      ca={[c(undefined, 39), c(mw('c4-2', 'dù'), 41), c(mw('c4-2', 'không'), 69), c(mw('c4-2', 'Nhóm', 2), IMG.xoGan), c(mw('c4-2', 'Cách'), 61)]}
       the={<>
         <Cuon t={t} b="l" y={190} co={38} muc={[
-          m(mw('c4-2', 'viêm'), 'Nguy cơ cao: viêm gan B, C mạn', 'virus', {phu: 'chưa điều trị, đang điều trị hay đã ngưng thuốc'}),
-          m(mw('c4-2', 'xơ'), 'Nguy cơ rất cao: xơ gan do viêm gan virus B, C', 'gan', {do: true}),
+          m(mw('c4-2', 'viêm'), 'Nguy cơ cao: viêm gan B, C mạn', 'virus', {phu: 'dù chưa, đang hay đã ngưng điều trị'}),
+          m(mw('c4-2', 'không'), 'Nguy cơ cao: xơ gan không do virus', 'gan'),
+          m(mw('c4-2', 'sáu'), 'Nguy cơ cao: 6 tháng một lần', 'lich', {sang: true}),
+          m(mw('c4-2', 'rất'), 'Nguy cơ rất cao: xơ gan do viêm gan B, C', 'gan', {do: true}),
+          m(mw('c4-2', 'ba'), 'Nguy cơ rất cao: 3 tháng một lần', 'lich', {do: true}),
           m(mw('c4-2', 'siêu'), 'Siêu âm bụng + xét nghiệm máu (AFP, AFP-L3, PIVKA II)', 'sieuAm'),
-          m(mw('c4-2', 'sáu'), 'Nguy cơ cao: 6 tháng một lần', 'lich', {sang: true, phu: 'gồm cả xơ gan không do viêm gan virus'}),
-          m(mw('c4-2', 'sáu') + 1.8, 'Nguy cơ rất cao: 3 tháng một lần', 'lich', {do: true, phu: 'xơ gan do viêm gan virus'}),
         ]} />
         <Nguon t={t} tu={S('c4-2') + 1} text="Bộ Y tế, QĐ 3129/QĐ-BYT (2020)" />
       </>} />
 
     <Chuoi t={t} id="c4-4" ben="r"
-      ca={[c(undefined, 64), c(mw('c4-4', 'siêu'), 96), c(mw('c4-4', 'Người', 2), 57)]}
+      ca={[c(undefined, 64), c(mw('c4-4', 'siêu'), 96), c(mw('c4-4', 'Riêng'), 66), c(mw('c4-4', 'Người', 3), 57)]}
       the={<>
-        <Xep t={t} b="r" muc={[m(mw('c4-4', 'xơ'), 'Người xơ gan, và một số người viêm gan B mạn', 'gan'), m(mw('c4-4', 'siêu'), 'Siêu âm gan kèm AFP, khoảng 6 tháng một lần', 'lich', {sang: true, phu: 'Bộ Y tế: xơ gan do viêm gan virus thì 3 tháng'}), m(mw('c4-4', 'nhịp') - 0.6, 'Ai cần, theo dõi ra sao: bác sĩ điều trị quyết định', 'bacSi')]} />
+        <Xep t={t} b="r" muc={[m(mw('c4-4', 'xơ'), 'Người xơ gan, và một số người viêm gan B mạn', 'gan'), m(mw('c4-4', 'siêu'), 'Siêu âm gan kèm AFP, khoảng 6 tháng một lần', 'lich', {sang: true, phu: 'Hội Bệnh gan Hoa Kỳ'}), m(mw('c4-4', 'Riêng'), 'Xơ gan do viêm gan B, C: 3 tháng một lần', 'lich', {do: true, phu: 'Bộ Y tế Việt Nam'}), m(mw('c4-4', 'nhịp') - 0.6, 'Ai cần, theo dõi ra sao: bác sĩ quyết định', 'bacSi')]} />
         <Nguon t={t} tu={S('c4-4') + 1} text="AASLD 2023; Bộ Y tế, QĐ 3129/QĐ-BYT (2020)" />
       </>} />
 

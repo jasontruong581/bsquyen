@@ -143,3 +143,7 @@ Ngày truy cập tất cả nguồn: **24/12/2026**. Khuôn theo `NGUON.md` củ
 ## Âm thanh
 
 Bản dựng khuôn lai dùng bốn bài của Kevin MacLeod, cùng giấy phép CC BY 4.0, đã ghi công đủ bốn bài trong caption `post.json`: `immersed` (chương 0-1), `almost-new` (chương 2), `fresh-air` (chương 3-6), `enchanted-journey` (chương 7). Chưa nghe thử bản trộn. Đoạn nói thẳng về ung thư và cấp cứu hạ nhạc, không SFX vui. Chi tiết nhạc trong `canh-ke-hoach.md` là kế hoạch cũ (đã đổi theo danh sách trên).
+
+## Đọc lại c4-2 và c4-4 (02/01/2027)
+
+Lời nay nêu đủ theo QĐ 3129/QĐ-BYT (bản đăng lại đã mở): nguy cơ cao (viêm gan B, C mạn dù chưa, đang hay đã ngưng điều trị; xơ gan không do virus) 6 tháng một lần; nguy cơ rất cao (xơ gan do viêm gan B, C) 3 tháng một lần; siêu âm bụng kèm xét nghiệm máu. Câu c4-4 thêm mốc 3 tháng của Bộ Y tế sau mốc 6 tháng của AASLD. Mục "câu đọc c4-2 còn thiếu" ở trên đã xử lý.
