@@ -426,9 +426,9 @@ export const K24: Khung[] = xepKhung([
         <BieuDoCot
           t={t}
           x={X}
-          y={360}
+          y={385}
           w={RONG}
-          h={300}
+          h={280}
           max={16}
           cot={[
             {nhan: '2010', v: 4.5, hienThi: '4,5%', t: W('c4-6', 'bốn', 1)},
@@ -450,9 +450,9 @@ export const K24: Khung[] = xepKhung([
         <BieuDoCot
           t={t}
           x={X}
-          y={360}
+          y={385}
           w={RONG}
-          h={300}
+          h={280}
           max={16}
           cot={[
             {nhan: '2010', v: 4.5, hienThi: '4,5%', t: W('c4-6', 'bốn', 1)},
