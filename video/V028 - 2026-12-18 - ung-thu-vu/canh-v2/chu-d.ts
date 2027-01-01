@@ -49,6 +49,7 @@ export const CHU_D = {
   d_ng1: 'Mẹ, chị em gái, con gái từng mắc',
   d_ng2: 'Mang đột biến BRCA',
   d_ng3: 'Xạ trị vùng ngực lúc 10–30 tuổi',
-  d_lichRieng: 'Từ 25 tuổi: tầm soát mỗi năm',
+  d_lichRieng: 'Từ 25 tuổi: bác sĩ khám vú mỗi năm',
+  d_tuoiChup: 'Tuổi bắt đầu chụp nhũ ảnh: bác sĩ hẹn (gia đình hoặc gen: không trước 30)',
   // ----- hết khe D -----
 };

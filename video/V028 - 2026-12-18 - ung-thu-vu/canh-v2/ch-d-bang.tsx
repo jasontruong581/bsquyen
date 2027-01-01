@@ -298,7 +298,8 @@ const c67: Bang = ({t, b, k}) => {
         </NhomNay>
       </Svg>
       <Nhan t={t} at={k('tầm soát')} x={1440} y={760} text={C.d_lichRieng} nen={CAM} co={34} />
-      <Nguon t={t} at={k('khuyên')} text={C.d_nguonBytVu} y={850} />
+      <Nguon t={t} at={k('tầm soát')} text={C.d_tuoiChup} y={825} />
+      <Nguon t={t} at={k('khuyên')} text={C.d_nguonBytVu} y={880} />
     </>
   );
 };
