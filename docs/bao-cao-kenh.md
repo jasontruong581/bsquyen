@@ -7,7 +7,7 @@ xem, vừa làm nền cho việc kiếm tiền sau này. Issue là bản lưu l�
 - Workflow: `.github/workflows/bao-cao-kenh.yml`
 - Script: `scripts/bao-cao-kenh.mjs` (dựng báo cáo), `scripts/thong-ke-youtube.mjs`, `scripts/thong-ke-facebook-video.mjs`
 - Test: `scripts/bao-cao-kenh.test.mjs`
-- Dùng chung secret với đăng video (`YOUTUBE_*`) và báo cáo tháng (`FB_PAGE_ID`, `FB_PAGE_ACCESS_TOKEN`). Không cần thêm secret hay quyền mới.
+- Dùng chung secret với đăng video (`YOUTUBE_*`) và báo cáo tháng (`FB_PAGE_ID`, `FB_PAGE_ACCESS_TOKEN`). Không cần thêm secret. Refresh token YouTube phải có quyền `yt-analytics.readonly` (token cấp trước khi thêm quyền này: chạy lại `npm run yt-token` rồi cập nhật secret `YOUTUBE_REFRESH_TOKEN`).
 
 ## Trong báo cáo có gì
 

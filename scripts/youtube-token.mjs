@@ -17,6 +17,7 @@ const SCOPES = [
   "https://www.googleapis.com/auth/youtube.upload", // đăng video
   "https://www.googleapis.com/auth/youtube.readonly", // đọc tên kênh, danh sách video đã đăng
   "https://www.googleapis.com/auth/youtube.force-ssl", // phụ đề, ảnh bìa, playlist, bình luận
+  "https://www.googleapis.com/auth/yt-analytics.readonly", // số liệu cho báo cáo kênh hằng tuần
 ];
 const b64url = (b) => b.toString("base64url");
 

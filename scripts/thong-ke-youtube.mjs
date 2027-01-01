@@ -1,5 +1,5 @@
 // Lấy số liệu kênh YouTube cho báo cáo tuần (bao-cao-kenh.mjs): YouTube Analytics API (giữ chân, nguồn truy cập, khán giả,
-// đăng ký mới) và Data API (danh sách video, số liệu cả kênh). Token chỉ cần quyền youtube.readonly đã có.
+// đăng ký mới) và Data API (danh sách video, số liệu cả kênh). Token cần youtube.readonly và yt-analytics.readonly.
 // Phần nào không lấy được thì ghi vào `ghiChu` và đi tiếp: báo cáo luôn được tạo.
 import { congNgay } from "./youtube-lich.mjs";
 
