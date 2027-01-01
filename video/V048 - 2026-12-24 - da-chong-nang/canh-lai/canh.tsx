@@ -17,6 +17,7 @@ const TIA = '#c98bff';
 const VANG = '#FFB347';
 /** Khối da 3 lớp nằm thấp trong ảnh: kéo ảnh lên để khối vào vùng an toàn (đáy ảnh lộ nền rượu vang tối, nằm dưới vùng phụ đề) */
 const LEN = -0.2;
+const NEN_DAY = '#340102'; // màu mép dưới của ảnh lát cắt da
 /** Cảnh 1: thẻ chữ mở đầu chiếm tới ~1,9 s, nhãn và thẻ khác chờ tới sau đó */
 const SAU_MO = 2.1;
 
@@ -66,7 +67,7 @@ const Canh2 = ({t}: {t: number}) => (
       coords="anh"
       start={C(2)}
       end={CE(2)}
-      from={{scale: 1.0, y: LEN}}
+      nenMep={NEN_DAY} from={{scale: 1.0, y: LEN}}
       to={{scale: 1.1, y: LEN - 0.02}}
       glow={[
         {x: 0.25, y: 0.55, radius: 0.12, color: NANG, from: W(2, 'biểu bì'), end: W(2, 'lớp bì') - 0.1},
@@ -93,7 +94,7 @@ const Canh3 = ({t}: {t: number}) => (
       coords="anh"
       start={C(3)}
       end={CE(3)}
-      from={{scale: 1.0, y: LEN}}
+      nenMep={NEN_DAY} from={{scale: 1.0, y: LEN}}
       to={{scale: 1.14, y: LEN - 0.02}}
       glow={{x: 0.42, y: 0.52, radius: 0.28, color: TIM, from: W(3, 'UVB'), pulse: true}}
       flows={[
@@ -253,7 +254,7 @@ const Canh8 = ({t}: {t: number}) => {
         coords="anh"
         start={C(8)}
         end={CE(8)}
-        from={{scale: 1.0, y: LEN}}
+        nenMep={NEN_DAY} from={{scale: 1.0, y: LEN}}
         to={{scale: 1.12, y: LEN - 0.02}}
         glow={{x: 0.5, y: 0.47, radius: 0.3, color: TIM, from: so, pulse: true}}
         flows={[{from: {x: 0.3, y: 0.16}, to: {x: 0.42, y: 0.44}, t: so, end: W(8, 'phổ', 1) - 0.1, color: TIA, cong: 0.12}]}
