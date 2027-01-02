@@ -42,3 +42,10 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Trang WHO (`who.in
 - Nguồn yếu: THP và methanol.org chỉ đọc qua tóm tắt tìm kiếm, chưa mở trang gốc. Trang WHO, StatPearls (NCBI) không mở được.
 - Video không nêu số ca, số tử vong (kể cả số liệu báo chí về Trung tâm Chống độc Bạch Mai, chưa có nguồn chính thức). Không nêu cách tự thử rượu (không có cách đáng tin).
 - Hook nói "gây mù, thậm chí tử vong": nguồn cho "tử vong" là MedlinePlus ("Methanol is extremely poisonous") và báo cáo CDC (MMWR 2020) về ca tử vong sau khi uống sản phẩm chứa methanol; video không nêu tỷ lệ tử vong. Trong 2 giây quanh chữ này không SFX vui và không riser; cảnh s5 (mù) và s6 giữ giọng nghiêm, chỉ `thump-soft-01` hoặc im lặng.
+
+## Sửa ngày 02/01/2027 (thay dòng s1, s8, s9 ở bảng trên)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s9 | Nam không quá 2, nữ 1 đơn vị cồn/ngày, không quá 5 ngày/tuần; không có ngưỡng an toàn; 1 đơn vị = 3/4 lon bia 330 ml 5% hoặc 30 ml rượu 40% | https://vneconomy.vn/bo-y-te-uong-ruou-bia-khong-co-nguong-nao-la-an-toan.htm | "không nên uống quá hai đơn vị cồn/ngày với nam", "một đơn vị cồn/ngày đối với nữ", "không uống quá 5 ngày/tuần" | đã mở 02/01 (bài báo dẫn Bộ Y tế, không phải văn bản gốc) |
+| s1, s8 | Bỏ câu theo mùa Tết; bỏ "Dè chừng rượu rẻ bất thường hay chai không nhãn" để còn dưới 90 giây | (không phải số liệu) | | |

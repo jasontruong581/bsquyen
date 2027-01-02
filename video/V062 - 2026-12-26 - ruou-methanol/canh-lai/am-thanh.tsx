@@ -6,7 +6,6 @@ import {C, E, S, tl, W} from './moc';
 
 const sfx = (): Sfx[] => [
   {t: 0.05, src: 'swoosh-core-01'},
-  {t: W(1, 'Tết'), src: 'pop-01'},
   {t: W(2, 'ethanol'), src: 'pop-01'},
   {t: W(2, 'methanol'), src: 'hard-pop-01'},
   {t: W(2, 'cồn'), src: 'light-sweep-01'},
@@ -27,7 +26,6 @@ const sfx = (): Sfx[] => [
   {t: W(7, 'Đừng'), src: 'window-open-01'},
   {t: W(7, 'thuốc'), src: 'chime-soft-01'},
   {t: W(8, 'chọn'), src: 'light-sweep-01'},
-  {t: W(8, 'Dè'), src: 'tick-core-01'},
   {t: S(9), src: 'harp-sweep-01'},
   {t: E(9) - 0.3, src: 'bell-low-01'},
 ];

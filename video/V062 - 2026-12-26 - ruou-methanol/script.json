@@ -6,7 +6,7 @@
   "scenes": [
     {
       "id": "s1",
-      "text": "Một ly rượu trông y như thật, nhưng một ngụm nhầm có thể gây mù, thậm chí tử vong. Thủ phạm là methanol. Tết sắp đến, mình cùng tìm hiểu nhé!",
+      "text": "Một ly rượu trông y như thật, nhưng một ngụm nhầm có thể gây mù, thậm chí tử vong. Thủ phạm là methanol.",
       "tu_khoa": [{"at": "methanol.", "text": "METHANOL"}],
       "labels": []
     },
@@ -48,13 +48,13 @@
     },
     {
       "id": "s8",
-      "text": "Phòng thì dễ hơn: chọn rượu có nhãn, tem, nguồn gốc rõ ràng, mua nơi uy tín. Dè chừng rượu rẻ bất thường hay chai không nhãn.",
+      "text": "Phòng thì dễ hơn: chọn rượu có nhãn, tem, nguồn gốc rõ ràng, mua nơi uy tín.",
       "tu_khoa": [{"at": "nhãn,", "text": "RÕ NGUỒN GỐC, CÓ NHÃN"}],
       "labels": []
     },
     {
       "id": "s9",
-      "text": "Tết này, uống ít hoặc không uống thì càng an toàn. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "text": "Rượu bia thường cũng không có mức an toàn: uống thì nam tối đa hai đơn vị cồn mỗi ngày, nữ một, mỗi tuần tối đa năm ngày. Còn methanol thì không có mức an toàn nào. Follow để hiểu rõ hơn về cơ thể mình nhé!",
       "tu_khoa": [],
       "labels": []
     }
