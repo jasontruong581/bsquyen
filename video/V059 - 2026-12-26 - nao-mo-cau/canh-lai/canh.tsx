@@ -75,7 +75,7 @@ const Canh3 = ({t}: {t: number}) => {
           end={cat}
           parallax={PARALLAX}
           {...may('vao', {x: 0.5, y: 0.25}, 0.4)}
-          callouts={[{text: 'Vi khuẩn trong máu', at: {x: 0.58, y: 0.4}, box: {x: 0.45, y: 0.5}, t: W(3, 'máu') - 0.1}]}
+          callouts={[{text: 'Vi khuẩn trong máu', at: {x: 0.58, y: 0.4}, box: {x: 0.45, y: 0.5}, t: C(3) + 0.15}]}
         />
       </Cat>
       <Cat t={t} tu={cat} den={CE(3)}>
@@ -112,7 +112,7 @@ const Canh4 = ({t}: {t: number}) => {
           parallax={PARALLAX}
           {...may('vao', {x: 0.5, y: 0.3})}
           glow={{x: 0.5, y: 0.3, radius: 0.22, color: DO_NHAT, from: W(4, 'cứng') - 0.2}}
-          callouts={[{text: 'Cứng gáy', at: {x: 0.5, y: 0.3}, box: {x: 0.75, y: 0.5}, t: W(4, 'cứng'), end: W(4, 'nôn') - 0.1}]}
+          callouts={[{text: 'Cứng gáy', at: {x: 0.5, y: 0.3}, box: {x: 0.75, y: 0.5}, t: W(4, 'cứng'), end: W(4, 'cứng') + 1.6}]}
         >
           <Chip t={t} tu={W(4, 'sốt') - 0.2} den={cat} text="SỐT · ĐAU ĐẦU · CỨNG GÁY" co={40} />
         </CanhAnh>
@@ -159,7 +159,7 @@ const Canh5 = ({t}: {t: number}) => {
           end={CE(5)}
           parallax={PARALLAX}
           {...may('vao', {x: 0.5, y: 0.37})}
-          callouts={[{text: 'Lòng bàn tay', at: {x: 0.5, y: 0.37}, box: {x: 0.5, y: 0.55}, t: W(5, 'lòng')}]}
+          callouts={[{text: 'Lòng bàn tay', at: {x: 0.5, y: 0.37}, box: {x: 0.5, y: 0.55}, t: W(5, 'lòng') - 0.25}]}
         >
           <Chip t={t} tu={cat + 0.05} den={W(5, 'lòng') - 0.1} text="DA SẪM MÀU: KHÓ THẤY HƠN" co={40} />
         </CanhAnh>
@@ -218,7 +218,7 @@ const Canh8 = ({t}: {t: number}) => (
       parallax={PARALLAX}
       {...may('vao', {x: 0.43, y: 0.32})}
       glow={{x: 0.43, y: 0.3, radius: 0.22, color: 'rgba(160,210,255,0.45)', from: W(8, 'đã')}}
-      callouts={[{text: 'Lọ vắc xin', at: {x: 0.43, y: 0.3}, box: {x: 0.6, y: 0.5}, t: W(8, 'vắc'), end: W(8, 'Ở') - 0.1}]}
+      callouts={[{text: 'Lọ vắc xin', at: {x: 0.43, y: 0.3}, box: {x: 0.6, y: 0.5}, t: W(8, 'vắc'), end: W(8, 'vắc') + 1.6}]}
     >
       {/* Chip vui tắt trước "tử vong" (W 'tử' ≈ 58,9 s) hơn 1 s và chỉ hiện lại sau khi câu ấy đã đọc xong */}
       <Chip t={t} tu={W(8, 'Tin') - 0.05} den={W(8, 'sớm') + 0.1} text="TIN TỐT" />
