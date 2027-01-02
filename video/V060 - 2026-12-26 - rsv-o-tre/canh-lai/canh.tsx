@@ -43,7 +43,7 @@ const Canh1 = ({t}: {t: number}) => (
 /* ---------- s2: mùa RSV ở miền Bắc, thanh tháng 2D ---------- */
 const THANG_CAO_DIEM = [10, 11, 12, 1, 2, 3];
 const Canh2 = ({t}: {t: number}) => {
-  const hetThang = W(2, 'Hầu') - 0.1;
+  const hetThang = W(2, 'Hầu') + 0.1;
   return (
     <Cat t={t} tu={C(2)} den={CE(2)}>
       <CanhAnh t={t} src={anh('02-virus-rsv-giot-ban.png')} coords="anh" start={C(2)} end={CE(2)} parallax={PARALLAX} {...may('vao', {x: 0.5, y: 0.3})} glow={{x: 0.49, y: 0.3, radius: 0.28, color: 'rgba(220,120,255,0.45)', from: S(2)}}>
@@ -66,7 +66,7 @@ const Canh2 = ({t}: {t: number}) => {
             <Chu style={{fontWeight: 700, fontSize: 38, textAlign: 'center', marginTop: 14, color: '#fff'}}>Tháng 10 đến tháng 3 năm sau</Chu>
           </The>
         </Hien>
-        <Chip t={t} tu={W(2, 'Hầu') - 0.05} den={E(2) + 0.1} text="HẦU HẾT TRẺ NHIỄM TRƯỚC 2 TUỔI" co={36} />
+        <Chip t={t} tu={W(2, 'Hầu') + 0.15} den={E(2) + 0.1} text="HẦU HẾT TRẺ NHIỄM TRƯỚC 2 TUỔI" co={36} />
         <Nguon t={t} tu={W(2, 'tháng')} den={E(2)} text="VietnamPlus, CDC" />
       </CanhAnh>
     </Cat>
@@ -104,7 +104,7 @@ const Canh3 = ({t}: {t: number}) => {
         />
       </Cat>
       <LopPhu t={t} den={CE(3) - 0.05}>
-        <Chip t={t} tu={W(3, 'viêm', 1) - 0.1} den={CE(3) - 0.05} text="VIÊM TIỂU PHẾ QUẢN" />
+        <Chip t={t} tu={W(3, 'đó') - 0.3} den={CE(3) - 0.05} text="VIÊM TIỂU PHẾ QUẢN" />
       </LopPhu>
     </>
   );
@@ -127,9 +127,14 @@ const Canh4 = ({t}: {t: number}) => (
           {text: 'Sinh non', t: W(4, 'sinh'), bieuTuong: 'canNang'},
           {text: 'Bệnh tim bẩm sinh', t: W(4, 'tim'), bieuTuong: 'tim'},
           {text: 'Bệnh phổi mạn', t: W(4, 'phổi'), bieuTuong: 'phoi'},
-          {text: 'Có bé không hề sốt', t: W(4, 'Có'), bieuTuong: 'canhBao'},
         ]}
       />
+      {/* tách riêng khỏi bảng nguy cơ: không sốt không phải là nhóm nguy cơ */}
+      <Hien t={t} tu={W(4, 'hơn') - 0.05} den={CE(4) + 0.5} style={{position: 'absolute', left: 60, top: 930, width: 860}}>
+        <The sang style={{padding: '26px 30px', textAlign: 'center', borderColor: '#ffffff'}}>
+          <Chu style={{fontWeight: 900, fontSize: 46, color: '#fff'}}>LƯU Ý: CÓ BÉ KHÔNG SỐT</Chu>
+        </The>
+      </Hien>
     </CanhAnh>
   </Cat>
 );
@@ -256,7 +261,7 @@ const Canh8 = ({t}: {t: number}) => (
 
 /* ---------- s9: không tự dùng kháng sinh; bệnh viện hỗ trợ oxy ---------- */
 const Canh9 = ({t}: {t: number}) => {
-  const cat = W(9, 'bệnh') - 0.3;
+  const cat = W(9, 'bệnh') + 0.5;
   const chua = W(9, 'Chưa') - 0.1;
   return (
     <>
@@ -305,9 +310,9 @@ const Canh10 = ({t}: {t: number}) => (
         {text: 'Lau đồ chơi', at: {x: 0.33, y: 0.3}, box: {x: 0.3, y: 0.52}, t: W(10, 'lau'), end: W(10, 'tránh') + 0.8},
       ]}
     >
-      <Chip t={t} tu={S(10) + 0.05} den={W(10, 'tránh') - 0.1} text="RỬA TAY · LAU ĐỒ CHƠI" />
-      <Chip t={t} tu={W(10, 'tránh') - 0.05} den={W(10, 'không') - 0.1} text="TRÁNH NƠI ĐÔNG NGƯỜI" />
-      <Chip t={t} tu={W(10, 'không') - 0.05} den={E(10) + 0.1} text="NGƯỜI ĐANG HO: TRÁNH XA BÉ" co={38} />
+      <Chip t={t} tu={S(10) + 0.05} den={W(10, 'tránh') - 0.46} text="RỬA TAY · LAU ĐỒ CHƠI" />
+      <Chip t={t} tu={W(10, 'tránh') - 0.41} den={W(10, 'không') + 0.09} text="TRÁNH NƠI ĐÔNG NGƯỜI" />
+      <Chip t={t} tu={W(10, 'không') + 0.095} den={E(10) + 0.1} text="NGƯỜI ĐANG HO: TRÁNH XA BÉ" co={38} />
     </CanhAnh>
   </Cat>
 );
@@ -317,7 +322,7 @@ const Canh11 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(11)} den={CE(11)}>
     <CanhAnh t={t} src={anh('01-ban-tay-be-nho.png')} coords="anh" start={C(11)} end={CE(11)} parallax={PARALLAX} {...may('ra', {x: 0.5, y: 0.25}, 0.4)} glow={{x: 0.53, y: 0.31, radius: 0.34, color: VANG, from: C(11)}}>
       <Chip t={t} tu={W(11, 'thở') - 0.1} den={W(11, 'đi') - 0.1} text="THỞ NHANH · LÕM NGỰC · BỎ BÚ" co={40} />
-      <Chip t={t} tu={W(11, 'đi') - 0.05} den={W(11, 'Follow') - 0.1} text="ĐI KHÁM NGAY" />
+      <Chip t={t} tu={W(11, 'đi') - 0.05} den={W(11, 'Follow') + 0.6} text="ĐI KHÁM NGAY" />
     </CanhAnh>
   </Cat>
 );
