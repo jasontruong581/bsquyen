@@ -55,7 +55,7 @@ const Canh1 = ({t}: {t: number}) => {
       >
         <MoDauManh t={t} text="Rượu giả: nguy hiểm ở đâu?" />
         <TheNgang t={t} tu={sau} den={W(1, 'Thủ') - 0.2} y={960} bieuTuong="ly" text="MỘT NGỤM NHẦM" phu="Có thể gây hại nặng" />
-        <TheChu t={t} tu={methanol - 0.3} den={het + 0.2} text="METHANOL" />
+        <TheChu t={t} tu={methanol - 0.72} den={het + 0.2} text="METHANOL" />
       </CanhAnh>
     </Cat>
   );
@@ -114,9 +114,9 @@ const Canh2 = ({t}: {t: number}) => {
             {x: 0.65, y: 0.38, radius: 0.2, color: AM, from: cutB + 0.3, pulse: true},
           ]}
         >
-          <TheNgang t={t} tu={W(2, 'Nó')} den={W(2, 'khó') - 0.1} y={960} bieuTuong="dauHoi" text="GIỐNG RƯỢU: MÙI, VỊ" />
-          <TheNgang t={t} tu={W(2, 'khó')} den={W(2, 'Rượu', 2) - 0.1} y={960} bieuTuong="mat" text="KHÓ NHẬN RA" mau={MAU.vang} />
-          <TheNgang t={t} tu={W(2, 'Rượu', 2)} den={E(2) + 0.2} y={960} bieuTuong="canhBao" text="RƯỢU NẤU LẬU, KHÔNG RÕ NGUỒN GỐC" phu="Có thể bị lẫn methanol" mau={MAU.vang} co={44} />
+          <TheNgang t={t} tu={W(2, 'Nó')} den={W(2, 'khó') - 0.05} y={960} bieuTuong="dauHoi" text="GIỐNG RƯỢU: MÙI, VỊ" />
+          <TheNgang t={t} tu={W(2, 'khó') - 0.04} den={W(2, 'hay')} y={960} bieuTuong="mat" text="KHÓ NHẬN RA" mau={MAU.vang} />
+          <TheNgang t={t} tu={W(2, 'hay') + 0.02} den={E(2) + 0.2} y={960} bieuTuong="canhBao" text="RƯỢU NẤU LẬU, KHÔNG RÕ NGUỒN GỐC" phu="Có thể bị lẫn methanol" mau={MAU.vang} co={44} />
         </CanhAnh>
       </Cat>
     </>
@@ -125,7 +125,7 @@ const Canh2 = ({t}: {t: number}) => {
 
 /* ---------- s3: gan biến methanol thành axit formic, hại dây thần kinh thị giác ---------- */
 const Canh3 = ({t}: {t: number}) => {
-  const cat = W(3, 'Chính') - 0.25;
+  const cat = W(3, 'Chính') + 0.25;
   const lam2 = W(3, 'làm', 1);
   return (
     <>
@@ -167,10 +167,11 @@ const Canh3 = ({t}: {t: number}) => {
           glow={{x: 0.78, y: 0.39, radius: 0.22, color: DO, from: lam2, pulse: true}}
           callouts={[{text: 'Dây thần kinh thị giác', at: {x: 0.8, y: 0.39}, box: {x: 0.45, y: 0.22}, t: W(3, 'dây') - 0.35, end: E(3) + 0.1}]}
         >
-          <TheChu t={t} tu={W(3, 'Chính') - 0.05} den={W(3, 'chất') - 0.1} text="AXIT FORMIC" />
-          <TheNgang t={t} tu={W(3, 'chất')} den={W(3, 'làm') - 0.1} y={960} bieuTuong="canhBao" text="CHẤT ĐỘC CHÍNH" mau={MAU.do} />
-          <TheNgang t={t} tu={W(3, 'làm')} den={lam2 - 0.1} y={960} bieuTuong="giot" text="MÁU BỊ TOAN HÓA" mau={MAU.vang} />
-          <TheNgang t={t} tu={lam2} den={E(3) + 0.2} y={960} bieuTuong="mat" text="HẠI DÂY THẦN KINH THỊ GIÁC" mau={MAU.do} co={44} />
+          <TheChu t={t} tu={W(3, 'Chính') - 0.05} den={W(3, 'chất') + 0.1} text="AXIT FORMIC" />
+          {/* ba ý hiện chồng dần, không thay nhau: lời đọc quá nhanh để thay thẻ */}
+          <TheNgang t={t} tu={W(3, 'chất')} den={E(3) + 0.2} y={720} cao={120} co={44} bieuTuong="canhBao" text="CHẤT ĐỘC CHÍNH" mau={MAU.do} />
+          <TheNgang t={t} tu={W(3, 'làm')} den={E(3) + 0.2} y={860} cao={120} co={44} bieuTuong="giot" text="MÁU BỊ TOAN HÓA" mau={MAU.vang} />
+          <TheNgang t={t} tu={lam2 - 0.1} den={E(3) + 0.2} y={1000} cao={120} bieuTuong="mat" text="HẠI DÂY THẦN KINH THỊ GIÁC" mau={MAU.do} co={44} />
         </CanhAnh>
       </Cat>
     </>
@@ -218,8 +219,8 @@ const Canh4 = ({t}: {t: number}) => (
     >
       <Chip t={t} tu={S(4) - 0.05} den={W(4, 'có') - 0.1} text="TRIỆU CHỨNG ĐẾN MUỘN" />
       <ThanhGio t={t} />
-      <TheNgang t={t} tu={W(4, 'Lúc')} den={W(4, 'nên') - 0.1} y={930} bieuTuong="ly" text="LÚC ĐẦU GIỐNG SAY RƯỢU" mau={MAU.vang} co={44} />
-      <TheNgang t={t} tu={W(4, 'nên')} den={E(4) + 0.2} y={930} bieuTuong="dauHoi" text="DỄ CHỦ QUAN" mau={MAU.vang} />
+      <TheNgang t={t} tu={W(4, 'Lúc')} den={E(4) + 0.2} y={820} cao={130} bieuTuong="ly" text="LÚC ĐẦU GIỐNG SAY RƯỢU" mau={MAU.vang} co={44} />
+      <TheNgang t={t} tu={W(4, 'nên') - 0.45} den={E(4) + 0.2} y={965} cao={120} bieuTuong="dauHoi" text="DỄ CHỦ QUAN" mau={MAU.vang} />
       <Nguon t={t} tu={W(4, 'có')} den={CE(4)} text="UKHSA (Anh)" />
     </CanhAnh>
   </Cat>
@@ -242,10 +243,10 @@ const Canh5 = ({t}: {t: number}) => {
         dim={0.05 + 0.2 * so}
       >
         <div style={{position: 'absolute', inset: 0, backdropFilter: `blur(${lerp(0, 22, mo)}px)`, background: `radial-gradient(ellipse at 50% 38%, rgba(0,0,0,0) ${lerp(75, 30, mo)}%, rgba(0,0,0,${lerp(0, 0.6, mo)}) 100%)`}} />
-        <Chip t={t} tu={S(5) - 0.05} den={W(5, 'nhìn') - 0.1} text="ĐẾN MẮT" />
-        <TheNgang t={t} tu={W(5, 'nhìn')} den={W(5, 'có') - 0.1} y={960} bieuTuong="mat" text="NHÌN MỜ NHƯ CÓ SƯƠNG" co={44} />
-        <TheNgang t={t} tu={W(5, 'có')} den={W(5, 'mù') - 0.1} y={960} bieuTuong="mat" text="CÓ THỂ MẤT THỊ LỰC" mau={MAU.vang} />
-        <TheNgang t={t} tu={W(5, 'mù')} den={W(5, 'Chỉ') - 0.15} y={960} bieuTuong="canhBao" text="MÙ, CÓ KHI KHÔNG HỒI PHỤC" mau={MAU.do} co={44} />
+        <Chip t={t} tu={S(5) - 0.05} den={W(5, 'Chỉ') - 0.15} text="ĐẾN MẮT" />
+        <TheNgang t={t} tu={W(5, 'nhìn') - 0.3} den={W(5, 'có', 1) - 0.2} y={960} bieuTuong="mat" text="NHÌN MỜ NHƯ CÓ SƯƠNG" co={44} />
+        <TheNgang t={t} tu={W(5, 'có', 1) - 0.2} den={W(5, 'mù')} y={960} bieuTuong="mat" text="CÓ THỂ MẤT THỊ LỰC" mau={MAU.vang} />
+        <TheNgang t={t} tu={W(5, 'mù')} den={W(5, 'Chỉ')} y={960} bieuTuong="canhBao" text="MÙ, CÓ KHI KHÔNG HỒI PHỤC" mau={MAU.do} co={44} />
         <Hien t={t} tu={W(5, 'Chỉ')} den={CE(5)} style={{position: 'absolute', left: 60, top: 450, width: 860}}>
           <The sang style={{padding: '26px 30px 30px', textAlign: 'center'}}>
             <Chu style={{fontWeight: 700, fontSize: 40, color: '#fff'}}>Chỉ khoảng</Chu>
@@ -270,7 +271,9 @@ const Canh6 = ({t}: {t: number}) => {
     {bt: 'matNon', text: 'LƠ MƠ', tu: W(6, 'lơ')},
   ];
   const den = W(6, 'đến') - 0.1;
-  const noi = W(6, 'Nói');
+  const denList = W(6, 'đừng') - 0.05; // dòng cuối "LƠ MƠ" phải hiện đủ lâu
+  const noi = W(6, 'với') - 0.05;
+  const bao = W(6, 'và') - 0.3;
   return (
     <Cat t={t} tu={C(6)} den={CE(6)}>
       <CanhAnh
@@ -286,12 +289,12 @@ const Canh6 = ({t}: {t: number}) => {
           {x: 0.82, y: 0.37, radius: 0.25, color: XANH, from: S(6) + 0.4, pulse: true},
         ]}
       >
-        <Chip t={t} tu={S(6) - 0.05} den={den} text="UỐNG RƯỢU KHÔNG RÕ NGUỒN GỐC, RỒI…" />
-        <DanhSach t={t} dong={dong} den={den} y0={420} />
+        <Chip t={t} tu={S(6) - 0.05} den={denList} text="UỐNG RƯỢU KHÔNG RÕ NGUỒN GỐC, RỒI…" />
+        <DanhSach t={t} dong={dong} den={denList} y0={420} />
         <TheNgang t={t} tu={W(6, 'đến')} den={noi - 0.1} y={960} bieuTuong="xeCapCuu" text="ĐẾN CẤP CỨU NGAY" phu="Hoặc gọi 115" mau={MAU.do} co={56} cao={170} />
         <TheNgang t={t} tu={W(6, 'đừng')} den={noi - 0.1} y={760} bieuTuong="dongHoCat" text="ĐỪNG CHỜ ĐẾN SÁNG" mau={MAU.vang} />
-        <TheNgang t={t} tu={noi} den={W(6, 'và') - 0.1} y={960} bieuTuong="bacSi" text="NÓI RÕ: NGHI METHANOL" mau={MAU.xanh} />
-        <TheNgang t={t} tu={W(6, 'và')} den={E(6) + 0.2} y={960} bieuTuong="nguoi" text="BÁO CẢ NGƯỜI CÙNG UỐNG" mau={MAU.xanh} />
+        <TheNgang t={t} tu={noi} den={bao - 0.02} y={960} bieuTuong="bacSi" text="NÓI RÕ: NGHI METHANOL" mau={MAU.xanh} />
+        <TheNgang t={t} tu={bao} den={E(6) + 0.2} y={960} bieuTuong="nguoi" text="BÁO CẢ NGƯỜI CÙNG UỐNG" mau={MAU.xanh} />
       </CanhAnh>
     </Cat>
   );
@@ -306,6 +309,8 @@ const Canh7 = ({t}: {t: number}) => {
   ];
   const bv = W(7, 'Bệnh');
   const den = W(7, 'đến') - 0.1;
+  const denList = W(7, 'thuốc') - 0.05; // dòng cuối "mẹo giải độc" phải hiện đủ lâu
+  const het = E(7) + 0.2;
   return (
     <Cat t={t} tu={C(7)} den={CE(7)}>
       <CanhAnh
@@ -319,12 +324,12 @@ const Canh7 = ({t}: {t: number}) => {
         glow={{x: 0.62, y: 0.2, radius: 0.2, color: 'rgba(255,225,170,0.55)', from: bv, end: den}}
         callouts={[{text: 'Túi truyền', at: {x: 0.62, y: 0.17}, box: {x: 0.3, y: 0.3}, t: W(7, 'thuốc'), end: den - 0.1}]}
       >
-        <Chip t={t} tu={S(7) - 0.05} den={bv - 0.1} text="KHÔNG TỰ CHỮA Ở NHÀ" />
-        <DanhSach t={t} dong={dong} den={bv - 0.1} x={60} w={840} y0={430} />
-        <Chip t={t} tu={bv} den={den} text="BỆNH VIỆN CÓ" />
-        <TheNgang t={t} tu={W(7, 'thuốc')} den={den} y={780} bieuTuong="thuoc" text="THUỐC GIẢI ĐỘC" mau={MAU.xanh} />
-        <TheNgang t={t} tu={W(7, 'lọc')} den={den} y={960} bieuTuong="mayLoc" text="LỌC MÁU" mau={MAU.xanh} />
-        <TheNgang t={t} tu={W(7, 'đến')} den={E(7) + 0.2} y={960} bieuTuong="mat" text="ĐẾN CÀNG SỚM, CÀNG GIỮ ĐƯỢC THỊ LỰC" co={44} mau={MAU.xanh} />
+        <Chip t={t} tu={S(7) - 0.05} den={denList} text="KHÔNG TỰ CHỮA Ở NHÀ" />
+        <DanhSach t={t} dong={dong} den={denList} x={60} w={840} y0={430} />
+        <Chip t={t} tu={denList} den={het} text="BỆNH VIỆN CÓ" />
+        <TheNgang t={t} tu={denList} den={het} y={780} bieuTuong="thuoc" text="THUỐC GIẢI ĐỘC" mau={MAU.xanh} />
+        <TheNgang t={t} tu={W(7, 'lọc') - 0.05} den={het} y={960} bieuTuong="mayLoc" text="LỌC MÁU" mau={MAU.xanh} />
+        <TheNgang t={t} tu={W(7, 'đến')} den={het} y={590} bieuTuong="mat" text="ĐẾN CÀNG SỚM, CÀNG GIỮ ĐƯỢC THỊ LỰC" co={44} mau={MAU.xanh} />
       </CanhAnh>
     </Cat>
   );
@@ -349,8 +354,8 @@ const Canh8 = ({t}: {t: number}) => {
         ]}
       >
         <Chip t={t} tu={S(8) - 0.05} den={E(8) + 0.2} text="PHÒNG THÌ DỄ HƠN" />
-        <TheNgang t={t} tu={nguon} den={W(8, 'mua') - 0.1} y={960} bieuTuong="tick" text="NGUỒN GỐC RÕ RÀNG" mau={MAU.xanh} />
-        <TheNgang t={t} tu={W(8, 'mua')} den={E(8) + 0.2} y={960} bieuTuong="khienBaoVe" text="MUA NƠI UY TÍN" mau={MAU.xanh} />
+        <TheNgang t={t} tu={nguon - 0.3} den={E(8) + 0.2} y={870} cao={120} co={48} bieuTuong="tick" text="NGUỒN GỐC RÕ RÀNG" mau={MAU.xanh} />
+        <TheNgang t={t} tu={W(8, 'mua') - 0.5} den={E(8) + 0.2} y={1010} cao={120} co={48} bieuTuong="khienBaoVe" text="MUA NƠI UY TÍN" mau={MAU.xanh} />
       </CanhAnh>
     </Cat>
   );
@@ -371,7 +376,7 @@ const Canh9 = ({t}: {t: number}) => (
       glow={{x: 0.5, y: 0.45, radius: 0.34, color: AM, from: C(9)}}
     >
       <Chip t={t} tu={S(9) - 0.05} den={W(9, 'Còn') - 0.1} text="RƯỢU BIA THƯỜNG" />
-      <TheNgang t={t} tu={W(9, 'nam') - 0.1} den={W(9, 'Còn') - 0.1} y={800} bieuTuong="ly" text="NAM ≤ 2, NỮ ≤ 1 ĐƠN VỊ CỒN/NGÀY" phu="Tối đa 5 ngày/tuần · 1 đơn vị ≈ 3/4 lon bia 5% hoặc 30 ml rượu 40 độ" mau={MAU.vang} co={40} />
+      <TheNgang t={t} tu={W(9, 'nam') - 0.1} den={W(9, 'Còn') - 0.1} y={800} bieuTuong="ly" text="NAM ≤ 2, NỮ ≤ 1 ĐƠN VỊ CỒN/NGÀY" phu="Tối đa 5 ngày/tuần · 1 đơn vị ≈ 3/4 lon bia 5% hoặc 30 ml rượu 40 độ" mau={MAU.vang} co={40} dem={30} />
       <Nguon t={t} tu={W(9, 'nam')} den={W(9, 'Còn') - 0.1} text="Bộ Y tế (qua VnEconomy)" />
       <TheNgang t={t} tu={W(9, 'Còn')} den={W(9, 'Follow') - 0.1} y={800} bieuTuong="canhBao" text="METHANOL: KHÔNG CÓ MỨC AN TOÀN" mau={MAU.do} co={42} />
     </CanhAnh>
