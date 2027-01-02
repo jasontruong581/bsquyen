@@ -10,7 +10,7 @@ import {anh, C, CE, DAU_CHUONG, tl} from './moc';
 
 /* Ảnh tra theo tên không số. Đa số ảnh vẽ chủ thể bên phải; `TRAI` là ảnh chủ thể bên trái, `GIUA` chủ thể ở giữa (không lật).
    Khi thẻ nằm cùng bên với chủ thể, ảnh được lật ngang (ảnh không có chữ, không có mặt số đồng hồ). */
-const TRAI = new Set<string>([]);
+const TRAI = new Set<string>(['nhieu-ong-mau', 'me-con-gai']);
 const GIUA = new Set<string>([]);
 export const tep = (ten: string) => {
   const m = (danhSach.items as {file: string}[]).find((x) => x.file.slice(3, -4) === ten);

@@ -75,7 +75,7 @@ const MoDau = ({t}: {t: number}) => (
               {bieuTuong: 'nguoi', tieuDe: 'Đúng người', t: w('c0-2', 'người')},
               {bieuTuong: 'lich', tieuDe: 'Đúng tuổi', t: w('c0-2', 'tuổi')},
               {bieuTuong: 'ongNghiem', tieuDe: 'Đúng xét nghiệm', t: w('c0-2', 'xét')},
-              {bieuTuong: 'dongHoCat', tieuDe: 'Đúng hẹn', t: w('c0-2', 'khoảng')},
+              {bieuTuong: 'dongHoCat', tieuDe: 'Đúng hẹn', t: w('c0-2', 'khoảng') - 0.4},
             ]}
           />
         </>
@@ -146,7 +146,7 @@ const Chuong1 = ({t}: {t: number}) => (
     <Canh
       t={t}
       id="c1-3"
-      ca={[{anh: 'mam-com'}, {tu: w('c1-3', 'câu'), anh: 'anh-gia-dinh'}]}
+      ca={[{anh: 'mam-com'}, {tu: w('c1-3', 'câu'), anh: 'anh-gia-dinh', at: {x: 0.42, y: 0.55}, z: 1.2}]}
       y={230}
       co={44}
       muc={[
@@ -633,7 +633,7 @@ const Chuong6 = ({t}: {t: number}) => {
         ca={[
           {anh: 'me-con-gai'},
           {tu: w('c6-3', 'mang'), ve: co3d(t, 'adn', 'l')},
-          {tu: w('c6-3', 'bộ'), anh: 'me-con-gai', at: {x: 0.68, y: 0.42}, z: 1.3},
+          {tu: w('c6-3', 'bộ'), anh: 'me-con-gai', at: {x: 0.42, y: 0.5}, z: 1.25},
         ]}
         y={150}
         co={42}
@@ -777,8 +777,8 @@ const Chuong7 = ({t}: {t: number}) => {
           {tu: w('c7-2', 'và'), anh: 'bac-si-tran-an'},
           {tu: w('c7-2', 'riêng'), anh: 'nhieu-ong-mau', at: {x: 0.64, y: 0.5}, z: 1.3},
         ]}
-        y={200}
-        co={44}
+        y={190}
+        co={39}
         muc={[
           {tu: w('c7-2', 'tăng'), icon: 'dauHoi', text: 'Số cao chưa chắc có bệnh', phu: 'bệnh lành tính cũng làm tăng'},
           {tu: w('c7-2', 'bình'), icon: 'dauHoi', text: 'Số đẹp chưa chắc không bệnh'},
@@ -802,7 +802,7 @@ const Chuong7 = ({t}: {t: number}) => {
       <Canh
         t={t}
         id="c7-4"
-        ca={[{ve: co3d(t, 'tuyenGiap', 'l', {not: tNot})}, {tu: w('c7-4', 'hoa'), anh: 'sieu-am-co'}]}
+        ca={[{ve: co3d(t, 'tuyenGiap', 'l', {not: tNot})}, {tu: w('c7-4', 'hoa'), anh: 'sieu-am-co', at: {x: 0.5, y: 0.34}, z: 1}]}
         y={230}
         co={44}
         muc={[
@@ -891,7 +891,7 @@ const Chuong8 = ({t}: {t: number}) => {
         them={
           <>
             <Xep t={t} b="l" y={300} co={46} muc={[{tu: tGui, den: w('c8-3', 'thông'), icon: 'chiaSe', text: 'Gửi cho cha mẹ, anh chị em', sang: true}, {tu: w('c8-3', 'chọn'), den: w('c8-3', 'thông'), icon: 'lich', text: 'Chọn một việc, đặt lịch trong tháng'}]} />
-            <Xep t={t} b="l" y={330} co={46} muc={[{tu: w('c8-3', 'thông'), den: tKet(), icon: 'bacSi', text: 'Thông tin tham khảo, không thay tư vấn của bác sĩ'}]} />
+            <Xep t={t} b="l" y={150} co={42} muc={[{tu: w('c8-3', 'thông'), den: tKet(), icon: 'bacSi', text: 'Thông tin tham khảo, không thay tư vấn của bác sĩ'}]} />
           </>
         }
       />
