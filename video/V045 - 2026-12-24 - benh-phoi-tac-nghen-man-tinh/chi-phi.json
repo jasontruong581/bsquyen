@@ -38,5 +38,15 @@
     "tokensIn": 955,
     "tokensOut": 5660,
     "usd": 0.0873
+  },
+  {
+    "at": "2027-01-02T07:35:41.765Z",
+    "step": "anh",
+    "detail": "batch: 81 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 81,
+    "tokensIn": 16447,
+    "tokensOut": 91692,
+    "usd": 1.4165
   }
 ]
