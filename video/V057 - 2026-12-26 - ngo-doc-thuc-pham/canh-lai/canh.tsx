@@ -52,7 +52,7 @@ const Canh2 = ({t}: {t: number}) => (
       {...may('vao', {x: 0.5, y: 0.4})}
       glow={{x: 0.6, y: 0.35, radius: 0.3, color: VANG, from: W(2, 'sinh')}}
       callouts={[
-        {text: 'Salmonella', at: {x: 0.59, y: 0.5}, box: {x: 0.4, y: 0.44}, t: W(2, 'Salmonella'), end: W(2, 'E.') - 0.1},
+        {text: 'Salmonella', at: {x: 0.645, y: 0.273}, box: {x: 0.34, y: 0.42}, t: W(2, 'Salmonella'), end: W(2, 'E.') - 0.1},
         {text: 'E. coli', at: {x: 0.4, y: 0.435}, box: {x: 0.55, y: 0.33}, t: W(2, 'E.'), end: W(2, 'tụ') - 0.1},
         {text: 'Tụ cầu vàng', at: {x: 0.75, y: 0.29}, box: {x: 0.45, y: 0.36}, t: W(2, 'tụ')},
       ]}
@@ -200,8 +200,8 @@ const Canh7 = ({t}: {t: number}) => (
 const Canh8 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(8)} den={CE(8)}>
     <CanhAnh t={t} src={anh('09-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(8)} end={CE(8)} parallax={PARALLAX} dim={0.2} {...may('vao', {x: 0.5, y: 0.35}, 0.3)}>
-      <TheChu t={t} tu={W(8, 'Đi') - 0.1} den={W(8, 'tiêu') + 1.7} text="ĐI VIỆN NGAY" />
-      <Hien t={t} tu={W(8, 'tiêu')} den={E(8) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+      <TheChu t={t} tu={W(8, 'Đi') - 0.1} den={W(8, 'tiêu') + 0.35} text="ĐI VIỆN NGAY" />
+      <Hien t={t} tu={W(8, 'tiêu') + 0.4} den={E(8) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
         <DanhSachTick
           t={t}
           tieuDe="Nếu có một trong các dấu hiệu"
