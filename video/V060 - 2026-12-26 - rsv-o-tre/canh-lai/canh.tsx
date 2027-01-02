@@ -12,7 +12,7 @@ import {anh, C, CE, E, S, W} from './moc';
 
 const DO_NHAT = 'rgba(255,90,70,0.6)';
 const VANG = 'rgba(255,210,90,0.6)';
-const PARALLAX = 0.12;
+const PARALLAX = false;
 
 /** Máy: đẩy vào ('vao') hoặc lùi ra ('ra') `d` mức phóng, lia ngang nhẹ quanh điểm `at` (phân số file ảnh) */
 const may = (huong: 'vao' | 'ra', at: Point, d = 0.5, lia = 0.05): {from: CameraPose; to: CameraPose} => {
@@ -148,13 +148,13 @@ const Canh5 = ({t}: {t: number}) => (
       {...may('vao', {x: 0.5, y: 0.25}, 0.4)}
       glow={{x: 0.46, y: 0.25, radius: 0.24, color: DO_NHAT, from: W(5, 'lõm') - 0.2}}
     >
-      <TheChu t={t} tu={W(5, 'Cần') - 0.1} den={W(5, 'Cần') + 2.6} text="THỞ NHANH · LÕM NGỰC · BỎ BÚ" />
-      <Hien t={t} tu={W(5, 'thở') - 0.1} den={E(5) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+      <TheChu t={t} tu={W(5, 'Cần') - 0.1} den={W(5, 'thở') + 0.35} text="THỞ NHANH · LÕM NGỰC · BỎ BÚ" />
+      <Hien t={t} tu={W(5, 'thở') + 0.4} den={E(5) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
         <DanhSachTick
           t={t}
           tieuDe="Dấu hiệu cần đi khám"
           x={60}
-          y={600}
+          y={430}
           w={860}
           co={36}
           mau="do"
@@ -163,10 +163,12 @@ const Canh5 = ({t}: {t: number}) => (
             {text: 'Lõm ngực khi hít vào', t: W(5, 'lõm')},
             {text: 'Bú kém hoặc bỏ bú', t: W(5, 'bú')},
             {text: 'Li bì', t: W(5, 'li')},
-            {text: 'Ít đi tiểu', t: W(5, 'ít')},
+            {text: 'Không ướt tã từ 12 giờ', t: W(5, 'không')},
+            {text: 'Dưới 3 tháng, sốt từ 38 độ', t: W(5, 'dưới')},
           ]}
         />
       </Hien>
+      <Nguon t={t} tu={W(5, 'không')} den={E(5)} text="NHS (Anh)" />
     </CanhAnh>
   </Cat>
 );
@@ -176,7 +178,7 @@ const Canh6 = ({t}: {t: number}) => {
   const hang = [
     {tuoi: 'DƯỚI 2 THÁNG', so: '≥ 60', tu: W(6, 'dưới')},
     {tuoi: '2–11 THÁNG', so: '≥ 50', tu: W(6, 'hai', 1)},
-    {tuoi: 'TỪ 1 TUỔI', so: '≥ 40', tu: W(6, 'một', 2)},
+    {tuoi: '1–5 TUỔI', so: '≥ 40', tu: W(6, 'một', 2)},
   ];
   return (
     <Cat t={t} tu={C(6)} den={CE(6)}>
@@ -196,7 +198,7 @@ const Canh6 = ({t}: {t: number}) => {
             </Hien>
           );
         })}
-        <Nguon t={t} tu={W(6, 'dưới')} den={E(6)} text="WHO" />
+        <Nguon t={t} tu={W(6, 'dưới')} den={E(6)} text="WHO (IMCI)" />
       </CanhAnh>
     </Cat>
   );
@@ -205,9 +207,9 @@ const Canh6 = ({t}: {t: number}) => {
 /* ---------- s7: cấp cứu (vùng nghiêm) ---------- */
 const Canh7 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(7)} den={CE(7)}>
-    <CanhAnh t={t} src={anh('08-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(7)} end={CE(7)} parallax={0.08} dim={0.2} {...may('vao', {x: 0.55, y: 0.4}, 0.3)}>
-      <TheChu t={t} tu={W(7, 'Tím') - 0.1} den={W(7, 'Tím') + 2.7} text="CẤP CỨU: GỌI 115" />
-      <Hien t={t} tu={W(7, 'Tím') - 0.1} den={E(7) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+    <CanhAnh t={t} src={anh('08-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(7)} end={CE(7)} parallax={PARALLAX} dim={0.2} {...may('vao', {x: 0.55, y: 0.4}, 0.3)}>
+      <TheChu t={t} tu={W(7, 'Tím') - 0.1} den={W(7, 'Tím') + 1.4} text="CẤP CỨU: GỌI 115" />
+      <Hien t={t} tu={W(7, 'Tím') + 1.45} den={E(7) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
         <DanhSachTick
           t={t}
           tieuDe="Dấu hiệu nặng"
@@ -233,19 +235,21 @@ const Canh8 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(8)} den={CE(8)}>
     <CanhAnh t={t} src={anh('09-nho-mui-nuoc-muoi.png')} coords="anh" start={C(8)} end={CE(8)} parallax={PARALLAX} dim={0.2} {...may('vao', {x: 0.5, y: 0.25})}>
       <Chip t={t} tu={S(8) + 0.1} den={E(8) + 0.1} text="ĂN UỐNG ÍT MỘT · NHỎ MŨI" co={40} />
-      <DanhSachTick
-        t={t}
-        tieuDe="Khi bé còn ổn"
-        x={60}
-        y={430}
-        w={860}
-        co={38}
-        dong={[
-          {text: 'Cho bú, uống ít một, thường xuyên', t: W(8, 'cho')},
-          {text: 'Nhỏ nước muối sinh lý làm sạch mũi', t: W(8, 'nhỏ')},
-          {text: 'Hạ sốt đúng liều theo hướng dẫn', t: W(8, 'dùng')},
-        ]}
-      />
+      <Hien t={t} tu={W(8, 'cho') - 0.3} den={E(8) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="Khi bé còn ổn"
+          x={60}
+          y={430}
+          w={860}
+          co={38}
+          dong={[
+            {text: 'Cho bú, uống ít một, thường xuyên', t: W(8, 'cho')},
+            {text: 'Nhỏ nước muối sinh lý làm sạch mũi', t: W(8, 'nhỏ')},
+            {text: 'Hạ sốt đúng liều theo hướng dẫn', t: W(8, 'dùng')},
+          ]}
+        />
+      </Hien>
     </CanhAnh>
   </Cat>
 );
@@ -297,8 +301,8 @@ const Canh10 = ({t}: {t: number}) => (
       parallax={PARALLAX}
       {...may('vao', {x: 0.55, y: 0.3})}
       callouts={[
-        {text: 'Rửa tay', at: {x: 0.86, y: 0.19}, box: {x: 0.55, y: 0.5}, t: W(10, 'rửa'), end: W(10, 'lau') - 0.1},
-        {text: 'Lau đồ chơi', at: {x: 0.33, y: 0.3}, box: {x: 0.45, y: 0.5}, t: W(10, 'lau'), end: W(10, 'tránh') - 0.1},
+        {text: 'Rửa tay', at: {x: 0.8, y: 0.22}, box: {x: 0.7, y: 0.5}, t: W(10, 'rửa'), end: W(10, 'tránh') + 0.8},
+        {text: 'Lau đồ chơi', at: {x: 0.33, y: 0.3}, box: {x: 0.3, y: 0.52}, t: W(10, 'lau'), end: W(10, 'tránh') + 0.8},
       ]}
     >
       <Chip t={t} tu={S(10) + 0.05} den={W(10, 'tránh') - 0.1} text="RỬA TAY · LAU ĐỒ CHƠI" />

@@ -39,3 +39,11 @@ Nguồn tra ngày 26/12/2026. Số cảnh theo `script.json`. Ngưỡng nhịp t
 - Video không nhắc kháng thể đơn dòng (nirsevimab) hay vắc xin RSV cho mẹ bầu (CDC có nêu); chưa rõ mức sẵn có ở Việt Nam nên bỏ. Nếu bác sĩ muốn thêm một câu, cần nguồn Việt Nam.
 - Nguồn cơ chế "viêm, phù, đầy đờm nhớt" mới đọc qua tóm tắt tìm kiếm của bài báo; CDC xác nhận định nghĩa viêm tiểu phế quản.
 - Cảnh s7 nghiêm: không nhạc vui, không SFX vui; thẻ "GỌI 115" giữ đủ lâu.
+
+## Sửa ngày 02/01/2027 (thay dòng s5, s6 ở bảng trên)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s5 | Không ướt tã từ 12 giờ | https://www.nhs.uk/conditions/bronchiolitis/ | "your child has had a dry nappy for 12 hours or more" | đã mở 02/01 |
+| s5 | Dưới 3 tháng, sốt từ 38 độ C | https://www.nhs.uk/conditions/bronchiolitis/ | "your baby is under 3 months and has a temperature of 38C" | đã mở 02/01 |
+| s6 | 1 đến 5 tuổi từ 40 lần mỗi phút | https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=248&section=1.3 | "12 months up to 5 years: 40 breaths per minute or more" (tài liệu đào tạo theo IMCI) | đã mở 02/01; trang PMC bị chặn captcha |

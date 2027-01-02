@@ -63,7 +63,7 @@
     },
     {
       "id": "s5",
-      "text": "Cần đi khám ngay nếu bé thở nhanh bất thường, lõm ngực khi hít vào, bú kém hoặc bỏ bú, li bì, ít đi tiểu.",
+      "text": "Cần đi khám ngay nếu bé thở nhanh bất thường, lõm ngực khi hít vào, bú kém hoặc bỏ bú, li bì, không ướt tã từ mười hai giờ. Bé dưới ba tháng mà sốt từ ba mươi tám độ cũng đi khám ngay.",
       "tu_khoa": [
         {
           "at": "khám",
@@ -74,7 +74,7 @@
     },
     {
       "id": "s6",
-      "text": "Thở nhanh là bao nhiêu? Đếm một phút khi bé nằm yên: dưới hai tháng từ sáu mươi lần, hai đến mười một tháng từ năm mươi, từ một tuổi từ bốn mươi.",
+      "text": "Thở nhanh là bao nhiêu? Đếm một phút khi bé nằm yên: dưới hai tháng từ sáu mươi lần, hai đến mười một tháng từ năm mươi, từ một đến năm tuổi từ bốn mươi.",
       "tu_khoa": [
         {
           "at": "Đếm",
