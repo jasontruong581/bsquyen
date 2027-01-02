@@ -32,7 +32,7 @@ export const Canh2 = ({t}: {t: number}) => (
           {nhan: 'Nữ giới', v: 1, hienThi: 'khoảng 1%', t: W('c2-2', 'khoảng')},
         ]}
       />
-      <TheChu t={t} tu={W('c2-2', 'hít')} y={770} icon="thuocLa" text="Hít khói thuốc của người khác cũng có hại" sang />
+      <TheChu t={t} tu={W('c2-2', 'hít')} y={712} icon="thuocLa" text="Hít khói thuốc của người khác cũng có hại" sang />
       <Nguon t={t} tu={S('c2-2') + 1} text="Điều tra Thuốc lá Người trưởng thành Toàn cầu (GATS) Việt Nam 2015" />
     </Canh>
 

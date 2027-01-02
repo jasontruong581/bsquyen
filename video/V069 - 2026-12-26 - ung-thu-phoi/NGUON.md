@@ -131,3 +131,9 @@ Ngày truy cập tất cả nguồn: **26/12/2026**. Khuôn theo `NGUON.md` củ
 ## Âm thanh
 
 Chỉ dùng **nhạc CC0 có tệp trong repo, chưa bị V062–V066 dùng** (không ghi công, caption không có dòng "Nhạc"); chọn trước khi dựng, nghe thử trên loa điện thoại. Bài chính (chương 0–1): `contemplation`; không trùng bài chính của V054 (`scp-x6x-hopes`), V056 (`budding-of-consciousness`), V067 (`lifewave-2k`) và V068 (`november-snow`). Chi tiết theo chương trong `canh-ke-hoach.md`; cả video thuộc **vùng nghiêm** (ung thư): SFX chỉ loại nhẹ. Phiên âm cần nghe lại sau khi tạo giọng: GLOBOCAN, CT, PET/CT, EGFR, ALK, PD-L1, DNA, radon, amiăng, asen, silic, diesel, X-quang. Kết quả kiểm giọng bằng Whisper ghi trong `plans/reports/kich-ban-v067-v069-261226.md`.
+
+## Cập nhật tiêu chí tầm soát trong lời kết (c7-2, 02/01/2027)
+
+- c7-2 nêu đủ tiêu chí theo USPSTF 2021 (https://uspstf.ahrq.gov/uspstf/recommendation/lung-cancer-screening): 50–80 tuổi, từ 20 gói-năm, đang hút hoặc bỏ chưa quá 15 năm. Thẻ ghi thêm: Hội Ung thư Hoa Kỳ không giới hạn số năm bỏ thuốc.
+- Không tìm được văn bản Bộ Y tế Việt Nam có tiêu chí tuổi và gói-năm cụ thể, nên dùng số của Hoa Kỳ.
+

@@ -234,7 +234,8 @@ export const Canh7 = ({t}: {t: number}) => (
           {text: 'Sụt cân không rõ lý do', t: W('c7-2', 'sụt'), bieuTuong: 'canNang'},
         ]}
       />
-      <TheChu t={t} tu={W('c7-2', 'với')} y={660} icon="khienBaoVe" text="Phát hiện sớm giúp có nhiều lựa chọn điều trị hơn" co={38} sang />
+      <TheChu t={t} tu={W('c7-2', 'với')} y={620} icon="mayCT" text="50–80 tuổi, từ 20 gói-năm, còn hút hoặc bỏ chưa quá 15 năm: hỏi bác sĩ về CT liều thấp" phu="Hội Ung thư Hoa Kỳ không giới hạn số năm bỏ thuốc" co={36} sang />
+      <Nguon t={t} tu={W('c7-2', 'với')} text="Khuyến cáo USPSTF 2021 (Hoa Kỳ)" />
     </Canh>
 
     <Canh t={t} id="c7-3">

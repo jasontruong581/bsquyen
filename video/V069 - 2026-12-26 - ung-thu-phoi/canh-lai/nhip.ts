@@ -116,16 +116,14 @@ const d = (src: string, o: Partial<Shot> = {}) => sh(0, src, o);
 export const NHIP: Record<string, Shot[]> = {
   /* ---------- chương 0 ---------- */
   'c0-1': [
-    d(IMG.phoi, {moDau: true, x: 0, callouts: [{text: 'Phổi trong lồng ngực', at: {x: 0.5, y: 0.45}, box: {x: 0.78, y: 0.22}, t: Math.max(W('c0-1', 'ung'), 2.6)}]}),
+    d(IMG.phoi, {moDau: true, x: 0, callouts: [{text: 'Phổi trong lồng ngực', at: {x: 0.66, y: 0.36}, box: {x: 0.84, y: 0.17}, t: 1.4}]}),
     sh(w('c0-1', 'theo'), IMG.traiDat),
     sh(w('c0-1', 'nhưng'), IMG.cuaSo, {x: 0}),
-    sh(w('c0-1', 'tránh'), IMG.tayBeThuoc),
     sh(w('c0-1', 'phát'), IMG.mayCT),
     sh(w('c0-1', 'và'), IMG.xaTri),
   ],
   'c0-2': [
     d(IMG.pheQuan),
-    sh(w('c0-2', 'ai'), IMG.nguoiBanCong),
     sh(w('c0-2', 'dấu'), IMG.nguoiHo),
     sh(w('c0-2', 'ai', 1), IMG.mayCT),
     sh(w('c0-2', 'chẩn'), IMG.mauMo),
@@ -134,20 +132,20 @@ export const NHIP: Record<string, Shot[]> = {
   'c0-3': [d(IMG.oongNghe), sh(w('c0-3', 'như'), IMG.nguoiHo), sh(w('c0-3', 'mục'), IMG.cuaSo)],
   /* ---------- chương 1 ---------- */
   'c1-1': [
-    d(IMG.pheQuan, {callouts: [{text: 'Phế quản', at: {x: 0.5, y: 0.4}, box: {x: 0.78, y: 0.24}, t: W('c1-1', 'phế')}]}),
+    d(IMG.pheQuan, {callouts: [{text: 'Phế quản', at: {x: 0.547, y: 0.232}, box: {x: 0.5, y: 0.52}, t: W('c1-1', 'phế') - 1.4}]}),
     sh(w('c1-1', 'nhân'), IMG.notPQ, {
-      glow: {x: 0.5, y: 0.5, radius: 0.22, color: 'rgba(255,90,80,0.4)', from: W('c1-1', 'nhân') + 1, pulse: true},
-      callouts: [{text: 'Khối u', at: {x: 0.5, y: 0.5}, box: {x: 0.78, y: 0.26}, t: W('c1-1', 'tạo')}],
+      glow: {x: 0.7, y: 0.406, radius: 0.1, color: 'rgba(255,90,80,0.4)', from: W('c1-1', 'nhân') + 1, pulse: true},
+      callouts: [{text: 'Khối u', at: {x: 0.7, y: 0.406}, box: {x: 0.52, y: 0.6}, t: w('c1-1', 'nhân') + 0.5}],
     }),
   ],
   'c1-2': [d(IMG.teBaoKhongNho), sh(w('c1-2', 'và'), IMG.teBaoNho), sh(w('c1-2', 'loại'), IMG.teBaoTuyen), sh(w('c1-2', 'cũng'), IMG.phuNuCongVien)],
   'c1-4': [d(IMG.phoi), sh(w('c1-4', 'thế'), IMG.dongNguoi), sh(w('c1-4', 'và hơn'), IMG.hanhLang), sh(w('c1-4', 'cả'), IMG.traiDat)],
   'c1-5': [d(IMG.phoDem), sh(w('c1-5', 'có'), IMG.ghe), sh(w('c1-5', 'và khoảng'), IMG.hanhLang, {k: 'out'}), sh(w('c1-5', 'ở nam'), IMG.nguoiBanCong)],
-  'c1-7': [d(IMG.cuaSo), sh(w('c1-7', 'theo'), IMG.nhaMy), sh(w('c1-7', 'nhờ'), IMG.vutBao), sh(w('c1-7', 'nhờ', 1), IMG.mayCT)],
+  'c1-7': [d(IMG.cuaSo), sh(w('c1-7', 'theo'), IMG.nhaMy), sh(w('c1-7', 'nhờ', 1), IMG.mayCT)],
   /* ---------- chương 2 ---------- */
   'c2-1': [d(IMG.khoiThuoc), sh(w('c2-1', 'khoảng'), IMG.tauThuoc), sh(w('c2-1', 'khói'), IMG.khoiLo)],
   'c2-2': [d(IMG.quanCaPhe), sh(w('c2-2', 'hơn'), IMG.khoiThuoc, {k: 'out'}), sh(w('c2-2', 'hít'), IMG.phongKhachKhoi)],
-  'c2-3': [d(IMG.nenHam), sh(w('c2-3', 'là'), IMG.nhaMy), sh(w('c2-3', 'cùng'), IMG.nhaMay), sh(w('c2-3', 'khí thải'), IMG.oongXa)],
+  'c2-3': [d(IMG.nenHam), sh(w('c2-3', 'là'), IMG.nhaMy), sh(w('c2-3', 'cùng'), IMG.nhaMay), sh(w('c2-3', 'khí thải') - 0.1, IMG.oongXa)],
   'c2-4': [
     d(IMG.thanhPho),
     sh(w('c2-4', 'xếp'), IMG.ongKhoi),
@@ -156,7 +154,7 @@ export const NHIP: Record<string, Shot[]> = {
     sh(w('c2-4', 'có yếu'), IMG.phongKhachBT),
     sh(w('c2-4', 'nhiều người'), IMG.baGiaVuon),
   ],
-  'c2-6': [d(IMG.tayBeThuoc, {k: 'out'}), sh(w('c2-6', 'bỏ'), IMG.vutBao), sh(w('c2-6', 'tránh'), IMG.phongKhachKhoi), sh(w('c2-6', 'giữ'), IMG.cuaSo, {k: 'out'})],
+  'c2-6': [d(IMG.tayBeThuoc, {k: 'out'}), sh(w('c2-6', 'tránh'), IMG.phongKhachKhoi), sh(w('c2-6', 'giữ'), IMG.cuaSo, {k: 'out'})],
   /* ---------- chương 3 ---------- */
   'c3-1': [d(IMG.notPQ), sh(w('c3-1', 'hầu'), IMG.phongKhachBT), sh(w('c3-1', 'đó'), IMG.bsPhim)],
   'c3-2': [d(IMG.nguoiHo), sh(w('c3-2', 'ho ra'), IMG.nguc), sh(w('c3-2', 'khàn'), IMG.cauThang)],
@@ -166,7 +164,7 @@ export const NHIP: Record<string, Shot[]> = {
   /* ---------- chương 4 ---------- */
   'c4-1': [
     d(IMG.phoi, {k: 'out'}),
-    sh(w('c4-1', 'với'), IMG.mayCT, {callouts: [{text: 'CT ngực liều thấp', at: {x: 0.5, y: 0.45}, box: {x: 0.78, y: 0.24}, t: W('c4-1', 'chụp')}]}),
+    sh(w('c4-1', 'với'), IMG.mayCT, {callouts: [{text: 'CT ngực liều thấp', at: {x: 0.6, y: 0.41}, box: {x: 0.74, y: 0.17}, t: W('c4-1', 'chụp')}]}),
     sh(w('c4-1', 'và chỉ'), IMG.benhNhanCT),
     sh(w('c4-1', 'x-quang'), IMG.xQuang),
   ],
@@ -196,7 +194,6 @@ export const NHIP: Record<string, Shot[]> = {
     sh(w('c5-3', 'và'), IMG.thuocNT),
     sh(w('c5-3', 'hay'), IMG.mienDich),
     sh(w('c5-3', 'nếu'), IMG.layMau),
-    sh(w('c5-3', 'có', 1), IMG.layMau, {b: 1.3, d: 0.2, y: 0.02}),
   ],
   'c5-4': [d(IMG.petCT), sh(w('c5-4', 'hoặc'), IMG.mri), sh(w('c5-4', 'từ đó'), IMG.bacGiaiDoan), sh(w('c5-4', 'cho'), IMG.diCan)],
   'c5-6': [d(IMG.cuaSo), sh(w('c5-6', 'theo'), IMG.tapChi, {k: 'out'}), sh(w('c5-6', 'khi'), IMG.notPQ), sh(w('c5-6', 'khoảng'), IMG.mamNon), sh(w('c5-6', 'khi đã'), IMG.diCan)],
@@ -211,12 +208,12 @@ export const NHIP: Record<string, Shot[]> = {
     sh(w('c6-6', 'giúp'), IMG.benhNhanGiuong),
     sh(w('c6-6', 'và hỗ'), IMG.tayGiaDinh),
     sh(w('c6-6', 'trong'), IMG.cuaSo, {k: 'out'}),
-    sh(w('c6-6', 'chất'), IMG.tayNam, {b: 1.3, d: 0.2}),
+    sh(w('c6-6', 'chất') - 0.15, IMG.tayNam, {b: 1.3, d: 0.2}),
   ],
   'c6-7': [d(IMG.mamNon), sh(w('c6-7', 'với'), IMG.mienDich), sh(w('c6-7', 'nhưng'), IMG.tayNam, {k: 'out'}), sh(w('c6-7', 'chỉ'), IMG.bsPhim)],
   /* ---------- chương 7 ---------- */
   'c7-1': [d(IMG.phoi), sh(w('c7-1', 'thuốc'), IMG.khoiThuoc), sh(w('c7-1', 'và người'), IMG.phuNuCongVien)],
-  'c7-2': [d(IMG.nguoiHo), sh(w('c7-2', 'sụt'), IMG.aoTreoGhe), sh(w('c7-2', 'với'), IMG.capDoi), sh(w('c7-2', 'hãy'), IMG.mayCT)],
+  'c7-2': [d(IMG.nguoiHo), sh(w('c7-2', 'sụt'), IMG.aoTreoGhe), sh(w('c7-2', 'với') - 0.9, IMG.capDoi), sh(w('c7-2', 'tức'), IMG.tauThuoc), sh(w('c7-2', 'hãy'), IMG.mayCT)],
   'c7-3': [
     d(IMG.vutBao),
     sh(w('c7-3', 'ở tuổi'), IMG.bsTrao),
