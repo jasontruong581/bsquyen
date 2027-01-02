@@ -77,8 +77,7 @@ const Canh2 = ({t}: {t: number}) => {
           to={{scale: 1.25, at: {x: 0.5, y: 0.45}}}
           glow={{x: 0.5, y: 0.26, radius: 0.3, color: AM, from: W(2, 'nằm'), end: cat}}
           callouts={[
-            {text: 'Tuyến giáp', at: {x: 0.22, y: 0.28}, box: {x: 0.3, y: 0.2}, t: W(2, 'Nó'), end: W(2, 'khí') - 0.1},
-            {text: 'Khí quản', at: {x: 0.5, y: 0.66}, box: {x: 0.76, y: 0.55}, t: W(2, 'khí'), end: cat - 0.1},
+            {text: 'Tuyến giáp', at: {x: 0.22, y: 0.28}, box: {x: 0.3, y: 0.2}, t: W(2, 'Nó'), end: W(2, 'khí') + 0.4},
           ]}
         >
           <TheNgang t={t} tu={W(2, 'nằm')} den={cat} y={960} bieuTuong="tuyenGiap" text="NGAY TRƯỚC KHÍ QUẢN, Ở CỔ" co={44} />
@@ -202,7 +201,7 @@ const Canh5 = ({t}: {t: number}) => {
         from={{scale: 1.05, at: {x: 0.6, y: 0.45}}}
         to={{scale: 1.2, at: {x: 0.6, y: 0.5}}}
         glow={{x: 0.5, y: 0.2, radius: 0.26, color: 'rgba(120,170,255,0.6)', from: S(5), pulse: true}}
-        callouts={[{text: 'Tuyến giáp', at: {x: 0.5, y: 0.22}, box: {x: 0.28, y: 0.3}, t: W(5, 'nó'), end: W(5, 'gọi') - 0.1}]}
+        callouts={[{text: 'Tuyến giáp', at: {x: 0.5, y: 0.22}, box: {x: 0.28, y: 0.3}, t: W(5, 'nó') - 0.5, end: W(5, 'gọi') - 0.1}]}
         flows={[{from: {x: 0.5, y: 0.3}, to: {x: 0.48, y: 0.74}, t: W(5, 'mệt') - 0.2, color: '#7fb4ff', cong: 0.1}]}
       >
         <Chip t={t} tu={S(5) - 0.05} den={W(5, 'gọi') - 0.1} text="NGƯỢC LẠI: LÀM VIỆC YẾU" />
@@ -237,7 +236,6 @@ const Canh6 = ({t}: {t: number}) => {
           from={{scale: 1.14, at: {x: 0.47, y: 0.35}}}
           to={{scale: 1.41, at: {x: 0.47, y: 0.42}}}
           glow={{x: 0.5, y: 0.5, radius: 0.3, color: 'rgba(255,200,110,0.4)', from: W(6, 'đến'), end: cat}}
-          callouts={[{text: 'Tuyến giáp', at: {x: 0.47, y: 0.28}, box: {x: 0.22, y: 0.22}, t: W(6, 'suy'), end: W(6, 'đến') - 0.1}]}
           flows={[{from: {x: 0.5, y: 0.45}, to: {x: 0.5, y: 0.74}, t: W(6, 'đến'), end: cat - 0.05, color: '#f2d9a0', cong: 0, day: 9}]}
         >
           <Chip t={t} tu={S(6) - 0.05} den={cat} text="SUY GIÁP THƯỜNG ĐẾN TỪ TỪ" />
