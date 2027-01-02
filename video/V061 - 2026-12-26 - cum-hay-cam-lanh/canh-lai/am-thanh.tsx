@@ -32,7 +32,7 @@ const sfx = (): Sfx[] => [
   {t: W(9, 'tiêm') - 0.1, src: 'pop-03'},
   {t: W(9, 'bốn') - 0.2, src: 'light-sweep-01'},
   {t: W(10, 'Cục'), src: 'pop-01'},
-  {t: W(10, 'dịp') - 0.05, src: 'pop-03'},
+  {t: W(10, 'Đi') - 0.05, src: 'pop-03'},
   {t: W(11, 'che'), src: 'pop-01'},
   {t: W(11, 'rửa'), src: 'pop-03'},
   {t: W(11, 'đeo'), src: 'pop-01'},

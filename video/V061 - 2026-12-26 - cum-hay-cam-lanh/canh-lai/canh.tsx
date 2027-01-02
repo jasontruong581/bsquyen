@@ -12,7 +12,7 @@ import {anh, C, CE, E, S, W} from './moc';
 
 const DO_NHAT = 'rgba(255,90,70,0.6)';
 const VANG = 'rgba(255,210,90,0.6)';
-const PARALLAX = 0.12;
+const PARALLAX = false;
 
 /** Máy: đẩy vào ('vao') hoặc lùi ra ('ra') `d` mức phóng, lia ngang nhẹ quanh điểm `at` (phân số file ảnh) */
 const may = (huong: 'vao' | 'ra', at: Point, d = 0.5, lia = 0.05): {from: CameraPose; to: CameraPose} => {
@@ -70,10 +70,10 @@ const Canh3 = ({t}: {t: number}) => (
       coords="anh"
       start={C(3)}
       end={CE(3)}
-      parallax={0.06}
+      parallax={PARALLAX}
       from={{scale: 1.35, at: {x: 0.42, y: 0.5}}}
       to={{scale: 1.75, at: {x: 0.5, y: 0.55}}}
-      callouts={[{text: 'Đau mỏi người', at: {x: 0.3, y: 0.42}, box: {x: 0.62, y: 0.42}, t: W(3, 'đau') - 0.3, end: E(3)}]}
+      callouts={[{text: 'Đau mỏi người', at: {x: 0.36, y: 0.47}, box: {x: 0.62, y: 0.42}, t: W(3, 'đau') - 0.3, end: E(3)}]}
       glow={{x: 0.45, y: 0.3, radius: 0.26, color: DO_NHAT, from: W(3, 'sốt')}}
     >
       <Chip t={t} tu={S(3) + 0.05} den={E(3) + 0.1} text="SỐT · ỚN LẠNH · MỆT RÃ RỜI" co={42} />
@@ -92,10 +92,10 @@ const Canh4 = ({t}: {t: number}) => {
         coords="anh"
         start={C(4)}
         end={CE(4)}
-        parallax={0.08}
+        parallax={PARALLAX}
         dim={0.2}
         {...may('vao', {x: 0.5, y: 0.45}, 0.3)}
-        callouts={[{text: 'Viêm phổi', at: {x: 0.3, y: 0.5}, box: {x: 0.6, y: 0.5}, t: W(4, 'viêm'), end: E(4)}]}
+        callouts={[{text: 'Viêm phổi', at: {x: 0.36, y: 0.5}, box: {x: 0.6, y: 0.5}, t: W(4, 'viêm') - 0.8, end: E(4)}]}
       >
         <Chip t={t} tu={S(4) + 0.05} den={cum - 0.2} text="CẢM LẠNH: ÍT BIẾN CHỨNG NẶNG" co={38} />
         <Chip t={t} tu={cum - 0.1} den={E(4) + 0.1} text="CÚM CÓ THỂ BIẾN CHỨNG" />
@@ -109,21 +109,23 @@ const Canh5 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(5)} den={CE(5)}>
     <CanhAnh t={t} src={anh('06-ba-the-he-ban-tay.png')} coords="anh" start={C(5)} end={CE(5)} parallax={PARALLAX} dim={0.3} {...may('vao', {x: 0.5, y: 0.35}, 0.35)}>
       <Chip t={t} tu={S(5) + 0.05} den={E(5) + 0.1} text="NHÓM DỄ NẶNG" />
-      <DanhSachTick
-        t={t}
-        tieuDe="Cần chú ý hơn"
-        x={60}
-        y={430}
-        w={860}
-        co={36}
-        dong={[
-          {text: 'Từ 65 tuổi trở lên', t: W(5, 'người'), bieuTuong: 'tuoiGia'},
-          {text: 'Trẻ dưới 5 tuổi', t: W(5, 'trẻ'), bieuTuong: 'nguoi'},
-          {text: 'Mang thai hoặc mới sinh', t: W(5, 'phụ'), bieuTuong: 'nguoi'},
-          {text: 'Bệnh mạn tính', t: W(5, 'người', 1), bieuTuong: 'tim'},
-          {text: 'Suy giảm miễn dịch', t: W(5, 'suy'), bieuTuong: 'khienBaoVe'},
-        ]}
-      />
+      <Hien t={t} tu={W(5, 'người') - 0.3} den={E(5) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+        <DanhSachTick
+          t={t}
+          tieuDe="Cần chú ý hơn"
+          x={60}
+          y={430}
+          w={860}
+          co={36}
+          dong={[
+            {text: 'Từ 65 tuổi trở lên', t: W(5, 'người'), bieuTuong: 'tuoiGia'},
+            {text: 'Trẻ dưới 5 tuổi', t: W(5, 'trẻ'), bieuTuong: 'nguoi'},
+            {text: 'Mang thai, mới sinh trong 2 tuần', t: W(5, 'phụ'), bieuTuong: 'nguoi'},
+            {text: 'Bệnh mạn tính', t: W(5, 'người', 1), bieuTuong: 'tim'},
+            {text: 'Suy giảm miễn dịch', t: W(5, 'suy'), bieuTuong: 'khienBaoVe'},
+          ]}
+        />
+      </Hien>
       <Nguon t={t} tu={W(5, 'người')} den={E(5)} text="Bộ Y tế" />
     </CanhAnh>
   </Cat>
@@ -132,9 +134,9 @@ const Canh5 = ({t}: {t: number}) => (
 /* ---------- s6: khi nào đi khám ngay (vùng nghiêm) ---------- */
 const Canh6 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(6)} den={CE(6)}>
-    <CanhAnh t={t} src={anh('07-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(6)} end={CE(6)} parallax={0.08} dim={0.25} {...may('vao', {x: 0.45, y: 0.4}, 0.3)}>
-      <TheChu t={t} tu={S(6) + 0.05} den={S(6) + 2.8} text="KHÓ THỞ · TỨC NGỰC: ĐI KHÁM NGAY" />
-      <Hien t={t} tu={W(6, 'khó') - 0.1} den={E(6) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+    <CanhAnh t={t} src={anh('07-cap-cuu-benh-vien-dem.png')} coords="anh" start={C(6)} end={CE(6)} parallax={PARALLAX} dim={0.25} {...may('vao', {x: 0.45, y: 0.4}, 0.3)}>
+      <TheChu t={t} tu={S(6) + 0.05} den={S(6) + 1.5} text="KHÓ THỞ · TỨC NGỰC: ĐI KHÁM NGAY" />
+      <Hien t={t} tu={S(6) + 1.55} den={E(6) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
         <DanhSachTick
           t={t}
           tieuDe="Đi khám ngay nếu"
@@ -226,6 +228,8 @@ const Canh9 = ({t}: {t: number}) => {
       <Cat t={t} tu={C(9)} den={cat}>
         <CanhAnh t={t} src={anh('10-tiem-vac-xin-cum.png')} coords="anh" start={C(9)} end={cat} parallax={PARALLAX} {...may('vao', {x: 0.27, y: 0.25}, 0.4)}>
           <Chip t={t} tu={W(9, 'tiêm') - 0.1} den={cat} text="TIÊM VẮC XIN CÚM MỖI NĂM" co={42} />
+          <Chip t={t} tu={W(9, 'sáu') - 0.1} den={cat} text="TỪ 6 THÁNG TUỔI TRỞ LÊN" co={42} y={SAFE.labelTop + 150} />
+          <Nguon t={t} tu={W(9, 'sáu')} den={cat} text="CDC (Hoa Kỳ)" />
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(9)}>
@@ -247,14 +251,14 @@ const Canh9 = ({t}: {t: number}) => {
   );
 };
 
-/* ---------- s10: cúm mùa tăng, dịp Tết ---------- */
+/* ---------- s10: cúm mùa tăng, đi lại tụ tập ---------- */
 const Canh10 = ({t}: {t: number}) => {
-  const tet = W(10, 'dịp');
+  const tet = W(10, 'Đi');
   return (
     <Cat t={t} tu={C(10)} den={CE(10)}>
       <CanhAnh t={t} src={anh('11-ban-an-tet-dong-nguoi.png')} coords="anh" start={C(10)} end={CE(10)} parallax={PARALLAX} {...may('vao', {x: 0.5, y: 0.3}, 0.4)}>
-        <Chip t={t} tu={S(10) + 0.05} den={tet - 0.15} text="CÚM MÙA ĐANG TĂNG" />
-        <Chip t={t} tu={tet - 0.05} den={E(10) + 0.1} text="DỊP TẾT: DỄ LÂY HƠN" />
+        <Chip t={t} tu={S(10) + 0.05} den={tet - 0.15} text="CUỐI 2026: CÚM MÙA TĂNG" co={42} />
+        <Chip t={t} tu={tet - 0.05} den={E(10) + 0.1} text="TỤ TẬP ĐÔNG: DỄ LÂY HƠN" co={42} />
         <Nguon t={t} tu={W(10, 'Cục')} den={E(10)} text="Cục Phòng bệnh, Bộ Y tế" />
       </CanhAnh>
     </Cat>
@@ -274,12 +278,14 @@ const Canh11 = ({t}: {t: number}) => (
         w={860}
         co={38}
         dong={[
+          {text: 'Nghỉ ở nhà: đỡ và hết sốt đủ 24 giờ', t: W(11, 'nghỉ'), bieuTuong: 'nha'},
           {text: 'Che miệng khi ho, hắt hơi', t: W(11, 'che'), bieuTuong: 'hoDai'},
           {text: 'Rửa tay', t: W(11, 'rửa'), bieuTuong: 'banTay'},
-          {text: 'Đeo khẩu trang khi ốm', t: W(11, 'đeo'), bieuTuong: 'khienBaoVe'},
-          {text: 'Đừng thăm người già, em bé khi ốm', t: W(11, 'đừng'), bieuTuong: 'tuoiGia'},
+          {text: 'Đeo khẩu trang', t: W(11, 'đeo'), bieuTuong: 'khienBaoVe'},
+          {text: 'Đừng thăm người già, em bé', t: W(11, 'đừng'), bieuTuong: 'tuoiGia'},
         ]}
       />
+      <Nguon t={t} tu={W(11, 'nghỉ')} den={W(11, 'che')} text="CDC (Hoa Kỳ)" />
     </CanhAnh>
   </Cat>
 );

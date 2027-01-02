@@ -43,3 +43,12 @@ Nguồn tra ngày 26/12/2026. Số cảnh theo `script.json`. Trang WHO về cú
 - s5: nhóm dễ nặng theo Cục Phòng bệnh (qua Tuổi Trẻ, 23/12/2026); tên nhóm "mới sinh" nghĩa là "mới sinh con trong 2 tuần".
 - s11: lời khuyên phòng bệnh chung, không đi kèm nguồn trích trực tiếp.
 - Bản tin CDC về "viêm phổi" và "lý do tiêm hằng năm" mới đọc qua kết quả tìm kiếm tóm tắt.
+
+## Sửa ngày 02/01/2027 (thay dòng s9, s10, s11 ở bảng trên)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s9 | Tiêm cúm từ 6 tháng tuổi | https://www.cdc.gov/flu/vaccines/index.html | "Everyone 6 months and older should get a flu vaccine every season with rare exceptions." | đã mở (rà 31/12); lịch tiêm trẻ em ở Việt Nam bác sĩ xác nhận |
+| s11 | Hết sốt đủ 24 giờ không cần thuốc, triệu chứng đỡ | https://www.cdc.gov/respiratory-viruses/prevention/precautions-when-sick.html | về nhà nghỉ đến khi đỡ và hết sốt 24 giờ không dùng thuốc hạ sốt | đã mở (rà 31/12) |
+| s5 | Mới sinh trong 2 tuần (thẻ) | dòng s5 ở bảng trên (Cục Phòng bệnh qua Tuổi Trẻ) | "phụ nữ mang thai hoặc mới sinh trong vòng 2 tuần" | theo bảng nguồn gốc |
+| s10 | Bỏ chữ Tết, ghi mốc cuối năm 2026 | dòng s10 ở bảng trên | | |
