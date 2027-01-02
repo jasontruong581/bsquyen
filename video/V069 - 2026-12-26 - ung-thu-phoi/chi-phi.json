@@ -18,5 +18,35 @@
     "tokensIn": 1722,
     "tokensOut": 1132,
     "usd": 0.0236
+  },
+  {
+    "at": "2026-12-26T03:07:15.745Z",
+    "step": "anh",
+    "detail": "batch: 62 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 62,
+    "tokensIn": 9120,
+    "tokensOut": 70184,
+    "usd": 1.0756
+  },
+  {
+    "at": "2026-12-26T03:12:28.850Z",
+    "step": "anh",
+    "detail": "batch: 6 ảnh, gpt-image-2.6-sunburst",
+    "mode": "batch",
+    "images": 6,
+    "tokensIn": 1003,
+    "tokensOut": 6792,
+    "usd": 0.1044
+  },
+  {
+    "at": "2027-01-02T00:18:32.388Z",
+    "step": "anh",
+    "detail": "live: 2 ảnh, gpt-image-2.6-sunburst",
+    "mode": "live",
+    "images": 2,
+    "tokensIn": 387,
+    "tokensOut": 2264,
+    "usd": 0.0699
   }
 ]
