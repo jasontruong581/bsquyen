@@ -46,7 +46,7 @@ const Canh1 = ({t}: {t: number}) => {
           from={{scale: 1.1, at: {x: 0.4, y: 0.3}}}
           to={{scale: 1.33, at: {x: 0.3, y: 0.25}}}
           glow={{x: 0.55, y: 0.27, radius: 0.18, color: AM, from: cat, pulse: true}}
-          callouts={[{text: 'Người đang ngủ', at: {x: 0.25, y: 0.2}, box: {x: 0.66, y: 0.42}, t: W(1, 'thủ')}]}
+          callouts={[{text: 'Người đang ngủ', at: {x: 0.25, y: 0.2}, box: {x: 0.66, y: 0.36}, t: W(1, 'thủ')}]}
         >
           <Huy t={t} tu={W(1, 'dừng') - 0.1} text="HƠI THỞ DỪNG" ico="song" mau={MAU.do} />
           <LuoiChip t={t} cot={1} vung={{x: 40, y: 800, w: 880, h: 120}} kieu="ngang" muc={[{ico: 'trang', tieuDe: 'MỖI ĐÊM, NHIỀU LẦN', t: W(1, 'mỗi')}]} />
@@ -352,7 +352,7 @@ const Canh10 = ({t}: {t: number}) => (
       glow={{x: 0.32, y: 0.43, radius: 0.12, color: AM, from: W(10, 'nghiên'), pulse: true}}
       callouts={[
         {text: 'Kẹp đo ở ngón tay', at: {x: 0.32, y: 0.43}, box: {x: 0.68, y: 0.52}, t: W(10, 'nghiên')},
-        {text: 'Đai đo ở ngực', at: {x: 0.6, y: 0.38}, box: {x: 0.3, y: 0.44}, t: W(10, 'giấc')},
+        {text: 'Đai đo ở ngực', at: {x: 0.6, y: 0.38}, box: {x: 0.3, y: 0.48}, t: W(10, 'giấc')},
       ]}
     >
       <Huy t={t} tu={S(10) + 0.1} den={W(10, 'Bác') - 0.15} text="TIN TỐT" ico="tick" />
