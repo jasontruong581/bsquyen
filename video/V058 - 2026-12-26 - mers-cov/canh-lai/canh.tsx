@@ -142,7 +142,6 @@ const Canh5 = ({t}: {t: number}) => {
           {x: 0.28, y: 0.48, radius: 0.18, color: DO_NHAT, from: W(5, 'khó')},
           {x: 0.72, y: 0.46, radius: 0.18, color: DO_NHAT, from: W(5, 'khó') + 0.2},
         ]}
-        callouts={[{text: 'Phổi', at: {x: 0.72, y: 0.33}, box: {x: 0.8, y: 0.5}, t: W(5, 'khó'), end: W(5, 'có') - 0.1}]}
       >
         {hang(hang1, SAFE.labelTop + 30)}
         {hang(hang2, SAFE.labelTop + 130)}
