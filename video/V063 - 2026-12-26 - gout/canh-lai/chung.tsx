@@ -86,14 +86,14 @@ export const Bt = ({ten, size = 64, color = '#ffffff', width = 3.5}: {ten: strin
 };
 
 /** Thẻ ngang: vòng tròn biểu tượng bên trái, chữ bên phải. Đặt tại (x, y) với chiều rộng w; `phu` là dòng chữ nhỏ dưới tiêu đề. */
-export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, mau = MAU.ham, sang = true, co = 56, cao = 150, mo = 1}: {t: number; tu: number; den?: number; y: number; x?: number; w?: number; bieuTuong: string; text: string; phu?: string; mau?: string; sang?: boolean; co?: number; cao?: number; mo?: number}) => {
+export const TheNgang = ({t, tu, den, y, x = 70, w = 880, bieuTuong, text, phu, mau = MAU.ham, sang = true, co = 56, cao = 150, mo = 1, dem = 0}: {t: number; tu: number; den?: number; y: number; x?: number; w?: number; bieuTuong: string; text: string; phu?: string; mau?: string; sang?: boolean; co?: number; cao?: number; mo?: number; /** lề trên, dưới trong thẻ */ dem?: number}) => {
   // chữ vừa một dòng nếu được (không nhỏ hơn 38 px), không thì xuống hai dòng và thẻ cao thêm
   const cc = useCoChu();
   const rong = w - 68 - (cao - 40) - 28 - 10;
   const size = Math.max(38, Math.min(co, Math.floor(rong / (0.72 * text.length))));
   return (
   <Hien t={t} tu={tu} den={den} style={{position: 'absolute', left: x, top: y, width: w}}>
-    <The sang={sang} mo={mo} style={{minHeight: cao, display: 'flex', alignItems: 'center', gap: 28, padding: '0 34px', borderColor: sang ? mau : 'rgba(255,255,255,0.2)'}}>
+    <The sang={sang} mo={mo} style={{minHeight: cao, display: 'flex', alignItems: 'center', gap: 28, padding: `${dem}px 34px`, borderColor: sang ? mau : 'rgba(255,255,255,0.2)'}}>
       <div style={{width: cao - 40, height: cao - 40, borderRadius: '50%', background: 'rgba(255,255,255,0.1)', border: `3px solid ${mau}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
         <Bt ten={bieuTuong} size={cao - 80} color={mau} />
       </div>
