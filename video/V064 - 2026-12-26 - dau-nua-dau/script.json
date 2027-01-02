@@ -24,7 +24,7 @@
     },
     {
       "id": "s4",
-      "text": "Một số người có aura, dấu hiệu báo trước cơn đau: chớp sáng, vệt mờ trước mắt, tê râm ran, nói khó. Thường aura không kéo dài quá 1 giờ rồi hết.",
+      "text": "Một số người có aura, dấu hiệu báo trước cơn đau: chớp sáng, vệt mờ trước mắt, tê râm ran, nói khó. Thường aura không kéo dài quá 1 giờ rồi hết. Lần đầu mà thấy tê hoặc nói khó thì đi cấp cứu ngay, đừng tự cho là aura.",
       "tu_khoa": [{"at": "aura,", "text": "AURA: DẤU HIỆU BÁO TRƯỚC"}],
       "labels": []
     },
@@ -42,7 +42,7 @@
     },
     {
       "id": "s7",
-      "text": "Còn thuốc giảm đau thì sao? Dùng nhiều quá lại gây đau đầu nhiều hơn. Y tế Anh khuyên không dùng quá hai ngày mỗi tuần. Cơn đau cứ tái đi tái lại thì nên gặp bác sĩ.",
+      "text": "Còn thuốc giảm đau thì sao? Dùng nhiều quá lại gây đau đầu nhiều hơn. Y tế Anh khuyên không dùng quá hai ngày mỗi tuần. Đau hơn một lần mỗi tuần thì nên gặp bác sĩ.",
       "tu_khoa": [{"at": "hai", "text": "KHÔNG LẠM DỤNG THUỐC GIẢM ĐAU"}],
       "labels": []
     },

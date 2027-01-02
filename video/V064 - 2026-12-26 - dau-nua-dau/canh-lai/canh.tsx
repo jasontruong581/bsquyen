@@ -13,7 +13,7 @@ const AM = 'rgba(255,170,60,0.7)';
 const DO = 'rgba(255,70,50,0.65)';
 
 /** Parallax mạnh hơn mặc định (0,055) cho cảnh có bố cục tĩnh */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.1} {...p} />;
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={false} {...p} />;
 
 /** Danh sách xếp dọc: thẻ mới sáng đúng chữ, thẻ cũ mờ đi; đặt trong y 300–1130 */
 type Dong = {bt: string; text: string; tu: number; mau?: string};
@@ -43,12 +43,12 @@ const Canh1 = ({t}: {t: number}) => {
         from={{scale: 1.05, at: {x: 0.5, y: 0.3}}}
         to={{scale: 1.4, at: {x: 0.6, y: 0.27}}}
         glow={{x: 0.64, y: 0.23, radius: 0.26, color: DO, from: W(1, 'nhói'), pulse: true}}
-        callouts={[{text: 'Chỗ đau nhói', at: {x: 0.64, y: 0.23}, box: {x: 0.3, y: 0.4}, t: sau, end: doDau - 0.15}]}
+        callouts={[{text: 'Chỗ đau nhói', at: {x: 0.64, y: 0.23}, box: {x: 0.3, y: 0.4}, t: sau, end: sau + 1.7}]}
       >
         <MoDauManh t={t} text="Đau đầu hay đau nửa đầu?" />
         <TheNgang t={t} tu={sau} den={doDau - 0.1} y={960} bieuTuong="tim" text="NHÓI THEO NHỊP, MỘT BÊN" co={44} />
         <TheNgang t={t} tu={doDau} den={co - 0.1} y={960} bieuTuong="dauHoi" text="CHỈ LÀ ĐAU ĐẦU THƯỜNG?" mau={MAU.vang} co={44} />
-        <TheChu t={t} tu={W(1, 'nửa') - 0.1} den={W(1, 'hay') - 0.1} text="ĐAU NỬA ĐẦU" />
+        <TheChu t={t} tu={W(1, 'nửa') - 0.1} den={W(1, 'nửa') + 1.2} text="ĐAU NỬA ĐẦU" />
         <TheNgang t={t} tu={W(1, 'migraine')} den={E(1) + 0.2} y={960} bieuTuong="bacSi" text="MIGRAINE" phu="Tên gọi khác của đau nửa đầu" mau={MAU.xanh} />
       </CanhAnh>
     </Cat>
@@ -73,8 +73,8 @@ const Canh2 = ({t}: {t: number}) => {
         to={{scale: 1.4, at: {x: 0.6, y: 0.32}}}
         glow={{x: 0.67, y: 0.3, radius: 0.24, color: AM, from: W(2, 'khi'), pulse: true}}
         callouts={[
-          {text: 'Dây thần kinh', at: {x: 0.67, y: 0.3}, box: {x: 0.25, y: 0.2}, t: W(2, 'dây'), end: W(2, 'mạch') - 0.1},
-          {text: 'Mạch máu', at: {x: 0.5, y: 0.22}, box: {x: 0.25, y: 0.2}, t: W(2, 'mạch'), end: con - 0.1},
+          {text: 'Dây thần kinh', at: {x: 0.67, y: 0.3}, box: {x: 0.25, y: 0.2}, t: W(2, 'dây') - 0.7, end: W(2, 'mạch') - 0.1},
+          {text: 'Mạch máu', at: {x: 0.5, y: 0.22}, box: {x: 0.25, y: 0.2}, t: W(2, 'mạch'), end: W(2, 'mạch') + 1.6},
         ]}
         flows={[{from: {x: 0.35, y: 0.5}, to: {x: 0.62, y: 0.3}, t: W(2, 'mạch'), end: con - 0.1, color: '#FFB347', cong: 0.15}]}
       >
@@ -162,10 +162,11 @@ const Canh4 = ({t}: {t: number}) => {
         to={{scale: 1.45, at: {x: 0.5, y: 0.32}}}
         glow={{x: 0.39, y: 0.24, radius: 0.3, color: 'rgba(150,200,255,0.5)', from: W(4, 'aura'), pulse: true}}
       >
-        <TheChu t={t} tu={W(4, 'aura') - 0.1} den={dau - 0.1} text="AURA" />
-        <Chip t={t} tu={dau} den={thuong - 0.1} text="DẤU HIỆU BÁO TRƯỚC CƠN ĐAU" />
+        <TheChu t={t} tu={W(4, 'aura') - 0.1} den={dau + 0.5} text="AURA" />
+        <Chip t={t} tu={dau + 0.55} den={thuong - 0.1} text="DẤU HIỆU BÁO TRƯỚC CƠN ĐAU" />
         <DanhSach t={t} dong={dong} den={thuong - 0.1} y0={420} w={640} />
-        <TheNgang t={t} tu={thuong} den={E(4) + 0.2} y={930} bieuTuong="dongHoCat" text="KHÔNG KÉO DÀI QUÁ 1 GIỜ" phu="Rồi hết" mau={MAU.xanh} />
+        <TheNgang t={t} tu={thuong} den={W(4, 'Lần') - 0.1} y={930} bieuTuong="dongHoCat" text="KHÔNG KÉO DÀI QUÁ 1 GIỜ" phu="Rồi hết" mau={MAU.xanh} />
+        <TheNgang t={t} tu={W(4, 'Lần')} den={E(4) + 0.2} y={930} bieuTuong="canhBao" text="LẦN ĐẦU TÊ, NÓI KHÓ: CẤP CỨU NGAY" phu="Đừng tự cho là aura" mau={MAU.do} co={42} />
         <Nguon t={t} tu={thuong} den={E(4) + 0.2} text="NHS (Anh)" />
       </CanhAnh>
     </Cat>
@@ -246,7 +247,7 @@ const Canh6 = ({t}: {t: number}) => {
       >
         <TheNgang t={t} tu={S(6) + 0.1} den={di - 0.1} y={760} bieuTuong="dauHoi" text="KHÔNG PHẢI ĐAU ĐẦU NÀO CŨNG LÀ ĐAU NỬA ĐẦU" co={44} cao={190} mau={MAU.vang} />
         <Chip t={t} tu={di} den={E(6) + 0.2} text="ĐI CẤP CỨU NGAY NẾU" />
-        <DanhSach t={t} dong={dong} den={E(6) + 0.2} x={60} w={820} y0={360} buoc={96} cao={86} co={40} />
+        <DanhSach t={t} dong={dong} den={E(6) + 0.2} x={60} w={820} y0={410} buoc={96} cao={86} co={40} />
       </CanhAnh>
     </Cat>
   );
@@ -256,7 +257,7 @@ const Canh6 = ({t}: {t: number}) => {
 const Canh7 = ({t}: {t: number}) => {
   const dung = W(7, 'Dùng');
   const y = W(7, 'Y');
-  const con = W(7, 'Cơn');
+  const con = W(7, 'Đau', 2);
   return (
     <Cat t={t} tu={C(7)} den={CE(7)}>
       <CanhAnh
@@ -272,8 +273,8 @@ const Canh7 = ({t}: {t: number}) => {
         <TheNgang t={t} tu={S(7) + 0.05} den={dung - 0.1} y={960} bieuTuong="thuoc" text="THUỐC GIẢM ĐAU THÌ SAO?" />
         <TheNgang t={t} tu={dung} den={y - 0.1} y={960} bieuTuong="canhBao" text="DÙNG NHIỀU QUÁ" phu="Lại gây đau đầu nhiều hơn" mau={MAU.do} />
         <TheNgang t={t} tu={y} den={con - 0.1} y={930} bieuTuong="lich" text="KHÔNG QUÁ 2 NGÀY MỖI TUẦN" phu="Khuyến cáo của Y tế Anh" mau={MAU.vang} co={44} />
-        <Nguon t={t} tu={y} den={con - 0.1} text="NHS (Anh)" />
-        <TheNgang t={t} tu={con} den={E(7) + 0.2} y={960} bieuTuong="bacSi" text="TÁI ĐI TÁI LẠI: GẶP BÁC SĨ" mau={MAU.xanh} co={44} />
+        <Nguon t={t} tu={y} den={E(7) + 0.2} text="NHS (Anh)" />
+        <TheNgang t={t} tu={con} den={E(7) + 0.2} y={890} bieuTuong="bacSi" text="HƠN 1 LẦN/TUẦN: GẶP BÁC SĨ" mau={MAU.xanh} co={44} />
       </CanhAnh>
     </Cat>
   );
@@ -286,7 +287,8 @@ const Canh8 = ({t}: {t: number}) => {
   const dong: Dong[] = [
     {bt: 'dongHoCat', text: 'CƠN KÉO DÀI HƠN 72 GIỜ', tu: con},
     {bt: 'tiaChop', text: 'AURA QUÁ 1 GIỜ', tu: W(8, 'hay')},
-    {bt: 'bacSi', text: 'NÊN ĐI KHÁM', tu: W(8, 'cũng'), mau: MAU.xanh},
+    {bt: 'nguoi', text: 'MANG THAI, MỚI SINH', tu: W(8, 'hay') + 0.9},
+    {bt: 'bacSi', text: 'NÊN ĐI KHÁM SỚM', tu: W(8, 'cũng'), mau: MAU.xanh},
   ];
   return (
     <Cat t={t} tu={C(8)} den={CE(8)}>

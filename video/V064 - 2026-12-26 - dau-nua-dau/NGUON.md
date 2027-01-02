@@ -36,3 +36,11 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Toàn bộ ý lấ
 - s5, "kỳ kinh nguyệt": triệu chứng nội tiết; video không nói về thuốc tránh thai hay thai kỳ. Bác sĩ xem có cần thêm câu cho phụ nữ mang thai (NHS: nên khám khẩn khi đau đầu kiểu migraine lúc mang thai).
 - Video không nêu số người mắc (NHS chỉ có số của Anh, không phù hợp), không nêu tên thuốc, không nêu rượu vang/phô mai làm khởi phát (NHS không liệt kê).
 - Không nói "đau nửa đầu" chỉ xảy ra một bên: lời đọc dùng "hay ở một bên".
+
+## Sửa ngày 02/01/2027 (s4, s7, s8)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s4 | Lần đầu thấy tê hoặc nói khó thì đi cấp cứu ngay | https://www.nhs.uk/conditions/migraine/ | gọi 999 khi có khó nói, yếu một bên | đã mở 02/01; vế "lần đầu" là suy luận, CẦN BÁC SĨ DUYỆT |
+| s7 | Hơn một lần mỗi tuần thì gặp bác sĩ | https://www.nhs.uk/conditions/migraine/ | GP nếu cơn xảy ra "more than once a week" | đã mở 02/01 |
+| s8 (thẻ) | Mang thai hoặc mới sinh thì đi khám sớm | https://www.nhs.uk/conditions/migraine/ | đang mang thai hoặc mới sinh mà có cơn thì xin khám khẩn | đã mở 02/01 |
