@@ -152,3 +152,7 @@ Nhạc chương 0–1 "Odyssey" và chương 2 "Northern Glade" – Kevin MacLeo
 | Cảnh | Thẻ | Nguồn |
 |---|---|---|
 | c5-5 | "Cúm: tiêm mỗi năm" (lời đọc giữ nguyên) | CDC Hoa Kỳ: "Everyone 6 months and older should get a flu vaccine every season" |
+
+## Ghi chú 02/01/2027
+
+- Theo Báo Pháp Luật (BPL), Bộ Y tế đã ban hành hướng dẫn COPD mới năm 2026 (Quyết định 2131), bám theo GOLD 2026. Văn bản gốc chưa được mở; bác sĩ đối chiếu các ngưỡng (FEV1/FVC < 0,7, lịch tiêm) trước khi đăng.

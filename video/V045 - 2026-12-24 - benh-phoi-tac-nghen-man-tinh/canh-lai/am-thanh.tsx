@@ -101,7 +101,7 @@ const sfx = (): Sfx[] => [
   {t: W('c6-2', 'cảm'), src: 'pop-01'},
   {t: W('c6-2', 'hít'), src: 'pop-01'},
   {t: W('c6-2', 'không'), src: 'pop-01'},
-  {t: W('c6-3', 'Hãy'), src: 'window-open-01'},
+  {t: W('c6-3', 'Hãy', 1), src: 'window-open-01'},
   {t: S('c6-4'), src: 'thump-soft-01'},
   {t: S('c6-5') + 0.3, src: 'hard-pop-01'},
   // chương 7

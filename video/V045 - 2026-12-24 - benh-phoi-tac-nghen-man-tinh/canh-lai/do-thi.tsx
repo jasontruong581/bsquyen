@@ -7,7 +7,7 @@ import {C, CE, W} from './moc';
 
 /* ---------- đồ thị minh hoạ "khí thổi ra theo thời gian" (c4-2 và c4-3, một đồ thị chạy xuyên hai cảnh) ---------- */
 export const DoThi = ({t}: {t: number}) => {
-  const tu = W('c4-2', 'Có') - 0.12;
+  const tu = W('c4-2', 'Có', 1) - 0.12;
   const den = CE('c4-3');
   if (t < tu || t >= den) return null;
   const sang = P(t, C('c4-3'), 0.8); // c4-3: đồ thị dời sang trái nhường chỗ cho thẻ tỉ số
@@ -17,8 +17,8 @@ export const DoThi = ({t}: {t: number}) => {
   const y0 = 170;
   const dau = Math.min(1, 1 / 4); // giây đầu tiên = 1/4 trục 4 giây
   const duong = (tau: number) => Array.from({length: 61}, (_, i) => `${x0 + (i / 60) * W_},${y0 + H_ - Math.exp(-((i / 60) * 4) / tau) * (H_ - 30)}`).join(' ');
-  const veBinhThuong = P(t, W('c4-2', 'Có') + 0.2, 2);
-  const veHep = P(t, W('c4-2', 'Có') + 1.8, 2);
+  const veBinhThuong = P(t, W('c4-2', 'Có', 1) + 0.2, 2);
+  const veHep = P(t, W('c4-2', 'Có', 1) + 1.8, 2);
   const tauHep = 2.4 - 0.6 * P(t, W('c4-2', 'hít'), 1.2); // sau khi hít thuốc mở đường thở, đường cong thứ hai nhích xuống nhanh hơn
   const dai = 1500;
   return (
@@ -37,7 +37,7 @@ export const DoThi = ({t}: {t: number}) => {
           </g>
         )}
         {veBinhThuong > 0.5 && (
-          <text x={x0 + W_ * 0.06} y={y0 + H_ * 0.92} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.xanh}>Bình thường</text>
+          <text x={x0 + W_ * 0.28} y={y0 + H_ - 10} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.xanh}>Bình thường</text>
         )}
         {veHep > 0.5 && (
           <text x={x0 + W_ * 0.55} y={y0 + H_ * 0.32} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.ham}>Đường thở hẹp</text>

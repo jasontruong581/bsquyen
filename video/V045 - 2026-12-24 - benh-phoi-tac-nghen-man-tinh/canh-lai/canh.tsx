@@ -21,9 +21,10 @@ const m = (tu: number, text: string, icon?: string, them: Partial<MucThe> = {}):
 /** Thẻ riêng của một ca (dùng khi các ca trong cảnh có chủ thể ở hai bên khác nhau) */
 const The = (t: number, b: 'l' | 'r', muc: MucThe[], y = 260) => <Xep t={t} b={b} y={y} co={42} muc={muc} />;
 
-const Chu = (t: number, tu: number, text: string, top = 820) => (
+/** Câu chốt giữa khung: nằm phía trên, có nền tối để không đụng phụ đề và dễ đọc trên ảnh sáng */
+const Chu = (t: number, tu: number, text: string, top = 170) => (
   <Hien t={t} tu={tu} dy={0} style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', fontFamily: FONT, color: '#fff', fontWeight: 800, fontSize: 48, textShadow: '0 3px 12px #000'}}>
-    {text}
+    <span style={{display: 'inline-block', padding: '14px 34px', borderRadius: 22, background: 'rgba(26,5,10,0.78)'}}>{text}</span>
   </Hien>
 );
 const Nhan = (text: string, at: [number, number], box: [number, number], tu: number) => ({text, at: {x: at[0], y: at[1]}, box: {x: box[0], y: box[1]}, t: tu});
@@ -37,8 +38,8 @@ export const Canh = ({t}: {t: number}) => (
 
     <Chuoi t={t} id="c0-2"
       ca={[
-        c(undefined, 21, {k: The(t, 'r', [m(mw('c0-2', 'không'), 'Đôi khi đó không chỉ là tuổi tác', 'dauHoi', {sang: true})])}),
-        c(mw('c0-2', 'Đó', 1), 15, {callouts: [Nhan('Phổi tổn thương từ từ, qua nhiều năm', [0.4, 0.45], [0.8, 0.7], W('c0-2', 'phổi'))]}),
+        c(undefined, 21, {k: The(t, 'r', [m(mw('c0-2', 'đôi'), 'Đôi khi đó không chỉ là tuổi tác', 'dauHoi', {sang: true})])}),
+        c(mw('c0-2', 'Đó', 1), 15, {callouts: [Nhan('Phổi tổn thương từ từ, qua nhiều năm', [0.4, 0.45], [0.75, 0.7], W('c0-2', 'phổi'))]}),
       ]} />
 
     <Chuoi t={t} id="c0-3"
@@ -53,7 +54,7 @@ export const Canh = ({t}: {t: number}) => (
 
     {/* ---------- chương 1 ---------- */}
     <Chuoi t={t} id="c1-1" vao
-      ca={[c(undefined, 25), c(mw('c1-1', 'rồi'), 2, {callouts: [Nhan('Khí quản', [0.615, 0.1], [0.2, 0.28], W('c1-1', 'quản')), Nhan('Cây phế quản', [0.56, 0.3], [0.2, 0.52], W('c1-1', 'cây')), Nhan('Túi khí li ti', [0.8, 0.55], [0.85, 0.74], W('c1-1', 'túi'))]})]}
+      ca={[c(undefined, 25), c(mw('c1-1', 'rồi'), 2, {callouts: [Nhan('Khí quản', [0.615, 0.17], [0.2, 0.28], W('c1-1', 'quản')), Nhan('Cây phế quản', [0.56, 0.3], [0.2, 0.52], W('c1-1', 'cây')), Nhan('Túi khí li ti', [0.8, 0.55], [0.85, 0.74], W('c1-1', 'túi'))]})]}
       ruyBang={<Chuong t={t} id="c1-1" so={1} />} />
 
     <Chuoi t={t} id="c1-2"
@@ -71,24 +72,24 @@ export const Canh = ({t}: {t: number}) => (
 
     <Chuoi t={t} id="c1-4"
       ca={[
-        c(undefined, 4, {callouts: [Nhan('Thành túi khí bị tổn thương', [0.5, 0.33], [0.84, 0.22], W('c1-4', 'thành')), Nhan('Các túi gộp thành khoang lớn', [0.5, 0.62], [0.82, 0.66], W('c1-4', 'Túi', 1))]}),
+        c(undefined, 4, {callouts: [Nhan('Thành túi khí bị tổn thương', [0.5, 0.33], [0.84, 0.22], W('c1-4', 'thành')), Nhan('Các túi gộp thành khoang lớn', [0.5, 0.62], [0.82, 0.66], W('c1-4', 'thành') + 1)]}),
         c(mw('c1-4', 'nên'), 27, {k: The(t, 'l', [m(mw('c1-4', 'nên'), 'Mất đàn hồi: phổi khó đẩy hết không khí ra', 'khoKhe', {sang: true})])}),
       ]} />
 
     <Chuoi t={t} id="c1-5"
       ca={[
-        c(undefined, 5, {callouts: [Nhan('Niêm mạc viêm, sưng', [0.46, 0.22], [0.2, 0.28], W('c1-5', 'viêm', 1)), Nhan('Đờm đặc', [0.64, 0.5], [0.85, 0.74], W('c1-5', 'đờm'))]}),
-        c(mw('c1-5', 'Đường', 1), 31, {k: The(t, 'l', [m(mw('c1-5', 'lòng'), 'Lòng ống bị hẹp lại', 'hoDai', {sang: true})])}),
+        c(undefined, 5, {callouts: [Nhan('Niêm mạc viêm, sưng', [0.53, 0.3], [0.2, 0.34], W('c1-5', 'niêm')), Nhan('Đờm đặc', [0.64, 0.5], [0.85, 0.74], W('c1-5', 'kích'))]}),
+        c(mw('c1-5', 'Đường', 1), 31, {k: The(t, 'l', [m(mw('c1-5', 'sinh'), 'Lòng ống bị hẹp lại', 'hoDai', {sang: true})])}),
       ]} />
 
     <Chuoi t={t} id="c1-6"
       ca={[
-        c(undefined, 6, {callouts: [Nhan('Không khí đi ra khó hơn', [0.65, 0.45], [0.2, 0.4], W('c1-6', 'không'))]}),
+        c(undefined, 6, {callouts: [Nhan('Không khí đi ra khó hơn', [0.52, 0.4], [0.2, 0.4], W('c1-6', 'Kết'))]}),
         c(mw('c1-6', 'Người'), 30, {k: The(t, 'r', [m(mw('c1-6', 'thở'), 'Thở dốc', 'khoKhe'), m(mw('c1-6', 'phổi'), 'Phổi phải làm việc vất vả hơn', 'phoi', {sang: true})])}),
       ]} />
 
     <Chuoi t={t} id="c1-7" ben="r" keo
-      ca={[c(undefined, 32), c(mw('c1-7', 'Theo', 1), 60), c(mw('c1-7', 'nhưng'), 58)]}
+      ca={[c(undefined, 32), c(mw('c1-7', 'Theo', 2), 60), c(mw('c1-7', 'nhưng'), 58)]}
       the={<>
         <Xep t={t} b="r" muc={[m(mw('c1-7', 'nặng'), 'Nặng dần theo thời gian', 'lich', {phu: 'CDC'}), m(mw('c1-7', 'chưa'), 'Chưa có cách chữa khỏi hẳn', 'bacSi', {phu: 'Cơ quan Y tế Anh (NHS)'}), m(mw('c1-7', 'nhưng'), 'Nhưng điều trị giúp dễ chịu hơn', 'tick', {sang: true})]} />
         <Nguon t={t} tu={S('c1-7') + 1} text="CDC; NHS" />
@@ -105,8 +106,8 @@ export const Canh = ({t}: {t: number}) => (
     <Chuoi t={t} id="c2-2"
       ca={[
         c(undefined, 7, {callouts: [Nhan('Lông chuyển', [0.4, 0.5], [0.18, 0.72], S('c2-2') + 0.8), Nhan('Hạt khói', [0.66, 0.33], [0.82, 0.18], S('c2-2') + 0.4)]}),
-        c(mw('c2-2', 'từng'), 14, {callouts: [Nhan('Đường thở và túi khí tổn thương dần', [0.35, 0.3], [0.76, 0.7], W('c2-2', 'qua'))]}),
-        c(mw('c2-2', 'Nói'), 36, {k: The(t, 'l', [m(mw('c2-2', 'không'), 'Nói điều này không phải để trách ai', 'banTay', {sang: true})])}),
+        c(mw('c2-2', 'từng'), 14, {callouts: [Nhan('Đường thở và túi khí tổn thương dần', [0.35, 0.3], [0.76, 0.7], W('c2-2', 'từng') + 0.1)]}),
+        c(mw('c2-2', 'Nói'), 36, {k: The(t, 'l', [m(mw('c2-2', 'Nói'), 'Nói điều này không phải để trách ai', 'banTay', {sang: true})])}),
         c(mw('c2-2', 'Nhiều', 1), 37, {k: The(t, 'r', [m(mw('c2-2', 'Nhiều', 1), 'Nhiều người chỉ thấy triệu chứng khi đã bỏ thuốc từ lâu', 'lich')])}),
       ]} />
 
@@ -118,8 +119,8 @@ export const Canh = ({t}: {t: number}) => (
 
     <Chuoi t={t} id="c2-4"
       ca={[
-        c(undefined, 38, {k: The(t, 'l', [m(mw('c2-4', 'hít'), 'Hít khói thuốc của người khác', 'thuocLa'), m(mw('c2-4', 'ô'), 'Ô nhiễm không khí', 'khoi')])}),
-        c(mw('c2-4', 'khói', 1), 40, {k: The(t, 'r', [m(mw('c2-4', 'khói', 1), 'Khói bếp củi, bếp than trong nhà thiếu thông gió', 'lua')])}),
+        c(undefined, 38, {k: The(t, 'l', [m(mw('c2-4', 'hít'), 'Hít khói thuốc của người khác', 'thuocLa'), m(mw('c2-4', 'người'), 'Ô nhiễm không khí', 'khoi')])}),
+        c(mw('c2-4', 'bếp'), 40, {k: The(t, 'r', [m(mw('c2-4', 'bếp'), 'Khói bếp củi, bếp than trong nhà thiếu thông gió', 'lua')])}),
         c(mw('c2-4', 'bụi'), 41, {k: The(t, 'l', [m(mw('c2-4', 'bụi'), 'Bụi, hoá chất ở nơi làm việc', 'canhBao')])}),
       ]} />
 
@@ -169,7 +170,7 @@ export const Canh = ({t}: {t: number}) => (
 
     <Chuoi t={t} id="c3-3"
       ca={[
-        c(undefined, 56, {k: The(t, 'r', [m(mw('c3-3', 'ho'), 'Dấu hiệu 2: ho dai dẳng, có đờm', 'hoDai', {sang: true})])}),
+        c(undefined, 56, {k: The(t, 'r', [m(mw('c3-3', 'Dấu'), 'Dấu hiệu 2: ho dai dẳng, có đờm', 'hoDai', {sang: true})])}),
         c(mw('c3-3', 'Theo'), 19, {k: <>{The(t, 'l', [m(mw('c3-3', 'thường', 0, 0.8), 'Thường là triệu chứng đầu tiên', 'hoDai')])}<Nguon t={t} tu={W('c3-3', 'Theo')} text="Viện Tim, Phổi và Máu Hoa Kỳ (NHLBI)" /></>}),
       ]} />
 
@@ -193,14 +194,14 @@ export const Canh = ({t}: {t: number}) => (
       ca={[
         c(undefined, 63, {k: The(t, 'r', [m(mw('c4-1', 'đo'), 'Xét nghiệm chính: đo chức năng hô hấp', 'doHoHap', {sang: true})])}),
         c(mw('c4-1', 'Bạn'), 64, {k: The(t, 'l', [m(mw('c4-1', 'Bạn'), 'Hít thật sâu rồi thổi mạnh vào ống', 'hitTho')])}),
-        c(mw('c4-1', 'Máy'), 65, {callouts: [Nhan('Đo lượng khí thổi ra và tốc độ', [0.5, 0.45], [0.5, 0.8], W('c4-1', 'bao'))]}),
+        c(mw('c4-1', 'Máy', 1), 65, {callouts: [Nhan('Đo lượng khí thổi ra và tốc độ', [0.47, 0.25], [0.28, 0.8], W('c4-1', 'bao'))]}),
       ]}
       ruyBang={<Chuong t={t} id="c4-1" so={4} />} />
 
     <Chuoi t={t} id="c4-2" denId="c4-3"
       ca={[
-        c(undefined, 67, {k: <>{The(t, 'l', [m(mw('c4-2', 'phát'), 'Có thể phát hiện bệnh trước cả khi triệu chứng được nhận ra', 'kinhHienVi', {sang: true})])}<Nguon t={t} tu={S('c4-2') + 0.6} text="Viện Tim, Phổi và Máu Hoa Kỳ (NHLBI)" /></>}),
-        c(mw('c4-2', 'Có'), 2, {dim: 0.55}),
+        c(undefined, 67, {k: <>{The(t, 'l', [m(mw('c4-2', 'xét'), 'Có thể phát hiện bệnh trước cả khi triệu chứng được nhận ra', 'kinhHienVi', {sang: true})])}<Nguon t={t} tu={S('c4-2') + 0.6} text="Viện Tim, Phổi và Máu Hoa Kỳ (NHLBI)" /></>}),
+        c(mw('c4-2', 'Có', 1), 2, {dim: 0.55}),
         c(mw('c4-3', 'GOLD'), 3, {dim: 0.55}),
         c(mw('c4-3', 'thấp'), 14, {dim: 0.55}),
       ]}
@@ -237,14 +238,14 @@ export const Canh = ({t}: {t: number}) => (
 
     <Chuoi t={t} id="c5-3"
       ca={[
-        c(undefined, 66, {k: The(t, 'r', [m(mw('c5-3', 'mở'), 'Thuốc hít giúp mở rộng đường thở', 'ongHit', {sang: true}), m(mw('c5-3', 'giảm'), 'Có loại giúp giảm viêm', 'phoi')])}),
+        c(undefined, 66, {k: The(t, 'r', [m(mw('c5-3', 'mở'), 'Thuốc hít giúp mở rộng đường thở', 'ongHit', {sang: true}), m(mw('c5-3', 'và'), 'Có loại giúp giảm viêm', 'phoi')])}),
         c(mw('c5-3', 'Dùng'), 67, {k: The(t, 'l', [m(mw('c5-3', 'Dùng'), 'Loại nào, bao nhiêu lần: bác sĩ quyết định', 'bacSi')])}),
         c(mw('c5-3', 'Hãy'), 74, {k: The(t, 'l', [m(mw('c5-3', 'nhờ'), 'Nhờ bác sĩ hoặc dược sĩ chỉ cách dùng ống hít', 'ongHit', {sang: true})])}),
       ]} />
 
     <Chuoi t={t} id="c5-4"
       ca={[
-        c(undefined, 76, {k: The(t, 'l', [m(S('c5-4') + 0.3, 'Phục hồi chức năng phổi: có người hướng dẫn', 'nguoi', {sang: true}), m(mw('c5-4', 'tập'), 'Tập luyện', 'taDa'), m(mw('c5-4', 'học'), 'Học về bệnh', 'sach'), m(mw('c5-4', 'kỹ'), 'Kỹ thuật thở', 'hitTho')], 220)}),
+        c(undefined, 76, {k: The(t, 'l', [m(S('c5-4') + 0.3, 'Phục hồi chức năng phổi: có người hướng dẫn', 'nguoi', {sang: true}), m(mw('c5-4', 'gồm'), 'Tập luyện', 'taDa'), m(mw('c5-4', 'luyện'), 'Học về bệnh', 'sach'), m(mw('c5-4', 'học'), 'Kỹ thuật thở', 'hitTho')], 220)}),
         c(mw('c5-4', 'Ở'), 77, {k: <>{The(t, 'r', [m(mw('c5-4', 'Ở'), 'Ở Anh: thường một khoá 6 đến 8 tuần', 'lich', {sang: true})])}<Nguon t={t} tu={W('c5-4', 'Ở')} text="Cơ quan Y tế Anh (NHS)" /></>}),
       ]} />
 
