@@ -46,10 +46,10 @@ const Canh1 = ({t}: {t: number}) => {
         callouts={[{text: 'Chỗ đau nhói', at: {x: 0.64, y: 0.23}, box: {x: 0.3, y: 0.4}, t: sau, end: sau + 1.7}]}
       >
         <MoDauManh t={t} text="Đau đầu hay đau nửa đầu?" />
-        <TheNgang t={t} tu={sau} den={doDau - 0.1} y={960} bieuTuong="tim" text="NHÓI THEO NHỊP, MỘT BÊN" co={44} />
-        <TheNgang t={t} tu={doDau} den={co - 0.1} y={960} bieuTuong="dauHoi" text="CHỈ LÀ ĐAU ĐẦU THƯỜNG?" mau={MAU.vang} co={44} />
-        <TheChu t={t} tu={W(1, 'nửa') - 0.1} den={W(1, 'nửa') + 1.2} text="ĐAU NỬA ĐẦU" />
-        <TheNgang t={t} tu={W(1, 'migraine')} den={E(1) + 0.2} y={960} bieuTuong="bacSi" text="MIGRAINE" phu="Tên gọi khác của đau nửa đầu" mau={MAU.xanh} />
+        <TheNgang t={t} tu={sau} den={W(1, 'phải') + 0.2} y={960} bieuTuong="tim" text="NHÓI THEO NHỊP, MỘT BÊN" co={44} />
+        <TheNgang t={t} tu={W(1, 'phải') + 0.22} den={co - 0.1} y={960} bieuTuong="dauHoi" text="CHỈ LÀ ĐAU ĐẦU THƯỜNG?" mau={MAU.vang} co={44} />
+        <TheChu t={t} tu={W(1, 'mà')} den={W(1, 'nửa') + 1.0} text="ĐAU NỬA ĐẦU" />
+        <TheNgang t={t} tu={W(1, 'migraine') - 0.8} den={E(1) + 0.2} y={960} bieuTuong="bacSi" text="MIGRAINE" phu="Tên gọi khác của đau nửa đầu" mau={MAU.xanh} />
       </CanhAnh>
     </Cat>
   );
@@ -58,7 +58,7 @@ const Canh1 = ({t}: {t: number}) => {
 /* ---------- s2: thay đổi ở dây thần kinh và mạch máu trong não ---------- */
 const Canh2 = ({t}: {t: number}) => {
   const co = W(2, 'có');
-  const con = W(2, 'Cơn');
+  const con = W(2, 'Cơn', 1); // "Cơn thường đập", không phải "cơn đau" ở câu đầu
   const hay = W(2, 'hay');
   const va = W(2, 'và', 1);
   return (
@@ -80,9 +80,9 @@ const Canh2 = ({t}: {t: number}) => {
       >
         <TheNgang t={t} tu={S(2) + 0.05} den={co - 0.1} y={960} bieuTuong="dauHoi" text="CHƯA BIẾT RÕ NGUYÊN NHÂN" mau={MAU.vang} />
         <TheNgang t={t} tu={co} den={con - 0.1} y={960} bieuTuong="nhipTim" text="THAY ĐỔI Ở DÂY THẦN KINH, MẠCH MÁU" co={44} />
-        <TheNgang t={t} tu={con} den={hay - 0.1} y={960} bieuTuong="nhipTim" text="ĐAU ĐẬP THEO NHỊP" mau={MAU.do} />
-        <TheNgang t={t} tu={hay} den={va - 0.1} y={960} bieuTuong="mat" text="HAY Ở MỘT BÊN" />
-        <TheNgang t={t} tu={va} den={E(2) + 0.2} y={960} bieuTuong="nguoiLeoDoc" text="NẶNG HƠN KHI VẬN ĐỘNG" mau={MAU.vang} />
+        <TheNgang t={t} tu={con} den={E(2) + 0.2} y={700} cao={130} bieuTuong="nhipTim" text="ĐAU ĐẬP THEO NHỊP" mau={MAU.do} />
+        <TheNgang t={t} tu={hay - 0.1} den={E(2) + 0.2} y={850} cao={130} bieuTuong="mat" text="HAY Ở MỘT BÊN" />
+        <TheNgang t={t} tu={va - 0.4} den={E(2) + 0.2} y={1000} cao={130} bieuTuong="nguoiLeoDoc" text="NẶNG HƠN KHI VẬN ĐỘNG" mau={MAU.vang} />
       </CanhAnh>
     </Cat>
   );
@@ -107,8 +107,8 @@ const Canh3 = ({t}: {t: number}) => {
         >
           <ChuoiChip
             t={t}
-            y={960}
-            den={mot - 0.1}
+            y={800}
+            den={cat}
             mui={false}
             co={40}
             muc={[
@@ -118,7 +118,7 @@ const Canh3 = ({t}: {t: number}) => {
             ]}
           />
           <TheNgang t={t} tu={mot} den={cat} y={930} bieuTuong="dongHoCat" text="4 GIỜ ĐẾN 3 NGÀY" phu="Một cơn thường kéo dài" mau={MAU.vang} />
-          <Nguon t={t} tu={W(3, '4')} den={cat} text="NHS (Anh)" />
+          <Nguon t={t} tu={mot} den={cat} text="NHS (Anh)" />
         </CanhAnh>
       </Cat>
       <Cat t={t} tu={cat} den={CE(3)}>
@@ -144,6 +144,7 @@ const Canh4 = ({t}: {t: number}) => {
   const dau = W(4, 'dấu');
   const chop = W(4, 'chớp');
   const thuong = W(4, 'Thường');
+  const denList = W(4, 'không') + 0.3; // dòng cuối "nói khó" phải hiện đủ lâu
   const dong: Dong[] = [
     {bt: 'tiaChop', text: 'CHỚP SÁNG', tu: chop},
     {bt: 'mat', text: 'VỆT MỜ TRƯỚC MẮT', tu: W(4, 'vệt')},
@@ -162,9 +163,9 @@ const Canh4 = ({t}: {t: number}) => {
         to={{scale: 1.45, at: {x: 0.5, y: 0.32}}}
         glow={{x: 0.39, y: 0.24, radius: 0.3, color: 'rgba(150,200,255,0.5)', from: W(4, 'aura'), pulse: true}}
       >
-        <TheChu t={t} tu={W(4, 'aura') - 0.1} den={dau + 0.5} text="AURA" />
-        <Chip t={t} tu={dau + 0.55} den={thuong - 0.1} text="DẤU HIỆU BÁO TRƯỚC CƠN ĐAU" />
-        <DanhSach t={t} dong={dong} den={thuong - 0.1} y0={420} w={640} />
+        <TheChu t={t} tu={W(4, 'aura') - 0.1} den={dau + 0.8} text="AURA" />
+        <Chip t={t} tu={dau + 0.85} den={denList} text="DẤU HIỆU BÁO TRƯỚC CƠN ĐAU" />
+        <DanhSach t={t} dong={dong} den={denList} y0={420} buoc={120} cao={108} w={640} />
         <TheNgang t={t} tu={thuong} den={W(4, 'Lần') - 0.1} y={930} bieuTuong="dongHoCat" text="KHÔNG KÉO DÀI QUÁ 1 GIỜ" phu="Rồi hết" mau={MAU.xanh} />
         <TheNgang t={t} tu={W(4, 'Lần')} den={E(4) + 0.2} y={930} bieuTuong="canhBao" text="LẦN ĐẦU TÊ, NÓI KHÓ: CẤP CỨU NGAY" phu="Đừng tự cho là aura" mau={MAU.do} co={42} />
         <Nguon t={t} tu={thuong} den={E(4) + 0.2} text="NHS (Anh)" />
@@ -175,7 +176,7 @@ const Canh4 = ({t}: {t: number}) => {
 
 /* ---------- s5: yếu tố khởi phát, ghi nhật ký ---------- */
 const Canh5 = ({t}: {t: number}) => {
-  const cat = W(5, 'Ghi') - 0.25;
+  const cat = W(5, 'Ghi') + 0.65; // dòng cuối "ít vận động" phải hiện đủ lâu
   const dong: Dong[] = [
     {bt: 'matNon', text: 'CĂNG THẲNG', tu: W(5, 'căng')},
     {bt: 'pin', text: 'MỆT MỎI', tu: W(5, 'mệt')},
@@ -231,7 +232,7 @@ const Canh6 = ({t}: {t: number}) => {
     {bt: 'mat', text: 'MẤT THỊ LỰC', tu: W(6, 'mất'), mau: MAU.do},
     {bt: 'tiaChop', text: 'CO GIẬT', tu: W(6, 'co'), mau: MAU.do},
     {bt: 'matNon', text: 'LÚ LẪN', tu: W(6, 'lú'), mau: MAU.do},
-    {bt: 'nhietKe', text: 'SỐT CAO, CỨNG CỔ', tu: W(6, 'sốt'), mau: MAU.do},
+    {bt: 'nhietKe', text: 'SỐT CAO, CỨNG CỔ', tu: W(6, 'hay', 1) - 0.05, mau: MAU.do},
   ];
   return (
     <Cat t={t} tu={C(6)} den={CE(6)}>
@@ -247,7 +248,7 @@ const Canh6 = ({t}: {t: number}) => {
       >
         <TheNgang t={t} tu={S(6) + 0.1} den={di - 0.1} y={760} bieuTuong="dauHoi" text="KHÔNG PHẢI ĐAU ĐẦU NÀO CŨNG LÀ ĐAU NỬA ĐẦU" co={44} cao={190} mau={MAU.vang} />
         <Chip t={t} tu={di} den={E(6) + 0.2} text="ĐI CẤP CỨU NGAY NẾU" />
-        <DanhSach t={t} dong={dong} den={E(6) + 0.2} x={60} w={820} y0={410} buoc={96} cao={86} co={40} />
+        <DanhSach t={t} dong={dong} den={E(6) + 0.2} x={60} w={820} y0={380} buoc={90} cao={82} co={40} />
       </CanhAnh>
     </Cat>
   );
@@ -287,8 +288,8 @@ const Canh8 = ({t}: {t: number}) => {
   const dong: Dong[] = [
     {bt: 'dongHoCat', text: 'CƠN KÉO DÀI HƠN 72 GIỜ', tu: con},
     {bt: 'tiaChop', text: 'AURA QUÁ 1 GIỜ', tu: W(8, 'hay')},
-    {bt: 'nguoi', text: 'MANG THAI, MỚI SINH', tu: W(8, 'hay') + 0.9},
-    {bt: 'bacSi', text: 'NÊN ĐI KHÁM SỚM', tu: W(8, 'cũng'), mau: MAU.xanh},
+    {bt: 'nguoi', text: 'MANG THAI, MỚI SINH', tu: W(8, 'hay') + 0.45},
+    {bt: 'bacSi', text: 'NÊN ĐI KHÁM SỚM', tu: W(8, 'giờ', 1) - 0.15, mau: MAU.xanh},
   ];
   return (
     <Cat t={t} tu={C(8)} den={CE(8)}>
