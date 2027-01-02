@@ -1,0 +1,152 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "22": "hai mươi hai",
+    "41": "bốn mươi mốt",
+    "10": "mười",
+    "4": "bốn",
+    "5": "năm",
+    "115": "một một năm",
+    "Follow": "phô lô"
+  },
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đi làm về muộn, người nhà nhắc: đừng tắm đêm, coi chừng đột quỵ. Lời nhắc ấy đúng tới đâu?",
+      "tu_khoa": [
+        {
+          "at": "đột",
+          "text": "TẮM ĐÊM CÓ GÂY ĐỘT QUỴ?"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Trả lời thẳng: đến nay chưa tìm thấy nghiên cứu nào chứng minh riêng việc tắm ban đêm tự nó gây ra đột quỵ. Nhưng cách tắm thì đáng để ý.",
+      "tu_khoa": [
+        {
+          "at": "chưa",
+          "text": "CHƯA CHỨNG MINH: TẮM ĐÊM TỰ GÂY ĐỘT QUỴ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s3",
+      "text": "Điều đã biết: dội nước rất lạnh đột ngột làm tim đập nhanh và huyết áp tăng nhanh. Người có bệnh tim hay huyết áp cao càng nên tránh kiểu sốc lạnh này.",
+      "tu_khoa": [
+        {
+          "at": "lạnh",
+          "text": "NƯỚC LẠNH ĐỘT NGỘT: HUYẾT ÁP TĂNG"
+        }
+      ],
+      "labels": [
+        {
+          "at": "tim",
+          "text": "Tim đập nhanh"
+        },
+        {
+          "at": "huyết",
+          "text": "Huyết áp tăng"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Còn điều mới chỉ là liên quan: nhiều nghiên cứu thấy những đợt trời rất lạnh đi kèm nhiều ca đột quỵ hơn. Đó là quan sát theo thời tiết, không phải bằng chứng riêng về việc tắm.",
+      "tu_khoa": [
+        {
+          "at": "liên",
+          "text": "TRỜI RẤT LẠNH: CÓ LIÊN QUAN, CHƯA PHẢI NGUYÊN NHÂN"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Mùa lạnh, Bộ Y tế khuyên: đừng tắm khuya sau 22 giờ, đừng tắm quá lâu hay ở nơi gió lùa, và dùng nước ấm.",
+      "tu_khoa": [
+        {
+          "at": "22",
+          "text": "MÙA LẠNH: KHÔNG TẮM SAU 22 GIỜ"
+        },
+        {
+          "at": "nước",
+          "text": "NƯỚC ẤM, KÍN GIÓ, KHÔNG TẮM LÂU"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Ngâm bồn thì theo khuyến cáo của Nhật Bản: nước không quá 41 độ, ngâm khoảng 10 phút, sưởi ấm phòng trước. Đừng tắm ngay sau khi ăn hay uống rượu.",
+      "tu_khoa": [
+        {
+          "at": "41",
+          "text": "BỒN TẮM: TỐI ĐA 41 ĐỘ, KHOẢNG 10 PHÚT"
+        },
+        {
+          "at": "rượu",
+          "text": "KHÔNG TẮM SAU ĂN, SAU RƯỢU"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Đi làm về muộn mà muốn tắm? Chọn nước ấm, đóng kín cửa, tắm nhanh, rồi lau khô và mặc ấm ngay. Vừa uống rượu thì khoan tắm đã.",
+      "tu_khoa": [
+        {
+          "at": "ấm,",
+          "text": "TẮM MUỘN: ẤM, KÍN, NHANH"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Dù lúc nào, nếu đột ngột méo mặt, yếu một tay hay chân, nói khó, mất thăng bằng, mờ mắt hoặc đau đầu dữ dội, hãy gọi 115 ngay. Đừng chờ, đừng tự lái xe đi.",
+      "tu_khoa": [
+        {
+          "at": "115",
+          "text": "DẤU HIỆU ĐỘT NGỘT: GỌI 115"
+        }
+      ],
+      "labels": [
+        {
+          "at": "méo",
+          "text": "Méo mặt"
+        },
+        {
+          "at": "yếu",
+          "text": "Yếu tay chân"
+        },
+        {
+          "at": "nói",
+          "text": "Nói khó"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "text": "Và đừng chỉ sợ tắm đêm: huyết áp cao mới là một thủ phạm hàng đầu của đột quỵ. Theo Trung tâm Kiểm soát Bệnh tật Hoa Kỳ, cứ 5 ca đột quỵ thì 4 ca có thể phòng ngừa. Đo huyết áp đều đặn, uống thuốc đúng lời dặn. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "4",
+          "text": "4 TRONG 5 CA PHÒNG ĐƯỢC"
+        },
+        {
+          "at": "Đo",
+          "text": "VIỆC NÊN LÀM: ĐO HUYẾT ÁP"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}

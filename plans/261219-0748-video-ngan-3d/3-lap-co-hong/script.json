@@ -1,0 +1,36 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "25": "hai mươi lăm",
+    "33": "ba mươi ba",
+    "500": "năm trăm",
+    "700": "bảy trăm",
+    "cm": "xen ti mét"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Thức ăn và không khí cùng đi qua cổ họng, vậy mà mỗi ngày bạn nuốt hàng trăm lần, hiếm khi bị sặc. Hôm nay bạn làm kỹ sư: lắp một cổ họng, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: miệng và lưỡi. Lưỡi ép miếng ăn lên vòm miệng, rồi đẩy dần ra phía sau, vào họng. Bước này là bạn chủ động, từ đây cơ thể tự lo.", "labels": []},
+    {"id": "s3", "text": "Bản 2: họng, ống cơ ở giữa cổ, vừa giúp thở, vừa đưa thức ăn và nước đi xuống. Vấn đề là, hai đường đi này gặp nhau ở đây.", "labels": []},
+    {"id": "s4", "text": "Bản 3: nắp thanh quản. Một mảnh sụn nhỏ hình chiếc lá, nằm ngay sau lưỡi. Khi bạn nuốt, nắp lật ra sau như một cánh cửa sập, che miệng thanh quản, để thức ăn và nước không lọt vào khí quản.", "labels": []},
+    {"id": "s5", "text": "Bản 4: thanh quản và dây thanh. Thanh quản nằm giữa cổ, ngay trên khí quản và thực quản. Khi thở, dây thanh mở ra. Khi nuốt, dây thanh khép lại, thêm một lớp chặn nữa.", "labels": []},
+    {"id": "s6", "text": "Bản 5: khí quản, đường dẫn khí vào phổi. Đây là một ống được các vòng sụn hình chữ C nâng đỡ, nằm phía trước thực quản.", "labels": []},
+    {"id": "s7", "text": "Bản 6: thực quản, đường dành cho thức ăn. Ống này nằm sau khí quản, dài khoảng 25 đến 33 cm ở người lớn, nối họng xuống dạ dày.", "labels": []},
+    {"id": "s8", "text": "Thức ăn đi xuống nhờ những sóng co cơ, gọi là nhu động. Vòng cơ ở cuối thực quản thường đóng lại, để axit dạ dày không trào lên.", "labels": []},
+    {"id": "s9", "text": "Bản 7: phản xạ ho, người lính gác cuối cùng. Nếu có thứ gì lọt nhầm vào khí quản, ho có thể đẩy nó ra trước khi kẹt sâu trong đường thở.", "labels": []},
+    {"id": "s10", "text": "Xong rồi! Nắp thanh quản và dây thanh đóng đường thở lại. Thức ăn xuống thực quản, còn không khí đi vào khí quản.", "labels": []},
+    {"id": "s11", "text": "Bạn có biết? Mỗi ngày bạn nuốt khoảng 500 đến 700 lần. Và mỗi lần nuốt nước, hơi thở tạm dừng khoảng một đến một giây rưỡi.", "labels": []},
+    {"id": "s12", "text": "Cười, nói chuyện hoặc ăn quá nhanh thì thức ăn dễ mắc lại ở họng hơn. Nên cắt nhỏ thức ăn, ăn chậm, nhai kỹ, và ngồi thẳng, đừng vừa nằm vừa ăn.", "labels": []},
+    {"id": "s13", "text": "Nếu bạn thấy khó nuốt, hãy đi khám để tìm nguyên nhân, đừng chờ. Nhất là khi ho hoặc sặc mỗi lần ăn uống, nuốt đau, hoặc sụt cân.", "labels": []},
+    {"id": "s14", "text": "Còn nếu ai đó bị nghẹn nặng, hãy gọi cấp cứu ngay.", "labels": []},
+    {"id": "s15", "text": "Chúc mừng! Bạn vừa lắp xong một cổ họng! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}

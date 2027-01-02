@@ -1,0 +1,141 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "115": "một một năm",
+    "100": "một trăm",
+    "120": "một trăm hai mươi",
+    "aspirin": "át pi rin",
+    "Follow": "phô lô"
+  },
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đang ăn tối, bố bỗng ôm ngực, vã mồ hôi, bảo chắc đầy bụng, nằm chút là hết. Khoan đã, đừng chờ.",
+      "tu_khoa": [
+        {
+          "at": "đừng",
+          "text": "ĐAU NGỰC: ĐỪNG CHỜ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Nhồi máu cơ tim xảy ra khi một mạch máu nuôi tim bị tắc. Phần cơ tim thiếu máu bắt đầu tổn thương, càng chậm càng nặng. Đến bệnh viện sớm thì được cứu chữa sớm.",
+      "tu_khoa": [
+        {
+          "at": "tắc",
+          "text": "MẠCH NUÔI TIM BỊ TẮC"
+        }
+      ],
+      "labels": [
+        {
+          "at": "mạch",
+          "text": "Động mạch vành"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Dấu hiệu thường gặp nhất: đau, đè nặng hay khó chịu ở giữa hoặc bên trái ngực. Cơn có thể lúc hết lúc trở lại.",
+      "tu_khoa": [
+        {
+          "at": "đè",
+          "text": "ĐAU, ĐÈ NẶNG GIỮA HOẶC TRÁI NGỰC"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s4",
+      "text": "Đau có thể lan ra tay, vai, lưng, cổ hoặc hàm. Kèm theo khó thở, vã mồ hôi lạnh, buồn nôn, choáng váng.",
+      "tu_khoa": [],
+      "labels": [
+        {
+          "at": "tay,",
+          "text": "Tay, vai"
+        },
+        {
+          "at": "hàm.",
+          "text": "Cổ, hàm"
+        },
+        {
+          "at": "khó",
+          "text": "Khó thở"
+        },
+        {
+          "at": "mồ",
+          "text": "Mồ hôi lạnh"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "text": "Coi chừng: phụ nữ hay có kiểu mệt lạ, không giải thích được. Người lớn tuổi, người tiểu đường có khi chỉ khó thở hoặc khó chịu rất nhẹ. Có cơn đau tim gần như không có triệu chứng.",
+      "tu_khoa": [
+        {
+          "at": "nhẹ.",
+          "text": "CÓ KHI RẤT MƠ HỒ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Việc phải làm: gọi 115 ngay, kể cả khi chưa chắc. Đừng tự lái xe, đừng nhờ xe máy chở đi. Cho người bệnh ngồi nghỉ, nới quần áo, ở bên cạnh. Nói rõ với tổng đài triệu chứng, giờ bắt đầu và địa chỉ.",
+      "tu_khoa": [
+        {
+          "at": "115",
+          "text": "GỌI 115 NGAY"
+        },
+        {
+          "at": "lái",
+          "text": "KHÔNG TỰ ĐI XE"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Đừng tự ý uống thuốc, kể cả aspirin. Uống gì do bác sĩ hoặc nhân viên cấp cứu hướng dẫn, vì có người dùng vào lại nguy hiểm.",
+      "tu_khoa": [
+        {
+          "at": "tự",
+          "text": "KHÔNG TỰ Ý UỐNG THUỐC"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Nếu người bệnh ngã, gọi không đáp, không thở bình thường: ép tim ngay, giữa ngực, 100 đến 120 lần mỗi phút, đến khi cấp cứu tới. Tổng đài có thể hướng dẫn bạn. Có máy sốc tim tự động thì làm theo lời máy.",
+      "tu_khoa": [
+        {
+          "at": "ép",
+          "text": "KHÔNG ĐÁP, KHÔNG THỞ: ÉP TIM"
+        },
+        {
+          "at": "100",
+          "text": "100–120 LẦN MỖI PHÚT"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Thà đi khám mà không sao, còn hơn đến muộn. Gửi video này cho người nhà nhé. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "muộn.",
+          "text": "THÀ KIỂM TRA CÒN HƠN ĐẾN MUỘN"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}

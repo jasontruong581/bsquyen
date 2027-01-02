@@ -1,0 +1,38 @@
+{
+  "tts": {"engine": "vieneu", "voice": "Ngọc Linh"},
+  "gap": 0.3,
+  "phat_am": {
+    "Follow": "phô lô",
+    "insulin": "in su lin",
+    "glucagon": "glu ca gôn",
+    "beta": "bê ta",
+    "an-pha": "an pha",
+    "1": "một",
+    "2": "hai",
+    "3": "ba",
+    "4": "bốn",
+    "5": "năm",
+    "6": "sáu",
+    "7": "bảy",
+    "15": "mười lăm",
+    "35": "ba mươi lăm"
+  },
+  "scenes": [
+    {"id": "s1", "text": "Ăn xong, đường trong máu tăng lên. Ai giúp cơ thể xử lý chỗ đường đó? Một cơ quan dài cỡ bàn tay, nằm sau dạ dày. Hôm nay bạn làm kỹ sư: lắp một tuyến tuỵ, qua 7 bản.", "labels": []},
+    {"id": "s2", "text": "Bản 1: thân tuỵ. Hình con cá, dài khoảng 15 xăng ti mét, nằm sau dạ dày và trước cột sống.", "labels": []},
+    {"id": "s3", "text": "Đầu tuỵ rộng nhất, nằm ôm trong khúc cong của tá tràng. Đuôi tuỵ mảnh nhất, nằm gần lách.", "labels": []},
+    {"id": "s4", "text": "Bản 2: ống tuỵ. Ống tuỵ nối với ống mật, rồi cả hai cùng đổ vào tá tràng để giúp tiêu hoá thức ăn.", "labels": []},
+    {"id": "s5", "text": "Bản 3: men tiêu hoá. Mỗi ngày, tuỵ làm ra khoảng 1 đến 4 lít dịch tuỵ giàu men. Men này cắt nhỏ chất bột đường, chất béo và chất đạm.", "labels": []},
+    {"id": "s6", "text": "Bản 4: tiểu đảo tuỵ. Rải rác trong tuỵ có khoảng 1 triệu cụm tế bào nhỏ xíu. Chúng làm hoóc môn giữ đường huyết.", "labels": []},
+    {"id": "s7", "text": "Bản 5: tế bào beta. Tế bào beta trong tiểu đảo làm ra insulin. Ăn xong, phần lớn thức ăn thành đường, vào máu. Đường máu tăng thì báo cho tuỵ tiết insulin.", "labels": []},
+    {"id": "s8", "text": "Insulin giống một chiếc chìa khoá, mở cửa tế bào để đường chui vào, làm năng lượng.", "labels": []},
+    {"id": "s9", "text": "Bản 6: tế bào an-pha. Khi đường máu xuống thấp, tế bào an-pha làm ra glucagon. Glucagon nhắn gan: lấy đường dự trữ ra dùng.", "labels": []},
+    {"id": "s10", "text": "Bản 7: vòng điều hoà. Insulin hạ đường máu, glucagon nâng nó lên. Hai hoóc môn này cân bằng nhau, giữ đường huyết trong ngưỡng khoẻ mạnh.", "labels": []},
+    {"id": "s11", "text": "Xong rồi! Men tiêu hoá đổ vào tá tràng, còn insulin và glucagon giữ đường huyết ổn định.", "labels": []},
+    {"id": "s12", "text": "Bạn có biết? Cả 1 triệu tiểu đảo cộng lại chỉ nặng khoảng 1 gam, chiếm 1 đến 2 phần trăm khối tuỵ. Phần lớn còn lại lo tiêu hoá.", "labels": []},
+    {"id": "s13", "text": "Chuyện đường huyết đôi khi không có triệu chứng gì rõ ràng. Muốn biết thì cần xét nghiệm máu.", "labels": []},
+    {"id": "s14", "text": "Nếu bạn hay đi tiểu nhiều, khát nhiều, đói nhiều, nhìn mờ, mệt, vết loét lâu lành, hoặc hay bị nhiễm trùng, hãy nói với bác sĩ để được xét nghiệm.", "labels": []},
+    {"id": "s15", "text": "Từ 35 tuổi trở lên, hoặc thừa cân kèm yếu tố nguy cơ khác, bạn cũng nên hỏi bác sĩ về xét nghiệm đường huyết. Kết quả bình thường thì nên thử lại mỗi 3 năm.", "labels": []},
+    {"id": "s16", "text": "Chúc mừng! Bạn vừa lắp xong một tuyến tuỵ! Follow để hiểu rõ hơn về cơ thể mình nhé!", "labels": []}
+  ]
+}

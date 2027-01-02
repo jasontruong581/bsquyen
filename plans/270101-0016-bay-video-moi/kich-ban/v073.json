@@ -1,0 +1,135 @@
+{
+  "tts": {
+    "engine": "vieneu",
+    "voice": "Ngọc Linh"
+  },
+  "gap": 0.25,
+  "phat_am": {
+    "1": "một",
+    "5": "năm",
+    "7": "bảy",
+    "60": "sáu mươi",
+    "65": "sáu mươi lăm",
+    "115": "một một năm",
+    "Follow": "phô lô"
+  },
+  "khuon": "lai-anh-ai",
+  "scenes": [
+    {
+      "id": "s1",
+      "text": "Đang ngồi yên mà tim đập loạn xạ, lúc nhanh lúc chậm? Đó có thể là chứng rung nhĩ, chuyện liên quan thẳng tới đột quỵ.",
+      "tu_khoa": [
+        {
+          "at": "rung",
+          "text": "RUNG NHĨ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s2",
+      "text": "Tim có bốn buồng, bình thường co bóp nhịp nhàng để đẩy máu đi. Khi rung nhĩ, hai buồng phía trên rung hỗn loạn thay vì bóp gọn, nên nhịp tim không đều.",
+      "tu_khoa": [],
+      "labels": [
+        {
+          "at": "hai",
+          "text": "Hai tâm nhĩ rung"
+        },
+        {
+          "at": "nhịp",
+          "text": "Nhịp không đều"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "text": "Máu không được đẩy đi hết nên có thể ứ lại trong tim và đông thành cục. Cục máu ấy trôi theo dòng máu lên não, chặn một mạch máu. Đó là đột quỵ.",
+      "tu_khoa": [
+        {
+          "at": "đông",
+          "text": "MÁU Ứ → CỤC MÁU ĐÔNG → LÊN NÃO"
+        }
+      ],
+      "labels": [
+        {
+          "at": "cục",
+          "text": "Cục máu đông"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "text": "Người bị rung nhĩ có nguy cơ đột quỵ do tắc mạch cao khoảng 5 lần. Cứ khoảng 7 ca đột quỵ thì 1 ca có liên quan tới rung nhĩ.",
+      "tu_khoa": [
+        {
+          "at": "5",
+          "text": "NGUY CƠ CAO KHOẢNG 5 LẦN"
+        },
+        {
+          "at": "7",
+          "text": "KHOẢNG 1 TRONG 7 CA ĐỘT QUỴ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s5",
+      "text": "Có người hồi hộp, mệt, khó thở, choáng váng. Nhưng cũng có người không thấy gì. Tuổi cao, huyết áp cao, tiểu đường, bệnh tim, thừa cân, uống nhiều rượu làm dễ bị hơn.",
+      "tu_khoa": [
+        {
+          "at": "không",
+          "text": "CÓ NGƯỜI KHÔNG THẤY GÌ"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s6",
+      "text": "Tự kiểm tra: đặt ngón trỏ và ngón giữa lên cổ tay, phía ngón cái. Thấy nhịp không đều thì đếm đủ 60 giây, rồi đi khám. Bác sĩ xác định bằng điện tim.",
+      "tu_khoa": [
+        {
+          "at": "60",
+          "text": "MẠCH KHÔNG ĐỀU: ĐẾM ĐỦ 60 GIÂY"
+        },
+        {
+          "at": "điện",
+          "text": "CHẨN ĐOÁN BẰNG ĐIỆN TIM"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s7",
+      "text": "Từ 65 tuổi, Hội Tim mạch châu Âu khuyên mỗi lần đi khám nên được kiểm tra nhịp tim.",
+      "tu_khoa": [
+        {
+          "at": "65",
+          "text": "TỪ 65 TUỔI: KIỂM TRA NHỊP MỖI LẦN KHÁM"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s8",
+      "text": "Tin vui: thuốc chống đông có thể giảm nguy cơ cục máu và đột quỵ. Có nên dùng hay không là do bác sĩ cân nhắc, vì thuốc cũng làm dễ chảy máu. Đang uống thì đừng tự ngưng. Giữ huyết áp ổn, giảm cân nếu thừa, bớt rượu và bỏ thuốc lá cũng rất đáng làm.",
+      "tu_khoa": [
+        {
+          "at": "chống",
+          "text": "THUỐC CHỐNG ĐÔNG: BÁC SĨ QUYẾT ĐỊNH"
+        }
+      ],
+      "labels": []
+    },
+    {
+      "id": "s9",
+      "text": "Nếu tim loạn nhịp kèm đau ngực, khó thở, ngất, méo mặt, yếu một bên hay nói khó: gọi 115 ngay. Follow để hiểu rõ hơn về cơ thể mình nhé!",
+      "tu_khoa": [
+        {
+          "at": "115",
+          "text": "GỌI 115 NGAY"
+        }
+      ],
+      "labels": []
+    }
+  ]
+}
