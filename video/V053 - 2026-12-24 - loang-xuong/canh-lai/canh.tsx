@@ -30,7 +30,6 @@ const Canh1 = ({t}: {t: number}) => {
           moDau
           from={{scale: 1.0, at: {x: 0.5, y: 0.4}}}
           to={{scale: 1.3, at: {x: 0.55, y: 0.25}}}
-          callouts={[{text: 'Xương đùi', at: {x: 0.4, y: 0.35}, box: {x: 0.68, y: 0.58}, t: SAU_MO, end: cat - 0.1}]}
         >
           <MoDauManh t={t} text="Xương có đứng yên cả đời không?" />
           <LuoiChip t={t} cot={1} vung={{x: 40, y: 800, w: 880, h: 130}} kieu="ngang" co={38} muc={[{ico: 'dauHoi', tieuDe: 'XƯƠNG: CÂY CỘT ĐỨNG YÊN?', t: SAU_MO}]} />
@@ -48,8 +47,8 @@ const Canh1 = ({t}: {t: number}) => {
           glow={{x: 0.5, y: 0.25, radius: 0.3, color: AM, from: cat, pulse: true}}
           flows={[{from: {x: 0.2, y: 0.22}, to: {x: 0.74, y: 0.25}, t: W(1, 'xây'), cong: -0.3, color: '#FFB347'}]}
           callouts={[
-            {text: 'Tế bào phá xương', at: {x: 0.15, y: 0.2}, box: {x: 0.35, y: 0.5}, t: W(1, 'phá')},
-            {text: 'Tế bào xây xương', at: {x: 0.78, y: 0.25}, box: {x: 0.58, y: 0.42}, t: W(1, 'xây')},
+            {text: 'Tế bào phá xương', at: {x: 0.15, y: 0.2}, box: {x: 0.3, y: 0.37}, t: W(1, 'Thật') + 0.2},
+            {text: 'Tế bào xây xương', at: {x: 0.78, y: 0.25}, box: {x: 0.66, y: 0.43}, t: W(1, 'Thật') + 0.6},
           ]}
         >
           <Huy t={t} tu={W(1, 'mô') - 0.1} text="MÔ SỐNG" ico="tebao" />
@@ -72,7 +71,7 @@ const Canh2 = ({t}: {t: number}) => (
       from={{scale: 1.05, at: {x: 0.5, y: 0.35}}}
       to={{scale: 1.3, at: {x: 0.5, y: 0.4}}}
       glow={{x: 0.5, y: 0.42, radius: 0.2, color: AM, from: W(2, 'tổ'), pulse: true}}
-      callouts={[{text: 'Cấu trúc tổ ong', at: {x: 0.5, y: 0.42}, box: {x: 0.38, y: 0.62}, t: W(2, 'tổ')}]}
+      callouts={[{text: 'Cấu trúc tổ ong', at: {x: 0.5, y: 0.42}, box: {x: 0.38, y: 0.32}, t: W(2, 'tổ')}]}
     >
       <LuoiChip
         t={t}
@@ -153,7 +152,7 @@ const Canh4 = ({t}: {t: number}) => {
           from={{scale: 1.05, at: {x: 0.5, y: 0.35}}}
           to={{scale: 1.17, at: {x: 0.55, y: 0.33}}}
           glow={{x: 0.56, y: 0.3, radius: 0.16, color: DO, from: W(4, 'lỗ') - 0.4, pulse: true}}
-          callouts={[{text: 'Xương xốp, rỗng', at: {x: 0.56, y: 0.3}, box: {x: 0.35, y: 0.6}, t: W(4, 'lỗ') - 0.4}]}
+          callouts={[{text: 'Xương xốp, rỗng', at: {x: 0.56, y: 0.3}, box: {x: 0.35, y: 0.36}, t: W(4, 'lỗ') - 1.0}]}
         >
           <Huy t={t} tu={cat + 0.1} text="LỖ TRONG XƯƠNG TO DẦN" ico="canhBao" mau={MAU.vang} />
         </CA>
