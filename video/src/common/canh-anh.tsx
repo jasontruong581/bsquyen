@@ -57,6 +57,8 @@ export type CanhAnhProps = {
   parallax?: boolean | number;
   /** Sáng đều khi tắt parallax: thay đèn quét của lớp 2.5D bằng mức trung bình của nó, đứng yên, không "thở". 0 (mặc định) = không tăng; 1 = bằng trung bình của bản parallax */
   sangDeu?: number;
+  /** Chỉ hiện một dải ngang của ảnh (phân số chiều cao ảnh), ví dụ một nửa của ảnh ghép hai khung: `tu` = [chỗ còn ẩn hẳn, chỗ hiện đủ] ở mép trên, `den` ở mép dưới; `nen` = màu nền phần ẩn. Chỉ dùng khi tắt parallax, ảnh dọc */
+  dai?: {tu: [number, number]; den: [number, number]; nen: string};
   /** Cảnh mở video: khung cận 0,55 giây rồi cắt sang khung rộng và lùi ra (số = số giây lùi ra, mặc định 1,5) */
   moDau?: boolean | number;
   /** Máy chạy đều (tuyến tính) từ đầu tới cuối khoảng start..end, không tăng tốc giữa chừng. Mặc định false = easeInOut như cũ. */
@@ -127,7 +129,7 @@ const lopSangDeu = (manh: number, tiLe: number) => {
 };
 const bamChuoi = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
 
-export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, sangDeu = 0, moDau = false, tuyenTinh = false, hetCanh, children}: CanhAnhProps) => {
+export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: calloutsIn = [], flows: flowsIn = [], t, hideTag = false, coords = 'khung', aspect, dim = 0, blur = 0, parallax = true, sangDeu = 0, dai, moDau = false, tuyenTinh = false, hetCanh, children}: CanhAnhProps) => {
   const frame = useCurrentFrame();
   const {width: w, height: h, durationInFrames} = useVideoConfig();
   const asp = aspect ?? (h > w ? 2 / 3 : 3 / 2);
@@ -188,6 +190,9 @@ export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: 
   const vertical = h > w;
   const side = Math.min(w, h);
   const mo = 1 - P(now, ketThuc - 0.35, 0.3); // lớp phủ mờ hết trước khi cảnh cắt
+  // chỉ hiện một dải ngang của ảnh, hai mép tan dần vào nền
+  const pt = (v: number) => `${(v * 100).toFixed(3)}%`;
+  const matNa = dai ? `linear-gradient(to bottom, transparent ${pt(dai.tu[0])}, #000 ${pt(dai.tu[1])}, #000 ${pt(dai.den[0])}, transparent ${pt(dai.den[1])})` : undefined;
 
   // Parallax: máy trôi chậm quanh vị trí giữa; đẩy vào thì vật gần phóng nhanh hơn vật xa
   const manh = 1 + (daiMoDau > 0 ? 1.2 * (1 - easeOut(Math.min(1, Math.max(0, (now - start) / (daiMoDau + CAN_MO_DAU))))) : 0);
@@ -198,12 +203,12 @@ export const CanhAnh = ({src, start = 0, end, from, to, glow: glowIn, callouts: 
   const sang = {x: 0.5 + 0.38 * Math.sin(now * 0.95 + hat), y: 0.42 + 0.26 * Math.sin(now * 0.7 + 2 * hat), manh: 0.5, tho: 0.07 * Math.sin(now * 2.4 + hat)};
 
   return (
-    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: '#1a0508'}}>
+    <div style={{position: 'absolute', inset: 0, overflow: 'hidden', background: dai?.nen ?? '#1a0508'}}>
       {dungSau && kq?.sau ? (
         <LopSau anh={kq.anh} sau={kq.sau} width={w} height={h} may={cam} aspect={asp} lech={lech} tiaz={tiaz} sang={sang} blur={blur} />
       ) : (
         <div style={{position: 'absolute', inset: 0, transformOrigin: '50% 50%', transform: `translate(${cam.x * w}px, ${cam.y * h}px) rotate(${cam.rot}deg) scale(${cam.scale})`}}>
-          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: blur ? `blur(${blur}px)` : undefined}} />
+          <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: blur ? `blur(${blur}px)` : undefined, maskImage: matNa, WebkitMaskImage: matNa}} />
         </div>
       )}
       {!dungSau && sangDeu > 0 && <div style={{position: 'absolute', inset: 0, backgroundImage: `url(${lopSangDeu(sangDeu, w / h)})`, backgroundSize: '100% 100%', mixBlendMode: 'color-dodge'}} />}

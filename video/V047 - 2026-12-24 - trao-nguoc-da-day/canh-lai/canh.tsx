@@ -123,17 +123,22 @@ const Canh3 = ({t}: {t: number}) => (
   </Cat>
 );
 
+// ảnh s4 ghép hai khung tròn trên dưới, ngăn bằng một vạch ở hàng 636/1536: mỗi cảnh chỉ để một khung
+const DAI_TREN: CanhAnhProps['dai'] = {tu: [-0.02, -0.01], den: [598 / 1536, 633 / 1536], nen: '#300101'};
+const DAI_DUOI: CanhAnhProps['dai'] = {tu: [639 / 1536, 700 / 1536], den: [1.01, 1.02], nen: '#300101'};
+
 /* ---------- s4: van yếu, dịch trào lên (ảnh hai nửa: bình thường / trào ngược) ---------- */
 const Canh4 = ({t}: {t: number}) => {
   const cat = W(4, 'cái') - 0.2;
   return (
     <>
       <Cat t={t} tu={C(4)} den={cat}>
-        <CanhAnh t={t} src={anh('s4-van-yeu-trao-nguoc.png')} coords="anh" start={C(4)} end={cat} from={{scale: 1.7, at: {x: 0.62, y: 0.2}}} to={{scale: 1.8, at: {x: 0.62, y: 0.2}}} glow={{x: 0.64, y: 0.1, radius: 0.18, color: 'rgba(255,200,120,0.4)', from: C(4) + 0.3, end: cat}} callouts={[{text: 'Bình thường: van đóng', at: {x: 0.64, y: 0.1}, box: {x: 0.4, y: 0.32}, t: W(4, 'người'), end: cat - 0.1}]} />
+        <CanhAnh t={t} dai={DAI_TREN} src={anh('s4-van-yeu-trao-nguoc.png')} coords="anh" start={C(4)} end={cat} from={{scale: 1.7, at: {x: 0.62, y: 0.2}}} to={{scale: 1.8, at: {x: 0.62, y: 0.2}}} glow={{x: 0.64, y: 0.1, radius: 0.18, color: 'rgba(255,200,120,0.4)', from: C(4) + 0.3, end: cat}} callouts={[{text: 'Bình thường: van đóng', at: {x: 0.64, y: 0.1}, box: {x: 0.4, y: 0.32}, t: W(4, 'người'), end: cat - 0.1}]} />
       </Cat>
       <Cat t={t} tu={cat} den={CE(4)}>
         <CanhAnh
           t={t}
+          dai={DAI_DUOI}
           src={anh('s4-van-yeu-trao-nguoc.png')}
           coords="anh"
           start={cat}
@@ -251,7 +256,7 @@ const Canh6 = ({t}: {t: number}) => {
 /* ---------- s7: dấu hiệu báo động, đi khám (giọng trầm, thẻ đỏ) ---------- */
 const Canh7 = ({t}: {t: number}) => {
   const cat = W(7, 'nuốt') - 0.2;
-  const kham = W(7, 'hãy') - 0.05;
+  const kham = W(7, 'Gặp') - 0.1; // tiêu đề hiện từ đầu câu chốt để đọc kịp trước khi hết cảnh
   const dong: Dong[] = [
     {bt: 'dauHoi', text: 'NUỐT NGHẸN, ĐAU KHI NUỐT', tu: W(7, 'nuốt'), mau: MAU.do},
     {bt: 'matNon', text: 'NÔN DAI DẲNG', tu: W(7, 'nôn'), mau: MAU.do},
@@ -273,7 +278,7 @@ const Canh7 = ({t}: {t: number}) => {
       </Cat>
       <LopPhu t={t} den={CE(7)}>
         <Chip t={t} tu={S(7) - 0.05} den={kham} text="DẤU HIỆU BÁO ĐỘNG" />
-        <TheChu t={t} tu={kham} den={E(7) + 0.2} text="HÃY ĐI KHÁM" />
+        <TheChu t={t} tu={kham} den={CE(7)} text="HÃY ĐI KHÁM" />
       </LopPhu>
     </>
   );
