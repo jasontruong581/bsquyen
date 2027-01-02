@@ -40,3 +40,11 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Câu trích là b�
 - Câu đùa "Mùa Tết thì đúng quá rồi!" nằm ở phần cơ chế/kích hoạt, không nói về người bệnh nặng; giữ nếu bác sĩ thấy ổn.
 - Số liệu: video không nêu tỷ lệ mắc gout (CDC không có số trên trang đã đọc). Không nói gout "chữa dứt" hay "ăn kiêng khỏi".
 - Chưa có tiếp cận gout theo hướng dẫn trong nước (Bộ Y tế, Hội Thấp khớp học Việt Nam); nguồn là NHS, CDC, NIH, ACR.
+
+## Sửa ngày 02/01/2027 (s4, s8)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s4 | Bỏ câu "Mùa Tết thì đúng quá rồi!" (phụ thuộc thời điểm) | (không phải số liệu) | | |
+| s8 (thẻ) | Nam không quá 2, nữ 1 đơn vị cồn/ngày, không quá 5 ngày/tuần | https://vneconomy.vn/bo-y-te-uong-ruou-bia-khong-co-nguong-nao-la-an-toan.htm | "không nên uống quá hai đơn vị cồn/ngày với nam", "không uống quá 5 ngày/tuần" | đã mở 02/01 (báo dẫn Bộ Y tế) |
+| (không đưa lên hình) | Mốc axit uric 360 µmol/L | NICE NG219 | | chưa mở được; cần bác sĩ xác nhận |

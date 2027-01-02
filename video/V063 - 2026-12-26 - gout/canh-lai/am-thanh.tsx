@@ -23,7 +23,6 @@ const sfx = (): Sfx[] => [
   {t: W(4, 'nội'), src: 'pop-03'},
   {t: W(4, 'hải'), src: 'pop-01'},
   {t: W(4, 'nước'), src: 'pop-03'},
-  {t: W(4, 'Mùa'), src: 'light-sweep-01'},
   {t: W(5, 'gia'), src: 'pop-01'},
   {t: W(5, 'nam'), src: 'pop-03'},
   {t: W(5, 'thừa'), src: 'pop-01'},
