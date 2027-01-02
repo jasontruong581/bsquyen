@@ -30,7 +30,7 @@ const Canh1 = ({t}: {t: number}) => (
       from={{scale: 1.05, at: {x: 0.5, y: 0.36}}}
       to={{scale: 1.22, at: {x: 0.62, y: 0.34}}}
       glow={{x: 0.7, y: 0.32, radius: 0.18, color: SUA, from: Math.max(W(1, 'đục') - 0.1, SAU_MO), pulse: true}}
-      callouts={[{text: 'Nửa đã mờ', at: {x: 0.7, y: 0.32}, box: {x: 0.3, y: 0.52}, t: Math.max(W(1, 'đục') - 0.1, SAU_MO)}]}
+      callouts={[{text: 'Nửa đã mờ', at: {x: 0.7, y: 0.32}, box: {x: 0.3, y: 0.3}, t: Math.max(W(1, 'đục') - 0.1, SAU_MO)}]}
     >
       <MoDauManh t={t} text="Trong mắt bạn có một thấu kính" />
       <LuoiChip
@@ -65,7 +65,7 @@ const Canh2 = ({t}: {t: number}) => {
           to={{scale: 1.29, at: {x: 0.3, y: 0.36}}}
           glow={{x: 0.29, y: 0.37, radius: 0.14, color: VANG, from: W(2, 'thể thủy'), pulse: true}}
           callouts={[
-            {text: 'Thể thủy tinh', at: {x: 0.29, y: 0.37}, box: {x: 0.6, y: 0.5}, t: W(2, 'thể thủy')},
+            {text: 'Thể thủy tinh', at: {x: 0.29, y: 0.325}, box: {x: 0.6, y: 0.55}, t: W(2, 'thể thủy')},
             {text: 'Con ngươi', at: {x: 0.19, y: 0.35}, box: {x: 0.3, y: 0.26}, t: W(2, 'con ngươi') - 0.1},
           ]}
         >
