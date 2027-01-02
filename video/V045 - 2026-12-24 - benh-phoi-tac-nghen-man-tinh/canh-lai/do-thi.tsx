@@ -15,32 +15,42 @@ export const DoThi = ({t}: {t: number}) => {
   const W_ = 1000;
   const H_ = 480;
   const y0 = 170;
-  const dau = Math.min(1, 1 / 4); // giây đầu tiên = 1/4 trục 4 giây
-  const duong = (tau: number) => Array.from({length: 61}, (_, i) => `${x0 + (i / 60) * W_},${y0 + H_ - Math.exp(-((i / 60) * 4) / tau) * (H_ - 30)}`).join(' ');
-  const veBinhThuong = P(t, W('c4-2', 'Có', 1) + 0.2, 2);
-  const veHep = P(t, W('c4-2', 'Có', 1) + 1.8, 2);
-  const tauHep = 2.4 - 0.6 * P(t, W('c4-2', 'hít'), 1.2); // sau khi hít thuốc mở đường thở, đường cong thứ hai nhích xuống nhanh hơn
+  const dau = 1 / 4; // giây đầu tiên = 1/4 trục 4 giây
+  /* Đường thể tích–thời gian của hô hấp ký: V(t) = A·(1 − e^(−t/τ)), cả hai đường đi lên từ 0.
+     Tỉ số giây đầu / tổng ở giây thứ 4:
+       bình thường                 A 1,0  τ 0,6   → 0,81 / 1,00 = 0,81
+       đường thở hẹp               A 0,8  τ 1,6   → 0,37 / 0,73 = 0,51
+       đường thở hẹp, sau thuốc    A 0,8  τ 1,35  → 0,42 / 0,76 = 0,55 (nhích lên, vẫn dưới 0,7) */
+  const luong = (a: number, tau: number, giay: number) => a * (1 - Math.exp(-giay / tau));
+  const yV = (v: number) => y0 + H_ - v * (H_ - 40);
+  const duong = (a: number, tau: number) => Array.from({length: 61}, (_, i) => `${x0 + (i / 60) * W_},${yV(luong(a, tau, (i / 60) * 4))}`).join(' ');
+  const veBinhThuong = P(t, W('c4-2', 'Có', 1) + 0.1, 1.2);
+  const veHep = P(t, W('c4-2', 'Có', 1) + 0.5, 1.4);
+  const tauHep = 1.6 - 0.25 * P(t, W('c4-2', 'đo'), 1.2); // hít thuốc mở đường thở rồi đo lại: hai đường đã vẽ xong thì đường dưới nhích lên
   const dai = 1500;
   return (
     <>
       <svg width={1920} height={1080} style={{position: 'absolute', left: 0, top: 0}}>
         <rect x={x0 - 90} y={y0 - 50} width={W_ + 170} height={H_ + 170} rx={30} fill="rgba(26,5,10,0.82)" stroke="rgba(255,255,255,0.18)" strokeWidth={3} />
         <path d={`M ${x0} ${y0} V ${y0 + H_} H ${x0 + W_}`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" />
-        <text x={x0 - 10} y={y0 - 14} fontFamily={FONT} fontWeight={700} fontSize={30} fill="#fff" textAnchor="start">Khí thổi ra</text>
+        <text x={x0 - 10} y={y0 - 14} fontFamily={FONT} fontWeight={700} fontSize={30} fill="#fff" textAnchor="start">Lượng khí đã thổi ra</text>
         <text x={x0 + W_} y={y0 + H_ + 60} fontFamily={FONT} fontWeight={700} fontSize={30} fill="#fff" textAnchor="end">Thời gian</text>
-        <polyline points={duong(0.9)} fill="none" stroke={MAU.xanh} strokeWidth={9} strokeLinecap="round" strokeDasharray={dai} strokeDashoffset={dai * (1 - veBinhThuong)} />
-        <polyline points={duong(tauHep)} fill="none" stroke={MAU.ham} strokeWidth={9} strokeLinecap="round" strokeDasharray={dai} strokeDashoffset={dai * (1 - veHep)} />
+        <polyline points={duong(1, 0.6)}fill="none" stroke={MAU.xanh} strokeWidth={9} strokeLinecap="round" strokeDasharray={dai} strokeDashoffset={dai * (1 - veBinhThuong)} />
+        <polyline points={duong(0.8, tauHep)}fill="none" stroke={MAU.ham} strokeWidth={9} strokeLinecap="round" strokeDasharray={dai} strokeDashoffset={dai * (1 - veHep)} />
         {t >= W('c4-3', 'giây') && (
           <g opacity={P(t, W('c4-3', 'giây'), 0.5)}>
             <line x1={x0 + W_ * dau} y1={y0} x2={x0 + W_ * dau} y2={y0 + H_} stroke="#fff" strokeWidth={4} strokeDasharray="14 12" />
-            <text x={x0 + W_ * dau + 14} y={y0 + 40} fontFamily={FONT} fontWeight={800} fontSize={34} fill="#fff">Giây đầu tiên</text>
+            <text x={x0 + W_ * dau + 14} y={y0 + H_ - 24} fontFamily={FONT} fontWeight={800} fontSize={34} fill="#fff">Giây đầu tiên</text>
+            <circle cx={x0 + W_ * dau} cy={yV(luong(1, 0.6, 1))} r={13} fill={MAU.xanh} stroke="#fff" strokeWidth={4} />
+            <circle cx={x0 + W_ * dau} cy={yV(luong(0.8, tauHep, 1))} r={13} fill={MAU.ham} stroke="#fff" strokeWidth={4} />
           </g>
         )}
+        {/* nhãn "Bình thường" nằm trên đoạn đi ngang của đường trên, "Đường thở hẹp" nằm dưới đường dưới */}
         {veBinhThuong > 0.5 && (
-          <text x={x0 + W_ * 0.28} y={y0 + H_ - 10} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.xanh}>Bình thường</text>
+          <text x={x0 + W_ * 0.58} y={y0 + 18} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.xanh}>Bình thường</text>
         )}
         {veHep > 0.5 && (
-          <text x={x0 + W_ * 0.55} y={y0 + H_ * 0.32} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.ham}>Đường thở hẹp</text>
+          <text x={x0 + W_ * 0.6} y={y0 + H_ * 0.6} fontFamily={FONT} fontWeight={800} fontSize={36} fill={MAU.ham}>Đường thở hẹp</text>
         )}
         <text x={x0 - 90 + (W_ + 170) / 2} y={y0 + H_ + 110} fontFamily={FONT} fontWeight={600} fontSize={30} fill="rgba(255,255,255,0.78)" textAnchor="middle">Sơ đồ minh hoạ, không phải số đo thật</text>
       </svg>
