@@ -240,7 +240,7 @@ const Canh10 = ({t}: {t: number}) => (
   <Cat t={t} tu={C(10)} den={CE(10)}>
     <CanhAnh t={t} src={anh('11-theo-doi-suc-khoe-14-ngay.png')} coords="anh" start={C(10)} end={CE(10)} parallax={PARALLAX} dim={0.3} {...may('vao', {x: 0.5, y: 0.4}, 0.35)}>
       <Chip t={t} tu={W(10, 'Theo') - 0.1} den={W(10, 'Sốt') - 0.1} text="THEO DÕI 14 NGÀY" />
-      <Hien t={t} tu={W(10, 'Sốt') - 0.05} den={E(10) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
+      <Hien t={t} tu={W(10, 'đeo') - 0.4} den={E(10) + 0.1} dy={0} style={{position: 'absolute', inset: 0}}>
         <DanhSachTick
           t={t}
           tieuDe="Nếu sốt, ho, khó thở"
