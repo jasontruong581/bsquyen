@@ -52,8 +52,8 @@ const Canh2 = ({t}: {t: number}) => (
       {...may('vao', {x: 0.5, y: 0.4})}
       glow={{x: 0.6, y: 0.35, radius: 0.3, color: VANG, from: W(2, 'sinh')}}
       callouts={[
-        {text: 'Salmonella', at: {x: 0.645, y: 0.273}, box: {x: 0.34, y: 0.42}, t: W(2, 'Salmonella'), end: W(2, 'E.') - 0.1},
-        {text: 'E. coli', at: {x: 0.4, y: 0.435}, box: {x: 0.55, y: 0.33}, t: W(2, 'E.'), end: W(2, 'tụ') - 0.1},
+        {text: 'Salmonella', at: {x: 0.645, y: 0.273}, box: {x: 0.34, y: 0.42}, t: W(2, 'Salmonella') - 0.6, end: W(2, 'E.') - 0.1},
+        {text: 'E. coli', at: {x: 0.4, y: 0.435}, box: {x: 0.55, y: 0.33}, t: W(2, 'E.') - 0.1, end: W(2, 'tụ') - 0.1},
         {text: 'Tụ cầu vàng', at: {x: 0.75, y: 0.29}, box: {x: 0.45, y: 0.36}, t: W(2, 'tụ')},
       ]}
     />
