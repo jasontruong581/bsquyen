@@ -15,7 +15,7 @@ const AM = 'rgba(255,170,60,0.7)';
 const DO = 'rgba(255,70,50,0.65)';
 
 /** Parallax mạnh hơn mặc định (0,055) cho cảnh có bố cục tĩnh */
-const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={0.1} {...p} />;
+const CanhAnh = (p: CanhAnhProps) => <CanhAnhGoc parallax={false} {...p} />;
 
 /** Danh sách xếp dọc: thẻ mới sáng đúng chữ, thẻ cũ mờ đi; đặt trong y 300–1130 */
 type Dong = {bt: string; text: string; tu: number; mau?: string};
@@ -85,8 +85,7 @@ const Canh2 = ({t}: {t: number}) => {
           from={{scale: 1.05, at: {x: 0.5, y: 0.35}}}
           to={{scale: 1.35, at: {x: 0.5, y: 0.33}}}
           callouts={[
-            {text: 'Hồng cầu', at: {x: 0.5, y: 0.35}, box: {x: 0.5, y: 0.22}, t: W(2, 'Trong') + 0.05, end: W(2, 'huyết') - 0.1},
-            {text: 'Huyết sắc tố (hemoglobin)', at: {x: 0.5, y: 0.35}, box: {x: 0.55, y: 0.22}, t: W(2, 'huyết'), end: cat - 0.05},
+            {text: 'Huyết sắc tố (hemoglobin)', at: {x: 0.5, y: 0.35}, box: {x: 0.55, y: 0.22}, t: W(2, 'huyết') - 0.6, end: cat - 0.05},
           ]}
         >
           <TheNgang t={t} tu={S(2) + 0.05} den={cat} y={960} bieuTuong="giot" text="TRONG MẠCH MÁU CỦA BẠN" />
@@ -160,9 +159,9 @@ const ThanhWho = ({t}: {t: number}) => {
   ];
   const rong = 840;
   return (
-    <Hien t={t} tu={W(4, 'WHO')} den={W(4, 'và', 1) - 0.1} style={{position: 'absolute', left: 60, top: 340, width: 960}}>
+    <Hien t={t} tu={W(4, '30%') - 0.4} den={W(4, 'và', 1) - 0.1} style={{position: 'absolute', left: 60, top: 340, width: 960}}>
       <The sang style={{padding: '26px 40px 30px'}}>
-        <Chu style={{fontWeight: 900, fontSize: 44, color: '#fff', textAlign: 'center', marginBottom: 14}}>Thiếu máu trên thế giới</Chu>
+        <Chu style={{fontWeight: 900, fontSize: 44, color: '#fff', textAlign: 'center', marginBottom: 14}}>Thiếu máu trên thế giới (WHO)</Chu>
         {hang.map((h) => {
           const p = P(t, h.tu, 0.9);
           const hien = P(t, h.tu - 0.1, 0.3);
@@ -198,10 +197,10 @@ const Canh4 = ({t}: {t: number}) => {
         to={{scale: 1.3, at: {x: 0.6, y: 0.5}}}
         glow={{x: 0.85, y: 0.6, radius: 0.16, color: 'rgba(255,200,120,0.5)', from: W(4, 'trẻ'), pulse: true}}
       >
-        <TheNgang t={t} tu={S(4) + 0.05} den={who - 0.1} y={960} bieuTuong="thieuMau" text="THIẾU MÁU RẤT PHỔ BIẾN" />
+        <TheNgang t={t} tu={S(4) + 0.05} den={W(4, '30%') - 0.5} y={960} bieuTuong="thieuMau" text="THIẾU MÁU RẤT PHỔ BIẾN" />
         <ThanhWho t={t} />
         <Nguon t={t} tu={who} den={CE(4)} text="WHO" />
-        <TheNgang t={t} tu={va} den={E(4) + 0.2} y={960} bieuTuong="tick" text="THIẾU SẮT: NGUYÊN NHÂN THƯỜNG GẶP" mau={MAU.vang} co={44} />
+        <TheNgang t={t} tu={va} den={E(4) + 0.2} y={890} bieuTuong="tick" text="THIẾU SẮT: NGUYÊN NHÂN THƯỜNG GẶP" mau={MAU.vang} co={44} />
       </CanhAnh>
     </Cat>
   );
@@ -276,11 +275,11 @@ const Canh6 = ({t}: {t: number}) => {
           to={{scale: 1.4, at: {x: 0.55, y: 0.4}}}
           glow={{x: 0.7, y: 0.38, radius: 0.24, color: AM, from: W(6, 'cam')}}
           callouts={[
-            {text: 'Cam', at: {x: 0.72, y: 0.37}, box: {x: 0.5, y: 0.22}, t: W(6, 'cam'), end: W(6, 'cà') - 0.05},
-            {text: 'Cà chua', at: {x: 0.2, y: 0.47}, box: {x: 0.3, y: 0.22}, t: W(6, 'cà'), end: W(6, 'giàu') - 0.05},
+            {text: 'Cam', at: {x: 0.72, y: 0.37}, box: {x: 0.5, y: 0.22}, t: W(6, 'cam') - 0.5, end: W(6, 'vitamin') - 0.05},
+            {text: 'Cà chua', at: {x: 0.2, y: 0.47}, box: {x: 0.3, y: 0.22}, t: W(6, 'cà') - 0.6, end: W(6, 'vitamin') - 0.05},
           ]}
         >
-          <TheChu t={t} tu={W(6, 'vitamin')} den={W(6, 'giúp') - 0.1} text="SẮT + VITAMIN C" />
+          <TheChu t={t} tu={W(6, 'vitamin')} den={W(6, 'giúp') + 0.5} text="SẮT + VITAMIN C" />
           <TheNgang t={t} tu={W(6, 'giúp')} den={tra - 0.1} y={960} bieuTuong="tick" text="GIÚP HẤP THU TỐT HƠN" mau={MAU.xanh} />
           <TheNgang t={t} tu={tra} den={E(6) + 0.2} y={960} bieuTuong="coc" text="TRÀ, CÀ PHÊ SAU BỮA: NGƯỢC LẠI" mau={MAU.vang} co={44} />
         </CanhAnh>

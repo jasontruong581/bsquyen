@@ -37,3 +37,10 @@ Nguồn tra ngày 26/12/2026. Lời đọc ở `script.json`. Trang WHO (`who.in
 - s8: NHLBI còn nêu ung thư đại tràng và bệnh viêm ruột là nguyên nhân mất máu đường tiêu hóa; video cố ý chỉ nói "chảy máu âm ỉ ở dạ dày, ruột" và "làm thêm xét nghiệm", không nói ung thư. Bác sĩ cân nhắc có nên nhắc nam giới và phụ nữ sau mãn kinh cần tìm nguyên nhân mất máu.
 - Video không nêu ngưỡng hemoglobin (g/dL) hay ferritin, không nêu liều sắt, không nêu truyền sắt tĩnh mạch.
 - Chưa có số liệu thiếu máu Việt Nam; nếu cần, Viện Dinh dưỡng Quốc gia có Tổng điều tra dinh dưỡng, chưa tra.
+
+## Sửa ngày 02/01/2027 (thẻ s4; s9)
+
+| Cảnh | Trong lời hoặc thẻ | Nguồn | Câu trích | Mức kiểm |
+|---|---|---|---|---|
+| s4 (thẻ) | Ghi tên nguồn WHO trên bảng tỷ lệ | dòng s4 ở bảng trên | | |
+| (không đưa lên hình) | Ngưỡng huyết sắc tố nữ 12, nam 13, thai phụ 11 g/dL (ba tháng giữa 10,5) | WHO 2024 | | chưa mở được (who.int chặn 403, NCBI hỏi captcha); cần bác sĩ xác nhận |
